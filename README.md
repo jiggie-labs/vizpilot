@@ -1,0 +1,46 @@
+# VizPilot
+
+Shape charts of your own data by clicking, or by asking an assistant. Every change is a step in a saved history.
+
+**Live:** https://vizpilot-358109219573.us-central1.run.app (the first visit after a quiet spell is slower)
+
+- Upload a CSV, TSV or JSON file (up to 50,000 rows and 20 columns), or start from a sample dataset.
+- See which of 20 chart types fit it, and why.
+- Change a chart with its controls or in the chat panel. The assistant can explain a chart ("how would I use this to...?") and change it. Its changes are the same actions as your clicks.
+- Step back and forward through the history. One chain: going back and changing something drops the later steps.
+- Includes Treelike, a rewrite of Sigfried Gold's [TreeLike](https://sigfried.github.io/blog/treelike/) with column headers, a legend and hover details.
+
+## Run it
+
+Needs Node 22. No database or keys needed: it uses an in-memory database and a built-in rule-based assistant.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173. Sign up with any email and a password of 8 or more characters.
+
+```bash
+npm test
+npm run typecheck
+npm run build && npm start
+```
+
+## Parts
+
+| Folder | What |
+|---|---|
+| [`vizkit/`](vizkit/README.md) | The visualization library: chart types as data, actions, views, and descriptions for agents. No DOM |
+| `server/` | Express API: sign-in, datasets, visualizations, history, chat, agent tools |
+| `web/` | React app. Charts drawn with D3 and Observable Plot |
+| `agents/` | This app's copy of the [MultiPaaS](https://github.com/joeflack4/MultiPaaS) agent service |
+| [`data/`](data/README.md) | Sample datasets and example visualizations, with sources and licences |
+
+More: [design](docs/design.md), [open questions](docs/questions.md), [issues](https://github.com/joeflack4/agent-powered-viz-app/issues).
+
+## Known gaps
+
+- "Forgot password" can't send email yet: no mail service is set up.
+- Google and GitHub sign-in are built but switched off until their client ids are set.
+- Email addresses aren't verified at sign-up.

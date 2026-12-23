@@ -1,0 +1,147 @@
+/*
+ * Every colour a chart uses. Zero-specificity defaults (:where), so the app can set any --viz-* on :root.
+ * The ten categorical colours, in this order, pass the colour-blind separation checks on both surfaces.
+ * Keep the order. `data-theme` on <html> wins over the system setting.
+ */
+:where(:root) {
+  --viz-surface: #ffffff;
+  --viz-surface-2: #f5f6f7;
+  --viz-raised: #ffffff;
+  --viz-text: #191919;
+  --viz-muted: #5f6368;
+  --viz-grid: #e7e7e7;
+  --viz-axis: #c2c2c2;
+  --viz-border: rgba(11, 11, 11, 0.12);
+  --viz-hover: rgba(11, 11, 11, 0.06);
+  --viz-other: #8b9096; --viz-other-ink: #111111;
+  --viz-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+  --viz-1: #257de0; --viz-1-ink: #ffffff;
+  --viz-2: #f47230; --viz-2-ink: #111111;
+  --viz-3: #00b894; --viz-3-ink: #111111;
+  --viz-4: #f2a600; --viz-4-ink: #111111;
+  --viz-5: #ee7fac; --viz-5-ink: #111111;
+  --viz-6: #008a17; --viz-6-ink: #ffffff;
+  --viz-7: #6a4ce2; --viz-7-ink: #ffffff;
+  --viz-8: #ec4647; --viz-8-ink: #111111;
+  --viz-9: #0899bd; --viz-9-ink: #111111;
+  --viz-10: #9a5b1f; --viz-10-ink: #ffffff;
+  /* Sequential ramp, near zero to largest. */
+  --viz-seq-1: #e3effd; --viz-seq-2: #b6d5f8; --viz-seq-3: #84b9f3; --viz-seq-4: #519ced; --viz-seq-5: #2370cd; --viz-seq-6: #1757ac; --viz-seq-7: #0e3d7e;
+  --viz-seq-1-ink: #191919; --viz-seq-2-ink: #191919; --viz-seq-3-ink: #191919; --viz-seq-4-ink: #111111; --viz-seq-5-ink: #ffffff; --viz-seq-6-ink: #ffffff; --viz-seq-7-ink: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+:where(:root:not([data-theme='light'])) {
+  --viz-surface: #191919;
+  --viz-surface-2: #222323;
+  --viz-raised: #262727;
+  --viz-text: #efefef;
+  --viz-muted: #a3a7ab;
+  --viz-grid: #303030;
+  --viz-axis: #4b4b4b;
+  --viz-border: rgba(255, 255, 255, 0.14);
+  --viz-hover: rgba(255, 255, 255, 0.08);
+  --viz-other: #868b91; --viz-other-ink: #111111;
+  --viz-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  --viz-1: #338ced; --viz-1-ink: #111111;
+  --viz-2: #e76624; --viz-2-ink: #111111;
+  --viz-3: #00a888; --viz-3-ink: #111111;
+  --viz-4: #d28e05; --viz-4-ink: #111111;
+  --viz-5: #e24d8b; --viz-5-ink: #111111;
+  --viz-6: #0aac23; --viz-6-ink: #111111;
+  --viz-7: #9887ef; --viz-7-ink: #111111;
+  --viz-8: #eb6263; --viz-8-ink: #111111;
+  --viz-9: #16a3c9; --viz-9-ink: #111111;
+  --viz-10: #b9742f; --viz-10-ink: #111111;
+  --viz-seq-1: #17283d; --viz-seq-2: #0f3a6e; --viz-seq-3: #1757ac; --viz-seq-4: #2370cd; --viz-seq-5: #519ced; --viz-seq-6: #84b9f3; --viz-seq-7: #cce3fd;
+  --viz-seq-1-ink: #efefef; --viz-seq-2-ink: #efefef; --viz-seq-3-ink: #ffffff; --viz-seq-4-ink: #ffffff; --viz-seq-5-ink: #111111; --viz-seq-6-ink: #111111; --viz-seq-7-ink: #111111;
+}
+}
+:where(:root[data-theme='dark']) {
+  --viz-surface: #191919;
+  --viz-surface-2: #222323;
+  --viz-raised: #262727;
+  --viz-text: #efefef;
+  --viz-muted: #a3a7ab;
+  --viz-grid: #303030;
+  --viz-axis: #4b4b4b;
+  --viz-border: rgba(255, 255, 255, 0.14);
+  --viz-hover: rgba(255, 255, 255, 0.08);
+  --viz-other: #868b91; --viz-other-ink: #111111;
+  --viz-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  --viz-1: #338ced; --viz-1-ink: #111111;
+  --viz-2: #e76624; --viz-2-ink: #111111;
+  --viz-3: #00a888; --viz-3-ink: #111111;
+  --viz-4: #d28e05; --viz-4-ink: #111111;
+  --viz-5: #e24d8b; --viz-5-ink: #111111;
+  --viz-6: #0aac23; --viz-6-ink: #111111;
+  --viz-7: #9887ef; --viz-7-ink: #111111;
+  --viz-8: #eb6263; --viz-8-ink: #111111;
+  --viz-9: #16a3c9; --viz-9-ink: #111111;
+  --viz-10: #b9742f; --viz-10-ink: #111111;
+  --viz-seq-1: #17283d; --viz-seq-2: #0f3a6e; --viz-seq-3: #1757ac; --viz-seq-4: #2370cd; --viz-seq-5: #519ced; --viz-seq-6: #84b9f3; --viz-seq-7: #cce3fd;
+  --viz-seq-1-ink: #efefef; --viz-seq-2-ink: #efefef; --viz-seq-3-ink: #ffffff; --viz-seq-4-ink: #ffffff; --viz-seq-5-ink: #111111; --viz-seq-6-ink: #111111; --viz-seq-7-ink: #111111;
+}
+
+.viz { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0; min-height: 0; box-sizing: border-box; overflow: hidden; background: var(--viz-surface); color: var(--viz-text); font: 13px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.viz *, .viz *::before { box-sizing: border-box; }
+.viz button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+.viz button:disabled { cursor: default; }
+.viz :focus { outline: none; }
+.viz :focus-visible { outline: 2px solid var(--viz-1); outline-offset: 1px; border-radius: 4px; }
+
+.viz-head { display: flex; align-items: flex-start; gap: 12px; padding: 0 0 6px; flex: none; }
+.viz-head-text { flex: 1; min-width: 0; }
+.viz-title { margin: 0; font-size: 15px; line-height: 1.3; font-weight: 650; text-wrap: balance; }
+.viz-subtitle { margin: 1px 0 0; font-size: 12.5px; color: var(--viz-muted); }
+.viz .viz-btn { border: 1px solid var(--viz-border); border-radius: 6px; padding: 3px 9px; font-size: 12px; color: var(--viz-muted); background: var(--viz-surface); white-space: nowrap; }
+.viz .viz-btn:hover:not(:disabled) { background: var(--viz-hover); color: var(--viz-text); }
+
+.viz-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 4px; padding: 0 0 6px; font-size: 12px; flex: none; max-height: 72px; overflow-y: auto; }
+.viz-legend-title { font-weight: 600; margin-right: 4px; }
+.viz-legend-item { display: inline-flex; align-items: center; gap: 6px; max-width: 200px; padding: 2px 6px !important; border-radius: 5px; color: var(--viz-muted) !important; }
+button.viz-legend-item:hover:not(:disabled) { background: var(--viz-hover); color: var(--viz-text) !important; }
+.viz-legend-item > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viz-key { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.viz-key.line { height: 3px; width: 14px; border-radius: 2px; }
+.viz-key.dot { border-radius: 50%; }
+.viz-ramp { display: inline-flex; align-items: center; gap: 6px; color: var(--viz-muted); }
+.viz-ramp i { display: inline-block; width: 18px; height: 9px; }
+
+.viz-body { position: relative; flex: 1 1 0; min-height: 0; min-width: 0; }
+.viz-fill { position: absolute; inset: 0; }
+.viz-scroll { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; }
+.viz-axis-title { align-self: flex-start; flex: none; max-width: 100%; font-size: 12px; font-weight: 600; color: var(--viz-muted); border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viz-axis-title.x { align-self: center; padding-top: 2px; }
+button.viz-axis-title.viz-axis-title { color: var(--viz-muted); font-size: 12px; font-weight: 600; }
+button.viz-axis-title:hover { color: var(--viz-text); text-decoration: underline; text-underline-offset: 3px; }
+
+.viz svg { display: block; overflow: visible; font-family: inherit; }
+.viz svg text { font-family: inherit; }
+.viz-plot svg { --plot-background: var(--viz-surface); background: transparent; color: var(--viz-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; max-width: none; }
+.viz [data-act] { cursor: pointer; }
+.viz-mark > * { transition: filter 0.12s, opacity 0.12s; }
+.viz-mark > .on { filter: brightness(1.12) saturate(1.1); }
+.viz-value { fill: var(--viz-text); font-weight: 600; }
+.viz-note { fill: var(--viz-muted); }
+
+.viz-tip { position: absolute; z-index: 20; top: 0; left: 0; pointer-events: none; min-width: 90px; max-width: 280px; padding: 7px 10px; border-radius: 8px; background: var(--viz-raised); color: var(--viz-text); border: 1px solid var(--viz-border); box-shadow: var(--viz-shadow); font-size: 12px; }
+.viz-tip-title { font-weight: 600; margin-bottom: 2px; overflow-wrap: anywhere; }
+.viz-tip-row { display: flex; align-items: center; gap: 7px; }
+.viz-tip-row b { font-variant-numeric: tabular-nums; }
+.viz-tip-row span { color: var(--viz-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viz-tip-note { color: var(--viz-muted); margin-top: 2px; }
+.viz-menu { position: absolute; z-index: 30; min-width: 150px; max-width: 260px; padding: 4px; border-radius: 9px; background: var(--viz-raised); border: 1px solid var(--viz-border); box-shadow: var(--viz-shadow); }
+.viz-menu-title { padding: 4px 8px 3px; font-size: 12px; color: var(--viz-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viz .viz-menu button { display: block; width: 100%; text-align: left; padding: 6px 8px; border-radius: 6px; font-size: 13px; }
+.viz .viz-menu button:hover, .viz .viz-menu button:focus-visible { background: var(--viz-hover); }
+
+.viz-empty { flex: 1; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--viz-muted); font-size: 14px; }
+.viz-empty p { max-width: 42ch; margin: 0; }
+
+.viz-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.viz-table th { position: sticky; top: 0; background: var(--viz-surface-2); text-align: left; font-weight: 600; padding: 5px 10px; white-space: nowrap; }
+.viz-table td { padding: 4px 10px; border-top: 1px solid var(--viz-grid); }
+.viz-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.viz-pie-wrap { display: flex; height: 100%; gap: 16px; align-items: center; }
+.viz.thumb { pointer-events: none; }
