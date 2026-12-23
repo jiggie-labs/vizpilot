@@ -198,7 +198,7 @@ function seriesView(state: VizState, spec: ChartSpec, rows: Row[], profile: Data
 }
 
 /** The column that best names a row: the one with the most different values among text and category columns. */
-function nameColumn(profile: DatasetProfile): string | undefined {
+export function nameColumn(profile: DatasetProfile): string | undefined {
   const names = profile.columns.filter((c) => c.type === 'text' || c.type === 'category').sort((a, b) => b.distinct - a.distinct);
   return names[0] && names[0].distinct > 1 ? names[0].name : undefined;
 }

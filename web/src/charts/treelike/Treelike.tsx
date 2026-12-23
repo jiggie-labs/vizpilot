@@ -21,15 +21,16 @@ export function Treelike({ ctx, width, height }: { ctx: Ctx<HierarchyView> } & S
   const narrow = width < 700 || height < SHORT;
   const [open, setOpen] = useState(false);
   if (ctx.thumbnail) return <Preview ctx={ctx} width={width} height={height} />;
-  const side = !narrow;
+  // The sidebar is for changing the tree: a read-only chart has none.
+  const side = !narrow && ctx.interactive;
   return (
     <div className="tl">
-      {(side || open) && (
+      {(side || (open && ctx.interactive)) && (
         <div className={`tl-side${narrow ? ' over' : ''}`} style={side ? { width: SIDEBAR } : undefined}>
           <ColumnSidebar ctx={ctx} onClose={narrow ? () => setOpen(false) : undefined} />
         </div>
       )}
-      <Tree ctx={ctx} width={width - (side ? SIDEBAR + 12 : 0)} height={height} onColumns={narrow ? () => setOpen(true) : undefined} />
+      <Tree ctx={ctx} width={width - (side ? SIDEBAR + 12 : 0)} height={height} onColumns={narrow && ctx.interactive ? () => setOpen(true) : undefined} />
     </div>
   );
 }

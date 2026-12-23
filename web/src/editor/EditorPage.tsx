@@ -11,6 +11,7 @@ import { ErrorBoundary } from '../ui/ErrorBoundary';
 import { useToast } from '../ui/Toasts';
 import { ChatPanel } from './ChatPanel';
 import { ControlsPanel } from './ControlsPanel';
+import { PublishDialog } from './PublishDialog';
 import { HistoryPanel } from './HistoryPanel';
 import { TypeSwitcher } from './TypeSwitcher';
 
@@ -48,6 +49,7 @@ function Editor({ id }: { id: string }) {
   const [panel, setPanel] = useState<'history' | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
   const [controlsOpen, setControlsOpen] = useState(false);
+  const [publishing, setPublishing] = useState(false);
   const [copying, setCopying] = useState(false);
   useTitle(viz?.name ?? 'Visualization');
 
@@ -108,6 +110,7 @@ function Editor({ id }: { id: string }) {
         </span>
         <button type="button" className="btn" aria-expanded={panel === 'history'} onClick={() => setPanel(panel ? null : 'history')}>History</button>
         <button type="button" className="btn" disabled={copying} onClick={duplicate}>Duplicate</button>
+        <button type="button" className="btn" aria-haspopup="dialog" onClick={() => setPublishing(true)}>{viz.publication ? 'Public' : 'Publish'}</button>
         <span className="save-state" role="status">{snap.saving ? 'Saving…' : snap.loadError ? 'Offline' : 'Saved'}</span>
         <button type="button" className="btn btn-primary ask" onClick={() => setChatOpen(true)}>{snap.asking ? 'Assistant is working…' : 'Ask the assistant'}</button>
       </div>
@@ -122,6 +125,7 @@ function Editor({ id }: { id: string }) {
       <section className="canvas" aria-label="Chart">{chart('main')}</section>
 
       {panel === 'history' && <HistoryPanel viz={viz} onGo={store.goTo} onClose={() => setPanel(null)} />}
+      {publishing && <PublishDialog publication={viz.publication} view={view} profile={profile} saving={snap.saving} store={store} onClose={() => setPublishing(false)} />}
       {chatOpen && <ChatPanel viz={viz} snap={snap} store={store} onClose={closeChat} chart={chart('chat')} />}
     </div>
   );

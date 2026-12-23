@@ -24,6 +24,8 @@ export { validateState } from './actions';
 
 /** The data the chart draws. Never throws for a valid state: returns an EmptyView that says what is missing. */
 export { computeView } from './view';
+/** The column whose value names each dot of a scatter, bubble or strip chart in its tooltip. */
+export { nameColumn } from './view';
 
 /** What the chart shows right now, as text for an agent: title, axes, the biggest and smallest marks, totals. Under ~2,500 characters. */
 export { describeView } from './describe';

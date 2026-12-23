@@ -33,6 +33,7 @@ function replay(v: Visualization, op: Op): Visualization {
   return {
     ...v, state, head: index, chartType: state.chartType,
     steps: [...v.steps.slice(0, index), step], stepCount: index + 1,
+    publication: v.publication && { ...v.publication, current: false },
     chat: v.chat.map((m) => (m.steps.some((s) => s >= index) ? { ...m, stepsDiscarded: true } : m)),
   };
 }
@@ -149,7 +150,7 @@ export class VizStore {
   /** Runs after the changes already queued. Everything here bumps `rev`, so two at once would refuse one of them. */
   private inTurn(job: () => Promise<void>): Promise<void> {
     const done = this.chain.then(async () => { await this.loaded; await job(); this.set(); });
-    this.chain = done;
+    this.chain = done.catch(() => {});
     return done;
   }
 
@@ -206,6 +207,20 @@ export class VizStore {
     void this.catchUp(error !== null);
     return error === null;
   };
+
+  /** Publishes what is on screen: changes not yet saved go first. Throws, so that the dialog can say what went wrong. */
+  publish = () => this.inTurn(async () => {
+    if (!this.base) return;
+    try { this.adopt(await api.publish(this.id, this.base.rev)); } catch (e) {
+      if (e instanceof ApiError && e.status === 409) {
+        await this.takeCurrent(e);
+        this.set();
+        throw new Error('This chart was changed somewhere else. Check the latest version, then publish it.');
+      }
+      throw e;
+    }
+  });
+  unpublish = () => this.inTurn(async () => { this.adopt(await api.unpublish(this.id)); });
 
   clearChat = async () => {
     await this.inTurn(async () => {

@@ -79,6 +79,7 @@ export default function HomePage() {
                 <span className="muted">{chartName(v.chartType)} · {v.datasetName}</span>
                 <span className="card-foot">
                   <span className="muted">{ago(v.updatedAt)}</span>
+                  {v.published && <span className="badge">Public</span>}
                   <button type="button" className="btn btn-small btn-quiet" aria-label={`Rename ${v.name}`} onClick={() => setRenaming(v)}>Rename</button>
                   <button type="button" className="btn btn-small btn-quiet" aria-label={`Delete ${v.name}`} onClick={() => setDeleting(v)}>Delete</button>
                 </span>

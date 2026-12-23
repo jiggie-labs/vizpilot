@@ -1,5 +1,5 @@
 import type {
-  AuthProviders, ChatMessage, Dataset, DatasetSummary, Recommendation, Row, UploadLimits, User, VizAction, Visualization, VisualizationSummary,
+  AuthProviders, ChatMessage, Dataset, DatasetSummary, PublicChart, Recommendation, Row, UploadLimits, User, VizAction, Visualization, VisualizationSummary,
 } from '../../../shared/api';
 
 export class ApiError extends Error {
@@ -78,6 +78,9 @@ export const api = {
   head: (id: string, rev: number, head: number) => post<V>(viz(id, '/head'), { rev, head }).then((r) => r.visualization),
   chat: (id: string, rev: number, message: string) => post<V & { reply: ChatMessage }>(viz(id, '/chat'), { rev, message }).then((r) => r.visualization),
   clearChat: (id: string) => request<V>('DELETE', viz(id, '/chat')).then((r) => r.visualization),
+  publish: (id: string, rev: number) => post<V>(viz(id, '/publish'), { rev }).then((r) => r.visualization),
+  unpublish: (id: string) => request<V>('DELETE', viz(id, '/publish')).then((r) => r.visualization),
+  publicChart: (slug: string) => get<{ chart: PublicChart }>(`/public/${encodeURIComponent(slug)}`).then((r) => r.chart),
   eventsUrl: (id: string) => `/api${viz(id, '/events')}`,
 };
 

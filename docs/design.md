@@ -81,6 +81,15 @@ Tables (all ids are UUID text, times `timestamptz`):
 - History: `POST .../actions` deletes steps with idx > head, appends one step, sets head to it. A chat message whose steps were deleted gets `steps_discarded = true`. `POST .../head` only moves the pointer.
 - Seeds: at startup, upsert the shared datasets from `data/datasets/*.csv` + `data/datasets/index.json`, and the examples from `data/examples/*.json`, by fixed ids.
 
+## Publishing
+
+A visualization is private unless it has a row in `publications` (`viz_id`, `slug`, `name`, `state`, `chart` jsonb, `published_at`). `server/viz/publish.ts` stores a copy of the drawn view, so visitors never load the dataset, and later edits stay private until the owner updates the public version.
+
+- `GET /api/public/:slug` is the only route that shows a user's work without signing in. The page is `/p/:slug`. The slug has 128 random bits, and unpublishing deletes it for good.
+- The copy leaves out filters, folded branches, statistics, unused columns and values the chart doesn't show. The chart's subtitle still says how it is filtered.
+- Scatter, bubble and strip charts carry single rows with a name column (`nameColumn`), so the dialog says so first.
+- The assistant has no tool for publishing.
+
 ## The assistant
 
 The browser never talks to the agent service. `POST .../chat`:

@@ -69,6 +69,15 @@ CREATE TABLE IF NOT EXISTS chat_messages (
   steps_discarded boolean NOT NULL DEFAULT false,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+-- A visualization is private unless it has a row here. The chart is a copy: later edits don't change it.
+CREATE TABLE IF NOT EXISTS publications (
+  viz_id text PRIMARY KEY REFERENCES visualizations(id) ON DELETE CASCADE,
+  slug text NOT NULL UNIQUE,
+  name text NOT NULL,
+  state jsonb NOT NULL,
+  chart jsonb NOT NULL,
+  published_at timestamptz NOT NULL DEFAULT now()
+);
 CREATE TABLE IF NOT EXISTS agent_turns (
   user_id text PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   viz_id text NOT NULL REFERENCES visualizations(id) ON DELETE CASCADE,

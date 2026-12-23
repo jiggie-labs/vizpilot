@@ -12,6 +12,7 @@ import { useToast } from './ui/Toasts';
 const HomePage = lazy(() => import('./pages/HomePage'));
 const DatasetPage = lazy(() => import('./pages/DatasetPage'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
+const PublicPage = lazy(() => import('./pages/PublicPage'));
 const EditorPage = lazy(() => import('./editor/EditorPage'));
 
 function Header() {
@@ -84,6 +85,7 @@ export function App() {
       </Route>
       <Route path="/forgot" element={<ForgotPage />} />
       <Route path="/reset" element={<ResetPage />} />
+      <Route path="/p/:slug" element={<ErrorBoundary><Suspense fallback={<div className="page"><Spinner /></div>}><PublicPage /></Suspense></ErrorBoundary>} />
       <Route element={<SignedIn />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/datasets/:id" element={<DatasetPage />} />
