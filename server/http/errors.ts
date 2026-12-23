@@ -30,7 +30,7 @@ function classify(err: any): HttpError | null {
   }
   if (err instanceof multer.MulterError) {
     return err.code === 'LIMIT_FILE_SIZE'
-      ? new HttpError(413, 'too_large', 'Files can be at most 10 MB.')
+      ? new HttpError(413, 'too_large', 'That file is too large.')
       : badRequest('The upload was not understood. Send one file in the field "file".');
   }
   if (err?.type === 'entity.too.large') return new HttpError(413, 'too_large', 'The request is too large.');

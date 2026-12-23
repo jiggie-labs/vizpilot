@@ -10,13 +10,20 @@ export interface User {
   name: string;
 }
 
-/** GET /api/auth/me -> { user: User | null, providers: AuthProviders } */
+/** GET /api/auth/me -> { user: User | null, providers: AuthProviders, limits: UploadLimits } */
 export interface AuthProviders {
   /** Which sign-in buttons to show. A provider is on when its client id and secret are set on the server. */
   google: boolean;
   github: boolean;
   /** Whether "forgot password" can send email. When false the page says so. */
   email: boolean;
+}
+
+/** What an upload may hold, from the server's settings. */
+export interface UploadLimits {
+  maxRows: number;
+  maxColumns: number;
+  maxBytes: number;
 }
 
 /*
@@ -50,7 +57,7 @@ export interface Dataset extends DatasetSummary {
 /*
  * Datasets
  * GET    /api/datasets                       -> { datasets: DatasetSummary[] }   (shared samples + the user's own)
- * POST   /api/datasets  multipart: file (.csv, .tsv or .json array of objects, up to 10 MB), name?  -> { dataset: Dataset }
+ * POST   /api/datasets  multipart: file (.csv, .tsv or .json array of objects, up to limits.maxBytes), name?  -> { dataset: Dataset }
  *        Limits: 50,000 rows and 20 columns by default (env MAX_ROWS, MAX_COLUMNS). Over the limit: 413 with a clear message.
  * GET    /api/datasets/:id                   -> { dataset: Dataset, recommendations: Recommendation[] }
  * GET    /api/datasets/:id/rows              -> { rows: Row[] }   (all rows, typed; cache privately by id)

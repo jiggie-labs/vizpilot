@@ -39,6 +39,7 @@ export function ChatPanel({ viz, snap, store, chart, onClose }: { viz: Visualiza
   const end = useRef<HTMLDivElement>(null);
   const prompts = useMemo(() => suggestions(viz), [viz]);
   const busy = snap.asking !== null;
+  const [showChart, setShowChart] = useState(true);
   // The server may already hold the message being answered, if a refetch came in the middle.
   const last = viz.chat.at(-1);
   const showPending = busy && !(last?.role === 'user' && last.content === snap.asking);
@@ -57,9 +58,14 @@ export function ChatPanel({ viz, snap, store, chart, onClose }: { viz: Visualiza
   return (
     <Modal
       title="Assistant" className="chat" onClose={onClose}
-      header={viz.chat.length > 0 && <button type="button" className="btn btn-small btn-quiet" disabled={busy} onClick={() => store.clearChat()}>Clear conversation</button>}
+      header={(
+        <>
+          <button type="button" className="btn btn-small btn-quiet" aria-expanded={showChart} onClick={() => setShowChart(!showChart)}>{showChart ? 'Hide chart' : 'Show chart'}</button>
+          {viz.chat.length > 0 && <button type="button" className="btn btn-small btn-quiet" disabled={busy} onClick={() => store.clearChat()}>Clear conversation</button>}
+        </>
+      )}
     >
-      <div className="chat-chart">{chart}</div>
+      {showChart && <div className="chat-chart">{chart}</div>}
       <div className="chat-log" role="log" aria-label="Conversation" tabIndex={0}>
         {!viz.chat.length && !busy && (
           <div className="chat-empty">

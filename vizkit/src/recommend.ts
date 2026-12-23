@@ -37,6 +37,10 @@ function pick(profile: DatasetProfile): Picks {
   return { groups, amounts, numbers: [...amounts, ...allNumbers.filter((c) => !amounts.includes(c))], times };
 }
 
+/** Time columns as a line or area axis wants them: dates first, then year numbers. */
+const trendTimes = (times: ColumnProfile[]): ColumnProfile[] =>
+  [...times].sort((a, b) => Number(b.type === 'date') - Number(a.type === 'date') || Number(isTimeline(b)) - Number(isTimeline(a)));
+
 // ---------- Starting states ----------
 
 export function defaultOptions(spec: ChartSpec): VizState['options'] {
@@ -95,7 +99,7 @@ function defaultEncoding(spec: ChartSpec, profile: DatasetProfile): VizState['en
   } else {
     const timeline = times.filter(isTimeline);
     if (spec.id === 'pie' || spec.id === 'donut') groups.sort((a, b) => Math.abs(a.distinct - 4) - Math.abs(b.distinct - 4));
-    if (isTrend(spec)) encoding.x = choose(role('x'), ...times, ...numbers, ...groups);
+    if (isTrend(spec)) encoding.x = choose(role('x'), ...trendTimes(times), ...numbers, ...groups);
     else if (spec.id === 'heatmap' && groups.length < 2) encoding.x = choose(role('x'), ...timeline, ...groups, ...times);
     else encoding.x = choose(role('x'), ...groups, ...times, ...(role('x')?.required ? anyColumn.filter((c) => c.type !== 'number' || c.distinct <= 50) : []));
     if (role('color')?.required) encoding.color = choose(role('color'), ...groups, ...anyColumn.filter((c) => c.distinct <= 50 && c.distinct > 1));
@@ -134,7 +138,9 @@ function judge(id: string, profile: DatasetProfile, p: Picks): Verdict {
   const n = p.amounts[0] ?? p.numbers[0];
   const additive = isAdditive(getChartSpec(id));
   const amount = additive ? p.amounts.find(isSummable) : p.amounts[0];
-  const t = p.times[0];
+  const t = isTrend(getChartSpec(id)) ? trendTimes(p.times)[0] : p.times[0];
+  // Without a date or a year, any number can still be the axis of a line, though it is seldom a good one.
+  const noTime = (score: number): Verdict => [score, `There is no date or year column. ${p.numbers[0]!.name} could be the horizontal axis, but a line only makes sense along values that follow on from each other${p.numbers.length >= 2 ? ', and a scatter plot is usually better for two numbers' : ''}.`];
   const values = (c: ColumnProfile) => `${c.name}, ${c.distinct} values`;
   const quoted = (c: ColumnProfile) => c.name;
   const noGroup = 'Needs a category column, such as a type, a place or a yes/no answer.';
@@ -158,16 +164,15 @@ function judge(id: string, profile: DatasetProfile, p: Picks): Verdict {
       return twoGroups(0.58, 'A grid shows which combinations stand out.');
     case 'line': case 'area': {
       const base = id === 'line' ? 0.9 : 0.6;
-      if (!t) {
-        if (p.numbers.length >= 2) return [0.2, `There is no date column. ${p.numbers[0]!.name} could be the axis, but a scatter plot is usually better.`];
-        return [0, 'Needs a date or number column for the horizontal axis.'];
-      }
+      if (!t) return p.numbers.length ? noTime(id === 'line' ? 0.2 : 0.15) : [0, 'Needs a date or number column for the horizontal axis.'];
       if (!isTimeline(t)) return [base * 0.45, `${t.name} can be the horizontal axis, but it ${t.distinct < 5 ? `only has ${t.distinct} values` : 'describes each row rather than tracking change over time'}.`];
       return [amount ? base : base * 0.75, `You have dates or years (${t.name}) ${amount ? `and a number (${amount.name}) to follow over time` : 'and can count rows over time'}.`];
     }
     case 'multi_line': case 'stacked_area': {
-      if (!t) return [0, 'Needs a date or number column for the horizontal axis.'];
-      if (!g) return [0, `Needs a category column to split ${t.name} into ${id === 'multi_line' ? 'lines' : 'bands'}.`];
+      const marks = id === 'multi_line' ? 'lines' : 'bands';
+      if (!t && !p.numbers.length) return [0, 'Needs a date or number column for the horizontal axis.'];
+      if (!g) return [0, `Needs a category column to split ${t ? t.name : 'the data'} into ${marks}.`];
+      if (!t) return noTime(id === 'multi_line' ? 0.12 : 0.1);
       const repeated = rows / t.distinct >= 2;
       const base = (id === 'multi_line' ? 0.94 : 0.6) * (isTimeline(t) ? 1 : 0.45) * (repeated ? 1 : 0.4) * (g.distinct <= 12 ? 1 : 0.85) * (amount ? 1 : 0.8);
       return [base, `You have ${t.name} along the axis${amount ? `, a number (${amount.name})` : ''} and a category column (${values(g)}) for the ${id === 'multi_line' ? 'lines' : 'bands'}.${repeated ? '' : ' Most dates have only one row, so the groups will be patchy.'}`];

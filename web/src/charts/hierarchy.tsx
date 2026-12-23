@@ -32,10 +32,29 @@ function layoutRoot(ctx: Ctx<HierarchyView>): HierarchyNode<Item> {
   return hierarchy(item(ctx.view.root, null), kids).sum((d) => d.size);
 }
 
-function slotName(d: HierarchyNode<Item>): string {
+/**
+ * The depth whose values get the colours: the first level, unless it has a single value (after filtering to one, say),
+ * which would paint everything alike. Then it is the next level that splits.
+ */
+export function colorDepth(root: TreeNode): number {
+  let n = root, depth = 1;
+  while (n.children.length === 1 && n.children[0]!.children.length && !n.hiddenChildren) { n = n.children[0]!; depth++; }
+  return depth;
+}
+
+/** The values that carry the colours. */
+export function colorNodes(root: TreeNode): TreeNode[] {
+  let n = root;
+  for (let d = colorDepth(root); d > 1; d--) n = n.children[0]!;
+  return n.children;
+}
+
+/** The colour of a mark: its ancestor's at `depth`. A "+N more" is always grey, and so is a lone parent above the split. */
+function markColor(ctx: Ctx<HierarchyView>, d: HierarchyNode<Item>, depth: number): string {
+  if (d.data.more || d.depth < depth) return 'var(--viz-other)';
   let n = d;
-  while (n.depth > 1 && n.parent) n = n.parent;
-  return n.data.more ? 'Other' : n.data.node.name;
+  while (n.depth > depth && n.parent) n = n.parent;
+  return ctx.palette.color(n.data.node.name);
 }
 
 function info(ctx: Ctx<HierarchyView>, d: Item): MarkInfo {
@@ -50,7 +69,8 @@ function info(ctx: Ctx<HierarchyView>, d: Item): MarkInfo {
 const tint = (color: string, pct: number) => `color-mix(in oklab, ${color} ${pct}%, var(--viz-surface))`;
 
 export function Treemap({ ctx, width, height }: { ctx: Ctx<HierarchyView> } & Sized) {
-  const { palette, thumbnail } = ctx;
+  const { thumbnail } = ctx;
+  const depth = colorDepth(ctx.view.root);
   const values = ctx.state.options.showValues !== false;
   const g = useRef<SVGGElement>(null);
   const nodes = useMemo(() => {
@@ -71,7 +91,7 @@ export function Treemap({ ctx, width, height }: { ctx: Ctx<HierarchyView> } & Si
         {nodes.map((d) => {
           const w = d.x1 - d.x0, h = d.y1 - d.y0;
           const { node, more } = d.data;
-          const color = palette.color(slotName(d));
+          const color = markColor(ctx, d, depth);
           const parent = !!d.children;
           const name = more ? `+${more} more` : node.name;
           const value = fmtShort(more ? d.data.size : node.value);
@@ -101,7 +121,8 @@ export function Treemap({ ctx, width, height }: { ctx: Ctx<HierarchyView> } & Si
 }
 
 export function Sunburst({ ctx, width, height }: { ctx: Ctx<HierarchyView> } & Sized) {
-  const { view, palette, thumbnail } = ctx;
+  const { view, thumbnail } = ctx;
+  const depth = colorDepth(view.root);
   const g = useRef<SVGGElement>(null);
   const r = Math.min(width, height) / 2 - 2;
   const nodes = useMemo(() => {
@@ -146,7 +167,7 @@ export function Sunburst({ ctx, width, height }: { ctx: Ctx<HierarchyView> } & S
     <svg width={width} height={height} role="group" aria-label={view.labels.title}>
       <g transform={`translate(${width / 2},${height / 2})`}>
         <g ref={g} className="viz-mark">
-          {nodes.list.map((d) => <path key={`${d.data.node.path}${d.data.more}`} d={shape(d) ?? ''} fill={tint(palette.color(slotName(d)), d.data.more ? 22 : Math.max(30, 78 - d.depth * 16))} />)}
+          {nodes.list.map((d) => <path key={`${d.data.node.path}${d.data.more}`} d={shape(d) ?? ''} fill={tint(markColor(ctx, d, depth), d.data.more ? 45 : Math.max(30, 78 - Math.max(0, d.depth - depth + 1) * 16))} />)}
         </g>
         {!thumbnail && step > 30 && nodes.list.map(label)}
         {!thumbnail && at(1) > 26 && (

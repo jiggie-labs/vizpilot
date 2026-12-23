@@ -111,3 +111,12 @@ describe('the app', () => {
     expect(broken.text).not.toContain('at ');
   });
 });
+
+describe('upload limits', () => {
+  it('are told to the browser from the server settings', async () => {
+    const small = await setup({ config: { maxRows: 7, maxColumns: 3, maxBytes: 2048 } });
+    const res = await request(small.app).get('/api/auth/me');
+    expect(res.body.limits).toEqual({ maxRows: 7, maxColumns: 3, maxBytes: 2048 });
+    await small.db.close();
+  });
+});

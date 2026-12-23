@@ -418,19 +418,30 @@ function measureFirst(state: VizState, actions: VizAction[]): VizAction[] {
 }
 
 export function applyActions(state: VizState, actions: VizAction[], profile: DatasetProfile): ActionResult {
-  const summaries: string[] = [];
+  const summaries: { text: string; measure: boolean }[] = [];
   let current = state;
-  measureFirst(state, actions).forEach((action, i) => {
+  measureFirst(state, actions).forEach((action) => {
     try {
       const result = applyAction(current, action, profile);
+      const measure = action.type === 'set_aggregate'
+        || (action.type === 'set_encoding' && action.role === 'y' && getChartSpec(current.chartType).supports.aggregate);
+      const unchanged = JSON.stringify(result.state) === JSON.stringify(current);
       current = result.state;
-      summaries.push(i === 0 ? result.summary : result.summary.charAt(0).toLowerCase() + result.summary.slice(1));
+      const last = summaries[summaries.length - 1];
+      if (last && unchanged && (last.text === result.summary || (measure && last.measure))) return;
+      // Choosing a measure and then how to combine it is one change: say only where it ended.
+      if (last && measure && last.measure) {
+        last.text = current.encoding.y && current.aggregate !== 'count' ? `Set the measure to the ${measureText(current)}` : result.summary;
+        return;
+      }
+      summaries.push({ text: result.summary, measure });
     } catch (e) {
       if (e instanceof VizError && actions.length > 1) throw new VizError(`${action.type}: ${e.message} None of the ${actions.length} changes were made.`);
       throw e;
     }
   });
-  return { state: current, summary: summaries.join(', then ') };
+  const texts = summaries.map(({ text }, i) => (i === 0 ? text : text.charAt(0).toLowerCase() + text.slice(1)));
+  return { state: current, summary: texts.join(', then ') };
 }
 
 export function validateState(state: VizState, profile: DatasetProfile): string | null {

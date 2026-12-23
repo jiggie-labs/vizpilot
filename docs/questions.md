@@ -1,0 +1,14 @@
+# Open questions
+
+Choices made to keep building, 2026-12-23. Each has the default that was taken. Change any of them.
+
+1. **Name.** "VizPilot" is a placeholder (services `vizpilot` and `vizpilot-agents`, short link jf4.dev/vizpilot). The repo is `agent-powered-viz-app`. Keep it?
+2. **Treelike is a rewrite, not a port.** The original has no licence, so nothing was copied. Is Sigfried happy to add one (then his `enlightened-data` grouping and the compare and merge features could be ported directly)? See the issue "Treelike: the original's compare, merge and value filter".
+3. **The world dataset.** The MySQL "world" sample that TreeLike's demo uses has no clear licence, so the samples use the CIA World Factbook and GeoNames instead. Is the MySQL file fine to ship for you?
+4. **Charts are drawn with two libraries.** Observable Plot for the 14 axis charts, D3 for pie, donut, radar, treemap, sunburst and Treelike. vizkit itself has no drawing code. All D3 would mean more code for the same result. OK?
+5. **Upload limits.** 50,000 rows, 20 columns, 10 MB, from your notes. Is 20 columns too tight for real files?
+6. **What kind of data to focus on.** Samples cover countries, cities, health (US causes of death), labour (occupations, unemployment), books, penguins, weather. Healthcare as the focus?
+7. **Examples are read-only and opened as a copy.** Every user gets their own copy with the history and conversation. Should people also be able to share their own visualizations with each other?
+8. **The model.** DeepSeek V4.1 Flash through Hugging Face (as Sharkboard), about 7 seconds and well under a cent a question, capped at $0.75 a day. The built-in rule-based assistant answers if the service is down. Claude is a later comparison (issue filed).
+9. **History and filters by click.** A click on a bar offers "Keep only this / Exclude this", which becomes a step. Is that the right default, or should a click only highlight?
+10. **Sign-in.** Email and password work. Google and GitHub are built but need OAuth clients (5 minutes each, in your accounts). Which do you want on?

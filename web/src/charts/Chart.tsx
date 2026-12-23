@@ -9,7 +9,7 @@ import { Legend, RampLegend, SizeNote } from './Legend';
 import { Overlay } from './Overlay';
 import { Pie, Radar } from './polar';
 import { DataTable } from './DataTable';
-import { Sunburst, Treemap } from './hierarchy';
+import { colorDepth, colorNodes, Sunburst, Treemap } from './hierarchy';
 import { Treelike } from './treelike/Treelike';
 import './charts.css';
 
@@ -83,7 +83,12 @@ function colorGroups(view: ChartView, state: VizState): { names: string[]; colum
       if (state.chartType === 'strip') return { names: [''] };
       return { names: view.groups, column: e.color, title: view.labels.color };
     case 'bins': return { names: view.groups, column: e.color, title: view.labels.color };
-    case 'hierarchy': return { names: view.root.children.map((n) => n.name), column: view.levels[0]?.column, title: view.levels[0]?.column };
+    case 'hierarchy': {
+      // Treelike always colours by its first level.
+      const split = state.chartType !== 'treelike';
+      const column = view.levels[(split ? colorDepth(view.root) : 1) - 1]?.column;
+      return { names: (split ? colorNodes(view.root) : view.root.children).map((n) => n.name), column, title: column };
+    }
     default: return { names: [''] };
   }
 }

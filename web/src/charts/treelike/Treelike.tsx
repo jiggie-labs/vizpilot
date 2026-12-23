@@ -6,15 +6,19 @@ import type { Ctx, Sized } from '../context';
 import { fmtExact, plural } from '../format';
 import { canFold, nodeTip } from '../hierarchy';
 import { ColumnSidebar } from './ColumnSidebar';
-import { layoutTree, linkPath, MIN_SCALE, R, wedge, type Placed, type TreeLayout } from './layout';
+import { layoutTree, linkPath, R, wedge, type Placed, type TreeLayout } from './layout';
 import './treelike.css';
 
 const HEADER = 34;
+/** The toolbar row above the column headers. */
+const TOOLS = 32;
+/** In a box lower than this the sidebar becomes a button and the legend takes one line, to leave room for the tree. */
+const SHORT = 300;
 const SIDEBAR = 224;
 const MS = 380;
 
 export function Treelike({ ctx, width, height }: { ctx: Ctx<HierarchyView> } & Sized) {
-  const narrow = width < 700;
+  const narrow = width < 700 || height < SHORT;
   const [open, setOpen] = useState(false);
   if (ctx.thumbnail) return <Preview ctx={ctx} width={width} height={height} />;
   const side = !narrow;
@@ -35,7 +39,7 @@ function Tree({ ctx, width, height, onColumns }: { ctx: Ctx<HierarchyView>; onCo
   const legend = useRef<HTMLDivElement>(null);
   const [legendH, setLegendH] = useState(28);
   useLayoutEffect(() => { const h = legend.current?.offsetHeight; if (h && h !== legendH) setLegendH(h); });
-  const treeH = Math.max(60, height - HEADER - legendH);
+  const treeH = Math.max(40, height - TOOLS - HEADER - legendH);
   const lay = useMemo(() => layoutTree(view, treeH, width - 10), [view, treeH, width]);
 
   const svg = useRef<SVGSVGElement>(null);
@@ -59,6 +63,7 @@ function Tree({ ctx, width, height, onColumns }: { ctx: Ctx<HierarchyView>; onCo
       (el as HTMLElement).style.transform = `translateX(${t.applyX(c.x)}px)`;
       (el as HTMLElement).style.width = `${w}px`;
       el.classList.toggle('tight', w < 130);
+      el.classList.toggle('tiny', w < 150);
     });
   };
 
@@ -87,14 +92,6 @@ function Tree({ ctx, width, height, onColumns }: { ctx: Ctx<HierarchyView>; onCo
     const k = Math.min(1.25, (width - 8) / l.width, treeH / l.height);
     go(zoomIdentity.translate(Math.max(4, (width - l.width * k) / 2), (treeH - l.height * k) / 2 - l.top * k).scale(k), animate);
   };
-  /** The first look: as much as fits while the text stays readable, with the root in view. */
-  const start = (animate: boolean) => {
-    const l = current.current;
-    const k = Math.max(MIN_SCALE, Math.min(1.1, (width - 8) / l.width, treeH / l.height));
-    const tall = l.height * k > treeH;
-    go(zoomIdentity.translate(4, l.long ? 6 - l.top * k : tall ? treeH / 2 : (treeH - l.height * k) / 2 - l.top * k).scale(k), animate);
-  };
-
   useLayoutEffect(() => {
     current.current = lay;
     const old = before.current;
@@ -107,9 +104,10 @@ function Tree({ ctx, width, height, onColumns }: { ctx: Ctx<HierarchyView>; onCo
     anchor.current = null;
     const was = key !== null && old?.lay.nodes.find((n) => n.key === key);
     const now = was && lay.nodes.find((n) => n.key === key);
-    if (first || old.levels !== levels) { moved.current = false; start(!calm); }
+    // The whole tree is put in view when first drawn and whenever the tree or its box changes, until the user moves it.
+    if (first || old.levels !== levels) { moved.current = false; fit(!calm); }
     else if (was && now) { const t = transform.current; go(t.translate(was.x - now.x, was.y - now.y), !calm); }
-    else if (!moved.current) start(!calm);
+    else if (!moved.current && old.lay !== lay) fit(!calm);
     placeHeads();
     before.current = { lay, levels, view };
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -121,6 +119,13 @@ function Tree({ ctx, width, height, onColumns }: { ctx: Ctx<HierarchyView>; onCo
 
   return (
     <div className="tl-main" style={{ width }}>
+      <div className="tl-tools" role="toolbar" aria-label="Tree view" style={{ height: TOOLS }}>
+        {onColumns && <button type="button" className="viz-btn" onClick={onColumns}>Columns</button>}
+        {ctx.interactive && folded && <button type="button" className="viz-btn" onClick={() => ctx.act({ type: 'expand_all' })}>Unfold all</button>}
+        <button type="button" className="viz-btn" aria-label="Zoom out" onClick={() => { moved.current = true; by(1 / 1.3); }}>−</button>
+        <button type="button" className="viz-btn" aria-label="Zoom in" onClick={() => { moved.current = true; by(1.3); }}>+</button>
+        <button type="button" className="viz-btn" onClick={() => { moved.current = false; fit(); }}>Fit</button>
+      </div>
       <div ref={heads} className="tl-heads" style={{ height: HEADER }}>
         {lay.columns.map((_, depth) => {
           const level = view.levels[depth - 1];
@@ -143,25 +148,20 @@ function Tree({ ctx, width, height, onColumns }: { ctx: Ctx<HierarchyView>; onCo
       </div>
       <div className="tl-stage" style={{ height: treeH }}>
         <svg ref={svg} width={width} height={treeH} role="group" aria-label={view.labels.title}><g ref={scene}><g className="tl-links" /><g className="tl-nodes" /></g></svg>
-        <div className="tl-tools">
-          {onColumns && <button type="button" className="viz-btn" onClick={onColumns}>Columns</button>}
-          {ctx.interactive && folded && <button type="button" className="viz-btn" onClick={() => ctx.act({ type: 'expand_all' })}>Unfold all</button>}
-          <button type="button" className="viz-btn" aria-label="Zoom out" onClick={() => { moved.current = true; by(1 / 1.3); }}>−</button>
-          <button type="button" className="viz-btn" aria-label="Zoom in" onClick={() => { moved.current = true; by(1.3); }}>+</button>
-          <button type="button" className="viz-btn" onClick={() => { moved.current = true; fit(); }}>Fit</button>
-        </div>
       </div>
-      <TreeLegend refEl={legend} view={view} color={palette.color(view.root.children[0]?.name ?? '')} additive={state.aggregate === 'count' || state.aggregate === 'sum'} />
+      <TreeLegend refEl={legend} view={view} color={palette.color(view.root.children[0]?.name ?? '')} additive={state.aggregate === 'count' || state.aggregate === 'sum'} parent={state.options.share_of === 'parent'} compact={height < SHORT} />
     </div>
   );
 }
 
-function TreeLegend({ refEl, view, color, additive }: { refEl: React.Ref<HTMLDivElement>; view: HierarchyView; color: string; additive: boolean }) {
-  const of = additive && !/^(rows|count)/i.test(view.measure) ? `share of the total ${view.measure}` : 'share of all rows';
+function TreeLegend({ refEl, view, color, additive, parent, compact }: { refEl: React.Ref<HTMLDivElement>; view: HierarchyView; color: string; additive: boolean; parent: boolean; compact: boolean }) {
+  // A sum is a share of an amount. Counts, and measures that don't add up, are shares of the rows.
+  const amount = additive && !/^(number of |count of )?(rows|count)\b/i.test(view.measure);
+  const of = parent ? 'share of its parent' : amount ? `share of the total ${view.measure.replace(/^(sum|total) of /i, '')}` : 'share of all rows';
   return (
-    <div ref={refEl} className="tl-legend" role="note" aria-label="How to read this chart">
+    <div ref={refEl} className={`tl-legend${compact ? ' compact' : ''}`} tabIndex={compact ? 0 : undefined} role="note" aria-label="How to read this chart">
       <span><svg width="16" height="16" viewBox="-8 -8 16 16"><circle r="7" fill={color} fillOpacity="0.18" stroke={color} /><path d={wedge(0.3, 7)} fill={color} /></svg>Arc = {of}</span>
-      <span><svg width="26" height="14"><path d="M0,3H26" stroke={color} strokeOpacity="0.45" strokeWidth="1.5" /><path d="M0,10H26" stroke={color} strokeOpacity="0.45" strokeWidth="6" /></svg>Line width = share</span>
+      <span><svg width="26" height="14"><path d="M0,3H26" stroke={color} strokeOpacity="0.45" strokeWidth="1.5" /><path d="M0,10H26" stroke={color} strokeOpacity="0.45" strokeWidth="6" /></svg>Line width = {parent ? 'share of all' : 'share'}</span>
       <span><svg width="26" height="12"><rect width="26" height="4" rx="2" y="1" fill={color} /><rect width="13" height="4" rx="2" y="7" fill={color} /></svg>Bar = size among siblings</span>
       <span><b>123</b>Number = {view.measure}</span>
       {view.levels[0] && <span><svg width="22" height="10"><circle cx="5" cy="5" r="4.5" fill="var(--viz-1)" /><circle cx="16" cy="5" r="4.5" fill="var(--viz-2)" /></svg>Colour = {view.levels[0].column}</span>}

@@ -27,11 +27,11 @@ const levels = (label: string): RoleSpec => ({
 
 // ---------- Options used by several charts ----------
 
-const orientation = (initial: 'auto' | 'horizontal'): OptionSpec => ({
-  key: 'orientation', label: 'Direction', kind: 'select', default: initial,
+const orientation: OptionSpec = {
+  key: 'orientation', label: 'Direction', kind: 'select', default: 'auto',
   choices: [{ value: 'auto', label: 'Automatic' }, { value: 'vertical', label: 'Vertical' }, { value: 'horizontal', label: 'Horizontal' }],
-  description: 'Automatic turns the chart on its side when names don’t fit under it.',
-});
+  description: 'Automatic turns the chart on its side when category names are too long or too many to fit under it.',
+};
 const normalize: OptionSpec = {
   key: 'normalize', label: 'Show as percent', kind: 'boolean', default: false,
   description: 'Stretches every stack to 100%, so shares can be compared and totals no longer show.',
@@ -50,7 +50,8 @@ const logScale = (key: 'logX' | 'logY', name: string): OptionSpec => ({
 
 const ALL = { aggregate: true, sort: true, limit: true, groupBy: true };
 const HOVER = 'Hover a mark to see its exact value and how many rows it stands for.';
-const PICK = 'Click a mark, or a name in the legend, to keep only that value or exclude it. This adds a filter.';
+const PICK = 'Click a bar, slice or legend entry to keep only it or exclude it. This adds a filter.';
+const PICK_POINT = 'Click a mark to keep only its category or exclude it. This adds a filter.';
 const SORT_CLICK = 'Click an axis title to sort by it. Click again to flip the order.';
 
 export const CHART_SPECS: ChartSpec[] = [
@@ -58,7 +59,7 @@ export const CHART_SPECS: ChartSpec[] = [
     id: 'bar', name: 'Bar chart', family: 'comparison', view: 'series',
     summary: 'Compares one number across categories, one bar each.',
     roles: [categories('Categories', 'One bar for each value.'), measure('the bar length')],
-    options: [orientation('auto'), showValues(false)], supports: ALL,
+    options: [orientation, showValues(false)], supports: ALL,
     guide: {
       howToRead: [
         'Each bar is one value of the category column. Its length is the measure, starting from zero, so a bar twice as long means twice as much.',
@@ -80,7 +81,7 @@ export const CHART_SPECS: ChartSpec[] = [
     id: 'grouped_bar', name: 'Grouped bar chart', family: 'comparison', view: 'series',
     summary: 'Compares a number across two category columns, with bars side by side.',
     roles: [categories('Categories', 'One cluster of bars for each value.'), measure('the bar length'), groups('Groups', 'One coloured bar in every cluster for each value.', true)],
-    options: [orientation('auto'), showValues(false)], supports: ALL,
+    options: [orientation, showValues(false)], supports: ALL,
     guide: {
       howToRead: ['Each cluster is one category, and each colour within it is one group.', 'All bars start at zero, so any two can be compared by length. A missing bar means there were no rows.'],
       goodFor: ['Comparing groups inside each category, such as men and women within each species.', 'Small tables: up to about 4 groups and 10 categories.'],
@@ -98,7 +99,7 @@ export const CHART_SPECS: ChartSpec[] = [
     id: 'stacked_bar', name: 'Stacked bar chart', family: 'part-to-whole', view: 'series',
     summary: 'Shows each category’s total and the groups that make it up.',
     roles: [categories('Categories', 'One stack for each value.'), measure('the segment length'), groups('Segments', 'One coloured segment in every stack for each value.', true)],
-    options: [orientation('auto'), normalize, showValues(false)], supports: ALL,
+    options: [orientation, normalize, showValues(false)], supports: ALL,
     guide: {
       howToRead: ['The whole bar is the category’s total and each coloured segment is one group’s part of it.', 'Only the segment on the baseline and the total can be compared exactly. The others float, so judge them roughly.', 'As percent, every bar is the same length and only the shares are meaningful.'],
       goodFor: ['Showing totals and their make-up together.', 'Comparing shares between categories, with "Show as percent" on.'],
@@ -115,7 +116,7 @@ export const CHART_SPECS: ChartSpec[] = [
     id: 'lollipop', name: 'Lollipop chart', family: 'comparison', view: 'series',
     summary: 'A lighter bar chart: a dot on a thin line for each category.',
     roles: [categories('Categories', 'One dot for each value.'), measure('the dot position')],
-    options: [orientation('horizontal'), showValues(false)], supports: ALL,
+    options: [orientation, showValues(false)], supports: ALL,
     guide: {
       howToRead: ['The dot’s position on the axis is the value. The thin line only leads back to the name and zero.'],
       goodFor: ['Rankings of about 10 to 30 categories, where solid bars would look heavy.', 'Values that are all similar and large, since the eye goes to the dots.'],
@@ -251,7 +252,7 @@ export const CHART_SPECS: ChartSpec[] = [
         { goal: 'Judge whether two groups really differ', how: 'Compare the boxes. If they barely overlap, the difference is large next to the usual spread. This is a visual guide, not a statistical test.' },
         { goal: 'See the rows behind a box', how: 'Change to a strip plot. Your columns carry over.' },
       ],
-      interactions: ['Hover a box to see its median, quartiles and row count.', PICK, SORT_CLICK],
+      interactions: ['Hover a box to see its median, quartiles and row count.', PICK_POINT, SORT_CLICK],
     },
   },
   {
@@ -269,7 +270,7 @@ export const CHART_SPECS: ChartSpec[] = [
         { goal: 'Order groups by typical value', how: 'Sort by value. Groups are ordered by their median.' },
         { goal: 'Summarize the groups', how: 'Change to a box plot.' },
       ],
-      interactions: ['Hover a dot to see its row’s label and value.', PICK, SORT_CLICK],
+      interactions: ['Hover a dot to see its row’s label and value.', PICK_POINT, SORT_CLICK],
     },
   },
   {
@@ -333,15 +334,15 @@ export const CHART_SPECS: ChartSpec[] = [
     roles: [levels('Nesting'), measure('the rectangle area')],
     options: [showValues(true)], supports: ALL,
     guide: {
-      howToRead: ['The whole area is the total. A rectangle’s area is its share, and rectangles inside it split it by the next column.', 'Position carries no meaning beyond keeping parts of the same group together.'],
+      howToRead: ['The whole area is the total. A rectangle’s area is its share, and rectangles inside it split it by the next column.', 'Position carries no meaning beyond keeping parts of the same group together.', 'With a count or sum, parts hidden by a limit are drawn together as a grey "+N more".'],
       goodFor: ['Seeing at a glance which parts dominate, across two or so levels.', 'Many parts of very different sizes in a small space.'],
       notGoodFor: ['Comparing similar sizes exactly. Use bars.', 'Following the path through levels. Use the treelike chart.', 'Means or medians, which don’t add up to a whole. Use sum or count.'],
       recipes: [
         { goal: 'Find what dominates', how: 'Look for the largest rectangles, then add a level to see what they are made of.' },
         { goal: 'Weigh by an amount instead of rows', how: 'Set the measure to a number and the aggregate to sum.' },
-        { goal: 'Tidy up slivers', how: 'Sort by value, largest first, and set a limit to keep the N largest parts inside each parent. The rest are drawn together as one part.' },
+        { goal: 'Tidy up slivers', how: 'Sort by value, largest first, and set a limit to keep the N largest parts inside each parent. With a count or sum, the rest are drawn as a grey "+N more".' },
       ],
-      interactions: ['Hover a rectangle to see its value and share.', 'Click a rectangle that has parts inside to fold it into one, and again to open it. Click one with no parts to filter by it.'],
+      interactions: ['Hover a rectangle to see its value and share.', 'Click a rectangle that has parts inside to fold it into one, and again to open it.', 'Click a rectangle with no parts inside, or a legend entry, to keep only it or exclude it.'],
     },
   },
   {
@@ -350,7 +351,7 @@ export const CHART_SPECS: ChartSpec[] = [
     roles: [levels('Rings'), measure('the arc length')],
     options: [], supports: ALL,
     guide: {
-      howToRead: ['The centre is everything. The inner ring splits it by the first column, and each ring outside splits its parent by the next.', 'An arc’s angle is its share of the whole. Outer arcs look bigger for the same share, so compare angles, not areas.'],
+      howToRead: ['The centre is everything. The inner ring splits it by the first column, and each ring outside splits its parent by the next.', 'An arc’s angle is its share of the whole. Outer arcs look bigger for the same share, so compare angles, not areas.', 'With a count or sum, parts hidden by a limit are drawn together as a grey "+N more".'],
       goodFor: ['Two or three levels of shares, where the overall make-up matters more than exact values.'],
       notGoodFor: ['Many small parts, whose arcs become slivers with no room for names. Use a treemap or the treelike chart.', 'Exact comparison. Use bars.', 'Means or medians, which don’t add up to a whole. Use sum or count.'],
       recipes: [
@@ -358,7 +359,7 @@ export const CHART_SPECS: ChartSpec[] = [
         { goal: 'Change what is split first', how: 'Move a column to the front of the levels.' },
         { goal: 'Reduce slivers', how: 'Set a limit to keep the largest N parts inside each parent, or remove the last level.' },
       ],
-      interactions: ['Hover an arc to see its value and share.', 'Click an arc that has parts outside it to fold them away, and again to open it. Click an outermost arc to filter by it.'],
+      interactions: ['Hover an arc to see its value and share.', 'Click an arc that has parts outside it to fold them away, and again to open it.', 'Click an outermost arc, or a legend entry, to keep only it or exclude it.'],
     },
   },
   {
@@ -376,7 +377,7 @@ export const CHART_SPECS: ChartSpec[] = [
         { goal: 'Show a yearly cycle', how: 'Put month on the spokes and sort by label, ascending. Months keep calendar order.' },
         { goal: 'Read the values precisely', how: 'Change to a grouped bar chart. Your columns carry over.' },
       ],
-      interactions: ['Hover a point to see its value.', PICK],
+      interactions: ['Hover a point to see its value.', 'Click a point or a legend entry to keep only it or exclude it. This adds a filter.'],
     },
   },
   {

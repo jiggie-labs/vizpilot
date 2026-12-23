@@ -1,5 +1,5 @@
 import type {
-  AuthProviders, ChatMessage, Dataset, DatasetSummary, Recommendation, Row, User, VizAction, Visualization, VisualizationSummary,
+  AuthProviders, ChatMessage, Dataset, DatasetSummary, Recommendation, Row, UploadLimits, User, VizAction, Visualization, VisualizationSummary,
 } from '../../../shared/api';
 
 export class ApiError extends Error {
@@ -50,7 +50,7 @@ const ds = (id: string, rest = '') => `/datasets/${encodeURIComponent(id)}${rest
 export interface DatasetDetail { dataset: Dataset; recommendations: Recommendation[] }
 
 export const api = {
-  me: () => get<{ user: User | null; providers: AuthProviders }>('/auth/me'),
+  me: () => get<{ user: User | null; providers: AuthProviders; limits: UploadLimits }>('/auth/me'),
   signup: (b: { email: string; password: string; name: string }) => post<{ user: User }>('/auth/signup', b),
   login: (b: { email: string; password: string }) => post<{ user: User }>('/auth/login', b),
   logout: () => post<{ ok: true }>('/auth/logout'),

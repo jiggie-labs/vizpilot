@@ -51,7 +51,8 @@ export function authRoutes({ db, config }: Services) {
   };
 
   router.get('/api/auth/me', async (req, res) => {
-    res.json({ user: await sessionUser(db, req), providers });
+    const { maxRows, maxColumns, maxBytes } = config;
+    res.json({ user: await sessionUser(db, req), providers, limits: { maxRows, maxColumns, maxBytes } });
   });
 
   router.post('/api/auth/signup', limiter(20, windowMs, { failuresOnly: false }), async (req, res) => {

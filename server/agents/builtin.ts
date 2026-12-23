@@ -1,5 +1,5 @@
 // The assistant without a model: simple rules over the message, using the same tools as the real one.
-import { CHART_SPECS, VizError } from '../../vizkit/src/index';
+import { applyAction, CHART_SPECS, VizError } from '../../vizkit/src/index';
 import type { Aggregate, DatasetProfile, FilterOp, Row, VizAction, VizState } from '../../vizkit/src/types';
 import { findDataset, loadRows } from '../datasets/store';
 import { findOwnViz, listSteps } from '../viz/store';
@@ -19,7 +19,8 @@ interface Situation {
   rows: Row[];
 }
 
-type Plan = { actions: VizAction[] } | { say: string };
+/** `rest` is what was left of the words after the part that was understood. */
+type Plan = { actions: VizAction[]; rest?: string } | { say: string };
 
 const squash = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 
@@ -47,20 +48,30 @@ export function matchColumn(phrase: string, profile: DatasetProfile): string | n
   return found?.name ?? null;
 }
 
-function matchChart(phrase: string): string | null {
-  const text = phrase.toLowerCase().replace(/[_-]/g, ' ').replace(/\b(chart|graph|plot|diagram|view)s?\b/g, '').replace(/^\s*(an?|the)\s+/, '').trim();
-  const wanted = squash(text);
+const ALIASES: Record<string, string> = { doughnut: 'donut', scatterplot: 'scatter', boxplot: 'box', heat: 'heatmap', tree: 'treelike', column: 'bar', spider: 'radar' };
+const CHART_NOUNS = /\b(chart|graph|plot|diagram|view)s?\b/g;
+/** Words that add nothing to a request. */
+const FILLER = /\b(instead|please|now|too|as well|chart|graph|plot|diagram|view|it|this|them|the|a|an|of|with|for|rows|values|results|items|ones|entries)\b/g;
+
+/** A chart type named by exactly these words. */
+function namedChart(words: string): string | null {
+  const wanted = squash(words.replace(CHART_NOUNS, '').replace(/^\s*(an?|the)\s+/, ''));
   if (!wanted) return null;
   const names = CHART_SPECS.flatMap((c) => [c.id, c.name.replace(/\b(chart|graph|plot|diagram)\b/gi, '')].map((n) => ({ id: c.id, key: squash(n) })));
-  const aliases: Record<string, string> = { doughnut: 'donut', scatterplot: 'scatter', boxplot: 'box', heat: 'heatmap', tree: 'treelike', column: 'bar', spider: 'radar' };
-  return (
-    names.find((n) => n.key === wanted)?.id ??
-    names.find((n) => n.key === wanted.replace(/s$/, ''))?.id ??
-    aliases[wanted] ??
-    // The longest name inside the words, so that "stacked bar" isn't read as "bar".
-    names.filter((n) => n.key && wanted.includes(n.key)).sort((a, b) => b.key.length - a.key.length)[0]?.id ??
-    null
-  );
+  return names.find((n) => n.key === wanted)?.id ?? names.find((n) => n.key === wanted.replace(/s$/, ''))?.id ?? ALIASES[wanted] ?? null;
+}
+
+/** The chart type a phrase starts with, and the words after it: "pie of population" is a pie, then "of population". */
+function matchChart(phrase: string): { chart: string; rest: string } | null {
+  const words = phrase.toLowerCase().replace(/[_-]/g, ' ').trim().split(/\s+/);
+  for (let n = words.length; n > 0; n--) {
+    const chart = namedChart(words.slice(0, n).join(' '));
+    if (chart) return { chart, rest: words.slice(n).join(' ').replace(CHART_NOUNS, '').trim() };
+  }
+  // A name further inside, as in "nice bar chart". The longest, so that "stacked bar" isn't read as "bar".
+  const inside = CHART_SPECS.map((c) => ({ id: c.id, words: c.id.replace(/_/g, ' ') })).filter((c) => new RegExp(`\\b${c.words}\\b`).test(words.join(' ')))
+    .sort((a, b) => b.words.length - a.words.length)[0];
+  return inside ? { chart: inside.id, rest: '' } : null;
 }
 
 /** A value as written in the data, and which column holds it. */
@@ -132,7 +143,7 @@ function plan(text: string, situation: Situation): Plan | null {
   if (/^(expand|unfold|open)( all| everything)$/.test(text)) return actions({ type: 'expand_all' });
   if (/^(reset|start over|reset (the )?chart)$/.test(text)) return actions({ type: 'reset' });
   if (/\bungroup\b|\b(remove|stop|clear|no)\b.*\bgroup(ing|s)?\b/.test(text)) return actions({ type: 'group_by', column: null });
-  if ((m = /\b(?:group|colou?r|split|break (?:it |this |them )?down|segment)(?: it| this| them| the \w+)? by (.+)$/.exec(text))) {
+  if ((m = /\b(?:group|colou?r|split|break (?:it |this |them )?down|segment)(?:ed|ped)?(?: it| this| them| the \w+)? by (.+)$/.exec(text))) {
     return column(m[1]!, (name) => [{ type: 'group_by', column: name }]);
   }
   if ((m = /\b(?:sort|order|rank)(?:ed)?\b(.*)$/.exec(text))) {
@@ -145,10 +156,13 @@ function plan(text: string, situation: Situation): Plan | null {
     const by = /\b(none|original)\b/.test(rest) ? 'none' : byLabel ? 'label' : 'value';
     return actions({ type: 'set_sort', by, order: asc ? 'asc' : desc ? 'desc' : by === 'label' ? 'asc' : 'desc' });
   }
-  if ((m = /\b(?:top|limit(?: it)?(?: to)?|only the first)\s+(\d{1,4})\b/.exec(text))) {
-    const limit: VizAction = { type: 'set_limit', limit: Number(m[1]) };
-    const supportsSort = CHART_SPECS.find((c) => c.id === state.chartType)?.supports.sort;
-    return supportsSort && state.sort.by !== 'value' ? actions({ type: 'set_sort', by: 'value', order: 'desc' }, limit) : actions(limit);
+  if ((m = /\b(?:top|limit(?: it)?(?: to)?|only the first|the first|first)\s+(\d{1,4})\b(.*)$/.exec(text))) {
+    // "top 10 countries" or "top 10 by value" say nothing more. Anything else is reported back.
+    const rest = m[2]!.replace(/\bby (value|size)\b/g, ' ').replace(FILLER, ' ').replace(/\s+/g, ' ').trim();
+    const by = /^by (.+)$/.exec(rest);
+    const measure = by && matchColumn(by[1]!, profile);
+    const more: VizAction[] = measure && profile.columns.find((c) => c.name === measure)?.type === 'number' ? [{ type: 'set_encoding', role: 'y', column: measure }] : [];
+    return { actions: [...more, { type: 'set_limit', limit: Number(m[1]) }], rest: more.length || matchColumn(rest, profile) ? '' : rest };
   }
   if ((m = /\b(?:use|put|set|make|show|plot)\s+(.+?)\s+(?:for|as|on|to)\s+(?:the\s+)?(x|y|size|colou?r|slices?)(?:[ -]?axis)?$/.exec(text))) {
     const role = m[2]!.startsWith('col') ? 'color' : m[2]!.startsWith('slice') ? 'x' : (m[2] as 'x' | 'y' | 'size');
@@ -159,16 +173,19 @@ function plan(text: string, situation: Situation): Plan | null {
     return column(m[2]!, (name) => [{ type: 'set_encoding', role, column: name }]);
   }
   if ((m = /\b(?:make (?:it|this)|turn (?:it|this) into|switch to|change (?:it |this )?(?:in)?to|show (?:it |this )?as|convert (?:it |this )?(?:in)?to|use an?)\s+(.+)$/.exec(text)) ||
-      (m = /^(?:as )?an? (.+ (?:chart|graph|plot))$/.exec(text))) {
-    const chart = matchChart(m[1]!);
-    if (chart) return actions({ type: 'set_chart_type', chartType: chart });
+      (m = /^(?:make |show (?:me )?)?(?:as )?an? (.+)$/.exec(text))) {
+    const found = matchChart(m[1]!);
+    if (found) return { actions: [{ type: 'set_chart_type', chartType: found.chart }], rest: found.rest };
   }
   if (/\bcount (the )?(rows|records)\b|^count$/.test(text)) {
     return actions({ type: 'set_encoding', role: 'y', column: null }, { type: 'set_aggregate', aggregate: 'count' });
   }
   if ((m = /\b(sum|total|mean|average|avg|median|count|min|minimum|max|maximum|distinct)(?: values?)?(?: of| for)?\s+(.+)$/.exec(text))) {
     const aggregate = AGGREGATES[m[1]!]!;
-    return column(m[2]!, (name) => [{ type: 'set_encoding', role: 'y', column: name }, { type: 'set_aggregate', aggregate }]);
+    // "total units by product" also says what to split by, which is a request of its own.
+    const split = matchColumn(m[2]!, profile) ? null : /^(.+?)\s+(by .+)$/.exec(m[2]!);
+    const result = column(split?.[1] ?? m[2]!, (name) => [{ type: 'set_encoding', role: 'y', column: name }, { type: 'set_aggregate', aggregate }]);
+    return split && 'actions' in result ? { ...result, rest: split[2]! } : result;
   }
   if ((m = /\b(?:nest(?: it| this)? by|add(?: a)? level(?: for)?)\s+(.+)$/.exec(text)) ||
       (m = /^add\s+(.+?)(?:\s+(?:to|into) (?:the )?(?:tree|levels?|hierarchy)|\s+as an? (?:new )?level)?$/.exec(text))) {
@@ -181,16 +198,98 @@ function plan(text: string, situation: Situation): Plan | null {
     if (name && state.filters.some((f) => f.column === name)) return actions({ type: 'remove_filter', column: name });
     return filterPlan(m[1]!, true, situation);
   }
-  if ((m = /^(?:filter out|exclude|hide|without)\s+(.+)$/.exec(text))) return filterPlan(m[1]!, true, situation);
-  if ((m = /^(?:filter(?: it| this)?(?: to| by| on| for)?|only(?: show| include| keep)?|show only|keep only|just(?: show)?)\s+(.+)$/.exec(text))) {
+  if ((m = /^(?:filter out|exclude|excluding|hide|without)\s+(.+)$/.exec(text))) return filterPlan(m[1]!, true, situation);
+  if ((m = /^(?:filter(?:ed)?(?: it| this)?(?: to| by| on| for)?|only(?: show| include| keep)?|show only|keep only|just(?: show)?)\s+(.+)$/.exec(text))) {
     return filterPlan(m[1]!, false, situation);
   }
   // Just a chart's name, such as "pie chart".
-  if (/\b(chart|graph|plot)$/.test(text) || CHART_SPECS.some((c) => squash(c.id) === squash(text))) {
-    const chart = matchChart(text);
-    if (chart) return actions({ type: 'set_chart_type', chartType: chart });
-  }
+  const found = matchChart(text);
+  if (found && (namedChart(text) || /\b(chart|graph|plot)\b/.test(text))) return { actions: [{ type: 'set_chart_type', chartType: found.chart }], rest: found.rest };
   return null;
+}
+
+const VERBS = 'group(?:ed)?|ungroup|sort(?:ed)?|order(?:ed)?|rank(?:ed)?|top|limit|only|exclude|excluding|hide|without|filter(?:ed)?|clear|remove|show|make|turn|switch|change|convert|use|set|average|avg|mean|sum|total|median|count|nest|add|colou?r(?:ed)?|split|break|segment|drop|keep|just|expand|unfold|reset';
+
+/** One message can ask for several things: "make it a pie of the top 3, sorted by label". One entry for each. */
+export function clauses(text: string): string[] {
+  return text
+    // "... of the top 3", "... with only the first 5"
+    .replace(/\s+(?:(?:of|with|for|showing)\s+)?(?:(?:just|only)\s+)?(?:the\s+)?(?=(?:top|first)\s+\d)/g, (found, at: number, all: string) =>
+      (/\b(limit(?: it)?(?: to)?|only|show|keep|just)$/.test(all.slice(0, at)) ? found : ' | '))
+    // Separators count only before a word that starts a request, so that "only Asia and Europe" stays whole.
+    .replace(new RegExp(`\\s*(?:[;,&]|\\.(?=\\s)|\\band\\b|\\bthen\\b|\\balso\\b|\\bbut\\b)(?:\\s*(?:and|then|also)\\b)*\\s*(?=(?:(?:${VERBS}|by)\\b|an? ))`, 'g'), ' | ')
+    .replace(/\s+(?=(?:sorted|grouped|ordered|ranked|colou?red|filtered|excluding|split)\b)/g, ' | ')
+    .replace(/(?<!\b(?:show|keep|just|include|and|\|))\s+(?=only\b)/g, ' | ')
+    .split('|').map((c) => c.trim()).filter(Boolean);
+}
+
+/** The order changes are made in: what draws the chart first, since it decides what the rest can do. */
+const RANK: Partial<Record<VizAction['type'], number>> = {
+  reset: 0, set_chart_type: 1, set_encoding: 2, set_aggregate: 2, group_by: 3, set_levels: 4, add_level: 4, remove_level: 4,
+  move_level: 4, remove_filter: 5, clear_filters: 5, add_filter: 6, set_sort: 7, set_limit: 8,
+};
+
+/** "by continent" or "of population" after a chart's name. */
+function trailing(text: string, situation: Situation): Plan | null {
+  const m = /^(by|of|for)\s+(?:the\s+)?(.+)$/.exec(text);
+  const name = m && matchColumn(m[2]!, situation.profile);
+  if (!name) return null;
+  const number = situation.profile.columns.find((c) => c.name === name)?.type === 'number';
+  return { actions: [{ type: 'set_encoding', role: m![1] !== 'by' && number ? 'y' : 'x', column: name }] };
+}
+
+interface Request {
+  actions: VizAction[];
+  /** Why parts of it could not be done. */
+  problems: string[];
+  /** The parts that meant nothing to us. */
+  unknown: string[];
+}
+
+/** Every change a message asks for, as one list of actions that works when applied in order. */
+function planAll(text: string, situation: Situation): Request {
+  const planned: VizAction[][] = [];
+  const problems: string[] = [];
+  const unknown: string[] = [];
+  const queue = clauses(text);
+  for (let i = 0; i < queue.length; i++) {
+    const result = plan(queue[i]!, situation) ?? trailing(queue[i]!, situation);
+    if (!result) unknown.push(queue[i]!);
+    else if ('say' in result) problems.push(result.say);
+    else {
+      planned.push(result.actions);
+      if (result.rest) queue.splice(i + 1, 0, ...clauses(result.rest));
+    }
+  }
+  // Sorting is stable, and each clause's own actions keep their order.
+  planned.sort((a, b) => Math.min(...a.map((x) => RANK[x.type] ?? 9)) - Math.min(...b.map((x) => RANK[x.type] ?? 9)));
+
+  // Try the changes in turn, so that one that can't be made doesn't lose the others.
+  const sorts = planned.flat().some((a) => a.type === 'set_sort');
+  const actions: VizAction[] = [];
+  let state = situation.state;
+  for (const group of planned) {
+    try {
+      let next = state;
+      const done: VizAction[] = [];
+      for (const action of group) {
+        // "Top 3" means the largest, so the marks have to be in order of value first.
+        if (action.type === 'set_limit' && action.limit !== null && !sorts && next.sort.by !== 'value' && CHART_SPECS.find((c) => c.id === next.chartType)?.supports.sort) {
+          const sort: VizAction = { type: 'set_sort', by: 'value', order: 'desc' };
+          next = applyAction(next, sort, situation.profile).state;
+          done.push(sort);
+        }
+        next = applyAction(next, action, situation.profile).state;
+        done.push(action);
+      }
+      state = next;
+      actions.push(...done);
+    } catch (error) {
+      if (!(error instanceof VizError)) throw error;
+      problems.push(`I couldn't do that: ${sentence(error.message)}`);
+    }
+  }
+  return { actions, problems, unknown };
 }
 
 const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
@@ -221,11 +320,12 @@ export async function builtinReply(ctx: ToolContext, message: string): Promise<s
     const dataset = await findDataset(ctx.db, viz.dataset_id, ctx.userId);
     const [step] = await ctx.db.query('SELECT state FROM steps WHERE viz_id = $1 AND idx = $2', [ctx.vizId, viz.head]);
     const situation = { profile: dataset.profile, state: step!.state, rows: await loadRows(ctx.db, ctx.db, dataset.id) };
-    const planned = plan(text, situation);
-    if (!planned) return HELP;
-    if ('say' in planned) return planned.say;
-    const result = (await tools.change_chart!(ctx, { actions: planned.actions, note: message })) as { summary: string };
-    return sentence(result.summary);
+    const { actions, problems, unknown } = planAll(text, situation);
+    const notes = [...problems];
+    if (unknown.length && (actions.length || problems.length)) notes.push(`I didn't understand ${unknown.map((u) => `"${u}"`).join(' or ')}.`);
+    if (!actions.length) return notes.join(' ') || HELP;
+    const result = (await tools.change_chart!(ctx, { actions, note: message })) as { summary: string };
+    return [sentence(result.summary), ...notes].join(' ');
   } catch (error) {
     if (error instanceof VizError) return `I couldn't do that: ${sentence(error.message)}`;
     throw error;

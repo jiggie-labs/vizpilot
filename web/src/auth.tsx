@@ -1,11 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { AuthProviders, User } from '../../shared/api';
+import type { AuthProviders, UploadLimits, User } from '../../shared/api';
 import { UNAUTHORIZED, api, errorMessage } from './lib/api';
 import { claimCaches, clearCaches } from './lib/cache';
 
 interface Auth {
   user: User | null;
   providers: AuthProviders;
+  /** Null until the server has answered. */
+  limits: UploadLimits | null;
   loading: boolean;
   /** The server could not be reached at startup. */
   error: string | null;
@@ -25,6 +27,7 @@ export function useAuth(): Auth {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [providers, setProviders] = useState(NONE);
+  const [limits, setLimits] = useState<UploadLimits | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -33,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     setError(null);
     api.me().then(
-      (r) => { setProviders(r.providers ?? NONE); if (r.user) signedIn(r.user); else setUser(null); },
+      (r) => { setProviders(r.providers ?? NONE); setLimits(r.limits ?? null); if (r.user) signedIn(r.user); else setUser(null); },
       (e) => setError(errorMessage(e)),
     ).finally(() => setLoading(false));
   }, [signedIn]);
@@ -46,6 +49,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
   const signOut = useCallback(async () => { await api.logout(); clearCaches(); setUser(null); }, []);
 
-  const value = useMemo(() => ({ user, providers, loading, error, retry, signedIn, signOut }), [user, providers, loading, error, retry, signedIn, signOut]);
+  const value = useMemo(() => ({ user, providers, limits, loading, error, retry, signedIn, signOut }), [user, providers, limits, loading, error, retry, signedIn, signOut]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

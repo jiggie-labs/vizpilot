@@ -27,6 +27,8 @@ export interface Config {
   agents: AgentServiceConfig | null;
   maxRows: number;
   maxColumns: number;
+  /** Largest upload, in bytes. */
+  maxBytes: number;
   loginLimits: { perAddress: number; perLogin: number; windowMs: number };
 }
 
@@ -58,6 +60,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, overrides: Part
     agents: agentService(env),
     maxRows: positive(env.MAX_ROWS, 50_000),
     maxColumns: positive(env.MAX_COLUMNS, 20),
+    maxBytes: 10 * 1024 * 1024,
     loginLimits: { perAddress: 30, perLogin: 8, windowMs: 15 * 60_000 },
     ...overrides,
   };

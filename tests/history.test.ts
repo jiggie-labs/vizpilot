@@ -120,3 +120,41 @@ describe('the built-in assistant', () => {
     expect(viz.stepCount).toBe(2);
   });
 });
+
+describe('the built-in assistant with several requests in one message', () => {
+  let dee: Client;
+  beforeAll(async () => { dee = await signUp(t.app, 'dee@example.com'); });
+  const ask = async (message: string) => {
+    const viz = await newViz(dee);
+    return { viz, ...(await say(viz.id, viz.rev, message, dee)) };
+  };
+
+  it('makes every change as one step, the chart type first', async () => {
+    const { visualization, reply } = await ask('make it a pie of the top 3');
+    expect(visualization.state).toMatchObject({ chartType: 'pie', limit: 3 });
+    expect(visualization.stepCount).toBe(2);
+    expect(visualization.steps[1].actions[0]).toEqual({ type: 'set_chart_type', chartType: 'pie' });
+    expect(reply.content).toContain('pie chart');
+    expect(reply.content).not.toContain("didn't understand");
+  });
+
+  it.each([
+    ['top 2, grouped by product and make it a stacked bar', (s: any) => s.chartType === 'stacked_bar' && s.encoding.color === 'product' && s.limit === 2],
+    ['only North and South, average of price, sorted by value ascending', (s: any) => s.filters[0]?.value.length === 2 && s.aggregate === 'mean' && s.encoding.y === 'price' && s.sort.order === 'asc'],
+    ['make it a lollipop sorted by label then exclude plums', (s: any) => s.chartType === 'lollipop' && s.sort.by === 'label' && s.filters[0]?.op === 'not_in'],
+    ['a donut chart of the total units by product', (s: any) => s.chartType === 'donut' && s.encoding.y === 'units' && s.aggregate === 'sum' && s.encoding.x === 'product'],
+  ])('understands "%s"', async (message, holds) => {
+    const { visualization, reply } = await ask(message);
+    expect(holds(visualization.state), `${reply.content} ${JSON.stringify(visualization.state)}`).toBe(true);
+    expect(visualization.stepCount).toBe(2);
+  });
+
+  it('says which part it did not understand, and which it could not do', async () => {
+    const some = await ask('make it a pie and make it sparkle');
+    expect(some.visualization.state.chartType).toBe('pie');
+    expect(some.reply.content).toContain('I didn\'t understand "make it sparkle"');
+    const half = await ask('make it a line and top 3');
+    expect(half.visualization.state.chartType).toBe('line');
+    expect(half.reply.content).toContain("I couldn't do that");
+  });
+});

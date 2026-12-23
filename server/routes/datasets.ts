@@ -16,7 +16,7 @@ export function datasetRoutes({ db, config }: Services) {
   const signedIn = requireUser(db);
   const upload = multer({
     storage: multer.memoryStorage(),
-    limits: { fileSize: 10 * 1024 * 1024, files: 1, fields: 5, fieldSize: 1000, parts: 6 },
+    limits: { fileSize: config.maxBytes, files: 1, fields: 5, fieldSize: 1000, parts: 6 },
   }).single('file');
 
   router.get('/api/datasets', signedIn, async (req, res) => {
