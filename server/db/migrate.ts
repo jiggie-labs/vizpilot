@@ -1,0 +1,95 @@
+import type { Db } from './index';
+
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS users (
+  id text PRIMARY KEY,
+  email text NOT NULL UNIQUE,
+  name text NOT NULL,
+  password_hash text,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS oauth_accounts (
+  provider text NOT NULL,
+  provider_user_id text NOT NULL,
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  PRIMARY KEY (provider, provider_user_id)
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  id text PRIMARY KEY,
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at timestamptz NOT NULL
+);
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash text PRIMARY KEY,
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at timestamptz NOT NULL,
+  used_at timestamptz
+);
+CREATE TABLE IF NOT EXISTS datasets (
+  id text PRIMARY KEY,
+  owner_id text REFERENCES users(id) ON DELETE CASCADE,
+  name text NOT NULL,
+  description text NOT NULL DEFAULT '',
+  source text,
+  row_count int NOT NULL,
+  column_count int NOT NULL,
+  profile jsonb NOT NULL,
+  data bytea NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS visualizations (
+  id text PRIMARY KEY,
+  owner_id text REFERENCES users(id) ON DELETE CASCADE,
+  dataset_id text NOT NULL REFERENCES datasets(id),
+  name text NOT NULL,
+  description text NOT NULL DEFAULT '',
+  chart_type text NOT NULL,
+  head int NOT NULL DEFAULT 0,
+  rev int NOT NULL DEFAULT 1,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS steps (
+  viz_id text NOT NULL REFERENCES visualizations(id) ON DELETE CASCADE,
+  idx int NOT NULL,
+  state jsonb NOT NULL,
+  summary text NOT NULL,
+  by text NOT NULL,
+  actions jsonb NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (viz_id, idx)
+);
+CREATE TABLE IF NOT EXISTS chat_messages (
+  id text PRIMARY KEY,
+  seq bigserial,
+  viz_id text NOT NULL REFERENCES visualizations(id) ON DELETE CASCADE,
+  role text NOT NULL,
+  content text NOT NULL,
+  steps jsonb NOT NULL DEFAULT '[]',
+  steps_discarded boolean NOT NULL DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS agent_turns (
+  user_id text PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  viz_id text NOT NULL REFERENCES visualizations(id) ON DELETE CASCADE,
+  steps jsonb NOT NULL DEFAULT '[]',
+  started_at timestamptz NOT NULL DEFAULT now()
+);
+-- Changes the agent service has already made, so that a repeated call is answered as the first time.
+CREATE TABLE IF NOT EXISTS tool_calls (
+  key text PRIMARY KEY,
+  answer text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS datasets_owner ON datasets (owner_id);
+CREATE INDEX IF NOT EXISTS visualizations_owner ON visualizations (owner_id);
+CREATE INDEX IF NOT EXISTS chat_viz ON chat_messages (viz_id, seq);
+`;
+
+export async function migrate(db: Db): Promise<void> {
+  await db.transaction(async (tx) => {
+    // Two instances starting together must not create the same table at once.
+    await tx.query('SELECT pg_advisory_xact_lock(727274)');
+    await tx.exec(SCHEMA);
+  });
+}

@@ -1,0 +1,139 @@
+import { summarize } from './stats';
+import type { Cell, ColumnProfile, ColumnType, DatasetProfile, Row } from './types';
+
+const NUMBER_SHARE = 0.95;
+const BLANK = /^\s*(n\/a|null|nan|undefined|#n\/a)?\s*$/i;
+/** Also blank in number, date and boolean columns. In a category column "NA" or "None" may be a real value (Namibia, say). */
+const BLANK_IN_TYPED = /^\s*(na|none|-|–|\.|\?|missing|unknown)\s*$/i;
+const YES = /^(true|yes)$/i;
+const NO = /^(false|no)$/i;
+
+const isBlank = (v: unknown): boolean =>
+  v === null || v === undefined || (typeof v === 'number' && !Number.isFinite(v)) || (typeof v === 'string' && BLANK.test(v));
+const isTypedBlank = (v: unknown): boolean => isBlank(v) || (typeof v === 'string' && BLANK_IN_TYPED.test(v));
+
+/** Reads "1,234.5", "$12", "45%", "(3)" and plain numbers. Codes with leading zeros, such as "02139", are not numbers. */
+export function parseNumber(v: unknown): number | null {
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  if (typeof v !== 'string') return null;
+  let s = v.trim();
+  if (/^[-+]?0\d/.test(s)) return null;
+  let sign = 1;
+  if (/^\(.+\)$/.test(s)) {
+    sign = -1;
+    s = s.slice(1, -1);
+  }
+  s = s.replace(/^([-+]?)\s*[$€£¥]\s*/, '$1').replace(/\s*%$/, '');
+  if (/^[-+]?\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, '');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)) return null;
+  const n = sign * Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const pad = (n: number) => String(n).padStart(2, '0');
+
+function isoDay(y: number, m: number, d: number): string | null {
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCMonth() === m - 1 && date.getUTCDate() === d ? `${String(y).padStart(4, '0')}-${pad(m)}-${pad(d)}` : null;
+}
+
+/** To "2020-01-31", or a full UTC timestamp when there is a time of day. Null if it isn't a date. */
+export function parseDate(v: unknown, dayFirst = false): string | null {
+  if (v instanceof Date) return Number.isNaN(v.getTime()) ? null : v.toISOString();
+  if (typeof v !== 'string') return null;
+  const s = v.trim();
+  let m = /^(\d{4})[-/.](\d{1,2})(?:[-/.](\d{1,2}))?$/.exec(s);
+  if (m) return isoDay(+m[1]!, +m[2]!, m[3] ? +m[3] : 1);
+  if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(s)) {
+    // No zone means UTC here, so the server and every browser agree.
+    const text = s.replace(' ', 'T').replace(/\s+/g, '');
+    const t = new Date(/(z|[-+]\d{2}:?\d{2})$/i.test(text) ? text : `${text}Z`);
+    if (Number.isNaN(t.getTime())) return null;
+    const iso = t.toISOString();
+    return iso.endsWith('T00:00:00.000Z') ? iso.slice(0, 10) : iso;
+  }
+  m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})(?:\s+\d{1,2}:\d{2}.*)?$/.exec(s);
+  if (m) {
+    const year = m[3]!.length === 2 ? (+m[3]! < 50 ? 2000 : 1900) + +m[3]! : +m[3]!;
+    return dayFirst ? isoDay(year, +m[2]!, +m[1]!) : isoDay(year, +m[1]!, +m[2]!);
+  }
+  const month = (name: string) => MONTHS.indexOf(name.slice(0, 3).toLowerCase()) + 1;
+  m = /^([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$/i.exec(s);
+  if (m && month(m[1]!)) return isoDay(+m[3]!, month(m[1]!), +m[2]!);
+  m = /^(\d{1,2})[\s-]([a-z]{3,9})\.?[\s-](\d{4})$/i.exec(s);
+  if (m && month(m[2]!)) return isoDay(+m[3]!, month(m[2]!), +m[1]!);
+  m = /^([a-z]{3,9})\.?[\s-](\d{4})$/i.exec(s);
+  if (m && month(m[1]!)) return isoDay(+m[2]!, month(m[1]!), 1);
+  return null;
+}
+
+/** "13/02/2020" can only be day first, so one such value settles how the whole column is read. */
+const isDayFirst = (values: unknown[]): boolean =>
+  values.some((v) => typeof v === 'string' && Number(/^\s*(\d{1,2})[-/.]\d{1,2}[-/.]\d{2,4}/.exec(v)?.[1]) > 12);
+
+function parseBoolean(v: unknown): boolean | null {
+  if (typeof v === 'boolean') return v;
+  if (typeof v !== 'string') return null;
+  return YES.test(v.trim()) ? true : NO.test(v.trim()) ? false : null;
+}
+
+function inferType(values: unknown[], rowCount: number): ColumnType {
+  const typed = values.filter((v) => !isTypedBlank(v));
+  const share = (test: (v: unknown) => boolean) => (typed.length ? typed.filter(test).length / typed.length : 0);
+  if (share((v) => parseBoolean(v) !== null) === 1) return 'boolean';
+  if (share((v) => parseNumber(v) !== null) >= NUMBER_SHARE) return 'number';
+  const dayFirst = isDayFirst(typed);
+  if (share((v) => parseDate(v, dayFirst) !== null) >= NUMBER_SHARE) return 'date';
+  const distinct = new Set(values.filter((v) => !isBlank(v)).map(String)).size;
+  return distinct <= Math.max(50, rowCount * 0.05) ? 'category' : 'text';
+}
+
+function converter(type: ColumnType, values: unknown[]): (v: unknown) => Cell {
+  if (type === 'number') return parseNumber;
+  if (type === 'boolean') return parseBoolean;
+  if (type === 'date') {
+    const dayFirst = isDayFirst(values);
+    return (v) => parseDate(v, dayFirst);
+  }
+  return (v) => (isBlank(v) ? null : typeof v === 'object' ? JSON.stringify(v) : String(v).trim());
+}
+
+function profileColumn(name: string, raw: unknown[]): ColumnProfile {
+  const type = inferType(raw, raw.length);
+  const convert = converter(type, raw);
+  const values = raw.map(convert).filter((v) => v !== null);
+  const counts = new Map<string, number>();
+  for (const v of values) counts.set(String(v), (counts.get(String(v)) ?? 0) + 1);
+  const profile: ColumnProfile = {
+    name, type, count: values.length, missing: raw.length - values.length, distinct: counts.size, sample: [...counts.keys()].slice(0, 5),
+  };
+  if (!values.length) return profile;
+  if (type === 'number') {
+    const numbers = values as number[];
+    const s = summarize(numbers);
+    const variance = numbers.length > 1 ? numbers.reduce((a, v) => a + (v - s.mean) ** 2, 0) / (numbers.length - 1) : 0;
+    profile.numeric = { ...s, sd: Math.sqrt(variance) };
+    return profile;
+  }
+  if (type === 'date') {
+    const sorted = (values as string[]).sort();
+    profile.dateRange = { min: sorted[0]!, max: sorted[sorted.length - 1]! };
+  }
+  profile.top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([value, count]) => ({ value, count }));
+  return profile;
+}
+
+export function profileDataset(rows: Record<string, unknown>[], columns?: string[]): DatasetProfile {
+  const names = columns ?? Object.keys(rows[0] ?? {});
+  return { rowCount: rows.length, columns: names.map((name) => profileColumn(name, rows.map((r) => r[name]))) };
+}
+
+export function coerceRows(rows: Record<string, unknown>[], profile: DatasetProfile): Row[] {
+  const converters = profile.columns.map((c) => [c.name, converter(c.type, rows.map((r) => r[c.name]))] as const);
+  return rows.map((r) => {
+    const out: Row = {};
+    for (const [name, convert] of converters) out[name] = convert(r[name]);
+    return out;
+  });
+}

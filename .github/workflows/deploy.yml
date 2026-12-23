@@ -1,0 +1,94 @@
+# Deploys both services to Google Cloud Run on every push to main. No Google key is stored: GitHub's short-lived token is exchanged for one.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+  deploy:
+    needs: verify
+    if: vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    env:
+      SERVICE: vizpilot
+      AGENTS_SERVICE: vizpilot-agents
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      PROJECT_NUMBER: ${{ vars.GCP_PROJECT_NUMBER }}
+      REGION: ${{ vars.GCP_REGION }}
+      RUNTIME_SA: ${{ vars.GCP_RUNTIME_SA }}
+      BUILDER_SA: ${{ vars.GCP_BUILDER_SA }}
+      AGENTS_RUNTIME_SA: ${{ vars.AGENTS_RUNTIME_SA }}
+      # Names of Google secrets, never their values
+      DATABASE_URL_SECRET: ${{ vars.DATABASE_URL_SECRET }}
+      AGENTS_DATABASE_URL_SECRET: ${{ vars.AGENTS_DATABASE_URL_SECRET }}
+      # Without a model key, the agent service isn't deployed and the app's built-in assistant answers.
+      AGENTS_MODEL_KEY_SECRET: ${{ vars.AGENTS_MODEL_KEY_SECRET }}
+      # More secrets for the app, as "ENV_NAME=secret-name:latest,...": OAuth clients and the mail key.
+      APP_EXTRA_SECRETS: ${{ vars.APP_EXTRA_SECRETS }}
+      MAIL_FROM: ${{ vars.MAIL_FROM }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SA }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - name: Deploy the agent service
+        if: env.AGENTS_MODEL_KEY_SECRET != ''
+        run: |
+          set -euo pipefail
+          ENV_FILE="$RUNNER_TEMP/agents-env.json"
+          MODEL=deepseek-ai/DeepSeek-V4.1-Flash-1214
+          # The limits are in dollars, and keep a runaway day under a dollar.
+          jq -n --arg tools "https://$SERVICE-$PROJECT_NUMBER.$REGION.run.app/agent-tools" --arg model "$MODEL" '{
+            AGENTS_CLIENT: "vizpilot", AGENTS_TOOLS_URL: $tools,
+            AGENTS_MODEL: "\($model):fireworks-ai", AGENTS_BACKUP_MODELS: "\($model):cloudflare",
+            AGENTS_USD_PER_RUN: "0.02", AGENTS_USD_PER_DAY: "0.75", AGENTS_USD_PER_DAY_PER_COMPANY: "0.25",
+            AGENTS_RUNS_PER_MINUTE: "15", AGENTS_MODEL_CALLS_PER_RUN: "10"}' > "$ENV_FILE"
+          SECRETS="AGENTS_APP_KEY=vizpilot-agents-app-key:latest,AGENTS_PASS_KEY=vizpilot-agents-pass-key:latest"
+          SECRETS="$SECRETS,AGENTS_MODEL_API_KEY=$AGENTS_MODEL_KEY_SECRET:latest,AGENTS_DATABASE_URL=$AGENTS_DATABASE_URL_SECRET:latest"
+          gcloud run deploy "$AGENTS_SERVICE" --source agents \
+            --project "$PROJECT_ID" --region "$REGION" \
+            --build-service-account "projects/$PROJECT_ID/serviceAccounts/$BUILDER_SA" \
+            --service-account "$AGENTS_RUNTIME_SA" --no-invoker-iam-check \
+            --min-instances 0 --max-instances 1 --concurrency 20 --timeout 120 \
+            --cpu 1 --memory 512Mi --env-vars-file "$ENV_FILE" --set-secrets "$SECRETS" --quiet
+          rm -f "$ENV_FILE"
+          curl -fsS --retry 10 --retry-delay 3 --retry-all-errors "https://$AGENTS_SERVICE-$PROJECT_NUMBER.$REGION.run.app/api/health"
+      - name: Deploy the app
+        run: |
+          set -euo pipefail
+          URL="https://$SERVICE-$PROJECT_NUMBER.$REGION.run.app"
+          ENV_FILE="$RUNNER_TEMP/env.json"
+          jq -n --arg url "$URL" '{NODE_ENV: "production", APP_URL: $url}' > "$ENV_FILE"
+          add() { jq "$@" "$ENV_FILE" > "$ENV_FILE.new" && mv "$ENV_FILE.new" "$ENV_FILE"; }
+          NAMES=("DATABASE_URL=$DATABASE_URL_SECRET:latest")
+          if [ -n "$AGENTS_MODEL_KEY_SECRET" ]; then
+            add --arg url "https://$AGENTS_SERVICE-$PROJECT_NUMBER.$REGION.run.app" '. + {AGENTS_URL: $url, AGENTS_CLIENT: "vizpilot"}'
+            NAMES+=("AGENTS_APP_KEY=vizpilot-agents-app-key:latest" "AGENTS_PASS_KEY=vizpilot-agents-pass-key:latest")
+          fi
+          if [ -n "$MAIL_FROM" ]; then add --arg from "$MAIL_FROM" '. + {MAIL_FROM: $from}'; fi
+          if [ -n "$APP_EXTRA_SECRETS" ]; then NAMES+=("$APP_EXTRA_SECRETS"); fi
+          # One instance: the live-update stream and rate limits are kept in memory.
+          gcloud run deploy "$SERVICE" --source . \
+            --project "$PROJECT_ID" --region "$REGION" \
+            --build-service-account "projects/$PROJECT_ID/serviceAccounts/$BUILDER_SA" \
+            --service-account "$RUNTIME_SA" --no-invoker-iam-check \
+            --min-instances 0 --max-instances 1 --concurrency 40 --timeout 120 \
+            --cpu 1 --memory 512Mi --env-vars-file "$ENV_FILE" --set-secrets "$(IFS=,; echo "${NAMES[*]}")" --quiet
+          rm -f "$ENV_FILE"
+          curl -fsS --retry 10 --retry-delay 3 --retry-all-errors "$URL/api/health"
+          echo "Live at $URL" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,93 @@
+# vizkit
+
+What a visualization is, as data. vizkit works out which charts suit a dataset, changes a chart's settings, computes what it should draw, and describes it in text for an AI agent. It has no DOM, no React and no dependencies, so the same code runs in the server, the browser and tests. Drawing is done elsewhere (`web/src/charts`).
+
+## The one idea
+
+A chart is `(rows, VizState) -> ChartView`. A `VizState` holds every setting, and it changes only through `VizAction`s. The controls people click and the tool an agent calls send the same actions, so an agent's change is identical to a person's and can be undone the same way.
+
+## Example
+
+```ts
+import { applyActions, coerceRows, computeView, describeView, parseActions, profileDataset, recommendCharts } from '../vizkit/src';
+
+const raw = [
+  { Country: 'Japan', Continent: 'Asia', Population: '125,000,000' },
+  { Country: 'India', Continent: 'Asia', Population: '1,430,000,000' },
+  { Country: 'France', Continent: 'Europe', Population: '68,000,000' },
+];
+const profile = profileDataset(raw);        // column types and summary statistics
+const rows = coerceRows(raw, profile);      // text cells to numbers, dates and booleans
+
+const best = recommendCharts(profile)[0]!;  // { chartType, score, reason, state }
+const actions = parseActions([              // checks untrusted input, such as an agent's tool call
+  { type: 'set_chart_type', chartType: 'bar' },
+  { type: 'set_encoding', role: 'x', column: 'continent' },
+  { type: 'set_encoding', role: 'y', column: 'population' },
+  { type: 'set_aggregate', aggregate: 'sum' },
+]);
+const { state, summary } = applyActions(best.state, actions, profile);
+const view = computeView(state, rows, profile);     // what to draw
+console.log(summary, describeView(state, view, profile));
+```
+
+A change that can't be made throws a `VizError`. Its message names the valid choices and can be shown to a person or returned to a model.
+
+## Files
+
+| File | What |
+|---|---|
+| `types.ts` | The contract: state, actions, specs, views |
+| `profile.ts` | Column types, statistics, cell conversion |
+| `charts.ts` | Every chart type and its guide |
+| `fit.ts` | Which columns can play which roles |
+| `recommend.ts` | Starting states and recommendations |
+| `filters.ts`, `actions.ts` | Changing a state, and checking one |
+| `view.ts` | Computing what to draw, and the size caps |
+| `describe.ts` | Text for agents |
+| `schema.ts` | The JSON Schema for tools, and `parseActions` |
+| `stats.ts` | Number and label helpers |
+
+## Good to know
+
+- `aggregate: 'count'` counts rows even when `y` is set. Setting `y` to a column that isn't a number switches to `distinct`.
+- Pies and donuts combine slices past the limit into "Other". Other charts leave them out and report `hidden`.
+- With the `normalize` option, a series view's values are shares of 1.
+- Hierarchy shares are of the value for counts and sums, and of the rows for other aggregates, which don't add up.
+- Date or number axes with more than 200 values are combined into weeks, months, years or round steps. The subtitle says so.
+- Missing values appear as `(missing)` in categories, and can be filtered by that name.
+
+## Adding a chart type
+
+1. Add a `ChartSpec` to `charts.ts`. Its `view` is one of the existing kinds: `series`, `points`, `bins`, `boxes` or `hierarchy`. Write the guide with care, because agents answer questions from it.
+2. Add a case to `judge` in `recommend.ts`, with a score from 0 to 1 and a reason in plain words.
+3. If its roles mean something new, check `defaultEncoding` in `recommend.ts` and `carryEncoding` in `actions.ts`.
+4. Draw it in `web/src/charts`.
+5. Run `npx vitest run vizkit`. The tests go through every type, and switch between every pair. Update the count of 20 in `agent.test.ts`.
+
+## Chart types
+
+Required roles are in bold.
+
+| Id | What it shows | Roles | Options | View |
+|---|---|---|---|---|
+| `bar` | Compares one number across categories, one bar each. | **x**, y | `orientation`, `showValues` | series |
+| `grouped_bar` | Compares a number across two category columns, with bars side by side. | **x**, y, **color** | `orientation`, `showValues` | series |
+| `stacked_bar` | Shows each category’s total and the groups that make it up. | **x**, y, **color** | `orientation`, `normalize`, `showValues` | series |
+| `lollipop` | A lighter bar chart: a dot on a thin line for each category. | **x**, y | `orientation`, `showValues` | series |
+| `line` | Shows how one number changes along time or another ordered axis. | **x**, y | `curve`, `showPoints` | series |
+| `multi_line` | Compares trends between groups, one line each. | **x**, y, **color** | `curve`, `showPoints` | series |
+| `area` | A line chart filled to zero, stressing the amount as well as the change. | **x**, y | `curve` | series |
+| `stacked_area` | Shows a total over time and the groups that make it up. | **x**, y, **color** | `curve`, `normalize` | series |
+| `pie` | Shows how a whole splits into a few parts. | **x**, y | `showValues` | series |
+| `donut` | A pie chart with a hole, showing how a whole splits into a few parts. | **x**, y | `showValues` | series |
+| `histogram` | Shows how the values of one number column are spread. | **x**, color | `bins` | bins |
+| `box` | Compares the spread of a number between groups using quartiles. | **y**, x | `showOutliers` | boxes |
+| `strip` | Draws every row as a dot, lined up by group. | **y**, x | `jitter` | points |
+| `scatter` | Shows whether two numbers move together, one dot per row. | **x**, **y**, color | `trend`, `logX`, `logY` | points |
+| `bubble` | A scatter plot with a third number shown as bubble size. | **x**, **y**, **size**, color | `logX`, `logY` | points |
+| `heatmap` | A grid of two columns, with colour strength showing a number. | **x**, y, **color** | `showValues` | series |
+| `treemap` | Nested rectangles whose areas show each part of a whole. | **levels**, y | `showValues` | hierarchy |
+| `sunburst` | Rings that split outward, each ring one more column. | **levels**, y | none | hierarchy |
+| `radar` | Values on spokes around a centre, joined into a shape. | **x**, y, color | `normalize` | series |
+| `treelike` | Nests any columns into a left-to-right tree, so you can see how their values combine. | **levels**, y | `share_of` | hierarchy |

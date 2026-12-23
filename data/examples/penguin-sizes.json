@@ -1,0 +1,77 @@
+{
+  "id": "ex-penguin-sizes",
+  "name": "Telling penguins apart by weight",
+  "description": "Body mass of three penguin species from the Palmer Archipelago, first as a histogram and then as box plots.",
+  "datasetId": "ds-penguins",
+  "chartType": "histogram",
+  "steps": [
+    {
+      "by": "user",
+      "actions": [
+        {
+          "type": "set_encoding",
+          "role": "x",
+          "column": "Body Mass (g)"
+        }
+      ]
+    },
+    {
+      "by": "user",
+      "actions": [
+        {
+          "type": "set_encoding",
+          "role": "color",
+          "column": "Species"
+        }
+      ]
+    },
+    {
+      "by": "agent",
+      "user": "How do I use this to tell the species apart?",
+      "assistant": "Look at where each colour sits along the body mass axis. Gentoo penguins are clearly heavier: of the 118 birds weighing 4,500 g or more, 107 are Gentoo. Adelie and Chinstrap overlap almost completely, so weight alone will not separate those two.",
+      "actions": []
+    },
+    {
+      "by": "agent",
+      "user": "Show me the medians side by side",
+      "assistant": "I've switched to a box plot with one box per species. The line inside each box is the median: 3,700 g for both Adelie and Chinstrap and 5,000 g for Gentoo.",
+      "actions": [
+        {
+          "type": "set_chart_type",
+          "chartType": "box"
+        },
+        {
+          "type": "set_encoding",
+          "role": "x",
+          "column": "Species"
+        },
+        {
+          "type": "set_encoding",
+          "role": "y",
+          "column": "Body Mass (g)"
+        }
+      ]
+    },
+    {
+      "by": "user",
+      "actions": [
+        {
+          "type": "add_filter",
+          "filter": {
+            "column": "Sex",
+            "op": "in",
+            "value": [
+              "Female"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "by": "agent",
+      "user": "What does this show for females?",
+      "assistant": "Median body mass for females is 3,400 g for Adelie, 3,550 g for Chinstrap and 4,700 g for Gentoo. Gentoo still stand well above the other two. Remove the Sex filter to see all penguins again.",
+      "actions": []
+    }
+  ]
+}

@@ -1,0 +1,4081 @@
+Year,State,Census Region,Cause of Death,Deaths,"Death Rate (per 100k, age-adjusted)"
+2010,Alabama,South,Alzheimer's disease,1523,31.2
+2010,Alabama,South,CLRD,2866,55.4
+2010,Alabama,South,Cancer,10196,191.7
+2010,Alabama,South,Diabetes,1302,25.0
+2010,Alabama,South,Heart disease,12083,236.0
+2010,Alabama,South,Influenza and pneumonia,942,18.7
+2010,Alabama,South,Kidney disease,1184,23.1
+2010,Alabama,South,Stroke,2619,51.6
+2010,Alabama,South,Suicide,679,14.0
+2010,Alabama,South,Unintentional injuries,2394,49.6
+2010,Alaska,West,Alzheimer's disease,85,25.9
+2010,Alaska,West,CLRD,176,41.5
+2010,Alaska,West,Cancer,884,176.9
+2010,Alaska,West,Diabetes,86,19.6
+2010,Alaska,West,Heart disease,707,151.5
+2010,Alaska,West,Influenza and pneumonia,64,15.8
+2010,Alaska,West,Kidney disease,56,13.5
+2010,Alaska,West,Stroke,167,40.9
+2010,Alaska,West,Suicide,164,22.8
+2010,Alaska,West,Unintentional injuries,366,58.7
+2010,Arizona,West,Alzheimer's disease,2327,35.3
+2010,Arizona,West,CLRD,2926,43.1
+2010,Arizona,West,Cancer,10678,154.2
+2010,Arizona,West,Diabetes,1389,20.3
+2010,Arizona,West,Heart disease,9954,146.7
+2010,Arizona,West,Influenza and pneumonia,768,11.4
+2010,Arizona,West,Kidney disease,537,7.9
+2010,Arizona,West,Stroke,2138,31.9
+2010,Arizona,West,Suicide,1093,17.0
+2010,Arizona,West,Unintentional injuries,3018,46.7
+2010,Arkansas,South,Alzheimer's disease,955,29.6
+2010,Arkansas,South,CLRD,1773,53.5
+2010,Arkansas,South,Cancer,6475,194.7
+2010,Arkansas,South,Diabetes,850,25.8
+2010,Arkansas,South,Heart disease,7274,222.5
+2010,Arkansas,South,Influenza and pneumonia,647,19.9
+2010,Arkansas,South,Kidney disease,737,22.8
+2010,Arkansas,South,Stroke,1741,53.8
+2010,Arkansas,South,Suicide,447,15.5
+2010,Arkansas,South,Unintentional injuries,1461,49.4
+2010,California,West,Alzheimer's disease,10856,30.1
+2010,California,West,CLRD,12987,37.0
+2010,California,West,Cancer,56453,156.9
+2010,California,West,Diabetes,7061,19.7
+2010,California,West,Heart disease,58641,161.9
+2010,California,West,Influenza and pneumonia,5882,16.4
+2010,California,West,Kidney disease,3112,8.7
+2010,California,West,Stroke,13662,38.1
+2010,California,West,Suicide,3913,10.3
+2010,California,West,Unintentional injuries,10435,27.8
+2010,Colorado,West,Alzheimer's disease,1334,31.1
+2010,Colorado,West,CLRD,2199,49.7
+2010,Colorado,West,Cancer,7035,149.5
+2010,Colorado,West,Diabetes,721,15.2
+2010,Colorado,West,Heart disease,6038,132.8
+2010,Colorado,West,Influenza and pneumonia,550,12.3
+2010,Colorado,West,Kidney disease,426,9.6
+2010,Colorado,West,Stroke,1607,36.1
+2010,Colorado,West,Suicide,865,16.8
+2010,Colorado,West,Unintentional injuries,2106,43.5
+2010,Connecticut,Northeast,Alzheimer's disease,820,17.1
+2010,Connecticut,Northeast,CLRD,1289,29.4
+2010,Connecticut,Northeast,Cancer,6954,163.4
+2010,Connecticut,Northeast,Diabetes,662,15.4
+2010,Connecticut,Northeast,Heart disease,7127,155.7
+2010,Connecticut,Northeast,Influenza and pneumonia,568,12.1
+2010,Connecticut,Northeast,Kidney disease,599,13.4
+2010,Connecticut,Northeast,Stroke,1349,29.4
+2010,Connecticut,Northeast,Suicide,353,9.4
+2010,Connecticut,Northeast,Unintentional injuries,1337,33.6
+2010,Delaware,South,Alzheimer's disease,215,21.9
+2010,Delaware,South,CLRD,441,44.0
+2010,Delaware,South,Cancer,1909,185.7
+2010,Delaware,South,Diabetes,196,19.2
+2010,Delaware,South,Heart disease,1776,175.7
+2010,Delaware,South,Influenza and pneumonia,138,13.8
+2010,Delaware,South,Kidney disease,158,15.4
+2010,Delaware,South,Stroke,407,40.7
+2010,Delaware,South,Suicide,106,11.3
+2010,Delaware,South,Unintentional injuries,357,39.2
+2010,District of Columbia,South,Alzheimer's disease,114,18.7
+2010,District of Columbia,South,CLRD,147,25.7
+2010,District of Columbia,South,Cancer,1041,178.3
+2010,District of Columbia,South,Diabetes,145,24.9
+2010,District of Columbia,South,Heart disease,1306,222.4
+2010,District of Columbia,South,Influenza and pneumonia,80,13.5
+2010,District of Columbia,South,Kidney disease,84,14.5
+2010,District of Columbia,South,Stroke,196,32.7
+2010,District of Columbia,South,Suicide,41,6.9
+2010,District of Columbia,South,Unintentional injuries,212,35.1
+2010,Florida,South,Alzheimer's disease,4831,18.1
+2010,Florida,South,CLRD,10337,40.1
+2010,Florida,South,Cancer,41467,165.6
+2010,Florida,South,Diabetes,5024,20.1
+2010,Florida,South,Heart disease,41737,162.3
+2010,Florida,South,Influenza and pneumonia,2259,8.9
+2010,Florida,South,Kidney disease,3297,12.9
+2010,Florida,South,Stroke,8432,32.8
+2010,Florida,South,Suicide,2789,13.7
+2010,Florida,South,Unintentional injuries,8875,43.1
+2010,Georgia,South,Alzheimer's disease,2080,28.3
+2010,Georgia,South,CLRD,3816,46.7
+2010,Georgia,South,Cancer,15435,174.8
+2010,Georgia,South,Diabetes,1996,23.1
+2010,Georgia,South,Heart disease,15987,192.6
+2010,Georgia,South,Influenza and pneumonia,1456,18.3
+2010,Georgia,South,Kidney disease,1753,21.3
+2010,Georgia,South,Stroke,3762,46.3
+2010,Georgia,South,Suicide,1133,11.7
+2010,Georgia,South,Unintentional injuries,3745,40.7
+2010,Hawaii,West,Alzheimer's disease,189,10.5
+2010,Hawaii,West,CLRD,296,18.0
+2010,Hawaii,West,Cancer,2266,140.9
+2010,Hawaii,West,Diabetes,272,16.6
+2010,Hawaii,West,Heart disease,2239,134.7
+2010,Hawaii,West,Influenza and pneumonia,289,17.0
+2010,Hawaii,West,Kidney disease,208,12.8
+2010,Hawaii,West,Stroke,605,35.8
+2010,Hawaii,West,Suicide,207,15.0
+2010,Hawaii,West,Unintentional injuries,432,29.6
+2010,Idaho,West,Alzheimer's disease,410,26.8
+2010,Idaho,West,CLRD,727,47.0
+2010,Idaho,West,Cancer,2530,159.9
+2010,Idaho,West,Diabetes,353,22.5
+2010,Idaho,West,Heart disease,2495,159.3
+2010,Idaho,West,Influenza and pneumonia,208,13.5
+2010,Idaho,West,Kidney disease,186,12.1
+2010,Idaho,West,Stroke,642,42.0
+2010,Idaho,West,Suicide,290,18.8
+2010,Idaho,West,Unintentional injuries,654,42.1
+2010,Illinois,Midwest,Alzheimer's disease,2927,20.9
+2010,Illinois,Midwest,CLRD,5231,39.4
+2010,Illinois,Midwest,Cancer,24070,178.6
+2010,Illinois,Midwest,Diabetes,2507,18.5
+2010,Illinois,Midwest,Heart disease,24959,181.7
+2010,Illinois,Midwest,Influenza and pneumonia,2212,16.1
+2010,Illinois,Midwest,Kidney disease,2612,19.3
+2010,Illinois,Midwest,Stroke,5349,39.3
+2010,Illinois,Midwest,Suicide,1178,9.0
+2010,Illinois,Midwest,Unintentional injuries,3997,30.4
+2010,Indiana,Midwest,Alzheimer's disease,1940,27.8
+2010,Indiana,Midwest,CLRD,3794,55.3
+2010,Indiana,Midwest,Cancer,13164,188.6
+2010,Indiana,Midwest,Diabetes,1587,22.7
+2010,Indiana,Midwest,Heart disease,13388,191.8
+2010,Indiana,Midwest,Influenza and pneumonia,1175,16.9
+2010,Indiana,Midwest,Kidney disease,1516,22.0
+2010,Indiana,Midwest,Stroke,3082,44.5
+2010,Indiana,Midwest,Suicide,864,13.1
+2010,Indiana,Midwest,Unintentional injuries,2534,38.5
+2010,Iowa,Midwest,Alzheimer's disease,1411,32.9
+2010,Iowa,Midwest,CLRD,1698,44.7
+2010,Iowa,Midwest,Cancer,6358,171.9
+2010,Iowa,Midwest,Diabetes,733,19.3
+2010,Iowa,Midwest,Heart disease,6880,173.3
+2010,Iowa,Midwest,Influenza and pneumonia,560,13.7
+2010,Iowa,Midwest,Kidney disease,323,8.1
+2010,Iowa,Midwest,Stroke,1537,38.0
+2010,Iowa,Midwest,Suicide,372,12.1
+2010,Iowa,Midwest,Unintentional injuries,1273,37.2
+2010,Kansas,Midwest,Alzheimer's disease,825,24.2
+2010,Kansas,Midwest,CLRD,1580,50.0
+2010,Kansas,Midwest,Cancer,5377,171.3
+2010,Kansas,Midwest,Diabetes,655,20.6
+2010,Kansas,Midwest,Heart disease,5433,164.9
+2010,Kansas,Midwest,Influenza and pneumonia,550,16.4
+2010,Kansas,Midwest,Kidney disease,577,17.7
+2010,Kansas,Midwest,Stroke,1370,41.2
+2010,Kansas,Midwest,Suicide,401,14.0
+2010,Kansas,Midwest,Unintentional injuries,1317,44.0
+2010,Kentucky,South,Alzheimer's disease,1464,33.5
+2010,Kentucky,South,CLRD,2779,60.0
+2010,Kentucky,South,Cancer,9930,208.3
+2010,Kentucky,South,Diabetes,1212,26.0
+2010,Kentucky,South,Heart disease,9662,210.1
+2010,Kentucky,South,Influenza and pneumonia,943,21.0
+2010,Kentucky,South,Kidney disease,1079,23.8
+2010,Kentucky,South,Stroke,1992,44.1
+2010,Kentucky,South,Suicide,631,14.2
+2010,Kentucky,South,Unintentional injuries,2632,60.5
+2010,Louisiana,South,Alzheimer's disease,1295,30.8
+2010,Louisiana,South,CLRD,1939,43.6
+2010,Louisiana,South,Cancer,9203,197.6
+2010,Louisiana,South,Diabetes,1205,26.4
+2010,Louisiana,South,Heart disease,10282,229.4
+2010,Louisiana,South,Influenza and pneumonia,878,20.2
+2010,Louisiana,South,Kidney disease,1218,27.3
+2010,Louisiana,South,Stroke,1977,44.9
+2010,Louisiana,South,Suicide,557,12.3
+2010,Louisiana,South,Unintentional injuries,1999,44.4
+2010,Maine,Northeast,Alzheimer's disease,502,28.6
+2010,Maine,Northeast,CLRD,809,47.4
+2010,Maine,Northeast,Cancer,3248,187.9
+2010,Maine,Northeast,Diabetes,376,21.8
+2010,Maine,Northeast,Heart disease,2628,151.1
+2010,Maine,Northeast,Influenza and pneumonia,234,13.4
+2010,Maine,Northeast,Kidney disease,272,15.8
+2010,Maine,Northeast,Stroke,602,34.5
+2010,Maine,Northeast,Suicide,186,13.2
+2010,Maine,Northeast,Unintentional injuries,540,36.6
+2010,Maryland,South,Alzheimer's disease,986,16.8
+2010,Maryland,South,CLRD,2039,35.0
+2010,Maryland,South,Cancer,10269,171.2
+2010,Maryland,South,Diabetes,1191,19.9
+2010,Maryland,South,Heart disease,10915,182.2
+2010,Maryland,South,Influenza and pneumonia,925,15.7
+2010,Maryland,South,Kidney disease,803,13.6
+2010,Maryland,South,Stroke,2279,38.8
+2010,Maryland,South,Suicide,502,8.3
+2010,Maryland,South,Unintentional injuries,1446,24.7
+2010,Massachusetts,Northeast,Alzheimer's disease,1773,21.2
+2010,Massachusetts,Northeast,CLRD,2383,31.1
+2010,Massachusetts,Northeast,Cancer,12993,171.3
+2010,Massachusetts,Northeast,Diabetes,1028,13.3
+2010,Massachusetts,Northeast,Heart disease,12043,150.0
+2010,Massachusetts,Northeast,Influenza and pneumonia,1291,16.0
+2010,Massachusetts,Northeast,Kidney disease,1381,17.5
+2010,Massachusetts,Northeast,Stroke,2516,31.3
+2010,Massachusetts,Northeast,Suicide,598,8.8
+2010,Massachusetts,Northeast,Unintentional injuries,2060,28.5
+2010,Michigan,Midwest,Alzheimer's disease,2736,24.0
+2010,Michigan,Midwest,CLRD,5079,45.6
+2010,Michigan,Midwest,Cancer,20620,182.9
+2010,Michigan,Midwest,Diabetes,2697,24.0
+2010,Michigan,Midwest,Heart disease,23326,204.3
+2010,Michigan,Midwest,Influenza and pneumonia,1529,13.6
+2010,Michigan,Midwest,Kidney disease,1720,15.3
+2010,Michigan,Midwest,Stroke,4474,39.5
+2010,Michigan,Midwest,Suicide,1263,12.5
+2010,Michigan,Midwest,Unintentional injuries,3770,36.2
+2010,Minnesota,Midwest,Alzheimer's disease,1451,23.4
+2010,Minnesota,Midwest,CLRD,2016,35.1
+2010,Minnesota,Midwest,Cancer,9612,167.2
+2010,Minnesota,Midwest,Diabetes,1037,17.7
+2010,Minnesota,Midwest,Heart disease,7185,119.4
+2010,Minnesota,Midwest,Influenza and pneumonia,595,9.7
+2010,Minnesota,Midwest,Kidney disease,897,15.0
+2010,Minnesota,Midwest,Stroke,2167,36.1
+2010,Minnesota,Midwest,Suicide,606,11.2
+2010,Minnesota,Midwest,Unintentional injuries,2103,36.7
+2010,Mississippi,South,Alzheimer's disease,927,32.6
+2010,Mississippi,South,CLRD,1661,55.2
+2010,Mississippi,South,Cancer,6271,201.4
+2010,Mississippi,South,Diabetes,926,30.3
+2010,Mississippi,South,Heart disease,7542,251.1
+2010,Mississippi,South,Influenza and pneumonia,567,19.2
+2010,Mississippi,South,Kidney disease,738,24.7
+2010,Mississippi,South,Stroke,1520,51.2
+2010,Mississippi,South,Suicide,388,13.0
+2010,Mississippi,South,Unintentional injuries,1685,56.8
+2010,Missouri,Midwest,Alzheimer's disease,1986,28.8
+2010,Missouri,Midwest,CLRD,3557,52.6
+2010,Missouri,Midwest,Cancer,12626,185.6
+2010,Missouri,Midwest,Diabetes,1425,21.2
+2010,Missouri,Midwest,Heart disease,13840,201.8
+2010,Missouri,Midwest,Influenza and pneumonia,1188,17.4
+2010,Missouri,Midwest,Kidney disease,1305,19.2
+2010,Missouri,Midwest,Stroke,3001,44.0
+2010,Missouri,Midwest,Suicide,856,14.0
+2010,Missouri,Midwest,Unintentional injuries,2975,47.9
+2010,Montana,West,Alzheimer's disease,302,25.2
+2010,Montana,West,CLRD,602,51.3
+2010,Montana,West,Cancer,1923,161.0
+2010,Montana,West,Diabetes,227,19.1
+2010,Montana,West,Heart disease,1849,154.2
+2010,Montana,West,Influenza and pneumonia,168,13.6
+2010,Montana,West,Kidney disease,133,11.3
+2010,Montana,West,Stroke,494,41.8
+2010,Montana,West,Suicide,227,21.8
+2010,Montana,West,Unintentional injuries,548,53.2
+2010,Nebraska,Midwest,Alzheimer's disease,565,24.9
+2010,Nebraska,Midwest,CLRD,1008,48.8
+2010,Nebraska,Midwest,Cancer,3438,167.4
+2010,Nebraska,Midwest,Diabetes,452,21.7
+2010,Nebraska,Midwest,Heart disease,3355,154.2
+2010,Nebraska,Midwest,Influenza and pneumonia,266,11.9
+2010,Nebraska,Midwest,Kidney disease,290,13.4
+2010,Nebraska,Midwest,Stroke,876,40.5
+2010,Nebraska,Midwest,Suicide,193,10.4
+2010,Nebraska,Midwest,Unintentional injuries,700,35.8
+2010,Nevada,West,Alzheimer's disease,296,14.2
+2010,Nevada,West,CLRD,1186,49.5
+2010,Nevada,West,Cancer,4529,174.2
+2010,Nevada,West,Diabetes,350,13.8
+2010,Nevada,West,Heart disease,4811,197.3
+2010,Nevada,West,Influenza and pneumonia,471,19.8
+2010,Nevada,West,Kidney disease,471,19.5
+2010,Nevada,West,Stroke,796,33.3
+2010,Nevada,West,Suicide,547,19.8
+2010,Nevada,West,Unintentional injuries,1088,41.3
+2010,New Hampshire,Northeast,Alzheimer's disease,396,26.9
+2010,New Hampshire,Northeast,CLRD,609,41.7
+2010,New Hampshire,Northeast,Cancer,2525,167.9
+2010,New Hampshire,Northeast,Diabetes,236,16.1
+2010,New Hampshire,Northeast,Heart disease,2290,152.7
+2010,New Hampshire,Northeast,Influenza and pneumonia,191,12.6
+2010,New Hampshire,Northeast,Kidney disease,206,14.2
+2010,New Hampshire,Northeast,Stroke,500,33.5
+2010,New Hampshire,Northeast,Suicide,196,14.1
+2010,New Hampshire,Northeast,Unintentional injuries,517,37.3
+2010,New Jersey,Northeast,Alzheimer's disease,1878,17.7
+2010,New Jersey,Northeast,CLRD,3106,31.4
+2010,New Jersey,Northeast,Cancer,16815,169.5
+2010,New Jersey,Northeast,Diabetes,2098,21.0
+2010,New Jersey,Northeast,Heart disease,18730,182.0
+2010,New Jersey,Northeast,Influenza and pneumonia,1128,11.0
+2010,New Jersey,Northeast,Kidney disease,1580,15.6
+2010,New Jersey,Northeast,Stroke,3402,33.4
+2010,New Jersey,Northeast,Suicide,719,7.7
+2010,New Jersey,Northeast,Unintentional injuries,2486,26.7
+2010,New Mexico,West,Alzheimer's disease,343,16.8
+2010,New Mexico,West,CLRD,1022,47.7
+2010,New Mexico,West,Cancer,3358,152.4
+2010,New Mexico,West,Diabetes,643,29.8
+2010,New Mexico,West,Heart disease,3224,151.2
+2010,New Mexico,West,Influenza and pneumonia,294,14.2
+2010,New Mexico,West,Kidney disease,276,13.1
+2010,New Mexico,West,Stroke,806,38.4
+2010,New Mexico,West,Suicide,413,20.1
+2010,New Mexico,West,Unintentional injuries,1233,60.7
+2010,New York,Northeast,Alzheimer's disease,2616,11.3
+2010,New York,Northeast,CLRD,6847,31.4
+2010,New York,Northeast,Cancer,35431,163.1
+2010,New York,Northeast,Diabetes,3642,16.7
+2010,New York,Northeast,Heart disease,44981,200.0
+2010,New York,Northeast,Influenza and pneumonia,4642,20.6
+2010,New York,Northeast,Kidney disease,2439,11.0
+2010,New York,Northeast,Stroke,6213,27.9
+2010,New York,Northeast,Suicide,1547,7.7
+2010,New York,Northeast,Unintentional injuries,5004,24.2
+2010,North Carolina,South,Alzheimer's disease,2817,30.3
+2010,North Carolina,South,CLRD,4495,46.1
+2010,North Carolina,South,Cancer,18061,179.0
+2010,North Carolina,South,Diabetes,2042,20.5
+2010,North Carolina,South,Heart disease,17154,174.9
+2010,North Carolina,South,Influenza and pneumonia,1700,17.7
+2010,North Carolina,South,Kidney disease,1892,19.5
+2010,North Carolina,South,Stroke,4298,44.7
+2010,North Carolina,South,Suicide,1174,12.0
+2010,North Carolina,South,Unintentional injuries,4144,43.2
+2010,North Dakota,Midwest,Alzheimer's disease,361,37.2
+2010,North Dakota,Midwest,CLRD,356,43.1
+2010,North Dakota,Midwest,Cancer,1269,157.1
+2010,North Dakota,Midwest,Diabetes,192,22.2
+2010,North Dakota,Midwest,Heart disease,1395,158.0
+2010,North Dakota,Midwest,Influenza and pneumonia,128,13.9
+2010,North Dakota,Midwest,Kidney disease,104,11.5
+2010,North Dakota,Midwest,Stroke,382,42.9
+2010,North Dakota,Midwest,Suicide,106,15.6
+2010,North Dakota,Midwest,Unintentional injuries,285,38.8
+2010,Ohio,Midwest,Alzheimer's disease,4109,29.7
+2010,Ohio,Midwest,CLRD,6717,50.5
+2010,Ohio,Midwest,Cancer,25083,187.7
+2010,Ohio,Midwest,Diabetes,3470,25.8
+2010,Ohio,Midwest,Heart disease,26164,192.4
+2010,Ohio,Midwest,Influenza and pneumonia,1975,14.6
+2010,Ohio,Midwest,Kidney disease,2066,15.4
+2010,Ohio,Midwest,Stroke,5755,42.6
+2010,Ohio,Midwest,Suicide,1439,12.2
+2010,Ohio,Midwest,Unintentional injuries,5124,42.4
+2010,Oklahoma,South,Alzheimer's disease,1015,26.1
+2010,Oklahoma,South,CLRD,2720,67.4
+2010,Oklahoma,South,Cancer,7831,191.3
+2010,Oklahoma,South,Diabetes,1089,26.9
+2010,Oklahoma,South,Heart disease,9426,235.2
+2010,Oklahoma,South,Influenza and pneumonia,778,19.7
+2010,Oklahoma,South,Kidney disease,595,15.0
+2010,Oklahoma,South,Stroke,1980,50.0
+2010,Oklahoma,South,Suicide,618,16.5
+2010,Oklahoma,South,Unintentional injuries,2288,60.3
+2010,Oregon,West,Alzheimer's disease,1300,28.5
+2010,Oregon,West,CLRD,1971,45.3
+2010,Oregon,West,Cancer,7638,173.9
+2010,Oregon,West,Diabetes,1052,23.7
+2010,Oregon,West,Heart disease,6198,137.9
+2010,Oregon,West,Influenza and pneumonia,417,9.2
+2010,Oregon,West,Kidney disease,400,8.9
+2010,Oregon,West,Stroke,1793,40.1
+2010,Oregon,West,Suicide,685,17.1
+2010,Oregon,West,Unintentional injuries,1566,37.8
+2010,Pennsylvania,Northeast,Alzheimer's disease,3591,20.0
+2010,Pennsylvania,Northeast,CLRD,6202,37.9
+2010,Pennsylvania,Northeast,Cancer,29055,181.6
+2010,Pennsylvania,Northeast,Diabetes,3242,20.0
+2010,Pennsylvania,Northeast,Heart disease,31556,187.0
+2010,Pennsylvania,Northeast,Influenza and pneumonia,2324,13.6
+2010,Pennsylvania,Northeast,Kidney disease,2982,17.8
+2010,Pennsylvania,Northeast,Stroke,6701,39.3
+2010,Pennsylvania,Northeast,Suicide,1576,11.9
+2010,Pennsylvania,Northeast,Unintentional injuries,5751,41.1
+2010,Rhode Island,Northeast,Alzheimer's disease,338,22.6
+2010,Rhode Island,Northeast,CLRD,507,38.5
+2010,Rhode Island,Northeast,Cancer,2266,178.3
+2010,Rhode Island,Northeast,Diabetes,211,16.0
+2010,Rhode Island,Northeast,Heart disease,2322,167.1
+2010,Rhode Island,Northeast,Influenza and pneumonia,197,13.8
+2010,Rhode Island,Northeast,Kidney disease,199,14.5
+2010,Rhode Island,Northeast,Stroke,431,31.4
+2010,Rhode Island,Northeast,Suicide,129,12.3
+2010,Rhode Island,Northeast,Unintentional injuries,475,40.1
+2010,South Carolina,South,Alzheimer's disease,1570,34.7
+2010,South Carolina,South,CLRD,2264,46.3
+2010,South Carolina,South,Cancer,9356,183.6
+2010,South Carolina,South,Diabetes,1128,22.6
+2010,South Carolina,South,Heart disease,9295,189.9
+2010,South Carolina,South,Influenza and pneumonia,747,15.9
+2010,South Carolina,South,Kidney disease,963,19.9
+2010,South Carolina,South,Stroke,2293,47.9
+2010,South Carolina,South,Suicide,637,13.5
+2010,South Carolina,South,Unintentional injuries,2274,48.9
+2010,South Dakota,Midwest,Alzheimer's disease,398,35.9
+2010,South Dakota,Midwest,CLRD,451,46.0
+2010,South Dakota,Midwest,Cancer,1655,171.0
+2010,South Dakota,Midwest,Diabetes,240,24.5
+2010,South Dakota,Midwest,Heart disease,1616,155.2
+2010,South Dakota,Midwest,Influenza and pneumonia,169,15.8
+2010,South Dakota,Midwest,Kidney disease,74,7.3
+2010,South Dakota,Midwest,Stroke,416,39.9
+2010,South Dakota,Midwest,Suicide,140,17.5
+2010,South Dakota,Midwest,Unintentional injuries,393,44.5
+2010,Tennessee,South,Alzheimer's disease,2440,38.5
+2010,Tennessee,South,CLRD,3551,52.7
+2010,Tennessee,South,Cancer,13593,195.7
+2010,Tennessee,South,Diabetes,1687,24.7
+2010,Tennessee,South,Heart disease,14582,217.4
+2010,Tennessee,South,Influenza and pneumonia,1352,20.5
+2010,Tennessee,South,Kidney disease,983,14.8
+2010,Tennessee,South,Stroke,3205,48.7
+2010,Tennessee,South,Suicide,943,14.6
+2010,Tennessee,South,Unintentional injuries,3539,54.9
+2010,Texas,South,Alzheimer's disease,5209,26.8
+2010,Texas,South,CLRD,8921,43.0
+2010,Texas,South,Cancer,36717,165.9
+2010,Texas,South,Diabetes,4744,21.6
+2010,Texas,South,Heart disease,38253,181.1
+2010,Texas,South,Influenza and pneumonia,3022,14.6
+2010,Texas,South,Kidney disease,3878,18.4
+2010,Texas,South,Stroke,9180,44.4
+2010,Texas,South,Suicide,2891,11.8
+2010,Texas,South,Unintentional injuries,9212,39.0
+2010,Utah,West,Alzheimer's disease,375,19.3
+2010,Utah,West,CLRD,671,33.2
+2010,Utah,West,Cancer,2810,133.7
+2010,Utah,West,Diabetes,471,22.7
+2010,Utah,West,Heart disease,2889,143.2
+2010,Utah,West,Influenza and pneumonia,348,17.1
+2010,Utah,West,Kidney disease,263,13.1
+2010,Utah,West,Stroke,739,37.1
+2010,Utah,West,Suicide,473,18.3
+2010,Utah,West,Unintentional injuries,970,40.6
+2010,Vermont,Northeast,Alzheimer's disease,238,30.8
+2010,Vermont,Northeast,CLRD,335,45.3
+2010,Vermont,Northeast,Cancer,1392,183.3
+2010,Vermont,Northeast,Diabetes,151,20.7
+2010,Vermont,Northeast,Heart disease,1172,153.6
+2010,Vermont,Northeast,Influenza and pneumonia,60,8.0
+2010,Vermont,Northeast,Kidney disease,50,6.7
+2010,Vermont,Northeast,Stroke,265,35.3
+2010,Vermont,Northeast,Suicide,106,15.7
+2010,Vermont,Northeast,Unintentional injuries,298,42.7
+2010,Virginia,South,Alzheimer's disease,1848,24.5
+2010,Virginia,South,CLRD,2969,38.1
+2010,Virginia,South,Cancer,14080,172.4
+2010,Virginia,South,Diabetes,1530,18.8
+2010,Virginia,South,Heart disease,13404,168.5
+2010,Virginia,South,Influenza and pneumonia,1195,15.5
+2010,Virginia,South,Kidney disease,1595,20.2
+2010,Virginia,South,Stroke,3293,42.1
+2010,Virginia,South,Suicide,963,11.7
+2010,Virginia,South,Unintentional injuries,2527,31.6
+2010,Washington,West,Alzheimer's disease,3025,43.6
+2010,Washington,West,CLRD,2737,40.4
+2010,Washington,West,Cancer,11874,170.5
+2010,Washington,West,Diabetes,1499,21.6
+2010,Washington,West,Heart disease,10602,151.5
+2010,Washington,West,Influenza and pneumonia,578,8.3
+2010,Washington,West,Kidney disease,552,8.0
+2010,Washington,West,Stroke,2548,37.0
+2010,Washington,West,Suicide,957,13.9
+2010,Washington,West,Unintentional injuries,2609,37.6
+2010,West Virginia,South,Alzheimer's disease,594,26.0
+2010,West Virginia,South,CLRD,1482,62.7
+2010,West Virginia,South,Cancer,4685,198.0
+2010,West Virginia,South,Diabetes,776,32.9
+2010,West Virginia,South,Heart disease,4897,211.2
+2010,West Virginia,South,Influenza and pneumonia,436,19.0
+2010,West Virginia,South,Kidney disease,475,20.3
+2010,West Virginia,South,Stroke,1104,47.8
+2010,West Virginia,South,Suicide,279,14.1
+2010,West Virginia,South,Unintentional injuries,1234,63.7
+2010,Wisconsin,Midwest,Alzheimer's disease,1762,25.3
+2010,Wisconsin,Midwest,CLRD,2474,38.0
+2010,Wisconsin,Midwest,Cancer,11279,174.5
+2010,Wisconsin,Midwest,Diabetes,1158,17.7
+2010,Wisconsin,Midwest,Heart disease,11115,165.1
+2010,Wisconsin,Midwest,Influenza and pneumonia,904,13.3
+2010,Wisconsin,Midwest,Kidney disease,1163,17.5
+2010,Wisconsin,Midwest,Stroke,2609,38.8
+2010,Wisconsin,Midwest,Suicide,793,13.4
+2010,Wisconsin,Midwest,Unintentional injuries,2525,40.8
+2010,Wyoming,West,Alzheimer's disease,146,27.2
+2010,Wyoming,West,CLRD,332,59.5
+2010,Wyoming,West,Cancer,1016,172.6
+2010,Wyoming,West,Diabetes,105,18.5
+2010,Wyoming,West,Heart disease,962,169.8
+2010,Wyoming,West,Influenza and pneumonia,109,19.5
+2010,Wyoming,West,Kidney disease,69,12.5
+2010,Wyoming,West,Stroke,204,37.2
+2010,Wyoming,West,Suicide,131,22.4
+2010,Wyoming,West,Unintentional injuries,346,59.8
+2011,Alabama,South,Alzheimer's disease,1486,29.7
+2011,Alabama,South,CLRD,2912,55.2
+2011,Alabama,South,Cancer,10233,187.8
+2011,Alabama,South,Diabetes,1278,23.9
+2011,Alabama,South,Heart disease,11942,228.7
+2011,Alabama,South,Influenza and pneumonia,951,18.6
+2011,Alabama,South,Kidney disease,1047,20.0
+2011,Alabama,South,Stroke,2568,49.4
+2011,Alabama,South,Suicide,654,13.2
+2011,Alabama,South,Unintentional injuries,2662,54.4
+2011,Alaska,West,Alzheimer's disease,72,20.5
+2011,Alaska,West,CLRD,194,41.8
+2011,Alaska,West,Cancer,935,175.5
+2011,Alaska,West,Diabetes,107,20.6
+2011,Alaska,West,Heart disease,739,149.6
+2011,Alaska,West,Influenza and pneumonia,58,12.6
+2011,Alaska,West,Kidney disease,53,12.5
+2011,Alaska,West,Stroke,168,39.4
+2011,Alaska,West,Suicide,143,20.0
+2011,Alaska,West,Unintentional injuries,385,57.3
+2011,Arizona,West,Alzheimer's disease,2348,33.7
+2011,Arizona,West,CLRD,3166,44.5
+2011,Arizona,West,Cancer,10690,148.5
+2011,Arizona,West,Diabetes,1740,24.3
+2011,Arizona,West,Heart disease,10662,150.3
+2011,Arizona,West,Influenza and pneumonia,690,10.0
+2011,Arizona,West,Kidney disease,395,5.6
+2011,Arizona,West,Stroke,2148,30.6
+2011,Arizona,West,Suicide,1160,17.8
+2011,Arizona,West,Unintentional injuries,3096,46.8
+2011,Arkansas,South,Alzheimer's disease,1002,30.4
+2011,Arkansas,South,CLRD,1985,58.9
+2011,Arkansas,South,Cancer,6497,191.1
+2011,Arkansas,South,Diabetes,908,27.0
+2011,Arkansas,South,Heart disease,7168,213.8
+2011,Arkansas,South,Influenza and pneumonia,727,21.8
+2011,Arkansas,South,Kidney disease,787,23.6
+2011,Arkansas,South,Stroke,1692,50.6
+2011,Arkansas,South,Suicide,462,16.0
+2011,Arkansas,South,Unintentional injuries,1510,50.2
+2011,California,West,Alzheimer's disease,11555,30.7
+2011,California,West,CLRD,13357,36.7
+2011,California,West,Cancer,56449,152.0
+2011,California,West,Diabetes,7695,20.7
+2011,California,West,Heart disease,59772,159.0
+2011,California,West,Influenza and pneumonia,6200,16.6
+2011,California,West,Kidney disease,2599,7.0
+2011,California,West,Stroke,13503,36.4
+2011,California,West,Suicide,3996,10.4
+2011,California,West,Unintentional injuries,10824,28.3
+2011,Colorado,West,Alzheimer's disease,1307,29.0
+2011,Colorado,West,CLRD,2151,46.4
+2011,Colorado,West,Cancer,7051,143.9
+2011,Colorado,West,Diabetes,790,16.4
+2011,Colorado,West,Heart disease,6177,129.8
+2011,Colorado,West,Influenza and pneumonia,618,13.1
+2011,Colorado,West,Kidney disease,450,9.5
+2011,Colorado,West,Stroke,1606,34.6
+2011,Colorado,West,Suicide,913,17.5
+2011,Colorado,West,Unintentional injuries,2330,46.5
+2011,Connecticut,Northeast,Alzheimer's disease,813,16.4
+2011,Connecticut,Northeast,CLRD,1415,32.1
+2011,Connecticut,Northeast,Cancer,6837,158.4
+2011,Connecticut,Northeast,Diabetes,692,15.5
+2011,Connecticut,Northeast,Heart disease,7206,155.2
+2011,Connecticut,Northeast,Influenza and pneumonia,696,14.6
+2011,Connecticut,Northeast,Kidney disease,602,13.1
+2011,Connecticut,Northeast,Stroke,1315,28.3
+2011,Connecticut,Northeast,Suicide,370,9.8
+2011,Connecticut,Northeast,Unintentional injuries,1339,33.3
+2011,Delaware,South,Alzheimer's disease,203,20.0
+2011,Delaware,South,CLRD,460,44.8
+2011,Delaware,South,Cancer,1906,179.8
+2011,Delaware,South,Diabetes,224,21.5
+2011,Delaware,South,Heart disease,1809,175.2
+2011,Delaware,South,Influenza and pneumonia,133,13.0
+2011,Delaware,South,Kidney disease,149,14.2
+2011,Delaware,South,Stroke,418,40.5
+2011,Delaware,South,Suicide,105,11.0
+2011,Delaware,South,Unintentional injuries,338,36.4
+2011,District of Columbia,South,Alzheimer's disease,120,19.6
+2011,District of Columbia,South,CLRD,151,25.4
+2011,District of Columbia,South,Cancer,1070,180.7
+2011,District of Columbia,South,Diabetes,152,26.0
+2011,District of Columbia,South,Heart disease,1171,194.4
+2011,District of Columbia,South,Influenza and pneumonia,96,15.6
+2011,District of Columbia,South,Kidney disease,60,10.0
+2011,District of Columbia,South,Stroke,209,34.2
+2011,District of Columbia,South,Suicide,37,5.6
+2011,District of Columbia,South,Unintentional injuries,185,29.4
+2011,Florida,South,Alzheimer's disease,4507,16.0
+2011,Florida,South,CLRD,10279,38.5
+2011,Florida,South,Cancer,41681,161.2
+2011,Florida,South,Diabetes,5093,19.7
+2011,Florida,South,Heart disease,40919,153.1
+2011,Florida,South,Influenza and pneumonia,2453,9.3
+2011,Florida,South,Kidney disease,3012,11.4
+2011,Florida,South,Stroke,8411,31.5
+2011,Florida,South,Suicide,2880,13.9
+2011,Florida,South,Unintentional injuries,8901,42.0
+2011,Georgia,South,Alzheimer's disease,2218,28.9
+2011,Georgia,South,CLRD,3837,45.3
+2011,Georgia,South,Cancer,15602,170.3
+2011,Georgia,South,Diabetes,2121,23.6
+2011,Georgia,South,Heart disease,15773,182.5
+2011,Georgia,South,Influenza and pneumonia,1457,17.5
+2011,Georgia,South,Kidney disease,1571,18.4
+2011,Georgia,South,Stroke,3564,42.7
+2011,Georgia,South,Suicide,1157,11.7
+2011,Georgia,South,Unintentional injuries,3785,40.2
+2011,Hawaii,West,Alzheimer's disease,197,10.4
+2011,Hawaii,West,CLRD,318,18.9
+2011,Hawaii,West,Cancer,2278,138.1
+2011,Hawaii,West,Diabetes,264,15.6
+2011,Hawaii,West,Heart disease,2312,132.9
+2011,Hawaii,West,Influenza and pneumonia,325,18.0
+2011,Hawaii,West,Kidney disease,201,11.5
+2011,Hawaii,West,Stroke,621,35.6
+2011,Hawaii,West,Suicide,181,12.8
+2011,Hawaii,West,Unintentional injuries,517,34.4
+2011,Idaho,West,Alzheimer's disease,409,25.7
+2011,Idaho,West,CLRD,824,51.5
+2011,Idaho,West,Cancer,2573,157.4
+2011,Idaho,West,Diabetes,393,24.2
+2011,Idaho,West,Heart disease,2522,155.9
+2011,Idaho,West,Influenza and pneumonia,217,13.5
+2011,Idaho,West,Kidney disease,154,9.7
+2011,Idaho,West,Stroke,623,38.8
+2011,Idaho,West,Suicide,281,18.2
+2011,Idaho,West,Unintentional injuries,710,44.7
+2011,Illinois,Midwest,Alzheimer's disease,2910,20.4
+2011,Illinois,Midwest,CLRD,5390,39.9
+2011,Illinois,Midwest,Cancer,24007,175.0
+2011,Illinois,Midwest,Diabetes,2693,19.4
+2011,Illinois,Midwest,Heart disease,24987,178.1
+2011,Illinois,Midwest,Influenza and pneumonia,2424,17.3
+2011,Illinois,Midwest,Kidney disease,2386,17.2
+2011,Illinois,Midwest,Stroke,5372,38.6
+2011,Illinois,Midwest,Suicide,1226,9.3
+2011,Illinois,Midwest,Unintentional injuries,4166,31.6
+2011,Indiana,Midwest,Alzheimer's disease,2058,28.9
+2011,Indiana,Midwest,CLRD,4064,57.9
+2011,Indiana,Midwest,Cancer,13180,185.4
+2011,Indiana,Midwest,Diabetes,1808,25.4
+2011,Indiana,Midwest,Heart disease,13372,187.2
+2011,Indiana,Midwest,Influenza and pneumonia,1031,14.6
+2011,Indiana,Midwest,Kidney disease,1367,19.4
+2011,Indiana,Midwest,Stroke,3127,44.2
+2011,Indiana,Midwest,Suicide,881,13.5
+2011,Indiana,Midwest,Unintentional injuries,2699,40.6
+2011,Iowa,Midwest,Alzheimer's disease,1406,32.4
+2011,Iowa,Midwest,CLRD,1833,47.6
+2011,Iowa,Midwest,Cancer,6481,173.1
+2011,Iowa,Midwest,Diabetes,770,19.9
+2011,Iowa,Midwest,Heart disease,6736,166.0
+2011,Iowa,Midwest,Influenza and pneumonia,660,15.7
+2011,Iowa,Midwest,Kidney disease,316,7.8
+2011,Iowa,Midwest,Stroke,1432,34.9
+2011,Iowa,Midwest,Suicide,422,13.9
+2011,Iowa,Midwest,Unintentional injuries,1369,39.6
+2011,Kansas,Midwest,Alzheimer's disease,795,22.6
+2011,Kansas,Midwest,CLRD,1647,51.3
+2011,Kansas,Midwest,Cancer,5440,170.3
+2011,Kansas,Midwest,Diabetes,711,22.1
+2011,Kansas,Midwest,Heart disease,5327,158.3
+2011,Kansas,Midwest,Influenza and pneumonia,647,18.8
+2011,Kansas,Midwest,Kidney disease,574,17.4
+2011,Kansas,Midwest,Stroke,1338,39.7
+2011,Kansas,Midwest,Suicide,394,13.8
+2011,Kansas,Midwest,Unintentional injuries,1333,43.8
+2011,Kentucky,South,Alzheimer's disease,1459,32.5
+2011,Kentucky,South,CLRD,3020,64.1
+2011,Kentucky,South,Cancer,9733,200.8
+2011,Kentucky,South,Diabetes,1268,26.5
+2011,Kentucky,South,Heart disease,9905,210.0
+2011,Kentucky,South,Influenza and pneumonia,961,20.8
+2011,Kentucky,South,Kidney disease,971,20.9
+2011,Kentucky,South,Stroke,2064,44.8
+2011,Kentucky,South,Suicide,675,15.2
+2011,Kentucky,South,Unintentional injuries,2608,59.5
+2011,Louisiana,South,Alzheimer's disease,1406,32.4
+2011,Louisiana,South,CLRD,1904,41.5
+2011,Louisiana,South,Cancer,9233,193.7
+2011,Louisiana,South,Diabetes,1265,27.1
+2011,Louisiana,South,Heart disease,9781,212.4
+2011,Louisiana,South,Influenza and pneumonia,851,18.9
+2011,Louisiana,South,Kidney disease,1169,25.5
+2011,Louisiana,South,Stroke,2071,45.7
+2011,Louisiana,South,Suicide,573,12.5
+2011,Louisiana,South,Unintentional injuries,2091,45.8
+2011,Maine,Northeast,Alzheimer's disease,481,26.8
+2011,Maine,Northeast,CLRD,842,48.4
+2011,Maine,Northeast,Cancer,3201,182.2
+2011,Maine,Northeast,Diabetes,353,20.0
+2011,Maine,Northeast,Heart disease,2648,149.5
+2011,Maine,Northeast,Influenza and pneumonia,302,16.8
+2011,Maine,Northeast,Kidney disease,257,14.8
+2011,Maine,Northeast,Stroke,630,35.8
+2011,Maine,Northeast,Suicide,235,16.6
+2011,Maine,Northeast,Unintentional injuries,574,38.3
+2011,Maryland,South,Alzheimer's disease,922,15.1
+2011,Maryland,South,CLRD,2050,34.3
+2011,Maryland,South,Cancer,10249,166.1
+2011,Maryland,South,Diabetes,1297,21.2
+2011,Maryland,South,Heart disease,10557,171.2
+2011,Maryland,South,Influenza and pneumonia,1036,17.1
+2011,Maryland,South,Kidney disease,713,11.9
+2011,Maryland,South,Stroke,2306,37.8
+2011,Maryland,South,Suicide,558,9.2
+2011,Maryland,South,Unintentional injuries,1569,26.1
+2011,Massachusetts,Northeast,Alzheimer's disease,1819,21.2
+2011,Massachusetts,Northeast,CLRD,2651,33.9
+2011,Massachusetts,Northeast,Cancer,12895,166.9
+2011,Massachusetts,Northeast,Diabetes,1140,14.6
+2011,Massachusetts,Northeast,Heart disease,11765,143.8
+2011,Massachusetts,Northeast,Influenza and pneumonia,1418,16.9
+2011,Massachusetts,Northeast,Kidney disease,1234,15.2
+2011,Massachusetts,Northeast,Stroke,2466,30.2
+2011,Massachusetts,Northeast,Suicide,585,8.4
+2011,Massachusetts,Northeast,Unintentional injuries,2224,30.7
+2011,Michigan,Midwest,Alzheimer's disease,2876,24.6
+2011,Michigan,Midwest,CLRD,5192,45.5
+2011,Michigan,Midwest,Cancer,20420,177.8
+2011,Michigan,Midwest,Diabetes,2811,24.6
+2011,Michigan,Midwest,Heart disease,23358,200.1
+2011,Michigan,Midwest,Influenza and pneumonia,1750,15.1
+2011,Michigan,Midwest,Kidney disease,1642,14.3
+2011,Michigan,Midwest,Stroke,4442,38.6
+2011,Michigan,Midwest,Suicide,1221,12.2
+2011,Michigan,Midwest,Unintentional injuries,3951,38.0
+2011,Minnesota,Midwest,Alzheimer's disease,1451,22.8
+2011,Minnesota,Midwest,CLRD,2170,37.1
+2011,Minnesota,Midwest,Cancer,9489,160.8
+2011,Minnesota,Midwest,Diabetes,1189,20.1
+2011,Minnesota,Midwest,Heart disease,7240,117.0
+2011,Minnesota,Midwest,Influenza and pneumonia,680,10.7
+2011,Minnesota,Midwest,Kidney disease,696,11.4
+2011,Minnesota,Midwest,Stroke,2154,35.0
+2011,Minnesota,Midwest,Suicide,683,12.5
+2011,Minnesota,Midwest,Unintentional injuries,2319,39.9
+2011,Mississippi,South,Alzheimer's disease,975,33.6
+2011,Mississippi,South,CLRD,1694,55.1
+2011,Mississippi,South,Cancer,6278,197.4
+2011,Mississippi,South,Diabetes,996,32.0
+2011,Mississippi,South,Heart disease,7335,240.1
+2011,Mississippi,South,Influenza and pneumonia,603,20.2
+2011,Mississippi,South,Kidney disease,664,21.7
+2011,Mississippi,South,Stroke,1526,50.6
+2011,Mississippi,South,Suicide,389,13.1
+2011,Mississippi,South,Unintentional injuries,1724,57.9
+2011,Missouri,Midwest,Alzheimer's disease,1927,27.4
+2011,Missouri,Midwest,CLRD,3492,50.5
+2011,Missouri,Midwest,Cancer,12473,179.4
+2011,Missouri,Midwest,Diabetes,1438,20.8
+2011,Missouri,Midwest,Heart disease,13810,197.4
+2011,Missouri,Midwest,Influenza and pneumonia,1205,17.2
+2011,Missouri,Midwest,Kidney disease,1245,17.9
+2011,Missouri,Midwest,Stroke,3033,43.4
+2011,Missouri,Midwest,Suicide,933,15.3
+2011,Missouri,Midwest,Unintentional injuries,3169,50.5
+2011,Montana,West,Alzheimer's disease,258,20.7
+2011,Montana,West,CLRD,637,52.9
+2011,Montana,West,Cancer,2022,164.8
+2011,Montana,West,Diabetes,252,20.9
+2011,Montana,West,Heart disease,1921,156.9
+2011,Montana,West,Influenza and pneumonia,156,12.8
+2011,Montana,West,Kidney disease,104,8.8
+2011,Montana,West,Stroke,460,37.9
+2011,Montana,West,Suicide,232,22.5
+2011,Montana,West,Unintentional injuries,609,56.8
+2011,Nebraska,Midwest,Alzheimer's disease,597,26.0
+2011,Nebraska,Midwest,CLRD,1068,50.5
+2011,Nebraska,Midwest,Cancer,3410,164.1
+2011,Nebraska,Midwest,Diabetes,460,21.7
+2011,Nebraska,Midwest,Heart disease,3265,146.9
+2011,Nebraska,Midwest,Influenza and pneumonia,325,14.2
+2011,Nebraska,Midwest,Kidney disease,214,9.7
+2011,Nebraska,Midwest,Stroke,810,36.9
+2011,Nebraska,Midwest,Suicide,193,10.5
+2011,Nebraska,Midwest,Unintentional injuries,678,33.6
+2011,Nevada,West,Alzheimer's disease,349,15.8
+2011,Nevada,West,CLRD,1243,49.8
+2011,Nevada,West,Cancer,4606,170.2
+2011,Nevada,West,Diabetes,400,15.1
+2011,Nevada,West,Heart disease,5043,196.3
+2011,Nevada,West,Influenza and pneumonia,499,19.7
+2011,Nevada,West,Kidney disease,412,16.6
+2011,Nevada,West,Stroke,889,36.0
+2011,Nevada,West,Suicide,516,18.4
+2011,Nevada,West,Unintentional injuries,1155,42.8
+2011,New Hampshire,Northeast,Alzheimer's disease,395,25.7
+2011,New Hampshire,Northeast,CLRD,650,43.1
+2011,New Hampshire,Northeast,Cancer,2740,177.5
+2011,New Hampshire,Northeast,Diabetes,280,18.3
+2011,New Hampshire,Northeast,Heart disease,2333,151.0
+2011,New Hampshire,Northeast,Influenza and pneumonia,220,14.1
+2011,New Hampshire,Northeast,Kidney disease,172,11.3
+2011,New Hampshire,Northeast,Stroke,490,32.3
+2011,New Hampshire,Northeast,Suicide,198,13.8
+2011,New Hampshire,Northeast,Unintentional injuries,553,38.4
+2011,New Jersey,Northeast,Alzheimer's disease,1960,18.2
+2011,New Jersey,Northeast,CLRD,3157,31.2
+2011,New Jersey,Northeast,Cancer,16708,166.0
+2011,New Jersey,Northeast,Diabetes,2222,22.0
+2011,New Jersey,Northeast,Heart disease,18330,174.9
+2011,New Jersey,Northeast,Influenza and pneumonia,1257,12.1
+2011,New Jersey,Northeast,Kidney disease,1490,14.5
+2011,New Jersey,Northeast,Stroke,3418,32.9
+2011,New Jersey,Northeast,Suicide,689,7.5
+2011,New Jersey,Northeast,Unintentional injuries,2685,28.6
+2011,New Mexico,West,Alzheimer's disease,423,19.8
+2011,New Mexico,West,CLRD,1024,46.2
+2011,New Mexico,West,Cancer,3328,146.9
+2011,New Mexico,West,Diabetes,612,27.3
+2011,New Mexico,West,Heart disease,3333,150.3
+2011,New Mexico,West,Influenza and pneumonia,355,16.5
+2011,New Mexico,West,Kidney disease,268,12.0
+2011,New Mexico,West,Stroke,727,33.5
+2011,New Mexico,West,Suicide,420,20.3
+2011,New Mexico,West,Unintentional injuries,1336,64.4
+2011,New York,Northeast,Alzheimer's disease,2563,10.8
+2011,New York,Northeast,CLRD,6963,31.5
+2011,New York,Northeast,Cancer,35469,160.6
+2011,New York,Northeast,Diabetes,3988,18.0
+2011,New York,Northeast,Heart disease,44501,193.8
+2011,New York,Northeast,Influenza and pneumonia,4915,21.4
+2011,New York,Northeast,Kidney disease,2197,9.7
+2011,New York,Northeast,Stroke,6254,27.6
+2011,New York,Northeast,Suicide,1658,8.2
+2011,New York,Northeast,Unintentional injuries,5537,26.4
+2011,North Carolina,South,Alzheimer's disease,2828,29.3
+2011,North Carolina,South,CLRD,4708,46.7
+2011,North Carolina,South,Cancer,18284,175.0
+2011,North Carolina,South,Diabetes,2278,22.1
+2011,North Carolina,South,Heart disease,17003,167.9
+2011,North Carolina,South,Influenza and pneumonia,1619,16.3
+2011,North Carolina,South,Kidney disease,1705,17.0
+2011,North Carolina,South,Stroke,4299,43.2
+2011,North Carolina,South,Suicide,1213,12.3
+2011,North Carolina,South,Unintentional injuries,4297,43.8
+2011,North Dakota,Midwest,Alzheimer's disease,410,41.5
+2011,North Dakota,Midwest,CLRD,342,39.6
+2011,North Dakota,Midwest,Cancer,1321,161.0
+2011,North Dakota,Midwest,Diabetes,207,24.5
+2011,North Dakota,Midwest,Heart disease,1290,144.6
+2011,North Dakota,Midwest,Influenza and pneumonia,120,13.0
+2011,North Dakota,Midwest,Kidney disease,110,12.0
+2011,North Dakota,Midwest,Stroke,337,37.2
+2011,North Dakota,Midwest,Suicide,106,14.9
+2011,North Dakota,Midwest,Unintentional injuries,298,39.1
+2011,Ohio,Midwest,Alzheimer's disease,4037,28.5
+2011,Ohio,Midwest,CLRD,6996,51.7
+2011,Ohio,Midwest,Cancer,25140,184.9
+2011,Ohio,Midwest,Diabetes,3668,26.8
+2011,Ohio,Midwest,Heart disease,26298,190.0
+2011,Ohio,Midwest,Influenza and pneumonia,2291,16.6
+2011,Ohio,Midwest,Kidney disease,1943,14.2
+2011,Ohio,Midwest,Stroke,5691,41.3
+2011,Ohio,Midwest,Suicide,1465,12.3
+2011,Ohio,Midwest,Unintentional injuries,5275,43.4
+2011,Oklahoma,South,Alzheimer's disease,1130,28.2
+2011,Oklahoma,South,CLRD,2637,63.8
+2011,Oklahoma,South,Cancer,7997,191.1
+2011,Oklahoma,South,Diabetes,1221,29.7
+2011,Oklahoma,South,Heart disease,9399,228.8
+2011,Oklahoma,South,Influenza and pneumonia,863,21.1
+2011,Oklahoma,South,Kidney disease,550,13.4
+2011,Oklahoma,South,Stroke,1864,45.8
+2011,Oklahoma,South,Suicide,693,18.5
+2011,Oklahoma,South,Unintentional injuries,2261,58.8
+2011,Oregon,West,Alzheimer's disease,1324,28.3
+2011,Oregon,West,CLRD,2023,45.1
+2011,Oregon,West,Cancer,7802,172.6
+2011,Oregon,West,Diabetes,1113,24.6
+2011,Oregon,West,Heart disease,6255,135.3
+2011,Oregon,West,Influenza and pneumonia,401,8.7
+2011,Oregon,West,Kidney disease,316,6.8
+2011,Oregon,West,Stroke,1913,41.6
+2011,Oregon,West,Suicide,656,16.6
+2011,Oregon,West,Unintentional injuries,1722,40.6
+2011,Pennsylvania,Northeast,Alzheimer's disease,3496,19.1
+2011,Pennsylvania,Northeast,CLRD,6627,39.7
+2011,Pennsylvania,Northeast,Cancer,28895,178.0
+2011,Pennsylvania,Northeast,Diabetes,3462,21.1
+2011,Pennsylvania,Northeast,Heart disease,31934,185.9
+2011,Pennsylvania,Northeast,Influenza and pneumonia,2771,16.0
+2011,Pennsylvania,Northeast,Kidney disease,2873,16.8
+2011,Pennsylvania,Northeast,Stroke,6825,39.6
+2011,Pennsylvania,Northeast,Suicide,1747,13.2
+2011,Pennsylvania,Northeast,Unintentional injuries,6216,44.4
+2011,Rhode Island,Northeast,Alzheimer's disease,320,21.1
+2011,Rhode Island,Northeast,CLRD,526,39.5
+2011,Rhode Island,Northeast,Cancer,2170,167.6
+2011,Rhode Island,Northeast,Diabetes,180,13.4
+2011,Rhode Island,Northeast,Heart disease,2390,167.7
+2011,Rhode Island,Northeast,Influenza and pneumonia,226,15.3
+2011,Rhode Island,Northeast,Kidney disease,174,12.4
+2011,Rhode Island,Northeast,Stroke,404,29.4
+2011,Rhode Island,Northeast,Suicide,101,8.9
+2011,Rhode Island,Northeast,Unintentional injuries,541,44.6
+2011,South Carolina,South,Alzheimer's disease,1560,33.1
+2011,South Carolina,South,CLRD,2402,47.6
+2011,South Carolina,South,Cancer,9543,182.0
+2011,South Carolina,South,Diabetes,1090,21.0
+2011,South Carolina,South,Heart disease,9295,184.5
+2011,South Carolina,South,Influenza and pneumonia,768,15.7
+2011,South Carolina,South,Kidney disease,802,16.1
+2011,South Carolina,South,Stroke,2287,46.3
+2011,South Carolina,South,Suicide,658,13.6
+2011,South Carolina,South,Unintentional injuries,2285,48.2
+2011,South Dakota,Midwest,Alzheimer's disease,424,36.7
+2011,South Dakota,Midwest,CLRD,486,47.4
+2011,South Dakota,Midwest,Cancer,1665,169.7
+2011,South Dakota,Midwest,Diabetes,263,26.4
+2011,South Dakota,Midwest,Heart disease,1625,154.0
+2011,South Dakota,Midwest,Influenza and pneumonia,178,16.3
+2011,South Dakota,Midwest,Kidney disease,49,4.5
+2011,South Dakota,Midwest,Stroke,444,42.3
+2011,South Dakota,Midwest,Suicide,128,15.7
+2011,South Dakota,Midwest,Unintentional injuries,411,45.0
+2011,Tennessee,South,Alzheimer's disease,2589,39.5
+2011,Tennessee,South,CLRD,3658,52.7
+2011,Tennessee,South,Cancer,13562,189.0
+2011,Tennessee,South,Diabetes,1748,25.0
+2011,Tennessee,South,Heart disease,14235,205.4
+2011,Tennessee,South,Influenza and pneumonia,1480,21.9
+2011,Tennessee,South,Kidney disease,810,11.8
+2011,Tennessee,South,Stroke,3218,47.5
+2011,Tennessee,South,Suicide,955,14.4
+2011,Tennessee,South,Unintentional injuries,3485,53.3
+2011,Texas,South,Alzheimer's disease,5415,26.6
+2011,Texas,South,CLRD,9097,42.3
+2011,Texas,South,Cancer,37351,162.3
+2011,Texas,South,Diabetes,5091,22.4
+2011,Texas,South,Heart disease,38094,172.5
+2011,Texas,South,Influenza and pneumonia,3055,14.2
+2011,Texas,South,Kidney disease,3397,15.4
+2011,Texas,South,Stroke,9065,41.9
+2011,Texas,South,Suicide,2896,11.5
+2011,Texas,South,Unintentional injuries,9410,38.7
+2011,Utah,West,Alzheimer's disease,402,20.0
+2011,Utah,West,CLRD,647,30.2
+2011,Utah,West,Cancer,2746,125.7
+2011,Utah,West,Diabetes,561,26.0
+2011,Utah,West,Heart disease,3036,144.4
+2011,Utah,West,Influenza and pneumonia,358,17.1
+2011,Utah,West,Kidney disease,228,11.0
+2011,Utah,West,Stroke,782,37.8
+2011,Utah,West,Suicide,502,19.4
+2011,Utah,West,Unintentional injuries,1058,42.9
+2011,Vermont,Northeast,Alzheimer's disease,257,32.5
+2011,Vermont,Northeast,CLRD,349,45.5
+2011,Vermont,Northeast,Cancer,1347,175.9
+2011,Vermont,Northeast,Diabetes,168,21.5
+2011,Vermont,Northeast,Heart disease,1187,151.7
+2011,Vermont,Northeast,Influenza and pneumonia,68,8.4
+2011,Vermont,Northeast,Kidney disease,43,5.4
+2011,Vermont,Northeast,Stroke,227,29.4
+2011,Vermont,Northeast,Suicide,120,17.8
+2011,Vermont,Northeast,Unintentional injuries,301,42.4
+2011,Virginia,South,Alzheimer's disease,1807,23.1
+2011,Virginia,South,CLRD,3112,38.6
+2011,Virginia,South,Cancer,14376,170.8
+2011,Virginia,South,Diabetes,1643,19.5
+2011,Virginia,South,Heart disease,13272,162.2
+2011,Virginia,South,Influenza and pneumonia,1421,17.6
+2011,Virginia,South,Kidney disease,1419,17.5
+2011,Virginia,South,Stroke,3347,41.7
+2011,Virginia,South,Suicide,1054,12.6
+2011,Virginia,South,Unintentional injuries,2809,34.4
+2011,Washington,West,Alzheimer's disease,3138,43.4
+2011,Washington,West,CLRD,3080,44.0
+2011,Washington,West,Cancer,12002,166.1
+2011,Washington,West,Diabetes,1633,22.6
+2011,Washington,West,Heart disease,10439,143.8
+2011,Washington,West,Influenza and pneumonia,734,10.1
+2011,Washington,West,Kidney disease,492,6.8
+2011,Washington,West,Stroke,2557,35.8
+2011,Washington,West,Suicide,1021,14.3
+2011,Washington,West,Unintentional injuries,2709,38.1
+2011,West Virginia,South,Alzheimer's disease,610,26.2
+2011,West Virginia,South,CLRD,1571,66.1
+2011,West Virginia,South,Cancer,4782,200.1
+2011,West Virginia,South,Diabetes,790,33.3
+2011,West Virginia,South,Heart disease,4914,210.1
+2011,West Virginia,South,Influenza and pneumonia,455,19.8
+2011,West Virginia,South,Kidney disease,445,19.1
+2011,West Virginia,South,Stroke,1049,44.8
+2011,West Virginia,South,Suicide,306,15.9
+2011,West Virginia,South,Unintentional injuries,1432,74.8
+2011,Wisconsin,Midwest,Alzheimer's disease,1807,25.3
+2011,Wisconsin,Midwest,CLRD,2615,39.5
+2011,Wisconsin,Midwest,Cancer,11608,175.5
+2011,Wisconsin,Midwest,Diabetes,1197,17.9
+2011,Wisconsin,Midwest,Heart disease,11266,163.8
+2011,Wisconsin,Midwest,Influenza and pneumonia,986,14.2
+2011,Wisconsin,Midwest,Kidney disease,979,14.3
+2011,Wisconsin,Midwest,Stroke,2554,37.2
+2011,Wisconsin,Midwest,Suicide,745,12.8
+2011,Wisconsin,Midwest,Unintentional injuries,2680,42.8
+2011,Wyoming,West,Alzheimer's disease,153,27.7
+2011,Wyoming,West,CLRD,327,57.0
+2011,Wyoming,West,Cancer,936,156.0
+2011,Wyoming,West,Diabetes,108,18.4
+2011,Wyoming,West,Heart disease,926,158.9
+2011,Wyoming,West,Influenza and pneumonia,116,20.4
+2011,Wyoming,West,Kidney disease,85,14.9
+2011,Wyoming,West,Stroke,214,37.2
+2011,Wyoming,West,Suicide,132,23.2
+2011,Wyoming,West,Unintentional injuries,317,56.2
+2012,Alabama,South,Alzheimer's disease,1390,27.2
+2012,Alabama,South,CLRD,3015,55.2
+2012,Alabama,South,Cancer,10276,185.2
+2012,Alabama,South,Diabetes,1300,23.9
+2012,Alabama,South,Heart disease,12036,225.1
+2012,Alabama,South,Influenza and pneumonia,942,17.9
+2012,Alabama,South,Kidney disease,1035,19.4
+2012,Alabama,South,Stroke,2628,49.5
+2012,Alabama,South,Suicide,724,14.7
+2012,Alabama,South,Unintentional injuries,2283,46.6
+2012,Alaska,West,Alzheimer's disease,102,27.2
+2012,Alaska,West,CLRD,189,40.9
+2012,Alaska,West,Cancer,925,166.5
+2012,Alaska,West,Diabetes,107,18.8
+2012,Alaska,West,Heart disease,708,136.5
+2012,Alaska,West,Influenza and pneumonia,52,10.0
+2012,Alaska,West,Kidney disease,44,9.5
+2012,Alaska,West,Stroke,188,42.5
+2012,Alaska,West,Suicide,168,23.0
+2012,Alaska,West,Unintentional injuries,368,54.1
+2012,Arizona,West,Alzheimer's disease,2160,30.0
+2012,Arizona,West,CLRD,3221,43.6
+2012,Arizona,West,Cancer,11085,148.6
+2012,Arizona,West,Diabetes,1736,23.4
+2012,Arizona,West,Heart disease,10689,145.5
+2012,Arizona,West,Influenza and pneumonia,683,9.5
+2012,Arizona,West,Kidney disease,414,5.7
+2012,Arizona,West,Stroke,2164,29.9
+2012,Arizona,West,Suicide,1156,17.3
+2012,Arizona,West,Unintentional injuries,3029,45.1
+2012,Arkansas,South,Alzheimer's disease,931,27.9
+2012,Arkansas,South,CLRD,1910,55.8
+2012,Arkansas,South,Cancer,6540,189.1
+2012,Arkansas,South,Diabetes,833,24.6
+2012,Arkansas,South,Heart disease,7407,218.6
+2012,Arkansas,South,Influenza and pneumonia,734,21.9
+2012,Arkansas,South,Kidney disease,674,19.8
+2012,Arkansas,South,Stroke,1664,49.1
+2012,Arkansas,South,Suicide,485,16.3
+2012,Arkansas,South,Unintentional injuries,1521,50.0
+2012,California,West,Alzheimer's disease,11649,30.0
+2012,California,West,CLRD,12963,34.5
+2012,California,West,Cancer,57676,150.9
+2012,California,West,Diabetes,7895,20.7
+2012,California,West,Heart disease,59371,153.3
+2012,California,West,Influenza and pneumonia,5849,15.2
+2012,California,West,Kidney disease,2728,7.2
+2012,California,West,Stroke,13542,35.4
+2012,California,West,Suicide,3893,10.0
+2012,California,West,Unintentional injuries,10906,28.0
+2012,Colorado,West,Alzheimer's disease,1322,28.4
+2012,Colorado,West,CLRD,2239,46.7
+2012,Colorado,West,Cancer,7306,143.1
+2012,Colorado,West,Diabetes,797,15.9
+2012,Colorado,West,Heart disease,6311,127.3
+2012,Colorado,West,Influenza and pneumonia,525,11.0
+2012,Colorado,West,Kidney disease,428,8.9
+2012,Colorado,West,Stroke,1576,32.6
+2012,Colorado,West,Suicide,1052,19.7
+2012,Colorado,West,Unintentional injuries,2403,47.1
+2012,Connecticut,Northeast,Alzheimer's disease,842,16.8
+2012,Connecticut,Northeast,CLRD,1387,30.9
+2012,Connecticut,Northeast,Cancer,6681,152.0
+2012,Connecticut,Northeast,Diabetes,631,14.2
+2012,Connecticut,Northeast,Heart disease,7282,155.3
+2012,Connecticut,Northeast,Influenza and pneumonia,558,11.8
+2012,Connecticut,Northeast,Kidney disease,569,12.4
+2012,Connecticut,Northeast,Stroke,1273,27.0
+2012,Connecticut,Northeast,Suicide,368,9.9
+2012,Connecticut,Northeast,Unintentional injuries,1392,34.7
+2012,Delaware,South,Alzheimer's disease,213,20.2
+2012,Delaware,South,CLRD,420,39.1
+2012,Delaware,South,Cancer,1935,177.0
+2012,Delaware,South,Diabetes,241,22.3
+2012,Delaware,South,Heart disease,1790,168.8
+2012,Delaware,South,Influenza and pneumonia,121,11.3
+2012,Delaware,South,Kidney disease,139,12.7
+2012,Delaware,South,Stroke,404,38.2
+2012,Delaware,South,Suicide,125,13.2
+2012,Delaware,South,Unintentional injuries,374,38.8
+2012,District of Columbia,South,Alzheimer's disease,129,20.5
+2012,District of Columbia,South,CLRD,139,23.5
+2012,District of Columbia,South,Cancer,1081,178.8
+2012,District of Columbia,South,Diabetes,145,24.1
+2012,District of Columbia,South,Heart disease,1298,213.0
+2012,District of Columbia,South,Influenza and pneumonia,76,12.1
+2012,District of Columbia,South,Kidney disease,44,7.2
+2012,District of Columbia,South,Stroke,207,33.8
+2012,District of Columbia,South,Suicide,37,5.7
+2012,District of Columbia,South,Unintentional injuries,194,31.3
+2012,Florida,South,Alzheimer's disease,4422,15.2
+2012,Florida,South,CLRD,10585,38.4
+2012,Florida,South,Cancer,42188,158.8
+2012,Florida,South,Diabetes,5092,19.2
+2012,Florida,South,Heart disease,42125,153.0
+2012,Florida,South,Influenza and pneumonia,2338,8.5
+2012,Florida,South,Kidney disease,2912,10.6
+2012,Florida,South,Stroke,8456,30.7
+2012,Florida,South,Suicide,3002,14.4
+2012,Florida,South,Unintentional injuries,8770,39.9
+2012,Georgia,South,Alzheimer's disease,2074,26.2
+2012,Georgia,South,CLRD,3977,45.0
+2012,Georgia,South,Cancer,16021,169.1
+2012,Georgia,South,Diabetes,2088,22.6
+2012,Georgia,South,Heart disease,15825,177.6
+2012,Georgia,South,Influenza and pneumonia,1390,16.4
+2012,Georgia,South,Kidney disease,1612,18.4
+2012,Georgia,South,Stroke,3636,41.8
+2012,Georgia,South,Suicide,1168,11.7
+2012,Georgia,South,Unintentional injuries,3731,39.0
+2012,Hawaii,West,Alzheimer's disease,249,12.4
+2012,Hawaii,West,CLRD,312,17.7
+2012,Hawaii,West,Cancer,2284,134.5
+2012,Hawaii,West,Diabetes,277,16.2
+2012,Hawaii,West,Heart disease,2430,135.2
+2012,Hawaii,West,Influenza and pneumonia,394,20.8
+2012,Hawaii,West,Kidney disease,199,11.2
+2012,Hawaii,West,Stroke,634,35.2
+2012,Hawaii,West,Suicide,190,13.1
+2012,Hawaii,West,Unintentional injuries,458,30.1
+2012,Idaho,West,Alzheimer's disease,354,21.9
+2012,Idaho,West,CLRD,754,46.0
+2012,Idaho,West,Cancer,2572,152.0
+2012,Idaho,West,Diabetes,371,22.9
+2012,Idaho,West,Heart disease,2515,150.9
+2012,Idaho,West,Influenza and pneumonia,189,11.3
+2012,Idaho,West,Kidney disease,148,8.8
+2012,Idaho,West,Stroke,610,37.2
+2012,Idaho,West,Suicide,297,19.0
+2012,Idaho,West,Unintentional injuries,699,43.7
+2012,Illinois,Midwest,Alzheimer's disease,2865,19.8
+2012,Illinois,Midwest,CLRD,5313,38.6
+2012,Illinois,Midwest,Cancer,24562,175.6
+2012,Illinois,Midwest,Diabetes,2706,19.2
+2012,Illinois,Midwest,Heart disease,24667,172.7
+2012,Illinois,Midwest,Influenza and pneumonia,2323,16.3
+2012,Illinois,Midwest,Kidney disease,2392,17.0
+2012,Illinois,Midwest,Stroke,5337,37.7
+2012,Illinois,Midwest,Suicide,1292,9.8
+2012,Illinois,Midwest,Unintentional injuries,4488,33.6
+2012,Indiana,Midwest,Alzheimer's disease,2038,28.1
+2012,Indiana,Midwest,CLRD,3962,55.5
+2012,Indiana,Midwest,Cancer,13368,184.4
+2012,Indiana,Midwest,Diabetes,1860,25.9
+2012,Indiana,Midwest,Heart disease,13675,188.4
+2012,Indiana,Midwest,Influenza and pneumonia,973,13.5
+2012,Indiana,Midwest,Kidney disease,1221,16.9
+2012,Indiana,Midwest,Stroke,3073,42.7
+2012,Indiana,Midwest,Suicide,940,14.3
+2012,Indiana,Midwest,Unintentional injuries,2776,41.4
+2012,Iowa,Midwest,Alzheimer's disease,1336,30.5
+2012,Iowa,Midwest,CLRD,1824,46.8
+2012,Iowa,Midwest,Cancer,6438,168.6
+2012,Iowa,Midwest,Diabetes,692,17.6
+2012,Iowa,Midwest,Heart disease,7005,170.4
+2012,Iowa,Midwest,Influenza and pneumonia,664,15.6
+2012,Iowa,Midwest,Kidney disease,322,7.9
+2012,Iowa,Midwest,Stroke,1422,34.1
+2012,Iowa,Midwest,Suicide,383,12.7
+2012,Iowa,Midwest,Unintentional injuries,1369,39.7
+2012,Kansas,Midwest,Alzheimer's disease,789,22.5
+2012,Kansas,Midwest,CLRD,1687,51.8
+2012,Kansas,Midwest,Cancer,5429,168.2
+2012,Kansas,Midwest,Diabetes,639,19.6
+2012,Kansas,Midwest,Heart disease,5366,158.2
+2012,Kansas,Midwest,Influenza and pneumonia,624,18.0
+2012,Kansas,Midwest,Kidney disease,600,17.7
+2012,Kansas,Midwest,Stroke,1343,39.4
+2012,Kansas,Midwest,Suicide,502,17.4
+2012,Kansas,Midwest,Unintentional injuries,1319,43.6
+2012,Kentucky,South,Alzheimer's disease,1506,33.0
+2012,Kentucky,South,CLRD,3100,64.2
+2012,Kentucky,South,Cancer,10012,201.5
+2012,Kentucky,South,Diabetes,1256,25.9
+2012,Kentucky,South,Heart disease,10024,208.2
+2012,Kentucky,South,Influenza and pneumonia,879,18.7
+2012,Kentucky,South,Kidney disease,933,19.6
+2012,Kentucky,South,Stroke,2073,44.3
+2012,Kentucky,South,Suicide,724,16.2
+2012,Kentucky,South,Unintentional injuries,2741,62.0
+2012,Louisiana,South,Alzheimer's disease,1399,31.6
+2012,Louisiana,South,CLRD,2074,44.5
+2012,Louisiana,South,Cancer,9308,190.7
+2012,Louisiana,South,Diabetes,1290,26.9
+2012,Louisiana,South,Heart disease,10074,213.1
+2012,Louisiana,South,Influenza and pneumonia,808,17.5
+2012,Louisiana,South,Kidney disease,1138,24.3
+2012,Louisiana,South,Stroke,2039,43.9
+2012,Louisiana,South,Suicide,567,12.4
+2012,Louisiana,South,Unintentional injuries,2362,51.1
+2012,Maine,Northeast,Alzheimer's disease,432,23.5
+2012,Maine,Northeast,CLRD,817,45.4
+2012,Maine,Northeast,Cancer,3226,179.3
+2012,Maine,Northeast,Diabetes,380,21.3
+2012,Maine,Northeast,Heart disease,2623,145.9
+2012,Maine,Northeast,Influenza and pneumonia,205,11.6
+2012,Maine,Northeast,Kidney disease,257,14.3
+2012,Maine,Northeast,Stroke,619,34.3
+2012,Maine,Northeast,Suicide,209,14.5
+2012,Maine,Northeast,Unintentional injuries,602,40.4
+2012,Maryland,South,Alzheimer's disease,906,14.7
+2012,Maryland,South,CLRD,1981,32.3
+2012,Maryland,South,Cancer,10525,165.6
+2012,Maryland,South,Diabetes,1218,19.2
+2012,Maryland,South,Heart disease,11023,174.4
+2012,Maryland,South,Influenza and pneumonia,986,15.8
+2012,Maryland,South,Kidney disease,704,11.3
+2012,Maryland,South,Stroke,2280,36.5
+2012,Maryland,South,Suicide,583,9.5
+2012,Maryland,South,Unintentional injuries,1696,27.7
+2012,Massachusetts,Northeast,Alzheimer's disease,1713,19.8
+2012,Massachusetts,Northeast,CLRD,2520,31.7
+2012,Massachusetts,Northeast,Cancer,12864,163.3
+2012,Massachusetts,Northeast,Diabetes,1099,13.6
+2012,Massachusetts,Northeast,Heart disease,11602,139.1
+2012,Massachusetts,Northeast,Influenza and pneumonia,1356,16.1
+2012,Massachusetts,Northeast,Kidney disease,1271,15.5
+2012,Massachusetts,Northeast,Stroke,2371,28.3
+2012,Massachusetts,Northeast,Suicide,604,8.7
+2012,Massachusetts,Northeast,Unintentional injuries,2195,29.8
+2012,Michigan,Midwest,Alzheimer's disease,3064,25.6
+2012,Michigan,Midwest,CLRD,5251,45.2
+2012,Michigan,Midwest,Cancer,20496,174.8
+2012,Michigan,Midwest,Diabetes,2685,23.0
+2012,Michigan,Midwest,Heart disease,23520,197.9
+2012,Michigan,Midwest,Influenza and pneumonia,1565,13.3
+2012,Michigan,Midwest,Kidney disease,1586,13.5
+2012,Michigan,Midwest,Stroke,4414,37.3
+2012,Michigan,Midwest,Suicide,1261,12.5
+2012,Michigan,Midwest,Unintentional injuries,3805,36.6
+2012,Minnesota,Midwest,Alzheimer's disease,1445,22.2
+2012,Minnesota,Midwest,CLRD,2124,35.3
+2012,Minnesota,Midwest,Cancer,9424,155.9
+2012,Minnesota,Midwest,Diabetes,1165,19.1
+2012,Minnesota,Midwest,Heart disease,7496,119.2
+2012,Minnesota,Midwest,Influenza and pneumonia,674,10.6
+2012,Minnesota,Midwest,Kidney disease,669,10.8
+2012,Minnesota,Midwest,Stroke,2081,33.0
+2012,Minnesota,Midwest,Suicide,656,12.0
+2012,Minnesota,Midwest,Unintentional injuries,2301,39.1
+2012,Mississippi,South,Alzheimer's disease,923,30.7
+2012,Mississippi,South,CLRD,1729,54.7
+2012,Mississippi,South,Cancer,6499,200.4
+2012,Mississippi,South,Diabetes,1050,32.6
+2012,Mississippi,South,Heart disease,7269,231.3
+2012,Mississippi,South,Influenza and pneumonia,565,18.1
+2012,Mississippi,South,Kidney disease,692,22.2
+2012,Mississippi,South,Stroke,1502,48.3
+2012,Mississippi,South,Suicide,410,14.0
+2012,Mississippi,South,Unintentional injuries,1627,54.5
+2012,Missouri,Midwest,Alzheimer's disease,1863,25.9
+2012,Missouri,Midwest,CLRD,3650,51.7
+2012,Missouri,Midwest,Cancer,12919,182.3
+2012,Missouri,Midwest,Diabetes,1377,19.6
+2012,Missouri,Midwest,Heart disease,13742,193.4
+2012,Missouri,Midwest,Influenza and pneumonia,1213,17.0
+2012,Missouri,Midwest,Kidney disease,1259,17.8
+2012,Missouri,Midwest,Stroke,2989,42.2
+2012,Missouri,Midwest,Suicide,914,14.9
+2012,Missouri,Midwest,Unintentional injuries,3002,47.8
+2012,Montana,West,Alzheimer's disease,265,20.8
+2012,Montana,West,CLRD,605,48.6
+2012,Montana,West,Cancer,1954,155.1
+2012,Montana,West,Diabetes,233,19.1
+2012,Montana,West,Heart disease,1903,151.1
+2012,Montana,West,Influenza and pneumonia,155,12.2
+2012,Montana,West,Kidney disease,100,8.0
+2012,Montana,West,Stroke,415,33.1
+2012,Montana,West,Suicide,233,22.6
+2012,Montana,West,Unintentional injuries,572,52.8
+2012,Nebraska,Midwest,Alzheimer's disease,570,24.4
+2012,Nebraska,Midwest,CLRD,1052,48.9
+2012,Nebraska,Midwest,Cancer,3479,164.7
+2012,Nebraska,Midwest,Diabetes,442,20.7
+2012,Nebraska,Midwest,Heart disease,3307,146.9
+2012,Nebraska,Midwest,Influenza and pneumonia,291,12.7
+2012,Nebraska,Midwest,Kidney disease,217,9.8
+2012,Nebraska,Midwest,Stroke,776,34.8
+2012,Nebraska,Midwest,Suicide,232,12.5
+2012,Nebraska,Midwest,Unintentional injuries,792,39.8
+2012,Nevada,West,Alzheimer's disease,356,15.3
+2012,Nevada,West,CLRD,1370,52.0
+2012,Nevada,West,Cancer,4610,163.6
+2012,Nevada,West,Diabetes,438,15.9
+2012,Nevada,West,Heart disease,5166,192.5
+2012,Nevada,West,Influenza and pneumonia,496,19.0
+2012,Nevada,West,Kidney disease,385,14.4
+2012,Nevada,West,Stroke,897,34.3
+2012,Nevada,West,Suicide,524,18.2
+2012,Nevada,West,Unintentional injuries,1177,42.4
+2012,New Hampshire,Northeast,Alzheimer's disease,392,25.1
+2012,New Hampshire,Northeast,CLRD,674,43.5
+2012,New Hampshire,Northeast,Cancer,2660,167.8
+2012,New Hampshire,Northeast,Diabetes,275,17.5
+2012,New Hampshire,Northeast,Heart disease,2324,146.1
+2012,New Hampshire,Northeast,Influenza and pneumonia,204,12.8
+2012,New Hampshire,Northeast,Kidney disease,161,10.2
+2012,New Hampshire,Northeast,Stroke,457,29.3
+2012,New Hampshire,Northeast,Suicide,202,14.1
+2012,New Hampshire,Northeast,Unintentional injuries,573,40.1
+2012,New Jersey,Northeast,Alzheimer's disease,1881,17.1
+2012,New Jersey,Northeast,CLRD,3271,31.7
+2012,New Jersey,Northeast,Cancer,16485,160.3
+2012,New Jersey,Northeast,Diabetes,1988,19.3
+2012,New Jersey,Northeast,Heart disease,18340,171.5
+2012,New Jersey,Northeast,Influenza and pneumonia,1131,10.6
+2012,New Jersey,Northeast,Kidney disease,1431,13.6
+2012,New Jersey,Northeast,Stroke,3440,32.7
+2012,New Jersey,Northeast,Suicide,683,7.4
+2012,New Jersey,Northeast,Unintentional injuries,2990,31.7
+2012,New Mexico,West,Alzheimer's disease,373,17.1
+2012,New Mexico,West,CLRD,965,42.5
+2012,New Mexico,West,Cancer,3462,148.1
+2012,New Mexico,West,Diabetes,652,28.3
+2012,New Mexico,West,Heart disease,3352,147.8
+2012,New Mexico,West,Influenza and pneumonia,281,12.5
+2012,New Mexico,West,Kidney disease,285,12.6
+2012,New Mexico,West,Stroke,677,30.3
+2012,New Mexico,West,Suicide,442,21.3
+2012,New Mexico,West,Unintentional injuries,1351,65.0
+2012,New York,Northeast,Alzheimer's disease,2640,10.9
+2012,New York,Northeast,CLRD,7034,31.1
+2012,New York,Northeast,Cancer,35882,159.4
+2012,New York,Northeast,Diabetes,4010,17.7
+2012,New York,Northeast,Heart disease,43795,186.5
+2012,New York,Northeast,Influenza and pneumonia,4404,18.8
+2012,New York,Northeast,Kidney disease,2240,9.8
+2012,New York,Northeast,Stroke,6139,26.6
+2012,New York,Northeast,Suicide,1708,8.3
+2012,New York,Northeast,Unintentional injuries,5786,27.4
+2012,North Carolina,South,Alzheimer's disease,2850,28.4
+2012,North Carolina,South,CLRD,4844,46.4
+2012,North Carolina,South,Cancer,18405,170.2
+2012,North Carolina,South,Diabetes,2409,22.6
+2012,North Carolina,South,Heart disease,17348,166.1
+2012,North Carolina,South,Influenza and pneumonia,1899,18.5
+2012,North Carolina,South,Kidney disease,1656,15.9
+2012,North Carolina,South,Stroke,4410,42.8
+2012,North Carolina,South,Suicide,1286,12.7
+2012,North Carolina,South,Unintentional injuries,4281,43.0
+2012,North Dakota,Midwest,Alzheimer's disease,364,36.6
+2012,North Dakota,Midwest,CLRD,306,35.3
+2012,North Dakota,Midwest,Cancer,1253,150.7
+2012,North Dakota,Midwest,Diabetes,185,22.0
+2012,North Dakota,Midwest,Heart disease,1368,151.6
+2012,North Dakota,Midwest,Influenza and pneumonia,133,14.3
+2012,North Dakota,Midwest,Kidney disease,117,13.3
+2012,North Dakota,Midwest,Stroke,343,37.3
+2012,North Dakota,Midwest,Suicide,105,15.2
+2012,North Dakota,Midwest,Unintentional injuries,318,41.1
+2012,Ohio,Midwest,Alzheimer's disease,3935,27.4
+2012,Ohio,Midwest,CLRD,7070,51.2
+2012,Ohio,Midwest,Cancer,25261,182.7
+2012,Ohio,Midwest,Diabetes,3618,26.1
+2012,Ohio,Midwest,Heart disease,26426,187.7
+2012,Ohio,Midwest,Influenza and pneumonia,2195,15.5
+2012,Ohio,Midwest,Kidney disease,2056,14.8
+2012,Ohio,Midwest,Stroke,5788,41.2
+2012,Ohio,Midwest,Suicide,1542,13.0
+2012,Ohio,Midwest,Unintentional injuries,5420,44.7
+2012,Oklahoma,South,Alzheimer's disease,1069,26.3
+2012,Oklahoma,South,CLRD,2585,61.4
+2012,Oklahoma,South,Cancer,8040,189.9
+2012,Oklahoma,South,Diabetes,1201,28.4
+2012,Oklahoma,South,Heart disease,9198,220.4
+2012,Oklahoma,South,Influenza and pneumonia,573,13.8
+2012,Oklahoma,South,Kidney disease,554,13.4
+2012,Oklahoma,South,Stroke,1893,45.7
+2012,Oklahoma,South,Suicide,670,17.6
+2012,Oklahoma,South,Unintentional injuries,2388,61.6
+2012,Oregon,West,Alzheimer's disease,1326,27.9
+2012,Oregon,West,CLRD,1915,42.2
+2012,Oregon,West,Cancer,7832,168.0
+2012,Oregon,West,Diabetes,1126,24.3
+2012,Oregon,West,Heart disease,6180,130.3
+2012,Oregon,West,Influenza and pneumonia,382,8.1
+2012,Oregon,West,Kidney disease,320,6.9
+2012,Oregon,West,Stroke,1763,37.5
+2012,Oregon,West,Suicide,724,17.8
+2012,Oregon,West,Unintentional injuries,1709,39.9
+2012,Pennsylvania,Northeast,Alzheimer's disease,3505,18.9
+2012,Pennsylvania,Northeast,CLRD,6550,38.8
+2012,Pennsylvania,Northeast,Cancer,28909,175.5
+2012,Pennsylvania,Northeast,Diabetes,3735,22.3
+2012,Pennsylvania,Northeast,Heart disease,30952,177.7
+2012,Pennsylvania,Northeast,Influenza and pneumonia,2360,13.5
+2012,Pennsylvania,Northeast,Kidney disease,2736,15.8
+2012,Pennsylvania,Northeast,Stroke,6546,37.4
+2012,Pennsylvania,Northeast,Suicide,1647,12.4
+2012,Pennsylvania,Northeast,Unintentional injuries,6334,45.0
+2012,Rhode Island,Northeast,Alzheimer's disease,299,19.8
+2012,Rhode Island,Northeast,CLRD,504,36.9
+2012,Rhode Island,Northeast,Cancer,2148,163.5
+2012,Rhode Island,Northeast,Diabetes,198,14.7
+2012,Rhode Island,Northeast,Heart disease,2360,165.2
+2012,Rhode Island,Northeast,Influenza and pneumonia,161,11.2
+2012,Rhode Island,Northeast,Kidney disease,135,9.7
+2012,Rhode Island,Northeast,Stroke,433,30.6
+2012,Rhode Island,Northeast,Suicide,105,9.5
+2012,Rhode Island,Northeast,Unintentional injuries,525,44.1
+2012,South Carolina,South,Alzheimer's disease,1634,33.6
+2012,South Carolina,South,CLRD,2467,46.9
+2012,South Carolina,South,Cancer,9728,178.8
+2012,South Carolina,South,Diabetes,1197,22.3
+2012,South Carolina,South,Heart disease,9364,180.2
+2012,South Carolina,South,Influenza and pneumonia,726,14.4
+2012,South Carolina,South,Kidney disease,860,16.4
+2012,South Carolina,South,Stroke,2349,45.9
+2012,South Carolina,South,Suicide,673,13.7
+2012,South Carolina,South,Unintentional injuries,2336,48.3
+2012,South Dakota,Midwest,Alzheimer's disease,460,39.4
+2012,South Dakota,Midwest,CLRD,481,45.7
+2012,South Dakota,Midwest,Cancer,1630,163.0
+2012,South Dakota,Midwest,Diabetes,218,21.5
+2012,South Dakota,Midwest,Heart disease,1668,155.4
+2012,South Dakota,Midwest,Influenza and pneumonia,185,16.6
+2012,South Dakota,Midwest,Kidney disease,58,5.6
+2012,South Dakota,Midwest,Stroke,408,37.4
+2012,South Dakota,Midwest,Suicide,141,16.8
+2012,South Dakota,Midwest,Unintentional injuries,426,47.4
+2012,Tennessee,South,Alzheimer's disease,2434,36.3
+2012,Tennessee,South,CLRD,3695,51.8
+2012,Tennessee,South,Cancer,13765,187.6
+2012,Tennessee,South,Diabetes,1852,25.8
+2012,Tennessee,South,Heart disease,14454,203.7
+2012,Tennessee,South,Influenza and pneumonia,1435,20.6
+2012,Tennessee,South,Kidney disease,933,13.4
+2012,Tennessee,South,Stroke,3120,44.9
+2012,Tennessee,South,Suicide,978,14.6
+2012,Tennessee,South,Unintentional injuries,3513,53.1
+2012,Texas,South,Alzheimer's disease,5175,24.6
+2012,Texas,South,CLRD,9524,42.7
+2012,Texas,South,Cancer,38142,160.3
+2012,Texas,South,Diabetes,5136,21.9
+2012,Texas,South,Heart disease,39061,171.3
+2012,Texas,South,Influenza and pneumonia,2974,13.4
+2012,Texas,South,Kidney disease,3525,15.6
+2012,Texas,South,Stroke,9305,41.8
+2012,Texas,South,Suicide,3037,11.9
+2012,Texas,South,Unintentional injuries,9313,37.4
+2012,Utah,West,Alzheimer's disease,411,19.9
+2012,Utah,West,CLRD,663,30.6
+2012,Utah,West,Cancer,2876,128.2
+2012,Utah,West,Diabetes,541,24.6
+2012,Utah,West,Heart disease,3091,142.4
+2012,Utah,West,Influenza and pneumonia,337,15.6
+2012,Utah,West,Kidney disease,270,12.4
+2012,Utah,West,Stroke,809,37.8
+2012,Utah,West,Suicide,550,21.0
+2012,Utah,West,Unintentional injuries,1097,44.5
+2012,Vermont,Northeast,Alzheimer's disease,284,35.3
+2012,Vermont,Northeast,CLRD,364,46.3
+2012,Vermont,Northeast,Cancer,1325,165.0
+2012,Vermont,Northeast,Diabetes,168,21.4
+2012,Vermont,Northeast,Heart disease,1206,150.6
+2012,Vermont,Northeast,Influenza and pneumonia,81,9.9
+2012,Vermont,Northeast,Kidney disease,21,2.6
+2012,Vermont,Northeast,Stroke,281,35.9
+2012,Vermont,Northeast,Suicide,87,13.0
+2012,Vermont,Northeast,Unintentional injuries,333,47.4
+2012,Virginia,South,Alzheimer's disease,1712,21.2
+2012,Virginia,South,CLRD,3070,36.9
+2012,Virginia,South,Cancer,14294,165.0
+2012,Virginia,South,Diabetes,1603,18.6
+2012,Virginia,South,Heart disease,13386,158.6
+2012,Virginia,South,Influenza and pneumonia,1307,15.8
+2012,Virginia,South,Kidney disease,1523,18.3
+2012,Virginia,South,Stroke,3394,40.7
+2012,Virginia,South,Suicide,1063,12.7
+2012,Virginia,South,Unintentional injuries,2883,34.5
+2012,Washington,West,Alzheimer's disease,3219,43.8
+2012,Washington,West,CLRD,2955,41.0
+2012,Washington,West,Cancer,11952,161.4
+2012,Washington,West,Diabetes,1650,22.4
+2012,Washington,West,Heart disease,10360,139.3
+2012,Washington,West,Influenza and pneumonia,728,9.9
+2012,Washington,West,Kidney disease,482,6.6
+2012,Washington,West,Stroke,2513,34.3
+2012,Washington,West,Suicide,1038,14.5
+2012,Washington,West,Unintentional injuries,2760,38.3
+2012,West Virginia,South,Alzheimer's disease,598,25.3
+2012,West Virginia,South,CLRD,1524,62.4
+2012,West Virginia,South,Cancer,4684,191.8
+2012,West Virginia,South,Diabetes,741,30.5
+2012,West Virginia,South,Heart disease,4942,208.1
+2012,West Virginia,South,Influenza and pneumonia,425,18.1
+2012,West Virginia,South,Kidney disease,471,19.7
+2012,West Virginia,South,Stroke,1140,47.9
+2012,West Virginia,South,Suicide,326,17.1
+2012,West Virginia,South,Unintentional injuries,1371,70.8
+2012,Wisconsin,Midwest,Alzheimer's disease,1646,22.6
+2012,Wisconsin,Midwest,CLRD,2524,37.1
+2012,Wisconsin,Midwest,Cancer,11252,166.3
+2012,Wisconsin,Midwest,Diabetes,1289,19.0
+2012,Wisconsin,Midwest,Heart disease,11282,160.7
+2012,Wisconsin,Midwest,Influenza and pneumonia,996,14.1
+2012,Wisconsin,Midwest,Kidney disease,1024,14.8
+2012,Wisconsin,Midwest,Stroke,2520,36.0
+2012,Wisconsin,Midwest,Suicide,723,12.4
+2012,Wisconsin,Midwest,Unintentional injuries,2825,44.7
+2012,Wyoming,West,Alzheimer's disease,123,21.5
+2012,Wyoming,West,CLRD,334,55.8
+2012,Wyoming,West,Cancer,955,154.2
+2012,Wyoming,West,Diabetes,97,15.9
+2012,Wyoming,West,Heart disease,1005,167.2
+2012,Wyoming,West,Influenza and pneumonia,91,15.7
+2012,Wyoming,West,Kidney disease,72,12.3
+2012,Wyoming,West,Stroke,205,34.9
+2012,Wyoming,West,Suicide,171,29.6
+2012,Wyoming,West,Unintentional injuries,308,52.9
+2013,Alabama,South,Alzheimer's disease,1398,26.7
+2013,Alabama,South,CLRD,3043,54.8
+2013,Alabama,South,Cancer,10328,182.2
+2013,Alabama,South,Diabetes,1349,24.3
+2013,Alabama,South,Heart disease,12472,228.4
+2013,Alabama,South,Influenza and pneumonia,1035,19.2
+2013,Alabama,South,Kidney disease,1057,19.3
+2013,Alabama,South,Stroke,2604,48.1
+2013,Alabama,South,Suicide,721,14.4
+2013,Alabama,South,Unintentional injuries,2329,47.2
+2013,Alaska,West,Alzheimer's disease,72,18.9
+2013,Alaska,West,CLRD,197,37.9
+2013,Alaska,West,Cancer,1016,172.0
+2013,Alaska,West,Diabetes,112,20.1
+2013,Alaska,West,Heart disease,706,135.0
+2013,Alaska,West,Influenza and pneumonia,66,14.1
+2013,Alaska,West,Kidney disease,49,10.1
+2013,Alaska,West,Stroke,189,40.7
+2013,Alaska,West,Suicide,171,23.2
+2013,Alaska,West,Unintentional injuries,353,52.5
+2013,Arizona,West,Alzheimer's disease,2383,31.7
+2013,Arizona,West,CLRD,3345,43.5
+2013,Arizona,West,Cancer,11347,147.0
+2013,Arizona,West,Diabetes,1786,23.5
+2013,Arizona,West,Heart disease,10755,141.1
+2013,Arizona,West,Influenza and pneumonia,776,10.4
+2013,Arizona,West,Kidney disease,374,4.9
+2013,Arizona,West,Stroke,2162,28.6
+2013,Arizona,West,Suicide,1163,17.5
+2013,Arizona,West,Unintentional injuries,3349,48.6
+2013,Arkansas,South,Alzheimer's disease,918,27.2
+2013,Arkansas,South,CLRD,2090,60.1
+2013,Arkansas,South,Cancer,6688,190.0
+2013,Arkansas,South,Diabetes,835,24.2
+2013,Arkansas,South,Heart disease,7377,214.1
+2013,Arkansas,South,Influenza and pneumonia,794,23.3
+2013,Arkansas,South,Kidney disease,762,22.0
+2013,Arkansas,South,Stroke,1637,47.6
+2013,Arkansas,South,Suicide,516,17.3
+2013,Arkansas,South,Unintentional injuries,1373,44.8
+2013,California,West,Alzheimer's disease,11891,30.0
+2013,California,West,CLRD,13598,35.3
+2013,California,West,Cancer,57714,147.0
+2013,California,West,Diabetes,8057,20.6
+2013,California,West,Heart disease,60299,151.8
+2013,California,West,Influenza and pneumonia,6551,16.6
+2013,California,West,Kidney disease,2840,7.2
+2013,California,West,Stroke,13698,34.9
+2013,California,West,Suicide,4025,10.2
+2013,California,West,Unintentional injuries,11538,29.2
+2013,Colorado,West,Alzheimer's disease,1316,27.2
+2013,Colorado,West,CLRD,2297,45.9
+2013,Colorado,West,Cancer,7357,139.2
+2013,Colorado,West,Diabetes,788,15.0
+2013,Colorado,West,Heart disease,6456,125.7
+2013,Colorado,West,Influenza and pneumonia,606,12.0
+2013,Colorado,West,Kidney disease,450,9.0
+2013,Colorado,West,Stroke,1588,32.0
+2013,Colorado,West,Suicide,1007,18.6
+2013,Colorado,West,Unintentional injuries,2422,46.4
+2013,Connecticut,Northeast,Alzheimer's disease,824,16.2
+2013,Connecticut,Northeast,CLRD,1348,29.7
+2013,Connecticut,Northeast,Cancer,6619,148.4
+2013,Connecticut,Northeast,Diabetes,664,14.8
+2013,Connecticut,Northeast,Heart disease,7090,148.9
+2013,Connecticut,Northeast,Influenza and pneumonia,604,12.2
+2013,Connecticut,Northeast,Kidney disease,565,11.9
+2013,Connecticut,Northeast,Stroke,1348,28.3
+2013,Connecticut,Northeast,Suicide,330,8.7
+2013,Connecticut,Northeast,Unintentional injuries,1582,39.3
+2013,Delaware,South,Alzheimer's disease,192,17.6
+2013,Delaware,South,CLRD,482,43.5
+2013,Delaware,South,Cancer,1905,167.6
+2013,Delaware,South,Diabetes,218,19.4
+2013,Delaware,South,Heart disease,1861,168.0
+2013,Delaware,South,Influenza and pneumonia,150,13.6
+2013,Delaware,South,Kidney disease,178,16.0
+2013,Delaware,South,Stroke,409,37.0
+2013,Delaware,South,Suicide,122,12.5
+2013,Delaware,South,Unintentional injuries,412,42.9
+2013,District of Columbia,South,Alzheimer's disease,130,19.8
+2013,District of Columbia,South,CLRD,150,25.0
+2013,District of Columbia,South,Cancer,1095,178.2
+2013,District of Columbia,South,Diabetes,108,17.9
+2013,District of Columbia,South,Heart disease,1340,213.5
+2013,District of Columbia,South,Influenza and pneumonia,83,13.2
+2013,District of Columbia,South,Kidney disease,54,8.8
+2013,District of Columbia,South,Stroke,187,30.1
+2013,District of Columbia,South,Suicide,38,5.7
+2013,District of Columbia,South,Unintentional injuries,216,33.6
+2013,Florida,South,Alzheimer's disease,5093,16.9
+2013,Florida,South,CLRD,11379,39.9
+2013,Florida,South,Cancer,42735,155.9
+2013,Florida,South,Diabetes,5238,19.2
+2013,Florida,South,Heart disease,42656,149.8
+2013,Florida,South,Influenza and pneumonia,2662,9.5
+2013,Florida,South,Kidney disease,3130,11.1
+2013,Florida,South,Stroke,8698,30.6
+2013,Florida,South,Suicide,2928,13.8
+2013,Florida,South,Unintentional injuries,8736,39.1
+2013,Georgia,South,Alzheimer's disease,2048,25.0
+2013,Georgia,South,CLRD,4172,45.4
+2013,Georgia,South,Cancer,16417,167.7
+2013,Georgia,South,Diabetes,2199,23.0
+2013,Georgia,South,Heart disease,16550,178.7
+2013,Georgia,South,Influenza and pneumonia,1494,16.8
+2013,Georgia,South,Kidney disease,1652,18.1
+2013,Georgia,South,Stroke,3694,41.4
+2013,Georgia,South,Suicide,1212,12.0
+2013,Georgia,South,Unintentional injuries,3727,38.3
+2013,Hawaii,West,Alzheimer's disease,260,12.6
+2013,Hawaii,West,CLRD,279,15.6
+2013,Hawaii,West,Cancer,2332,135.5
+2013,Hawaii,West,Diabetes,271,15.5
+2013,Hawaii,West,Heart disease,2521,139.0
+2013,Hawaii,West,Influenza and pneumonia,457,24.1
+2013,Hawaii,West,Kidney disease,209,11.3
+2013,Hawaii,West,Stroke,634,34.9
+2013,Hawaii,West,Suicide,171,11.8
+2013,Hawaii,West,Unintentional injuries,467,30.1
+2013,Idaho,West,Alzheimer's disease,347,21.0
+2013,Idaho,West,CLRD,808,46.7
+2013,Idaho,West,Cancer,2707,156.2
+2013,Idaho,West,Diabetes,404,23.8
+2013,Idaho,West,Heart disease,2495,145.4
+2013,Idaho,West,Influenza and pneumonia,259,15.1
+2013,Idaho,West,Kidney disease,148,8.8
+2013,Idaho,West,Stroke,598,35.4
+2013,Idaho,West,Suicide,308,19.2
+2013,Idaho,West,Unintentional injuries,776,47.7
+2013,Illinois,Midwest,Alzheimer's disease,2919,19.8
+2013,Illinois,Midwest,CLRD,5532,39.3
+2013,Illinois,Midwest,Cancer,24491,171.9
+2013,Illinois,Midwest,Diabetes,2798,19.7
+2013,Illinois,Midwest,Heart disease,24839,170.9
+2013,Illinois,Midwest,Influenza and pneumonia,2441,16.8
+2013,Illinois,Midwest,Kidney disease,2444,17.1
+2013,Illinois,Midwest,Stroke,5294,36.7
+2013,Illinois,Midwest,Suicide,1321,9.9
+2013,Illinois,Midwest,Unintentional injuries,4511,33.6
+2013,Indiana,Midwest,Alzheimer's disease,2104,28.5
+2013,Indiana,Midwest,CLRD,4266,58.4
+2013,Indiana,Midwest,Cancer,13258,179.5
+2013,Indiana,Midwest,Diabetes,1943,26.3
+2013,Indiana,Midwest,Heart disease,13773,186.2
+2013,Indiana,Midwest,Influenza and pneumonia,1132,15.3
+2013,Indiana,Midwest,Kidney disease,1352,18.4
+2013,Indiana,Midwest,Stroke,2996,40.7
+2013,Indiana,Midwest,Suicide,944,14.3
+2013,Indiana,Midwest,Unintentional injuries,2898,43.1
+2013,Iowa,Midwest,Alzheimer's disease,1252,28.2
+2013,Iowa,Midwest,CLRD,1892,47.8
+2013,Iowa,Midwest,Cancer,6509,168.4
+2013,Iowa,Midwest,Diabetes,747,19.0
+2013,Iowa,Midwest,Heart disease,6995,168.9
+2013,Iowa,Midwest,Influenza and pneumonia,761,17.8
+2013,Iowa,Midwest,Kidney disease,369,8.8
+2013,Iowa,Midwest,Stroke,1409,33.9
+2013,Iowa,Midwest,Suicide,447,14.4
+2013,Iowa,Midwest,Unintentional injuries,1422,40.0
+2013,Kansas,Midwest,Alzheimer's disease,742,20.8
+2013,Kansas,Midwest,CLRD,1673,50.3
+2013,Kansas,Midwest,Cancer,5379,163.1
+2013,Kansas,Midwest,Diabetes,654,19.8
+2013,Kansas,Midwest,Heart disease,5364,156.1
+2013,Kansas,Midwest,Influenza and pneumonia,715,20.2
+2013,Kansas,Midwest,Kidney disease,594,17.4
+2013,Kansas,Midwest,Stroke,1320,38.1
+2013,Kansas,Midwest,Suicide,425,14.7
+2013,Kansas,Midwest,Unintentional injuries,1359,44.4
+2013,Kentucky,South,Alzheimer's disease,1462,31.4
+2013,Kentucky,South,CLRD,3187,64.6
+2013,Kentucky,South,Cancer,10085,199.3
+2013,Kentucky,South,Diabetes,1187,24.1
+2013,Kentucky,South,Heart disease,9971,203.4
+2013,Kentucky,South,Influenza and pneumonia,919,19.1
+2013,Kentucky,South,Kidney disease,991,20.5
+2013,Kentucky,South,Stroke,1990,41.7
+2013,Kentucky,South,Suicide,701,15.6
+2013,Kentucky,South,Unintentional injuries,2513,55.7
+2013,Louisiana,South,Alzheimer's disease,1505,32.9
+2013,Louisiana,South,CLRD,2274,47.3
+2013,Louisiana,South,Cancer,9419,188.5
+2013,Louisiana,South,Diabetes,1329,26.9
+2013,Louisiana,South,Heart disease,10346,214.1
+2013,Louisiana,South,Influenza and pneumonia,892,18.6
+2013,Louisiana,South,Kidney disease,1108,23.1
+2013,Louisiana,South,Stroke,2098,44.0
+2013,Louisiana,South,Suicide,583,12.4
+2013,Louisiana,South,Unintentional injuries,2333,50.5
+2013,Maine,Northeast,Alzheimer's disease,401,21.6
+2013,Maine,Northeast,CLRD,902,49.1
+2013,Maine,Northeast,Cancer,3227,175.2
+2013,Maine,Northeast,Diabetes,373,20.4
+2013,Maine,Northeast,Heart disease,2807,152.3
+2013,Maine,Northeast,Influenza and pneumonia,258,14.0
+2013,Maine,Northeast,Kidney disease,252,13.6
+2013,Maine,Northeast,Stroke,620,33.4
+2013,Maine,Northeast,Suicide,245,17.4
+2013,Maine,Northeast,Unintentional injuries,644,42.6
+2013,Maryland,South,Alzheimer's disease,919,14.3
+2013,Maryland,South,CLRD,2051,32.5
+2013,Maryland,South,Cancer,10609,162.9
+2013,Maryland,South,Diabetes,1249,19.1
+2013,Maryland,South,Heart disease,11244,172.7
+2013,Maryland,South,Influenza and pneumonia,1103,17.2
+2013,Maryland,South,Kidney disease,737,11.4
+2013,Maryland,South,Stroke,2315,36.1
+2013,Maryland,South,Suicide,569,9.2
+2013,Maryland,South,Unintentional injuries,1732,27.9
+2013,Massachusetts,Northeast,Alzheimer's disease,1699,19.4
+2013,Massachusetts,Northeast,CLRD,2572,31.7
+2013,Massachusetts,Northeast,Cancer,12858,159.6
+2013,Massachusetts,Northeast,Diabetes,1142,14.1
+2013,Massachusetts,Northeast,Heart disease,12023,141.5
+2013,Massachusetts,Northeast,Influenza and pneumonia,1551,18.0
+2013,Massachusetts,Northeast,Kidney disease,1261,15.1
+2013,Massachusetts,Northeast,Stroke,2354,27.7
+2013,Massachusetts,Northeast,Suicide,572,8.2
+2013,Massachusetts,Northeast,Unintentional injuries,2393,32.5
+2013,Michigan,Midwest,Alzheimer's disease,3220,26.4
+2013,Michigan,Midwest,CLRD,5539,46.7
+2013,Michigan,Midwest,Cancer,20367,170.5
+2013,Michigan,Midwest,Diabetes,2825,23.8
+2013,Michigan,Midwest,Heart disease,24156,199.8
+2013,Michigan,Midwest,Influenza and pneumonia,1896,15.8
+2013,Michigan,Midwest,Kidney disease,1660,13.9
+2013,Michigan,Midwest,Stroke,4373,36.3
+2013,Michigan,Midwest,Suicide,1295,12.9
+2013,Michigan,Midwest,Unintentional injuries,4225,40.1
+2013,Minnesota,Midwest,Alzheimer's disease,1427,21.5
+2013,Minnesota,Midwest,CLRD,2287,37.1
+2013,Minnesota,Midwest,Cancer,9601,155.4
+2013,Minnesota,Midwest,Diabetes,1163,18.8
+2013,Minnesota,Midwest,Heart disease,7714,119.6
+2013,Minnesota,Midwest,Influenza and pneumonia,751,11.6
+2013,Minnesota,Midwest,Kidney disease,653,10.2
+2013,Minnesota,Midwest,Stroke,2073,32.0
+2013,Minnesota,Midwest,Suicide,678,12.1
+2013,Minnesota,Midwest,Unintentional injuries,2405,40.1
+2013,Mississippi,South,Alzheimer's disease,925,30.1
+2013,Mississippi,South,CLRD,1755,54.3
+2013,Mississippi,South,Cancer,6527,197.0
+2013,Mississippi,South,Diabetes,1071,32.9
+2013,Mississippi,South,Heart disease,7715,240.0
+2013,Mississippi,South,Influenza and pneumonia,769,24.3
+2013,Mississippi,South,Kidney disease,731,22.8
+2013,Mississippi,South,Stroke,1500,47.2
+2013,Mississippi,South,Suicide,388,13.0
+2013,Mississippi,South,Unintentional injuries,1692,55.6
+2013,Missouri,Midwest,Alzheimer's disease,2026,27.5
+2013,Missouri,Midwest,CLRD,3798,52.9
+2013,Missouri,Midwest,Cancer,12955,179.4
+2013,Missouri,Midwest,Diabetes,1477,20.5
+2013,Missouri,Midwest,Heart disease,14095,194.7
+2013,Missouri,Midwest,Influenza and pneumonia,1352,18.7
+2013,Missouri,Midwest,Kidney disease,1305,18.0
+2013,Missouri,Midwest,Stroke,2935,40.6
+2013,Missouri,Midwest,Suicide,960,15.6
+2013,Missouri,Midwest,Unintentional injuries,2981,47.0
+2013,Montana,West,Alzheimer's disease,267,20.7
+2013,Montana,West,CLRD,647,50.7
+2013,Montana,West,Cancer,1997,154.1
+2013,Montana,West,Diabetes,250,19.7
+2013,Montana,West,Heart disease,2004,154.3
+2013,Montana,West,Influenza and pneumonia,210,16.4
+2013,Montana,West,Kidney disease,130,10.3
+2013,Montana,West,Stroke,480,37.6
+2013,Montana,West,Suicide,243,23.7
+2013,Montana,West,Unintentional injuries,623,57.7
+2013,Nebraska,Midwest,Alzheimer's disease,557,23.6
+2013,Nebraska,Midwest,CLRD,1032,47.7
+2013,Nebraska,Midwest,Cancer,3459,161.3
+2013,Nebraska,Midwest,Diabetes,471,21.7
+2013,Nebraska,Midwest,Heart disease,3381,147.9
+2013,Nebraska,Midwest,Influenza and pneumonia,343,14.5
+2013,Nebraska,Midwest,Kidney disease,222,10.0
+2013,Nebraska,Midwest,Stroke,820,36.4
+2013,Nebraska,Midwest,Suicide,220,11.6
+2013,Nebraska,Midwest,Unintentional injuries,703,34.9
+2013,Nevada,West,Alzheimer's disease,448,18.4
+2013,Nevada,West,CLRD,1482,54.1
+2013,Nevada,West,Cancer,4817,164.8
+2013,Nevada,West,Diabetes,424,14.8
+2013,Nevada,West,Heart disease,5434,195.1
+2013,Nevada,West,Influenza and pneumonia,513,18.6
+2013,Nevada,West,Kidney disease,370,13.3
+2013,Nevada,West,Stroke,905,33.3
+2013,Nevada,West,Suicide,541,18.6
+2013,Nevada,West,Unintentional injuries,1184,41.9
+2013,New Hampshire,Northeast,Alzheimer's disease,351,21.5
+2013,New Hampshire,Northeast,CLRD,668,42.0
+2013,New Hampshire,Northeast,Cancer,2584,158.0
+2013,New Hampshire,Northeast,Diabetes,310,18.7
+2013,New Hampshire,Northeast,Heart disease,2434,148.9
+2013,New Hampshire,Northeast,Influenza and pneumonia,226,13.9
+2013,New Hampshire,Northeast,Kidney disease,175,11.0
+2013,New Hampshire,Northeast,Stroke,441,27.6
+2013,New Hampshire,Northeast,Suicide,185,12.8
+2013,New Hampshire,Northeast,Unintentional injuries,619,42.5
+2013,New Jersey,Northeast,Alzheimer's disease,1812,16.3
+2013,New Jersey,Northeast,CLRD,3245,31.1
+2013,New Jersey,Northeast,Cancer,16315,156.2
+2013,New Jersey,Northeast,Diabetes,2043,19.4
+2013,New Jersey,Northeast,Heart disease,18460,170.1
+2013,New Jersey,Northeast,Influenza and pneumonia,1356,12.6
+2013,New Jersey,Northeast,Kidney disease,1400,13.2
+2013,New Jersey,Northeast,Stroke,3456,32.4
+2013,New Jersey,Northeast,Suicide,757,8.0
+2013,New Jersey,Northeast,Unintentional injuries,3028,31.8
+2013,New Mexico,West,Alzheimer's disease,339,14.9
+2013,New Mexico,West,CLRD,1052,44.7
+2013,New Mexico,West,Cancer,3482,145.4
+2013,New Mexico,West,Diabetes,646,27.6
+2013,New Mexico,West,Heart disease,3425,147.1
+2013,New Mexico,West,Influenza and pneumonia,337,14.8
+2013,New Mexico,West,Kidney disease,302,13.2
+2013,New Mexico,West,Stroke,689,30.0
+2013,New Mexico,West,Suicide,431,20.3
+2013,New Mexico,West,Unintentional injuries,1245,59.0
+2013,New York,Northeast,Alzheimer's disease,2556,10.4
+2013,New York,Northeast,CLRD,7110,30.7
+2013,New York,Northeast,Cancer,35738,155.9
+2013,New York,Northeast,Diabetes,4094,17.8
+2013,New York,Northeast,Heart disease,44039,184.8
+2013,New York,Northeast,Influenza and pneumonia,4892,20.5
+2013,New York,Northeast,Kidney disease,2285,9.7
+2013,New York,Northeast,Stroke,6176,26.3
+2013,New York,Northeast,Suicide,1687,8.1
+2013,New York,Northeast,Unintentional injuries,5927,27.8
+2013,North Carolina,South,Alzheimer's disease,2872,27.7
+2013,North Carolina,South,CLRD,4987,46.3
+2013,North Carolina,South,Cancer,18589,167.6
+2013,North Carolina,South,Diabetes,2402,21.8
+2013,North Carolina,South,Heart disease,17830,165.3
+2013,North Carolina,South,Influenza and pneumonia,1931,18.3
+2013,North Carolina,South,Kidney disease,1780,16.6
+2013,North Carolina,South,Stroke,4503,42.4
+2013,North Carolina,South,Suicide,1284,12.6
+2013,North Carolina,South,Unintentional injuries,4324,42.7
+2013,North Dakota,Midwest,Alzheimer's disease,363,36.6
+2013,North Dakota,Midwest,CLRD,331,38.2
+2013,North Dakota,Midwest,Cancer,1286,151.8
+2013,North Dakota,Midwest,Diabetes,197,22.3
+2013,North Dakota,Midwest,Heart disease,1382,150.7
+2013,North Dakota,Midwest,Influenza and pneumonia,134,14.6
+2013,North Dakota,Midwest,Kidney disease,117,12.9
+2013,North Dakota,Midwest,Stroke,306,32.4
+2013,North Dakota,Midwest,Suicide,128,17.3
+2013,North Dakota,Midwest,Unintentional injuries,326,41.7
+2013,Ohio,Midwest,Alzheimer's disease,3798,26.0
+2013,Ohio,Midwest,CLRD,7007,49.7
+2013,Ohio,Midwest,Cancer,24986,177.6
+2013,Ohio,Midwest,Diabetes,3563,25.4
+2013,Ohio,Midwest,Heart disease,26878,187.9
+2013,Ohio,Midwest,Influenza and pneumonia,2374,16.6
+2013,Ohio,Midwest,Kidney disease,1985,14.0
+2013,Ohio,Midwest,Stroke,5690,39.9
+2013,Ohio,Midwest,Suicide,1526,12.9
+2013,Ohio,Midwest,Unintentional injuries,5497,45.0
+2013,Oklahoma,South,Alzheimer's disease,1145,27.6
+2013,Oklahoma,South,CLRD,2680,62.4
+2013,Oklahoma,South,Cancer,8039,185.7
+2013,Oklahoma,South,Diabetes,1269,29.9
+2013,Oklahoma,South,Heart disease,9721,228.5
+2013,Oklahoma,South,Influenza and pneumonia,759,18.0
+2013,Oklahoma,South,Kidney disease,606,14.4
+2013,Oklahoma,South,Stroke,1880,44.5
+2013,Oklahoma,South,Suicide,665,17.2
+2013,Oklahoma,South,Unintentional injuries,2474,62.7
+2013,Oregon,West,Alzheimer's disease,1312,27.2
+2013,Oregon,West,CLRD,2029,43.0
+2013,Oregon,West,Cancer,7799,163.4
+2013,Oregon,West,Diabetes,1109,23.4
+2013,Oregon,West,Heart disease,6523,135.1
+2013,Oregon,West,Influenza and pneumonia,496,10.4
+2013,Oregon,West,Kidney disease,327,6.9
+2013,Oregon,West,Stroke,1775,37.3
+2013,Oregon,West,Suicide,698,16.8
+2013,Oregon,West,Unintentional injuries,1755,40.1
+2013,Pennsylvania,Northeast,Alzheimer's disease,3271,17.4
+2013,Pennsylvania,Northeast,CLRD,6716,39.3
+2013,Pennsylvania,Northeast,Cancer,28512,170.6
+2013,Pennsylvania,Northeast,Diabetes,3804,22.6
+2013,Pennsylvania,Northeast,Heart disease,31629,179.0
+2013,Pennsylvania,Northeast,Influenza and pneumonia,2884,16.2
+2013,Pennsylvania,Northeast,Kidney disease,2767,15.7
+2013,Pennsylvania,Northeast,Stroke,6604,37.2
+2013,Pennsylvania,Northeast,Suicide,1788,13.4
+2013,Pennsylvania,Northeast,Unintentional injuries,6359,44.9
+2013,Rhode Island,Northeast,Alzheimer's disease,346,22.3
+2013,Rhode Island,Northeast,CLRD,476,34.7
+2013,Rhode Island,Northeast,Cancer,2326,174.6
+2013,Rhode Island,Northeast,Diabetes,258,18.9
+2013,Rhode Island,Northeast,Heart disease,2364,163.4
+2013,Rhode Island,Northeast,Influenza and pneumonia,195,12.9
+2013,Rhode Island,Northeast,Kidney disease,149,10.4
+2013,Rhode Island,Northeast,Stroke,397,27.7
+2013,Rhode Island,Northeast,Suicide,132,12.2
+2013,Rhode Island,Northeast,Unintentional injuries,537,45.3
+2013,South Carolina,South,Alzheimer's disease,1623,32.4
+2013,South Carolina,South,CLRD,2756,50.8
+2013,South Carolina,South,Cancer,9745,174.0
+2013,South Carolina,South,Diabetes,1240,22.5
+2013,South Carolina,South,Heart disease,9648,180.0
+2013,South Carolina,South,Influenza and pneumonia,747,14.2
+2013,South Carolina,South,Kidney disease,869,16.0
+2013,South Carolina,South,Stroke,2508,47.6
+2013,South Carolina,South,Suicide,696,14.0
+2013,South Carolina,South,Unintentional injuries,2287,46.6
+2013,South Dakota,Midwest,Alzheimer's disease,418,35.0
+2013,South Dakota,Midwest,CLRD,416,39.3
+2013,South Dakota,Midwest,Cancer,1577,154.5
+2013,South Dakota,Midwest,Diabetes,237,22.7
+2013,South Dakota,Midwest,Heart disease,1630,150.1
+2013,South Dakota,Midwest,Influenza and pneumonia,184,16.2
+2013,South Dakota,Midwest,Kidney disease,64,5.9
+2013,South Dakota,Midwest,Stroke,418,38.0
+2013,South Dakota,Midwest,Suicide,147,18.0
+2013,South Dakota,Midwest,Unintentional injuries,425,46.7
+2013,Tennessee,South,Alzheimer's disease,2536,36.9
+2013,Tennessee,South,CLRD,3904,53.2
+2013,Tennessee,South,Cancer,13953,185.5
+2013,Tennessee,South,Diabetes,1827,24.8
+2013,Tennessee,South,Heart disease,14803,204.1
+2013,Tennessee,South,Influenza and pneumonia,1564,22.1
+2013,Tennessee,South,Kidney disease,1068,14.8
+2013,Tennessee,South,Stroke,3157,44.4
+2013,Tennessee,South,Suicide,1030,15.4
+2013,Tennessee,South,Unintentional injuries,3540,52.7
+2013,Texas,South,Alzheimer's disease,5293,24.3
+2013,Texas,South,CLRD,9800,42.4
+2013,Texas,South,Cancer,38412,156.9
+2013,Texas,South,Diabetes,5273,21.6
+2013,Texas,South,Heart disease,40203,170.7
+2013,Texas,South,Influenza and pneumonia,3339,14.4
+2013,Texas,South,Kidney disease,3722,15.9
+2013,Texas,South,Stroke,9283,40.2
+2013,Texas,South,Suicide,3059,11.7
+2013,Texas,South,Unintentional injuries,9395,37.0
+2013,Utah,West,Alzheimer's disease,412,19.4
+2013,Utah,West,CLRD,718,32.0
+2013,Utah,West,Cancer,2971,127.6
+2013,Utah,West,Diabetes,578,25.3
+2013,Utah,West,Heart disease,3323,149.0
+2013,Utah,West,Influenza and pneumonia,413,18.6
+2013,Utah,West,Kidney disease,312,14.1
+2013,Utah,West,Stroke,836,38.2
+2013,Utah,West,Suicide,579,21.4
+2013,Utah,West,Unintentional injuries,1103,43.4
+2013,Vermont,Northeast,Alzheimer's disease,269,32.9
+2013,Vermont,Northeast,CLRD,353,44.1
+2013,Vermont,Northeast,Cancer,1318,163.4
+2013,Vermont,Northeast,Diabetes,139,17.4
+2013,Vermont,Northeast,Heart disease,1220,149.6
+2013,Vermont,Northeast,Influenza and pneumonia,77,9.3
+2013,Vermont,Northeast,Kidney disease,30,3.8
+2013,Vermont,Northeast,Stroke,260,31.7
+2013,Vermont,Northeast,Suicide,112,16.8
+2013,Vermont,Northeast,Unintentional injuries,352,49.6
+2013,Virginia,South,Alzheimer's disease,1642,19.7
+2013,Virginia,South,CLRD,3181,37.3
+2013,Virginia,South,Cancer,14414,162.0
+2013,Virginia,South,Diabetes,1626,18.4
+2013,Virginia,South,Heart disease,13663,157.3
+2013,Virginia,South,Influenza and pneumonia,1442,17.0
+2013,Virginia,South,Kidney disease,1547,18.0
+2013,Virginia,South,Stroke,3287,38.6
+2013,Virginia,South,Suicide,1072,12.5
+2013,Virginia,South,Unintentional injuries,2951,34.9
+2013,Washington,West,Alzheimer's disease,3277,43.6
+2013,Washington,West,CLRD,2933,39.4
+2013,Washington,West,Cancer,11928,156.1
+2013,Washington,West,Diabetes,1616,21.3
+2013,Washington,West,Heart disease,10524,138.2
+2013,Washington,West,Influenza and pneumonia,768,10.1
+2013,Washington,West,Kidney disease,461,6.1
+2013,Washington,West,Stroke,2652,35.5
+2013,Washington,West,Suicide,1027,14.1
+2013,Washington,West,Unintentional injuries,2826,38.7
+2013,West Virginia,South,Alzheimer's disease,590,24.6
+2013,West Virginia,South,CLRD,1590,64.6
+2013,West Virginia,South,Cancer,4718,190.8
+2013,West Virginia,South,Diabetes,841,34.1
+2013,West Virginia,South,Heart disease,4666,193.7
+2013,West Virginia,South,Influenza and pneumonia,481,20.2
+2013,West Virginia,South,Kidney disease,450,18.6
+2013,West Virginia,South,Stroke,983,40.7
+2013,West Virginia,South,Suicide,323,16.4
+2013,West Virginia,South,Unintentional injuries,1395,71.7
+2013,Wisconsin,Midwest,Alzheimer's disease,1671,22.7
+2013,Wisconsin,Midwest,CLRD,2789,40.3
+2013,Wisconsin,Midwest,Cancer,11425,165.2
+2013,Wisconsin,Midwest,Diabetes,1285,18.5
+2013,Wisconsin,Midwest,Heart disease,11362,159.3
+2013,Wisconsin,Midwest,Influenza and pneumonia,1125,15.6
+2013,Wisconsin,Midwest,Kidney disease,993,14.0
+2013,Wisconsin,Midwest,Stroke,2536,36.0
+2013,Wisconsin,Midwest,Suicide,850,14.4
+2013,Wisconsin,Midwest,Unintentional injuries,2969,46.8
+2013,Wyoming,West,Alzheimer's disease,126,21.0
+2013,Wyoming,West,CLRD,387,63.1
+2013,Wyoming,West,Cancer,946,148.2
+2013,Wyoming,West,Diabetes,89,14.2
+2013,Wyoming,West,Heart disease,939,152.4
+2013,Wyoming,West,Influenza and pneumonia,112,18.4
+2013,Wyoming,West,Kidney disease,56,9.4
+2013,Wyoming,West,Stroke,213,35.1
+2013,Wyoming,West,Suicide,129,21.5
+2013,Wyoming,West,Unintentional injuries,325,55.2
+2014,Alabama,South,Alzheimer's disease,1885,35.3
+2014,Alabama,South,CLRD,3050,53.6
+2014,Alabama,South,Cancer,10286,177.6
+2014,Alabama,South,Diabetes,1281,22.8
+2014,Alabama,South,Heart disease,12461,224.0
+2014,Alabama,South,Influenza and pneumonia,1031,18.8
+2014,Alabama,South,Kidney disease,1011,18.2
+2014,Alabama,South,Stroke,2663,48.3
+2014,Alabama,South,Suicide,715,14.5
+2014,Alabama,South,Unintentional injuries,2463,49.3
+2014,Alaska,West,Alzheimer's disease,68,17.2
+2014,Alaska,West,CLRD,192,38.8
+2014,Alaska,West,Cancer,972,164.2
+2014,Alaska,West,Diabetes,113,19.4
+2014,Alaska,West,Heart disease,782,146.6
+2014,Alaska,West,Influenza and pneumonia,68,14.1
+2014,Alaska,West,Kidney disease,45,10.1
+2014,Alaska,West,Stroke,157,32.3
+2014,Alaska,West,Suicide,167,22.1
+2014,Alaska,West,Unintentional injuries,379,55.0
+2014,Arizona,West,Alzheimer's disease,2485,31.6
+2014,Arizona,West,CLRD,3396,42.2
+2014,Arizona,West,Cancer,11455,142.7
+2014,Arizona,West,Diabetes,1936,24.3
+2014,Arizona,West,Heart disease,10805,136.4
+2014,Arizona,West,Influenza and pneumonia,779,10.0
+2014,Arizona,West,Kidney disease,325,4.1
+2014,Arizona,West,Stroke,2235,28.3
+2014,Arizona,West,Suicide,1244,18.0
+2014,Arizona,West,Unintentional injuries,3322,47.0
+2014,Arkansas,South,Alzheimer's disease,1193,34.8
+2014,Arkansas,South,CLRD,2092,58.9
+2014,Arkansas,South,Cancer,6546,183.1
+2014,Arkansas,South,Diabetes,828,24.0
+2014,Arkansas,South,Heart disease,7581,217.5
+2014,Arkansas,South,Influenza and pneumonia,710,20.7
+2014,Arkansas,South,Kidney disease,672,19.2
+2014,Arkansas,South,Stroke,1583,45.4
+2014,Arkansas,South,Suicide,515,17.3
+2014,Arkansas,South,Unintentional injuries,1458,47.4
+2014,California,West,Alzheimer's disease,12644,30.9
+2014,California,West,CLRD,12780,32.0
+2014,California,West,Cancer,58412,144.1
+2014,California,West,Diabetes,8249,20.4
+2014,California,West,Heart disease,58189,142.2
+2014,California,West,Influenza and pneumonia,5970,14.7
+2014,California,West,Kidney disease,3119,7.7
+2014,California,West,Stroke,13731,33.9
+2014,California,West,Suicide,4214,10.5
+2014,California,West,Unintentional injuries,11804,29.2
+2014,Colorado,West,Alzheimer's disease,1364,27.4
+2014,Colorado,West,CLRD,2451,47.2
+2014,Colorado,West,Cancer,7405,136.0
+2014,Colorado,West,Diabetes,835,15.5
+2014,Colorado,West,Heart disease,6900,130.3
+2014,Colorado,West,Influenza and pneumonia,701,13.3
+2014,Colorado,West,Kidney disease,448,8.5
+2014,Colorado,West,Stroke,1714,33.4
+2014,Colorado,West,Suicide,1083,19.9
+2014,Colorado,West,Unintentional injuries,2517,47.1
+2014,Connecticut,Northeast,Alzheimer's disease,923,18.4
+2014,Connecticut,Northeast,CLRD,1368,30.2
+2014,Connecticut,Northeast,Cancer,6621,146.7
+2014,Connecticut,Northeast,Diabetes,685,14.9
+2014,Connecticut,Northeast,Heart disease,7018,145.6
+2014,Connecticut,Northeast,Influenza and pneumonia,644,13.3
+2014,Connecticut,Northeast,Kidney disease,605,12.9
+2014,Connecticut,Northeast,Stroke,1266,26.3
+2014,Connecticut,Northeast,Suicide,379,9.8
+2014,Connecticut,Northeast,Unintentional injuries,1641,40.9
+2014,Delaware,South,Alzheimer's disease,188,16.6
+2014,Delaware,South,CLRD,458,40.2
+2014,Delaware,South,Cancer,1972,167.3
+2014,Delaware,South,Diabetes,226,19.8
+2014,Delaware,South,Heart disease,1921,168.7
+2014,Delaware,South,Influenza and pneumonia,156,13.8
+2014,Delaware,South,Kidney disease,173,14.8
+2014,Delaware,South,Stroke,439,38.8
+2014,Delaware,South,Suicide,126,13.2
+2014,Delaware,South,Unintentional injuries,425,43.7
+2014,District of Columbia,South,Alzheimer's disease,119,18.3
+2014,District of Columbia,South,CLRD,136,21.9
+2014,District of Columbia,South,Cancer,1116,178.6
+2014,District of Columbia,South,Diabetes,119,18.8
+2014,District of Columbia,South,Heart disease,1324,207.8
+2014,District of Columbia,South,Influenza and pneumonia,74,11.5
+2014,District of Columbia,South,Kidney disease,49,8.0
+2014,District of Columbia,South,Stroke,214,33.6
+2014,District of Columbia,South,Suicide,52,7.8
+2014,District of Columbia,South,Unintentional injuries,217,33.1
+2014,Florida,South,Alzheimer's disease,5874,18.8
+2014,Florida,South,CLRD,11178,38.0
+2014,Florida,South,Cancer,43212,152.9
+2014,Florida,South,Diabetes,5371,19.2
+2014,Florida,South,Heart disease,44511,151.3
+2014,Florida,South,Influenza and pneumonia,2719,9.6
+2014,Florida,South,Kidney disease,3076,10.6
+2014,Florida,South,Stroke,9770,33.0
+2014,Florida,South,Suicide,3035,13.9
+2014,Florida,South,Unintentional injuries,9432,41.4
+2014,Georgia,South,Alzheimer's disease,2670,31.7
+2014,Georgia,South,CLRD,4332,45.6
+2014,Georgia,South,Cancer,16684,165.5
+2014,Georgia,South,Diabetes,2230,22.3
+2014,Georgia,South,Heart disease,17107,179.7
+2014,Georgia,South,Influenza and pneumonia,1510,16.2
+2014,Georgia,South,Kidney disease,1742,18.5
+2014,Georgia,South,Stroke,3948,42.6
+2014,Georgia,South,Suicide,1295,12.6
+2014,Georgia,South,Unintentional injuries,3963,40.1
+2014,Hawaii,West,Alzheimer's disease,326,15.0
+2014,Hawaii,West,CLRD,313,17.1
+2014,Hawaii,West,Cancer,2493,140.0
+2014,Hawaii,West,Diabetes,276,15.4
+2014,Hawaii,West,Heart disease,2528,136.7
+2014,Hawaii,West,Influenza and pneumonia,438,22.6
+2014,Hawaii,West,Kidney disease,220,11.8
+2014,Hawaii,West,Stroke,655,34.1
+2014,Hawaii,West,Suicide,204,13.8
+2014,Hawaii,West,Unintentional injuries,476,30.1
+2014,Idaho,West,Alzheimer's disease,376,22.4
+2014,Idaho,West,CLRD,819,45.8
+2014,Idaho,West,Cancer,2795,155.4
+2014,Idaho,West,Diabetes,409,22.9
+2014,Idaho,West,Heart disease,2676,152.8
+2014,Idaho,West,Influenza and pneumonia,200,11.3
+2014,Idaho,West,Kidney disease,137,8.0
+2014,Idaho,West,Stroke,640,36.8
+2014,Idaho,West,Suicide,320,20.0
+2014,Idaho,West,Unintentional injuries,765,46.5
+2014,Illinois,Midwest,Alzheimer's disease,3266,21.9
+2014,Illinois,Midwest,CLRD,5631,39.2
+2014,Illinois,Midwest,Cancer,24501,168.9
+2014,Illinois,Midwest,Diabetes,2712,18.7
+2014,Illinois,Midwest,Heart disease,25024,169.7
+2014,Illinois,Midwest,Influenza and pneumonia,2485,16.8
+2014,Illinois,Midwest,Kidney disease,2517,17.2
+2014,Illinois,Midwest,Stroke,5489,37.4
+2014,Illinois,Midwest,Suicide,1398,10.5
+2014,Illinois,Midwest,Unintentional injuries,4644,34.4
+2014,Indiana,Midwest,Alzheimer's disease,2204,29.4
+2014,Indiana,Midwest,CLRD,4029,54.0
+2014,Indiana,Midwest,Cancer,13519,179.7
+2014,Indiana,Midwest,Diabetes,1819,24.4
+2014,Indiana,Midwest,Heart disease,13764,182.7
+2014,Indiana,Midwest,Influenza and pneumonia,1063,14.3
+2014,Indiana,Midwest,Kidney disease,1392,18.7
+2014,Indiana,Midwest,Stroke,3107,41.7
+2014,Indiana,Midwest,Suicide,948,14.3
+2014,Indiana,Midwest,Unintentional injuries,2974,43.9
+2014,Iowa,Midwest,Alzheimer's disease,1313,29.6
+2014,Iowa,Midwest,CLRD,1915,47.7
+2014,Iowa,Midwest,Cancer,6504,166.0
+2014,Iowa,Midwest,Diabetes,1019,25.6
+2014,Iowa,Midwest,Heart disease,6615,157.3
+2014,Iowa,Midwest,Influenza and pneumonia,582,13.7
+2014,Iowa,Midwest,Kidney disease,313,7.6
+2014,Iowa,Midwest,Stroke,1433,34.0
+2014,Iowa,Midwest,Suicide,407,12.9
+2014,Iowa,Midwest,Unintentional injuries,1517,42.1
+2014,Kansas,Midwest,Alzheimer's disease,790,21.9
+2014,Kansas,Midwest,CLRD,1673,49.2
+2014,Kansas,Midwest,Cancer,5587,166.8
+2014,Kansas,Midwest,Diabetes,643,19.2
+2014,Kansas,Midwest,Heart disease,5479,157.4
+2014,Kansas,Midwest,Influenza and pneumonia,637,18.2
+2014,Kansas,Midwest,Kidney disease,569,16.6
+2014,Kansas,Midwest,Stroke,1363,39.0
+2014,Kansas,Midwest,Suicide,455,15.7
+2014,Kansas,Midwest,Unintentional injuries,1377,44.1
+2014,Kentucky,South,Alzheimer's disease,1523,32.1
+2014,Kentucky,South,CLRD,3214,63.8
+2014,Kentucky,South,Cancer,10263,198.8
+2014,Kentucky,South,Diabetes,1175,23.4
+2014,Kentucky,South,Heart disease,10013,200.5
+2014,Kentucky,South,Influenza and pneumonia,1017,20.8
+2014,Kentucky,South,Kidney disease,968,19.5
+2014,Kentucky,South,Stroke,2050,41.8
+2014,Kentucky,South,Suicide,728,16.0
+2014,Kentucky,South,Unintentional injuries,2621,58.3
+2014,Louisiana,South,Alzheimer's disease,1670,36.0
+2014,Louisiana,South,CLRD,2237,45.5
+2014,Louisiana,South,Cancer,9455,186.1
+2014,Louisiana,South,Diabetes,1238,24.8
+2014,Louisiana,South,Heart disease,10647,216.3
+2014,Louisiana,South,Influenza and pneumonia,854,17.5
+2014,Louisiana,South,Kidney disease,1217,24.9
+2014,Louisiana,South,Stroke,2230,45.6
+2014,Louisiana,South,Suicide,679,14.3
+2014,Louisiana,South,Unintentional injuries,2344,49.8
+2014,Maine,Northeast,Alzheimer's disease,434,22.7
+2014,Maine,Northeast,CLRD,896,48.1
+2014,Maine,Northeast,Cancer,3209,170.3
+2014,Maine,Northeast,Diabetes,414,22.4
+2014,Maine,Northeast,Heart disease,2776,147.9
+2014,Maine,Northeast,Influenza and pneumonia,258,13.7
+2014,Maine,Northeast,Kidney disease,223,11.7
+2014,Maine,Northeast,Stroke,628,33.2
+2014,Maine,Northeast,Suicide,220,15.7
+2014,Maine,Northeast,Unintentional injuries,690,45.8
+2014,Maryland,South,Alzheimer's disease,934,14.5
+2014,Maryland,South,CLRD,1909,29.4
+2014,Maryland,South,Cancer,10759,161.7
+2014,Maryland,South,Diabetes,1305,19.8
+2014,Maryland,South,Heart disease,11135,167.8
+2014,Maryland,South,Influenza and pneumonia,1019,15.6
+2014,Maryland,South,Kidney disease,751,11.5
+2014,Maryland,South,Stroke,2469,38.0
+2014,Maryland,South,Suicide,606,9.8
+2014,Maryland,South,Unintentional injuries,1674,26.6
+2014,Massachusetts,Northeast,Alzheimer's disease,1688,19.0
+2014,Massachusetts,Northeast,CLRD,2592,31.4
+2014,Massachusetts,Northeast,Cancer,12787,155.5
+2014,Massachusetts,Northeast,Diabetes,1202,14.5
+2014,Massachusetts,Northeast,Heart disease,11817,137.1
+2014,Massachusetts,Northeast,Influenza and pneumonia,1370,15.8
+2014,Massachusetts,Northeast,Kidney disease,1228,14.5
+2014,Massachusetts,Northeast,Stroke,2460,28.7
+2014,Massachusetts,Northeast,Suicide,596,8.2
+2014,Massachusetts,Northeast,Unintentional injuries,2668,36.6
+2014,Michigan,Midwest,Alzheimer's disease,3349,27.0
+2014,Michigan,Midwest,CLRD,5345,44.2
+2014,Michigan,Midwest,Cancer,21169,174.1
+2014,Michigan,Midwest,Diabetes,2844,23.7
+2014,Michigan,Midwest,Heart disease,24692,200.9
+2014,Michigan,Midwest,Influenza and pneumonia,1875,15.5
+2014,Michigan,Midwest,Kidney disease,1853,15.2
+2014,Michigan,Midwest,Stroke,4596,37.9
+2014,Michigan,Midwest,Suicide,1354,13.3
+2014,Michigan,Midwest,Unintentional injuries,4422,41.7
+2014,Minnesota,Midwest,Alzheimer's disease,1628,24.2
+2014,Minnesota,Midwest,CLRD,2277,36.0
+2014,Minnesota,Midwest,Cancer,9649,152.6
+2014,Minnesota,Midwest,Diabetes,1193,18.7
+2014,Minnesota,Midwest,Heart disease,7659,116.5
+2014,Minnesota,Midwest,Influenza and pneumonia,638,9.8
+2014,Minnesota,Midwest,Kidney disease,676,10.4
+2014,Minnesota,Midwest,Stroke,2202,34.0
+2014,Minnesota,Midwest,Suicide,686,12.2
+2014,Minnesota,Midwest,Unintentional injuries,2385,39.4
+2014,Mississippi,South,Alzheimer's disease,1098,35.2
+2014,Mississippi,South,CLRD,1738,52.2
+2014,Mississippi,South,Cancer,6534,193.1
+2014,Mississippi,South,Diabetes,1015,30.4
+2014,Mississippi,South,Heart disease,7538,229.9
+2014,Mississippi,South,Influenza and pneumonia,763,23.5
+2014,Mississippi,South,Kidney disease,701,21.3
+2014,Mississippi,South,Stroke,1584,48.8
+2014,Mississippi,South,Suicide,380,12.5
+2014,Mississippi,South,Unintentional injuries,1712,56.2
+2014,Missouri,Midwest,Alzheimer's disease,2053,27.4
+2014,Missouri,Midwest,CLRD,3762,51.4
+2014,Missouri,Midwest,Cancer,13067,177.7
+2014,Missouri,Midwest,Diabetes,1423,19.4
+2014,Missouri,Midwest,Heart disease,14338,194.7
+2014,Missouri,Midwest,Influenza and pneumonia,1321,18.1
+2014,Missouri,Midwest,Kidney disease,1452,19.6
+2014,Missouri,Midwest,Stroke,3030,41.0
+2014,Missouri,Midwest,Suicide,1017,16.3
+2014,Missouri,Midwest,Unintentional injuries,3110,48.7
+2014,Montana,West,Alzheimer's disease,253,19.2
+2014,Montana,West,CLRD,668,50.3
+2014,Montana,West,Cancer,2066,156.3
+2014,Montana,West,Diabetes,250,19.2
+2014,Montana,West,Heart disease,1957,147.8
+2014,Montana,West,Influenza and pneumonia,179,13.7
+2014,Montana,West,Kidney disease,125,9.7
+2014,Montana,West,Stroke,480,36.4
+2014,Montana,West,Suicide,251,23.9
+2014,Montana,West,Unintentional injuries,581,52.6
+2014,Nebraska,Midwest,Alzheimer's disease,515,21.9
+2014,Nebraska,Midwest,CLRD,1123,50.6
+2014,Nebraska,Midwest,Cancer,3459,159.6
+2014,Nebraska,Midwest,Diabetes,473,21.5
+2014,Nebraska,Midwest,Heart disease,3296,143.0
+2014,Nebraska,Midwest,Influenza and pneumonia,351,15.1
+2014,Nebraska,Midwest,Kidney disease,265,11.5
+2014,Nebraska,Midwest,Stroke,798,34.7
+2014,Nebraska,Midwest,Suicide,251,13.4
+2014,Nebraska,Midwest,Unintentional injuries,781,38.6
+2014,Nevada,West,Alzheimer's disease,606,23.8
+2014,Nevada,West,CLRD,1522,52.9
+2014,Nevada,West,Cancer,5015,164.5
+2014,Nevada,West,Diabetes,350,11.4
+2014,Nevada,West,Heart disease,5761,197.2
+2014,Nevada,West,Influenza and pneumonia,687,23.8
+2014,Nevada,West,Kidney disease,365,12.8
+2014,Nevada,West,Stroke,948,33.8
+2014,Nevada,West,Suicide,573,19.6
+2014,Nevada,West,Unintentional injuries,1166,40.2
+2014,New Hampshire,Northeast,Alzheimer's disease,396,24.0
+2014,New Hampshire,Northeast,CLRD,680,41.3
+2014,New Hampshire,Northeast,Cancer,2698,160.4
+2014,New Hampshire,Northeast,Diabetes,300,18.0
+2014,New Hampshire,Northeast,Heart disease,2464,147.9
+2014,New Hampshire,Northeast,Influenza and pneumonia,194,11.5
+2014,New Hampshire,Northeast,Kidney disease,167,10.2
+2014,New Hampshire,Northeast,Stroke,474,28.9
+2014,New Hampshire,Northeast,Suicide,247,17.8
+2014,New Hampshire,Northeast,Unintentional injuries,716,50.5
+2014,New Jersey,Northeast,Alzheimer's disease,1962,17.4
+2014,New Jersey,Northeast,CLRD,3046,28.5
+2014,New Jersey,Northeast,Cancer,16591,156.1
+2014,New Jersey,Northeast,Diabetes,2062,19.3
+2014,New Jersey,Northeast,Heart disease,18319,166.3
+2014,New Jersey,Northeast,Influenza and pneumonia,1234,11.3
+2014,New Jersey,Northeast,Kidney disease,1502,13.8
+2014,New Jersey,Northeast,Stroke,3419,31.4
+2014,New Jersey,Northeast,Suicide,786,8.3
+2014,New Jersey,Northeast,Unintentional injuries,2970,30.9
+2014,New Mexico,West,Alzheimer's disease,442,18.9
+2014,New Mexico,West,CLRD,1127,46.4
+2014,New Mexico,West,Cancer,3478,142.4
+2014,New Mexico,West,Diabetes,671,27.5
+2014,New Mexico,West,Heart disease,3424,143.3
+2014,New Mexico,West,Influenza and pneumonia,376,16.1
+2014,New Mexico,West,Kidney disease,267,11.3
+2014,New Mexico,West,Stroke,822,34.7
+2014,New Mexico,West,Suicide,449,21.0
+2014,New Mexico,West,Unintentional injuries,1534,72.1
+2014,New York,Northeast,Alzheimer's disease,2639,10.7
+2014,New York,Northeast,CLRD,6806,29.1
+2014,New York,Northeast,Cancer,35392,151.8
+2014,New York,Northeast,Diabetes,4064,17.4
+2014,New York,Northeast,Heart disease,43116,178.3
+2014,New York,Northeast,Influenza and pneumonia,4702,19.5
+2014,New York,Northeast,Kidney disease,2207,9.3
+2014,New York,Northeast,Stroke,6212,26.1
+2014,New York,Northeast,Suicide,1700,8.1
+2014,New York,Northeast,Unintentional injuries,5945,27.6
+2014,North Carolina,South,Alzheimer's disease,3246,30.5
+2014,North Carolina,South,CLRD,5023,45.1
+2014,North Carolina,South,Cancer,19342,169.3
+2014,North Carolina,South,Diabetes,2687,23.7
+2014,North Carolina,South,Heart disease,17592,158.7
+2014,North Carolina,South,Influenza and pneumonia,1874,17.2
+2014,North Carolina,South,Kidney disease,1791,16.3
+2014,North Carolina,South,Stroke,4702,43.0
+2014,North Carolina,South,Suicide,1352,13.1
+2014,North Carolina,South,Unintentional injuries,4557,44.4
+2014,North Dakota,Midwest,Alzheimer's disease,364,36.2
+2014,North Dakota,Midwest,CLRD,317,36.1
+2014,North Dakota,Midwest,Cancer,1304,152.3
+2014,North Dakota,Midwest,Diabetes,176,19.9
+2014,North Dakota,Midwest,Heart disease,1381,149.2
+2014,North Dakota,Midwest,Influenza and pneumonia,174,18.5
+2014,North Dakota,Midwest,Kidney disease,104,11.0
+2014,North Dakota,Midwest,Stroke,325,35.5
+2014,North Dakota,Midwest,Suicide,137,17.8
+2014,North Dakota,Midwest,Unintentional injuries,349,43.3
+2014,Ohio,Midwest,Alzheimer's disease,4083,27.7
+2014,Ohio,Midwest,CLRD,6765,47.2
+2014,Ohio,Midwest,Cancer,25433,177.8
+2014,Ohio,Midwest,Diabetes,3641,25.7
+2014,Ohio,Midwest,Heart disease,27000,186.4
+2014,Ohio,Midwest,Influenza and pneumonia,2443,16.9
+2014,Ohio,Midwest,Kidney disease,2002,14.1
+2014,Ohio,Midwest,Stroke,5791,40.0
+2014,Ohio,Midwest,Suicide,1491,12.6
+2014,Ohio,Midwest,Unintentional injuries,6178,50.8
+2014,Oklahoma,South,Alzheimer's disease,1227,28.9
+2014,Oklahoma,South,CLRD,2772,63.3
+2014,Oklahoma,South,Cancer,7934,179.9
+2014,Oklahoma,South,Diabetes,1261,29.1
+2014,Oklahoma,South,Heart disease,9868,228.1
+2014,Oklahoma,South,Influenza and pneumonia,723,16.8
+2014,Oklahoma,South,Kidney disease,604,14.2
+2014,Oklahoma,South,Stroke,1847,43.0
+2014,Oklahoma,South,Suicide,736,19.1
+2014,Oklahoma,South,Unintentional injuries,2421,60.4
+2014,Oregon,West,Alzheimer's disease,1411,28.5
+2014,Oregon,West,CLRD,1955,40.1
+2014,Oregon,West,Cancer,7863,160.2
+2014,Oregon,West,Diabetes,1083,22.4
+2014,Oregon,West,Heart disease,6524,132.1
+2014,Oregon,West,Influenza and pneumonia,450,9.1
+2014,Oregon,West,Kidney disease,378,7.7
+2014,Oregon,West,Stroke,1821,37.4
+2014,Oregon,West,Suicide,782,18.6
+2014,Oregon,West,Unintentional injuries,1803,41.0
+2014,Pennsylvania,Northeast,Alzheimer's disease,3486,18.3
+2014,Pennsylvania,Northeast,CLRD,6422,37.0
+2014,Pennsylvania,Northeast,Cancer,28692,169.6
+2014,Pennsylvania,Northeast,Diabetes,3765,22.0
+2014,Pennsylvania,Northeast,Heart disease,31353,175.8
+2014,Pennsylvania,Northeast,Influenza and pneumonia,2541,14.2
+2014,Pennsylvania,Northeast,Kidney disease,2798,15.7
+2014,Pennsylvania,Northeast,Stroke,6576,36.7
+2014,Pennsylvania,Northeast,Suicide,1817,13.3
+2014,Pennsylvania,Northeast,Unintentional injuries,6640,46.8
+2014,Rhode Island,Northeast,Alzheimer's disease,403,25.9
+2014,Rhode Island,Northeast,CLRD,505,36.0
+2014,Rhode Island,Northeast,Cancer,2242,167.0
+2014,Rhode Island,Northeast,Diabetes,252,18.3
+2014,Rhode Island,Northeast,Heart disease,2341,160.8
+2014,Rhode Island,Northeast,Influenza and pneumonia,176,11.7
+2014,Rhode Island,Northeast,Kidney disease,135,9.4
+2014,Rhode Island,Northeast,Stroke,373,25.6
+2014,Rhode Island,Northeast,Suicide,113,10.1
+2014,Rhode Island,Northeast,Unintentional injuries,592,49.2
+2014,South Carolina,South,Alzheimer's disease,1938,37.4
+2014,South Carolina,South,CLRD,2715,48.2
+2014,South Carolina,South,Cancer,9930,171.4
+2014,South Carolina,South,Diabetes,1239,21.8
+2014,South Carolina,South,Heart disease,9964,181.1
+2014,South Carolina,South,Influenza and pneumonia,751,13.9
+2014,South Carolina,South,Kidney disease,837,15.1
+2014,South Carolina,South,Stroke,2393,44.2
+2014,South Carolina,South,Suicide,753,15.2
+2014,South Carolina,South,Unintentional injuries,2436,48.2
+2014,South Dakota,Midwest,Alzheimer's disease,434,36.2
+2014,South Dakota,Midwest,CLRD,441,40.8
+2014,South Dakota,Midwest,Cancer,1698,163.4
+2014,South Dakota,Midwest,Diabetes,224,21.3
+2014,South Dakota,Midwest,Heart disease,1704,154.6
+2014,South Dakota,Midwest,Influenza and pneumonia,181,16.2
+2014,South Dakota,Midwest,Kidney disease,72,6.5
+2014,South Dakota,Midwest,Stroke,439,38.8
+2014,South Dakota,Midwest,Suicide,141,17.1
+2014,South Dakota,Midwest,Unintentional injuries,462,49.2
+2014,Tennessee,South,Alzheimer's disease,2672,38.1
+2014,Tennessee,South,CLRD,3969,52.5
+2014,Tennessee,South,Cancer,14173,184.2
+2014,Tennessee,South,Diabetes,1727,23.2
+2014,Tennessee,South,Heart disease,15223,205.6
+2014,Tennessee,South,Influenza and pneumonia,1602,22.1
+2014,Tennessee,South,Kidney disease,1036,14.1
+2014,Tennessee,South,Stroke,3326,45.8
+2014,Tennessee,South,Suicide,997,14.8
+2014,Tennessee,South,Unintentional injuries,3686,54.2
+2014,Texas,South,Alzheimer's disease,6772,30.0
+2014,Texas,South,CLRD,9668,40.5
+2014,Texas,South,Cancer,38847,152.9
+2014,Texas,South,Diabetes,5348,21.3
+2014,Texas,South,Heart disease,41479,169.9
+2014,Texas,South,Influenza and pneumonia,3452,14.2
+2014,Texas,South,Kidney disease,4008,16.5
+2014,Texas,South,Stroke,9898,41.6
+2014,Texas,South,Suicide,3254,12.2
+2014,Texas,South,Unintentional injuries,9723,37.3
+2014,Utah,West,Alzheimer's disease,584,26.7
+2014,Utah,West,CLRD,757,32.6
+2014,Utah,West,Cancer,3043,127.4
+2014,Utah,West,Diabetes,570,24.3
+2014,Utah,West,Heart disease,3431,151.0
+2014,Utah,West,Influenza and pneumonia,366,16.2
+2014,Utah,West,Kidney disease,393,17.2
+2014,Utah,West,Stroke,856,37.9
+2014,Utah,West,Suicide,559,20.5
+2014,Utah,West,Unintentional injuries,1167,45.5
+2014,Vermont,Northeast,Alzheimer's disease,266,31.9
+2014,Vermont,Northeast,CLRD,333,41.2
+2014,Vermont,Northeast,Cancer,1379,167.9
+2014,Vermont,Northeast,Diabetes,154,18.7
+2014,Vermont,Northeast,Heart disease,1311,156.6
+2014,Vermont,Northeast,Influenza and pneumonia,74,9.3
+2014,Vermont,Northeast,Kidney disease,37,4.5
+2014,Vermont,Northeast,Stroke,266,31.7
+2014,Vermont,Northeast,Suicide,124,18.7
+2014,Vermont,Northeast,Unintentional injuries,322,44.4
+2014,Virginia,South,Alzheimer's disease,1775,20.8
+2014,Virginia,South,CLRD,3108,35.3
+2014,Virginia,South,Cancer,14749,161.5
+2014,Virginia,South,Diabetes,1683,18.5
+2014,Virginia,South,Heart disease,13874,156.1
+2014,Virginia,South,Influenza and pneumonia,1498,17.1
+2014,Virginia,South,Kidney disease,1553,17.6
+2014,Virginia,South,Stroke,3229,37.0
+2014,Virginia,South,Suicide,1123,12.9
+2014,Virginia,South,Unintentional injuries,3146,36.8
+2014,Washington,West,Alzheimer's disease,3344,43.6
+2014,Washington,West,CLRD,2916,37.9
+2014,Washington,West,Cancer,12205,155.5
+2014,Washington,West,Diabetes,1668,21.2
+2014,Washington,West,Heart disease,10710,137.2
+2014,Washington,West,Influenza and pneumonia,729,9.4
+2014,Washington,West,Kidney disease,481,6.2
+2014,Washington,West,Stroke,2649,34.3
+2014,Washington,West,Suicide,1119,15.2
+2014,Washington,West,Unintentional injuries,2997,40.1
+2014,West Virginia,South,Alzheimer's disease,620,25.5
+2014,West Virginia,South,CLRD,1578,63.0
+2014,West Virginia,South,Cancer,4880,195.1
+2014,West Virginia,South,Diabetes,818,33.3
+2014,West Virginia,South,Heart disease,4692,192.9
+2014,West Virginia,South,Influenza and pneumonia,473,19.6
+2014,West Virginia,South,Kidney disease,479,19.6
+2014,West Virginia,South,Stroke,1103,45.3
+2014,West Virginia,South,Suicide,359,18.1
+2014,West Virginia,South,Unintentional injuries,1380,71.0
+2014,Wisconsin,Midwest,Alzheimer's disease,1876,25.0
+2014,Wisconsin,Midwest,CLRD,2759,39.3
+2014,Wisconsin,Midwest,Cancer,11393,161.8
+2014,Wisconsin,Midwest,Diabetes,1352,19.1
+2014,Wisconsin,Midwest,Heart disease,11229,155.1
+2014,Wisconsin,Midwest,Influenza and pneumonia,1002,13.8
+2014,Wisconsin,Midwest,Kidney disease,980,13.5
+2014,Wisconsin,Midwest,Stroke,2511,34.6
+2014,Wisconsin,Midwest,Suicide,769,13.1
+2014,Wisconsin,Midwest,Unintentional injuries,3015,46.9
+2014,Wyoming,West,Alzheimer's disease,162,26.6
+2014,Wyoming,West,CLRD,343,55.0
+2014,Wyoming,West,Cancer,922,140.7
+2014,Wyoming,West,Diabetes,110,17.6
+2014,Wyoming,West,Heart disease,1035,162.2
+2014,Wyoming,West,Influenza and pneumonia,113,18.1
+2014,Wyoming,West,Kidney disease,78,12.2
+2014,Wyoming,West,Stroke,189,30.2
+2014,Wyoming,West,Suicide,120,20.6
+2014,Wyoming,West,Unintentional injuries,361,60.9
+2015,Alabama,South,Alzheimer's disease,2282,41.8
+2015,Alabama,South,CLRD,3279,56.4
+2015,Alabama,South,Cancer,10354,175.6
+2015,Alabama,South,Diabetes,1255,21.7
+2015,Alabama,South,Heart disease,12981,229.7
+2015,Alabama,South,Influenza and pneumonia,1097,19.5
+2015,Alabama,South,Kidney disease,1040,18.4
+2015,Alabama,South,Stroke,2937,52.2
+2015,Alabama,South,Suicide,750,14.9
+2015,Alabama,South,Unintentional injuries,2552,50.9
+2015,Alaska,West,Alzheimer's disease,68,16.7
+2015,Alaska,West,CLRD,204,37.8
+2015,Alaska,West,Cancer,978,159.8
+2015,Alaska,West,Diabetes,142,23.9
+2015,Alaska,West,Heart disease,846,154.1
+2015,Alaska,West,Influenza and pneumonia,41,8.4
+2015,Alaska,West,Kidney disease,50,10.0
+2015,Alaska,West,Stroke,182,36.8
+2015,Alaska,West,Suicide,201,26.9
+2015,Alaska,West,Unintentional injuries,388,57.9
+2015,Arizona,West,Alzheimer's disease,2943,35.8
+2015,Arizona,West,CLRD,3681,43.8
+2015,Arizona,West,Cancer,11776,141.3
+2015,Arizona,West,Diabetes,2081,25.3
+2015,Arizona,West,Heart disease,11458,138.8
+2015,Arizona,West,Influenza and pneumonia,775,9.5
+2015,Arizona,West,Kidney disease,458,5.5
+2015,Arizona,West,Stroke,2522,30.7
+2015,Arizona,West,Suicide,1276,18.2
+2015,Arizona,West,Unintentional injuries,3539,49.2
+2015,Arkansas,South,Alzheimer's disease,1457,41.5
+2015,Arkansas,South,CLRD,2270,62.4
+2015,Arkansas,South,Cancer,6727,185.4
+2015,Arkansas,South,Diabetes,886,24.7
+2015,Arkansas,South,Heart disease,7938,223.2
+2015,Arkansas,South,Influenza and pneumonia,700,20.0
+2015,Arkansas,South,Kidney disease,707,19.8
+2015,Arkansas,South,Stroke,1653,46.8
+2015,Arkansas,South,Suicide,577,19.1
+2015,Arkansas,South,Unintentional injuries,1538,49.6
+2015,California,West,Alzheimer's disease,15065,35.7
+2015,California,West,CLRD,13621,33.1
+2015,California,West,Cancer,59629,142.8
+2015,California,West,Diabetes,8845,21.2
+2015,California,West,Heart disease,61289,145.6
+2015,California,West,Influenza and pneumonia,6188,14.8
+2015,California,West,Kidney disease,3557,8.6
+2015,California,West,Stroke,15065,36.2
+2015,California,West,Suicide,4167,10.3
+2015,California,West,Unintentional injuries,12544,30.6
+2015,Colorado,West,Alzheimer's disease,1612,31.3
+2015,Colorado,West,CLRD,2577,47.8
+2015,Colorado,West,Cancer,7604,134.4
+2015,Colorado,West,Diabetes,887,15.9
+2015,Colorado,West,Heart disease,7009,128.4
+2015,Colorado,West,Influenza and pneumonia,659,12.3
+2015,Colorado,West,Kidney disease,458,8.5
+2015,Colorado,West,Stroke,1856,34.9
+2015,Colorado,West,Suicide,1093,19.5
+2015,Colorado,West,Unintentional injuries,2725,49.7
+2015,Connecticut,Northeast,Alzheimer's disease,966,19.0
+2015,Connecticut,Northeast,CLRD,1369,29.7
+2015,Connecticut,Northeast,Cancer,6666,146.2
+2015,Connecticut,Northeast,Diabetes,653,13.9
+2015,Connecticut,Northeast,Heart disease,7205,147.8
+2015,Connecticut,Northeast,Influenza and pneumonia,667,13.6
+2015,Connecticut,Northeast,Kidney disease,584,12.1
+2015,Connecticut,Northeast,Stroke,1388,28.5
+2015,Connecticut,Northeast,Suicide,384,9.9
+2015,Connecticut,Northeast,Unintentional injuries,1799,44.8
+2015,Delaware,South,Alzheimer's disease,264,22.6
+2015,Delaware,South,CLRD,510,42.5
+2015,Delaware,South,Cancer,2010,165.6
+2015,Delaware,South,Diabetes,215,18.1
+2015,Delaware,South,Heart disease,1940,165.2
+2015,Delaware,South,Influenza and pneumonia,189,16.1
+2015,Delaware,South,Kidney disease,174,14.5
+2015,Delaware,South,Stroke,466,39.4
+2015,Delaware,South,Suicide,122,12.6
+2015,Delaware,South,Unintentional injuries,449,46.0
+2015,District of Columbia,South,Alzheimer's disease,129,19.2
+2015,District of Columbia,South,CLRD,147,23.4
+2015,District of Columbia,South,Cancer,1072,167.5
+2015,District of Columbia,South,Diabetes,162,25.7
+2015,District of Columbia,South,Heart disease,1217,187.6
+2015,District of Columbia,South,Influenza and pneumonia,104,16.2
+2015,District of Columbia,South,Kidney disease,65,9.9
+2015,District of Columbia,South,Stroke,242,38.3
+2015,District of Columbia,South,Suicide,34,4.9
+2015,District of Columbia,South,Unintentional injuries,265,40.2
+2015,Florida,South,Alzheimer's disease,7031,21.8
+2015,Florida,South,CLRD,11705,38.4
+2015,Florida,South,Cancer,44027,150.6
+2015,Florida,South,Diabetes,5403,18.6
+2015,Florida,South,Heart disease,45441,149.8
+2015,Florida,South,Influenza and pneumonia,2676,8.9
+2015,Florida,South,Kidney disease,3203,10.8
+2015,Florida,South,Stroke,11433,37.1
+2015,Florida,South,Suicide,3205,14.4
+2015,Florida,South,Unintentional injuries,10578,46.2
+2015,Georgia,South,Alzheimer's disease,3714,42.4
+2015,Georgia,South,CLRD,4607,46.7
+2015,Georgia,South,Cancer,16945,163.0
+2015,Georgia,South,Diabetes,2210,21.4
+2015,Georgia,South,Heart disease,17769,180.2
+2015,Georgia,South,Influenza and pneumonia,1467,15.5
+2015,Georgia,South,Kidney disease,1881,19.2
+2015,Georgia,South,Stroke,4335,45.3
+2015,Georgia,South,Suicide,1317,12.7
+2015,Georgia,South,Unintentional injuries,4344,43.2
+2015,Hawaii,West,Alzheimer's disease,422,19.5
+2015,Hawaii,West,CLRD,332,17.3
+2015,Hawaii,West,Cancer,2462,135.3
+2015,Hawaii,West,Diabetes,263,14.5
+2015,Hawaii,West,Heart disease,2605,135.6
+2015,Hawaii,West,Influenza and pneumonia,557,27.4
+2015,Hawaii,West,Kidney disease,202,10.8
+2015,Hawaii,West,Stroke,735,38.2
+2015,Hawaii,West,Suicide,201,13.5
+2015,Hawaii,West,Unintentional injuries,536,32.2
+2015,Idaho,West,Alzheimer's disease,552,31.6
+2015,Idaho,West,CLRD,843,46.3
+2015,Idaho,West,Cancer,2849,153.6
+2015,Idaho,West,Diabetes,403,22.1
+2015,Idaho,West,Heart disease,2825,156.4
+2015,Idaho,West,Influenza and pneumonia,218,12.4
+2015,Idaho,West,Kidney disease,154,8.7
+2015,Idaho,West,Stroke,641,36.3
+2015,Idaho,West,Suicide,359,22.1
+2015,Idaho,West,Unintentional injuries,746,44.7
+2015,Illinois,Midwest,Alzheimer's disease,3686,24.4
+2015,Illinois,Midwest,CLRD,5544,38.2
+2015,Illinois,Midwest,Cancer,24713,167.6
+2015,Illinois,Midwest,Diabetes,2817,19.2
+2015,Illinois,Midwest,Heart disease,25652,171.5
+2015,Illinois,Midwest,Influenza and pneumonia,2343,15.7
+2015,Illinois,Midwest,Kidney disease,2543,17.3
+2015,Illinois,Midwest,Stroke,5709,38.4
+2015,Illinois,Midwest,Suicide,1363,10.3
+2015,Illinois,Midwest,Unintentional injuries,4850,35.8
+2015,Indiana,Midwest,Alzheimer's disease,2513,33.1
+2015,Indiana,Midwest,CLRD,4212,55.4
+2015,Indiana,Midwest,Cancer,13511,176.3
+2015,Indiana,Midwest,Diabetes,2030,26.9
+2015,Indiana,Midwest,Heart disease,13948,182.3
+2015,Indiana,Midwest,Influenza and pneumonia,1044,13.9
+2015,Indiana,Midwest,Kidney disease,1450,18.9
+2015,Indiana,Midwest,Stroke,2959,39.1
+2015,Indiana,Midwest,Suicide,960,14.4
+2015,Indiana,Midwest,Unintentional injuries,3258,47.7
+2015,Iowa,Midwest,Alzheimer's disease,1339,29.9
+2015,Iowa,Midwest,CLRD,2011,49.1
+2015,Iowa,Midwest,Cancer,6513,164.1
+2015,Iowa,Midwest,Diabetes,1077,26.7
+2015,Iowa,Midwest,Heart disease,6813,160.9
+2015,Iowa,Midwest,Influenza and pneumonia,618,14.2
+2015,Iowa,Midwest,Kidney disease,336,8.0
+2015,Iowa,Midwest,Stroke,1418,33.2
+2015,Iowa,Midwest,Suicide,433,13.9
+2015,Iowa,Midwest,Unintentional injuries,1537,42.1
+2015,Kansas,Midwest,Alzheimer's disease,865,23.5
+2015,Kansas,Midwest,CLRD,1704,49.7
+2015,Kansas,Midwest,Cancer,5604,164.6
+2015,Kansas,Midwest,Diabetes,684,20.2
+2015,Kansas,Midwest,Heart disease,5624,158.5
+2015,Kansas,Midwest,Influenza and pneumonia,682,18.9
+2015,Kansas,Midwest,Kidney disease,582,16.8
+2015,Kansas,Midwest,Stroke,1364,38.6
+2015,Kansas,Midwest,Suicide,477,16.3
+2015,Kansas,Midwest,Unintentional injuries,1475,47.2
+2015,Kentucky,South,Alzheimer's disease,1694,34.9
+2015,Kentucky,South,CLRD,3331,64.3
+2015,Kentucky,South,Cancer,10312,195.9
+2015,Kentucky,South,Diabetes,1458,28.2
+2015,Kentucky,South,Heart disease,10077,197.8
+2015,Kentucky,South,Influenza and pneumonia,967,19.3
+2015,Kentucky,South,Kidney disease,998,19.7
+2015,Kentucky,South,Stroke,2050,40.8
+2015,Kentucky,South,Suicide,776,17.1
+2015,Kentucky,South,Unintentional injuries,2962,66.0
+2015,Louisiana,South,Alzheimer's disease,2018,42.5
+2015,Louisiana,South,CLRD,2178,43.2
+2015,Louisiana,South,Cancer,9397,180.2
+2015,Louisiana,South,Diabetes,1199,23.5
+2015,Louisiana,South,Heart disease,10665,212.1
+2015,Louisiana,South,Influenza and pneumonia,753,15.3
+2015,Louisiana,South,Kidney disease,1160,23.2
+2015,Louisiana,South,Stroke,2280,46.0
+2015,Louisiana,South,Suicide,722,15.2
+2015,Louisiana,South,Unintentional injuries,2578,54.7
+2015,Maine,Northeast,Alzheimer's disease,544,28.4
+2015,Maine,Northeast,CLRD,1025,53.6
+2015,Maine,Northeast,Cancer,3398,178.0
+2015,Maine,Northeast,Diabetes,407,21.9
+2015,Maine,Northeast,Heart disease,3009,157.3
+2015,Maine,Northeast,Influenza and pneumonia,333,17.6
+2015,Maine,Northeast,Kidney disease,211,11.4
+2015,Maine,Northeast,Stroke,616,32.6
+2015,Maine,Northeast,Suicide,235,16.0
+2015,Maine,Northeast,Unintentional injuries,802,53.8
+2015,Maryland,South,Alzheimer's disease,1095,16.4
+2015,Maryland,South,CLRD,2040,30.7
+2015,Maryland,South,Cancer,10568,155.0
+2015,Maryland,South,Diabetes,1243,18.3
+2015,Maryland,South,Heart disease,11481,169.3
+2015,Maryland,South,Influenza and pneumonia,1176,17.7
+2015,Maryland,South,Kidney disease,834,12.3
+2015,Maryland,South,Stroke,2540,37.8
+2015,Maryland,South,Suicide,553,8.8
+2015,Maryland,South,Unintentional injuries,1903,29.7
+2015,Massachusetts,Northeast,Alzheimer's disease,1815,20.2
+2015,Massachusetts,Northeast,CLRD,2784,33.0
+2015,Massachusetts,Northeast,Cancer,12750,152.9
+2015,Massachusetts,Northeast,Diabetes,1398,16.7
+2015,Massachusetts,Northeast,Heart disease,12130,138.5
+2015,Massachusetts,Northeast,Influenza and pneumonia,1512,17.1
+2015,Massachusetts,Northeast,Kidney disease,1228,14.3
+2015,Massachusetts,Northeast,Stroke,2475,28.4
+2015,Massachusetts,Northeast,Suicide,642,8.9
+2015,Massachusetts,Northeast,Unintentional injuries,3229,44.0
+2015,Michigan,Midwest,Alzheimer's disease,3771,30.1
+2015,Michigan,Midwest,CLRD,5848,47.5
+2015,Michigan,Midwest,Cancer,20732,168.0
+2015,Michigan,Midwest,Diabetes,2751,22.5
+2015,Michigan,Midwest,Heart disease,24794,198.9
+2015,Michigan,Midwest,Influenza and pneumonia,1894,15.2
+2015,Michigan,Midwest,Kidney disease,1921,15.6
+2015,Michigan,Midwest,Stroke,4666,37.6
+2015,Michigan,Midwest,Suicide,1410,13.8
+2015,Michigan,Midwest,Unintentional injuries,4647,43.9
+2015,Minnesota,Midwest,Alzheimer's disease,1789,26.0
+2015,Minnesota,Midwest,CLRD,2351,36.4
+2015,Minnesota,Midwest,Cancer,9925,153.0
+2015,Minnesota,Midwest,Diabetes,1221,18.6
+2015,Minnesota,Midwest,Heart disease,7844,116.6
+2015,Minnesota,Midwest,Influenza and pneumonia,738,10.9
+2015,Minnesota,Midwest,Kidney disease,639,9.7
+2015,Minnesota,Midwest,Stroke,2238,33.5
+2015,Minnesota,Midwest,Suicide,730,13.2
+2015,Minnesota,Midwest,Unintentional injuries,2574,42.0
+2015,Mississippi,South,Alzheimer's disease,1402,44.1
+2015,Mississippi,South,CLRD,1924,57.1
+2015,Mississippi,South,Cancer,6485,188.4
+2015,Mississippi,South,Diabetes,1092,32.4
+2015,Mississippi,South,Heart disease,7969,240.5
+2015,Mississippi,South,Influenza and pneumonia,791,24.0
+2015,Mississippi,South,Kidney disease,731,22.0
+2015,Mississippi,South,Stroke,1734,52.6
+2015,Mississippi,South,Suicide,431,14.0
+2015,Mississippi,South,Unintentional injuries,1814,59.8
+2015,Missouri,Midwest,Alzheimer's disease,2173,28.7
+2015,Missouri,Midwest,CLRD,3935,52.8
+2015,Missouri,Midwest,Cancer,12965,173.4
+2015,Missouri,Midwest,Diabetes,1468,19.7
+2015,Missouri,Midwest,Heart disease,14808,197.9
+2015,Missouri,Midwest,Influenza and pneumonia,1337,17.9
+2015,Missouri,Midwest,Kidney disease,1483,19.9
+2015,Missouri,Midwest,Stroke,3037,40.8
+2015,Missouri,Midwest,Suicide,1052,17.1
+2015,Missouri,Midwest,Unintentional injuries,3309,50.9
+2015,Montana,West,Alzheimer's disease,277,20.7
+2015,Montana,West,CLRD,679,50.2
+2015,Montana,West,Cancer,2130,156.9
+2015,Montana,West,Diabetes,321,24.5
+2015,Montana,West,Heart disease,2104,155.8
+2015,Montana,West,Influenza and pneumonia,183,13.7
+2015,Montana,West,Kidney disease,121,9.3
+2015,Montana,West,Stroke,458,33.8
+2015,Montana,West,Suicide,272,25.3
+2015,Montana,West,Unintentional injuries,637,56.3
+2015,Nebraska,Midwest,Alzheimer's disease,598,24.8
+2015,Nebraska,Midwest,CLRD,1174,52.2
+2015,Nebraska,Midwest,Cancer,3514,157.8
+2015,Nebraska,Midwest,Diabetes,553,24.8
+2015,Nebraska,Midwest,Heart disease,3591,154.5
+2015,Nebraska,Midwest,Influenza and pneumonia,397,16.9
+2015,Nebraska,Midwest,Kidney disease,264,11.2
+2015,Nebraska,Midwest,Stroke,776,33.4
+2015,Nebraska,Midwest,Suicide,223,11.7
+2015,Nebraska,Midwest,Unintentional injuries,799,38.9
+2015,Nevada,West,Alzheimer's disease,874,32.9
+2015,Nevada,West,CLRD,1617,54.1
+2015,Nevada,West,Cancer,5015,157.2
+2015,Nevada,West,Diabetes,420,13.4
+2015,Nevada,West,Heart disease,6114,200.9
+2015,Nevada,West,Influenza and pneumonia,630,21.3
+2015,Nevada,West,Kidney disease,316,10.5
+2015,Nevada,West,Stroke,1078,37.0
+2015,Nevada,West,Suicide,558,18.4
+2015,Nevada,West,Unintentional injuries,1340,45.4
+2015,New Hampshire,Northeast,Alzheimer's disease,432,25.5
+2015,New Hampshire,Northeast,CLRD,705,41.9
+2015,New Hampshire,Northeast,Cancer,2773,161.3
+2015,New Hampshire,Northeast,Diabetes,308,17.9
+2015,New Hampshire,Northeast,Heart disease,2571,149.0
+2015,New Hampshire,Northeast,Influenza and pneumonia,275,16.1
+2015,New Hampshire,Northeast,Kidney disease,194,11.4
+2015,New Hampshire,Northeast,Stroke,457,26.9
+2015,New Hampshire,Northeast,Suicide,228,16.5
+2015,New Hampshire,Northeast,Unintentional injuries,815,59.0
+2015,New Jersey,Northeast,Alzheimer's disease,2260,19.8
+2015,New Jersey,Northeast,CLRD,3202,29.6
+2015,New Jersey,Northeast,Cancer,16270,150.8
+2015,New Jersey,Northeast,Diabetes,1933,17.9
+2015,New Jersey,Northeast,Heart disease,18647,166.7
+2015,New Jersey,Northeast,Influenza and pneumonia,1402,12.5
+2015,New Jersey,Northeast,Kidney disease,1582,14.4
+2015,New Jersey,Northeast,Stroke,3413,31.1
+2015,New Jersey,Northeast,Suicide,789,8.3
+2015,New Jersey,Northeast,Unintentional injuries,3218,33.7
+2015,New Mexico,West,Alzheimer's disease,483,19.9
+2015,New Mexico,West,CLRD,1109,44.7
+2015,New Mexico,West,Cancer,3591,143.3
+2015,New Mexico,West,Diabetes,608,24.9
+2015,New Mexico,West,Heart disease,3508,142.4
+2015,New Mexico,West,Influenza and pneumonia,322,13.6
+2015,New Mexico,West,Kidney disease,316,12.9
+2015,New Mexico,West,Stroke,786,32.5
+2015,New Mexico,West,Suicide,500,23.7
+2015,New Mexico,West,Unintentional injuries,1430,67.3
+2015,New York,Northeast,Alzheimer's disease,3174,12.6
+2015,New York,Northeast,CLRD,7109,29.9
+2015,New York,Northeast,Cancer,35089,148.4
+2015,New York,Northeast,Diabetes,4045,17.1
+2015,New York,Northeast,Heart disease,44450,181.6
+2015,New York,Northeast,Influenza and pneumonia,4881,20.0
+2015,New York,Northeast,Kidney disease,2245,9.3
+2015,New York,Northeast,Stroke,6292,26.0
+2015,New York,Northeast,Suicide,1652,7.8
+2015,New York,Northeast,Unintentional injuries,6515,30.2
+2015,North Carolina,South,Alzheimer's disease,3803,34.8
+2015,North Carolina,South,CLRD,5221,45.5
+2015,North Carolina,South,Cancer,19322,164.7
+2015,North Carolina,South,Diabetes,2746,23.6
+2015,North Carolina,South,Heart disease,18474,162.4
+2015,North Carolina,South,Influenza and pneumonia,2115,18.7
+2015,North Carolina,South,Kidney disease,1821,16.0
+2015,North Carolina,South,Stroke,5033,44.7
+2015,North Carolina,South,Suicide,1406,13.4
+2015,North Carolina,South,Unintentional injuries,4991,47.9
+2015,North Dakota,Midwest,Alzheimer's disease,376,36.7
+2015,North Dakota,Midwest,CLRD,351,40.0
+2015,North Dakota,Midwest,Cancer,1320,152.9
+2015,North Dakota,Midwest,Diabetes,195,22.6
+2015,North Dakota,Midwest,Heart disease,1323,142.4
+2015,North Dakota,Midwest,Influenza and pneumonia,172,17.7
+2015,North Dakota,Midwest,Kidney disease,118,12.5
+2015,North Dakota,Midwest,Stroke,308,33.4
+2015,North Dakota,Midwest,Suicide,124,17.5
+2015,North Dakota,Midwest,Unintentional injuries,368,44.1
+2015,Ohio,Midwest,Alzheimer's disease,4643,31.1
+2015,Ohio,Midwest,CLRD,7211,49.6
+2015,Ohio,Midwest,Cancer,25396,175.1
+2015,Ohio,Midwest,Diabetes,3645,25.3
+2015,Ohio,Midwest,Heart disease,28069,191.7
+2015,Ohio,Midwest,Influenza and pneumonia,2445,16.6
+2015,Ohio,Midwest,Kidney disease,2100,14.5
+2015,Ohio,Midwest,Stroke,5945,40.7
+2015,Ohio,Midwest,Suicide,1650,13.9
+2015,Ohio,Midwest,Unintentional injuries,6756,55.9
+2015,Oklahoma,South,Alzheimer's disease,1498,34.7
+2015,Oklahoma,South,CLRD,2924,65.8
+2015,Oklahoma,South,Cancer,8280,184.3
+2015,Oklahoma,South,Diabetes,1442,32.4
+2015,Oklahoma,South,Heart disease,10310,234.0
+2015,Oklahoma,South,Influenza and pneumonia,717,16.5
+2015,Oklahoma,South,Kidney disease,616,14.2
+2015,Oklahoma,South,Stroke,1881,43.0
+2015,Oklahoma,South,Suicide,790,20.3
+2015,Oklahoma,South,Unintentional injuries,2422,60.1
+2015,Oregon,West,Alzheimer's disease,1652,33.0
+2015,Oregon,West,CLRD,2119,42.4
+2015,Oregon,West,Cancer,8093,160.2
+2015,Oregon,West,Diabetes,1148,22.9
+2015,Oregon,West,Heart disease,6859,136.1
+2015,Oregon,West,Influenza and pneumonia,453,9.0
+2015,Oregon,West,Kidney disease,409,8.2
+2015,Oregon,West,Stroke,1873,37.5
+2015,Oregon,West,Suicide,762,17.8
+2015,Oregon,West,Unintentional injuries,1999,44.5
+2015,Pennsylvania,Northeast,Alzheimer's disease,4012,21.0
+2015,Pennsylvania,Northeast,CLRD,6664,38.1
+2015,Pennsylvania,Northeast,Cancer,28697,167.2
+2015,Pennsylvania,Northeast,Diabetes,3777,22.1
+2015,Pennsylvania,Northeast,Heart disease,32042,177.8
+2015,Pennsylvania,Northeast,Influenza and pneumonia,2899,15.9
+2015,Pennsylvania,Northeast,Kidney disease,3021,16.9
+2015,Pennsylvania,Northeast,Stroke,6987,38.8
+2015,Pennsylvania,Northeast,Suicide,1894,14.0
+2015,Pennsylvania,Northeast,Unintentional injuries,7324,52.0
+2015,Rhode Island,Northeast,Alzheimer's disease,453,28.8
+2015,Rhode Island,Northeast,CLRD,510,36.9
+2015,Rhode Island,Northeast,Cancer,2226,163.1
+2015,Rhode Island,Northeast,Diabetes,276,20.2
+2015,Rhode Island,Northeast,Heart disease,2371,160.4
+2015,Rhode Island,Northeast,Influenza and pneumonia,246,16.2
+2015,Rhode Island,Northeast,Kidney disease,142,9.8
+2015,Rhode Island,Northeast,Stroke,394,27.1
+2015,Rhode Island,Northeast,Suicide,127,11.2
+2015,Rhode Island,Northeast,Unintentional injuries,649,53.1
+2015,South Carolina,South,Alzheimer's disease,2453,46.2
+2015,South Carolina,South,CLRD,2908,49.9
+2015,South Carolina,South,Cancer,9950,166.6
+2015,South Carolina,South,Diabetes,1347,23.4
+2015,South Carolina,South,Heart disease,10092,177.8
+2015,South Carolina,South,Influenza and pneumonia,848,15.3
+2015,South Carolina,South,Kidney disease,886,15.5
+2015,South Carolina,South,Stroke,2600,46.7
+2015,South Carolina,South,Suicide,742,14.8
+2015,South Carolina,South,Unintentional injuries,2737,54.0
+2015,South Dakota,Midwest,Alzheimer's disease,421,34.8
+2015,South Dakota,Midwest,CLRD,502,45.3
+2015,South Dakota,Midwest,Cancer,1640,154.0
+2015,South Dakota,Midwest,Diabetes,282,26.3
+2015,South Dakota,Midwest,Heart disease,1711,150.9
+2015,South Dakota,Midwest,Influenza and pneumonia,213,18.2
+2015,South Dakota,Midwest,Kidney disease,79,7.4
+2015,South Dakota,Midwest,Stroke,383,33.2
+2015,South Dakota,Midwest,Suicide,173,20.4
+2015,South Dakota,Midwest,Unintentional injuries,469,49.5
+2015,Tennessee,South,Alzheimer's disease,3122,43.4
+2015,Tennessee,South,CLRD,4239,54.9
+2015,Tennessee,South,Cancer,14214,180.5
+2015,Tennessee,South,Diabetes,1798,23.4
+2015,Tennessee,South,Heart disease,15730,207.3
+2015,Tennessee,South,Influenza and pneumonia,1723,23.3
+2015,Tennessee,South,Kidney disease,1090,14.4
+2015,Tennessee,South,Stroke,3447,46.0
+2015,Tennessee,South,Suicide,1068,15.7
+2015,Tennessee,South,Unintentional injuries,3873,56.4
+2015,Texas,South,Alzheimer's disease,8903,38.2
+2015,Texas,South,CLRD,10231,41.3
+2015,Texas,South,Cancer,39121,149.2
+2015,Texas,South,Diabetes,5521,21.2
+2015,Texas,South,Heart disease,43298,171.6
+2015,Texas,South,Influenza and pneumonia,3214,13.0
+2015,Texas,South,Kidney disease,4052,16.1
+2015,Texas,South,Stroke,10485,42.7
+2015,Texas,South,Suicide,3403,12.5
+2015,Texas,South,Unintentional injuries,9976,37.4
+2015,Utah,West,Alzheimer's disease,906,40.7
+2015,Utah,West,CLRD,811,33.9
+2015,Utah,West,Cancer,3091,125.2
+2015,Utah,West,Diabetes,604,24.6
+2015,Utah,West,Heart disease,3598,152.9
+2015,Utah,West,Influenza and pneumonia,372,15.7
+2015,Utah,West,Kidney disease,363,15.6
+2015,Utah,West,Stroke,888,38.4
+2015,Utah,West,Suicide,630,22.4
+2015,Utah,West,Unintentional injuries,1223,45.6
+2015,Vermont,Northeast,Alzheimer's disease,298,35.1
+2015,Vermont,Northeast,CLRD,357,42.3
+2015,Vermont,Northeast,Cancer,1399,165.3
+2015,Vermont,Northeast,Diabetes,159,19.8
+2015,Vermont,Northeast,Heart disease,1311,152.5
+2015,Vermont,Northeast,Influenza and pneumonia,85,10.0
+2015,Vermont,Northeast,Kidney disease,39,4.5
+2015,Vermont,Northeast,Stroke,307,36.4
+2015,Vermont,Northeast,Suicide,103,14.8
+2015,Vermont,Northeast,Unintentional injuries,346,48.4
+2015,Virginia,South,Alzheimer's disease,2248,25.6
+2015,Virginia,South,CLRD,3370,37.1
+2015,Virginia,South,Cancer,14947,159.5
+2015,Virginia,South,Diabetes,2044,21.9
+2015,Virginia,South,Heart disease,14077,154.2
+2015,Virginia,South,Influenza and pneumonia,1416,15.7
+2015,Virginia,South,Kidney disease,1470,16.1
+2015,Virginia,South,Stroke,3393,38.0
+2015,Virginia,South,Suicide,1118,12.7
+2015,Virginia,South,Unintentional injuries,3429,39.6
+2015,Washington,West,Alzheimer's disease,3490,44.4
+2015,Washington,West,CLRD,3154,39.7
+2015,Washington,West,Cancer,12687,156.4
+2015,Washington,West,Diabetes,1811,22.4
+2015,Washington,West,Heart disease,11025,137.6
+2015,Washington,West,Influenza and pneumonia,851,10.7
+2015,Washington,West,Kidney disease,474,5.9
+2015,Washington,West,Stroke,2703,34.2
+2015,Washington,West,Suicide,1137,15.4
+2015,Washington,West,Unintentional injuries,3192,41.9
+2015,West Virginia,South,Alzheimer's disease,738,30.0
+2015,West Virginia,South,CLRD,1628,64.6
+2015,West Virginia,South,Cancer,4839,190.4
+2015,West Virginia,South,Diabetes,784,31.7
+2015,West Virginia,South,Heart disease,4727,191.3
+2015,West Virginia,South,Influenza and pneumonia,526,21.2
+2015,West Virginia,South,Kidney disease,510,20.4
+2015,West Virginia,South,Stroke,1079,43.8
+2015,West Virginia,South,Suicide,340,17.4
+2015,West Virginia,South,Unintentional injuries,1516,77.9
+2015,Wisconsin,Midwest,Alzheimer's disease,2087,27.5
+2015,Wisconsin,Midwest,CLRD,2846,39.3
+2015,Wisconsin,Midwest,Cancer,11423,159.3
+2015,Wisconsin,Midwest,Diabetes,1382,19.4
+2015,Wisconsin,Midwest,Heart disease,11473,156.0
+2015,Wisconsin,Midwest,Influenza and pneumonia,1052,14.2
+2015,Wisconsin,Midwest,Kidney disease,996,13.7
+2015,Wisconsin,Midwest,Stroke,2618,35.6
+2015,Wisconsin,Midwest,Suicide,877,14.7
+2015,Wisconsin,Midwest,Unintentional injuries,3206,49.3
+2015,Wyoming,West,Alzheimer's disease,151,24.2
+2015,Wyoming,West,CLRD,368,57.1
+2015,Wyoming,West,Cancer,931,139.4
+2015,Wyoming,West,Diabetes,136,20.8
+2015,Wyoming,West,Heart disease,1030,159.4
+2015,Wyoming,West,Influenza and pneumonia,99,16.0
+2015,Wyoming,West,Kidney disease,86,13.3
+2015,Wyoming,West,Stroke,198,31.4
+2015,Wyoming,West,Suicide,157,28.0
+2015,Wyoming,West,Unintentional injuries,400,65.8
+2016,Alabama,South,Alzheimer's disease,2507,45.0
+2016,Alabama,South,CLRD,3326,56.2
+2016,Alabama,South,Cancer,10419,174.0
+2016,Alabama,South,Diabetes,1183,20.1
+2016,Alabama,South,Heart disease,12832,222.5
+2016,Alabama,South,Influenza and pneumonia,987,17.1
+2016,Alabama,South,Kidney disease,1012,17.4
+2016,Alabama,South,Stroke,2967,51.6
+2016,Alabama,South,Suicide,788,15.7
+2016,Alabama,South,Unintentional injuries,2755,55.5
+2016,Alaska,West,Alzheimer's disease,111,25.8
+2016,Alaska,West,CLRD,238,41.5
+2016,Alaska,West,Cancer,995,158.7
+2016,Alaska,West,Diabetes,124,19.3
+2016,Alaska,West,Heart disease,831,141.0
+2016,Alaska,West,Influenza and pneumonia,61,12.5
+2016,Alaska,West,Kidney disease,53,10.0
+2016,Alaska,West,Stroke,196,39.0
+2016,Alaska,West,Suicide,193,25.8
+2016,Alaska,West,Unintentional injuries,439,63.1
+2016,Arizona,West,Alzheimer's disease,3082,35.8
+2016,Arizona,West,CLRD,3800,43.5
+2016,Arizona,West,Cancer,11876,136.8
+2016,Arizona,West,Diabetes,2025,23.9
+2016,Arizona,West,Heart disease,11957,138.9
+2016,Arizona,West,Influenza and pneumonia,885,10.4
+2016,Arizona,West,Kidney disease,487,5.7
+2016,Arizona,West,Stroke,2556,29.8
+2016,Arizona,West,Suicide,1271,17.7
+2016,Arizona,West,Unintentional injuries,4010,54.2
+2016,Arkansas,South,Alzheimer's disease,1475,41.3
+2016,Arkansas,South,CLRD,2169,59.1
+2016,Arkansas,South,Cancer,6612,178.8
+2016,Arkansas,South,Diabetes,920,25.4
+2016,Arkansas,South,Heart disease,8090,223.7
+2016,Arkansas,South,Influenza and pneumonia,623,17.1
+2016,Arkansas,South,Kidney disease,722,20.0
+2016,Arkansas,South,Stroke,1643,45.6
+2016,Arkansas,South,Suicide,555,18.2
+2016,Arkansas,South,Unintentional injuries,1604,51.8
+2016,California,West,Alzheimer's disease,15570,36.1
+2016,California,West,CLRD,13710,32.6
+2016,California,West,Cancer,59515,139.7
+2016,California,West,Diabetes,9124,21.4
+2016,California,West,Heart disease,61573,143.1
+2016,California,West,Influenza and pneumonia,5981,14.0
+2016,California,West,Kidney disease,3640,8.6
+2016,California,West,Stroke,15680,36.9
+2016,California,West,Suicide,4294,10.5
+2016,California,West,Unintentional injuries,13213,32.0
+2016,Colorado,West,Alzheimer's disease,1835,34.7
+2016,Colorado,West,CLRD,2575,46.4
+2016,Colorado,West,Cancer,7928,137.1
+2016,Colorado,West,Diabetes,938,16.2
+2016,Colorado,West,Heart disease,7277,129.8
+2016,Colorado,West,Influenza and pneumonia,533,9.6
+2016,Colorado,West,Kidney disease,491,8.9
+2016,Colorado,West,Stroke,1927,35.2
+2016,Colorado,West,Suicide,1168,20.5
+2016,Colorado,West,Unintentional injuries,2880,51.2
+2016,Connecticut,Northeast,Alzheimer's disease,1035,20.3
+2016,Connecticut,Northeast,CLRD,1425,30.5
+2016,Connecticut,Northeast,Cancer,6696,144.9
+2016,Connecticut,Northeast,Diabetes,699,14.9
+2016,Connecticut,Northeast,Heart disease,7051,144.3
+2016,Connecticut,Northeast,Influenza and pneumonia,572,11.7
+2016,Connecticut,Northeast,Kidney disease,570,12.1
+2016,Connecticut,Northeast,Stroke,1269,26.3
+2016,Connecticut,Northeast,Suicide,397,10.1
+2016,Connecticut,Northeast,Unintentional injuries,1978,50.3
+2016,Delaware,South,Alzheimer's disease,329,27.4
+2016,Delaware,South,CLRD,544,43.7
+2016,Delaware,South,Cancer,2124,170.8
+2016,Delaware,South,Diabetes,203,17.0
+2016,Delaware,South,Heart disease,1974,163.2
+2016,Delaware,South,Influenza and pneumonia,132,10.7
+2016,Delaware,South,Kidney disease,208,17.1
+2016,Delaware,South,Stroke,506,41.6
+2016,Delaware,South,Suicide,119,11.5
+2016,Delaware,South,Unintentional injuries,516,52.4
+2016,District of Columbia,South,Alzheimer's disease,120,18.3
+2016,District of Columbia,South,CLRD,152,24.0
+2016,District of Columbia,South,Cancer,1044,160.1
+2016,District of Columbia,South,Diabetes,127,19.8
+2016,District of Columbia,South,Heart disease,1375,211.7
+2016,District of Columbia,South,Influenza and pneumonia,78,11.5
+2016,District of Columbia,South,Kidney disease,57,9.0
+2016,District of Columbia,South,Stroke,252,38.4
+2016,District of Columbia,South,Suicide,40,5.2
+2016,District of Columbia,South,Unintentional injuries,401,58.3
+2016,Florida,South,Alzheimer's disease,7155,21.5
+2016,Florida,South,CLRD,11970,38.0
+2016,Florida,South,Cancer,44266,146.9
+2016,Florida,South,Diabetes,5782,19.5
+2016,Florida,South,Heart disease,45659,146.2
+2016,Florida,South,Influenza and pneumonia,2808,9.3
+2016,Florida,South,Kidney disease,3144,10.2
+2016,Florida,South,Stroke,11854,37.3
+2016,Florida,South,Suicide,3143,14.0
+2016,Florida,South,Unintentional injuries,12561,54.9
+2016,Georgia,South,Alzheimer's disease,4021,44.8
+2016,Georgia,South,CLRD,4805,47.3
+2016,Georgia,South,Cancer,17184,160.2
+2016,Georgia,South,Diabetes,2238,21.2
+2016,Georgia,South,Heart disease,18143,179.0
+2016,Georgia,South,Influenza and pneumonia,1423,14.3
+2016,Georgia,South,Kidney disease,1864,18.4
+2016,Georgia,South,Stroke,4349,44.3
+2016,Georgia,South,Suicide,1409,13.3
+2016,Georgia,South,Unintentional injuries,4701,45.8
+2016,Hawaii,West,Alzheimer's disease,445,20.1
+2016,Hawaii,West,CLRD,342,17.7
+2016,Hawaii,West,Cancer,2401,128.7
+2016,Hawaii,West,Diabetes,285,15.1
+2016,Hawaii,West,Heart disease,2488,127.0
+2016,Hawaii,West,Influenza and pneumonia,507,24.4
+2016,Hawaii,West,Kidney disease,215,11.2
+2016,Hawaii,West,Stroke,675,34.3
+2016,Hawaii,West,Suicide,174,12.1
+2016,Hawaii,West,Unintentional injuries,577,35.3
+2016,Idaho,West,Alzheimer's disease,607,33.9
+2016,Idaho,West,CLRD,865,45.7
+2016,Idaho,West,Cancer,2884,150.9
+2016,Idaho,West,Diabetes,375,19.8
+2016,Idaho,West,Heart disease,2969,160.0
+2016,Idaho,West,Influenza and pneumonia,207,11.3
+2016,Idaho,West,Kidney disease,190,10.3
+2016,Idaho,West,Stroke,682,37.2
+2016,Idaho,West,Suicide,351,21.4
+2016,Idaho,West,Unintentional injuries,849,49.5
+2016,Illinois,Midwest,Alzheimer's disease,3877,25.4
+2016,Illinois,Midwest,CLRD,5632,38.1
+2016,Illinois,Midwest,Cancer,24389,163.5
+2016,Illinois,Midwest,Diabetes,2781,18.7
+2016,Illinois,Midwest,Heart disease,25013,165.7
+2016,Illinois,Midwest,Influenza and pneumonia,2178,14.5
+2016,Illinois,Midwest,Kidney disease,2518,17.0
+2016,Illinois,Midwest,Stroke,5658,37.8
+2016,Illinois,Midwest,Suicide,1415,10.7
+2016,Illinois,Midwest,Unintentional injuries,5508,41.0
+2016,Indiana,Midwest,Alzheimer's disease,2678,34.9
+2016,Indiana,Midwest,CLRD,4214,54.6
+2016,Indiana,Midwest,Cancer,13424,172.5
+2016,Indiana,Midwest,Diabetes,1992,26.0
+2016,Indiana,Midwest,Heart disease,13952,180.6
+2016,Indiana,Midwest,Influenza and pneumonia,962,12.6
+2016,Indiana,Midwest,Kidney disease,1411,18.4
+2016,Indiana,Midwest,Stroke,3040,39.5
+2016,Indiana,Midwest,Suicide,1034,15.4
+2016,Indiana,Midwest,Unintentional injuries,3496,51.6
+2016,Iowa,Midwest,Alzheimer's disease,1415,31.3
+2016,Iowa,Midwest,CLRD,2006,48.6
+2016,Iowa,Midwest,Cancer,6432,159.8
+2016,Iowa,Midwest,Diabetes,847,20.9
+2016,Iowa,Midwest,Heart disease,6937,162.8
+2016,Iowa,Midwest,Influenza and pneumonia,504,11.6
+2016,Iowa,Midwest,Kidney disease,352,8.3
+2016,Iowa,Midwest,Stroke,1388,32.3
+2016,Iowa,Midwest,Suicide,451,14.6
+2016,Iowa,Midwest,Unintentional injuries,1608,45.8
+2016,Kansas,Midwest,Alzheimer's disease,855,23.1
+2016,Kansas,Midwest,CLRD,1654,48.3
+2016,Kansas,Midwest,Cancer,5484,158.6
+2016,Kansas,Midwest,Diabetes,727,21.2
+2016,Kansas,Midwest,Heart disease,5672,159.2
+2016,Kansas,Midwest,Influenza and pneumonia,522,14.4
+2016,Kansas,Midwest,Kidney disease,533,15.0
+2016,Kansas,Midwest,Stroke,1363,38.6
+2016,Kansas,Midwest,Suicide,514,17.9
+2016,Kansas,Midwest,Unintentional injuries,1444,45.7
+2016,Kentucky,South,Alzheimer's disease,1728,35.1
+2016,Kentucky,South,CLRD,3486,66.3
+2016,Kentucky,South,Cancer,10363,193.8
+2016,Kentucky,South,Diabetes,1479,28.4
+2016,Kentucky,South,Heart disease,10519,203.0
+2016,Kentucky,South,Influenza and pneumonia,888,17.3
+2016,Kentucky,South,Kidney disease,1034,20.3
+2016,Kentucky,South,Stroke,2057,40.4
+2016,Kentucky,South,Suicide,756,16.8
+2016,Kentucky,South,Unintentional injuries,3194,71.0
+2016,Louisiana,South,Alzheimer's disease,2195,45.0
+2016,Louisiana,South,CLRD,2221,43.0
+2016,Louisiana,South,Cancer,9149,171.9
+2016,Louisiana,South,Diabetes,1324,25.5
+2016,Louisiana,South,Heart disease,10943,213.1
+2016,Louisiana,South,Influenza and pneumonia,720,14.3
+2016,Louisiana,South,Kidney disease,1153,22.6
+2016,Louisiana,South,Stroke,2322,46.0
+2016,Louisiana,South,Suicide,677,14.2
+2016,Louisiana,South,Unintentional injuries,2710,57.4
+2016,Maine,Northeast,Alzheimer's disease,577,29.6
+2016,Maine,Northeast,CLRD,928,47.4
+2016,Maine,Northeast,Cancer,3275,168.9
+2016,Maine,Northeast,Diabetes,463,23.9
+2016,Maine,Northeast,Heart disease,2907,149.5
+2016,Maine,Northeast,Influenza and pneumonia,231,12.0
+2016,Maine,Northeast,Kidney disease,239,12.4
+2016,Maine,Northeast,Stroke,663,34.4
+2016,Maine,Northeast,Suicide,226,15.9
+2016,Maine,Northeast,Unintentional injuries,909,62.4
+2016,Maryland,South,Alzheimer's disease,1178,17.4
+2016,Maryland,South,CLRD,2072,30.5
+2016,Maryland,South,Cancer,10911,156.5
+2016,Maryland,South,Diabetes,1358,19.6
+2016,Maryland,South,Heart disease,11390,164.3
+2016,Maryland,South,Influenza and pneumonia,1025,15.1
+2016,Maryland,South,Kidney disease,823,12.1
+2016,Maryland,South,Stroke,2709,39.7
+2016,Maryland,South,Suicide,586,9.4
+2016,Maryland,South,Unintentional injuries,2271,35.7
+2016,Massachusetts,Northeast,Alzheimer's disease,1708,18.6
+2016,Massachusetts,Northeast,CLRD,2674,31.4
+2016,Massachusetts,Northeast,Cancer,12717,150.2
+2016,Massachusetts,Northeast,Diabetes,1268,14.9
+2016,Massachusetts,Northeast,Heart disease,11921,134.8
+2016,Massachusetts,Northeast,Influenza and pneumonia,1251,14.1
+2016,Massachusetts,Northeast,Kidney disease,1139,13.2
+2016,Massachusetts,Northeast,Stroke,2468,27.9
+2016,Massachusetts,Northeast,Suicide,631,8.8
+2016,Massachusetts,Northeast,Unintentional injuries,3831,52.8
+2016,Michigan,Midwest,Alzheimer's disease,4249,33.6
+2016,Michigan,Midwest,CLRD,5572,44.4
+2016,Michigan,Midwest,Cancer,20870,166.4
+2016,Michigan,Midwest,Diabetes,2672,21.5
+2016,Michigan,Midwest,Heart disease,25304,200.6
+2016,Michigan,Midwest,Influenza and pneumonia,1672,13.7
+2016,Michigan,Midwest,Kidney disease,1791,14.3
+2016,Michigan,Midwest,Stroke,4874,39.0
+2016,Michigan,Midwest,Suicide,1364,13.3
+2016,Michigan,Midwest,Unintentional injuries,5313,50.5
+2016,Minnesota,Midwest,Alzheimer's disease,2219,31.8
+2016,Minnesota,Midwest,CLRD,2369,35.8
+2016,Minnesota,Midwest,Cancer,9857,148.6
+2016,Minnesota,Midwest,Diabetes,1265,19.2
+2016,Minnesota,Midwest,Heart disease,7825,114.9
+2016,Minnesota,Midwest,Influenza and pneumonia,529,7.8
+2016,Minnesota,Midwest,Kidney disease,588,8.8
+2016,Minnesota,Midwest,Stroke,2197,32.5
+2016,Minnesota,Midwest,Suicide,745,13.2
+2016,Minnesota,Midwest,Unintentional injuries,2697,43.8
+2016,Mississippi,South,Alzheimer's disease,1485,45.8
+2016,Mississippi,South,CLRD,2116,62.0
+2016,Mississippi,South,Cancer,6568,187.7
+2016,Mississippi,South,Diabetes,1084,31.9
+2016,Mississippi,South,Heart disease,7865,233.1
+2016,Mississippi,South,Influenza and pneumonia,785,23.4
+2016,Mississippi,South,Kidney disease,763,22.8
+2016,Mississippi,South,Stroke,1705,50.6
+2016,Mississippi,South,Suicide,383,12.7
+2016,Mississippi,South,Unintentional injuries,1803,59.2
+2016,Missouri,Midwest,Alzheimer's disease,2302,30.0
+2016,Missouri,Midwest,CLRD,3961,52.1
+2016,Missouri,Midwest,Cancer,12696,167.0
+2016,Missouri,Midwest,Diabetes,1508,20.1
+2016,Missouri,Midwest,Heart disease,14579,192.1
+2016,Missouri,Midwest,Influenza and pneumonia,1150,15.1
+2016,Missouri,Midwest,Kidney disease,1483,19.6
+2016,Missouri,Midwest,Stroke,3069,40.4
+2016,Missouri,Midwest,Suicide,1133,18.4
+2016,Missouri,Midwest,Unintentional injuries,3625,57.0
+2016,Montana,West,Alzheimer's disease,314,22.6
+2016,Montana,West,CLRD,722,51.9
+2016,Montana,West,Cancer,2031,145.9
+2016,Montana,West,Diabetes,311,23.6
+2016,Montana,West,Heart disease,2138,154.4
+2016,Montana,West,Influenza and pneumonia,147,11.1
+2016,Montana,West,Kidney disease,155,11.3
+2016,Montana,West,Stroke,440,32.5
+2016,Montana,West,Suicide,267,25.9
+2016,Montana,West,Unintentional injuries,626,54.1
+2016,Nebraska,Midwest,Alzheimer's disease,634,26.2
+2016,Nebraska,Midwest,CLRD,1117,48.9
+2016,Nebraska,Midwest,Cancer,3477,153.6
+2016,Nebraska,Midwest,Diabetes,501,21.9
+2016,Nebraska,Midwest,Heart disease,3322,140.3
+2016,Nebraska,Midwest,Influenza and pneumonia,342,14.3
+2016,Nebraska,Midwest,Kidney disease,220,9.5
+2016,Nebraska,Midwest,Stroke,787,33.2
+2016,Nebraska,Midwest,Suicide,246,13.1
+2016,Nebraska,Midwest,Unintentional injuries,772,37.0
+2016,Nevada,West,Alzheimer's disease,686,24.6
+2016,Nevada,West,CLRD,1778,56.6
+2016,Nevada,West,Cancer,5214,157.3
+2016,Nevada,West,Diabetes,580,17.9
+2016,Nevada,West,Heart disease,6457,205.9
+2016,Nevada,West,Influenza and pneumonia,567,18.1
+2016,Nevada,West,Kidney disease,274,8.8
+2016,Nevada,West,Stroke,1096,35.9
+2016,Nevada,West,Suicide,650,21.4
+2016,Nevada,West,Unintentional injuries,1395,46.0
+2016,New Hampshire,Northeast,Alzheimer's disease,430,24.8
+2016,New Hampshire,Northeast,CLRD,684,39.3
+2016,New Hampshire,Northeast,Cancer,2875,164.1
+2016,New Hampshire,Northeast,Diabetes,316,17.9
+2016,New Hampshire,Northeast,Heart disease,2631,151.1
+2016,New Hampshire,Northeast,Influenza and pneumonia,203,11.8
+2016,New Hampshire,Northeast,Kidney disease,161,9.4
+2016,New Hampshire,Northeast,Stroke,490,28.0
+2016,New Hampshire,Northeast,Suicide,244,17.2
+2016,New Hampshire,Northeast,Unintentional injuries,924,66.6
+2016,New Jersey,Northeast,Alzheimer's disease,2435,21.1
+2016,New Jersey,Northeast,CLRD,3064,27.9
+2016,New Jersey,Northeast,Cancer,16377,149.7
+2016,New Jersey,Northeast,Diabetes,1949,17.8
+2016,New Jersey,Northeast,Heart disease,18597,164.7
+2016,New Jersey,Northeast,Influenza and pneumonia,1208,10.7
+2016,New Jersey,Northeast,Kidney disease,1535,13.8
+2016,New Jersey,Northeast,Stroke,3401,30.4
+2016,New Jersey,Northeast,Suicide,687,7.2
+2016,New Jersey,Northeast,Unintentional injuries,3839,40.8
+2016,New Mexico,West,Alzheimer's disease,583,23.5
+2016,New Mexico,West,CLRD,1131,44.4
+2016,New Mexico,West,Cancer,3560,138.8
+2016,New Mexico,West,Diabetes,678,27.2
+2016,New Mexico,West,Heart disease,3800,150.6
+2016,New Mexico,West,Influenza and pneumonia,353,14.6
+2016,New Mexico,West,Kidney disease,293,11.7
+2016,New Mexico,West,Stroke,885,35.5
+2016,New Mexico,West,Suicide,471,22.5
+2016,New Mexico,West,Unintentional injuries,1487,69.5
+2016,New York,Northeast,Alzheimer's disease,3349,13.1
+2016,New York,Northeast,CLRD,6860,28.4
+2016,New York,Northeast,Cancer,35368,147.5
+2016,New York,Northeast,Diabetes,4038,16.9
+2016,New York,Northeast,Heart disease,44076,177.8
+2016,New York,Northeast,Influenza and pneumonia,4513,18.3
+2016,New York,Northeast,Kidney disease,2385,9.8
+2016,New York,Northeast,Stroke,6258,25.5
+2016,New York,Northeast,Suicide,1679,8.1
+2016,New York,Northeast,Unintentional injuries,7354,34.2
+2016,North Carolina,South,Alzheimer's disease,4153,37.2
+2016,North Carolina,South,CLRD,5311,44.8
+2016,North Carolina,South,Cancer,19523,161.6
+2016,North Carolina,South,Diabetes,2811,23.5
+2016,North Carolina,South,Heart disease,18266,155.8
+2016,North Carolina,South,Influenza and pneumonia,1896,16.5
+2016,North Carolina,South,Kidney disease,2002,17.1
+2016,North Carolina,South,Stroke,4940,43.0
+2016,North Carolina,South,Suicide,1373,13.0
+2016,North Carolina,South,Unintentional injuries,5476,52.2
+2016,North Dakota,Midwest,Alzheimer's disease,361,35.3
+2016,North Dakota,Midwest,CLRD,314,34.7
+2016,North Dakota,Midwest,Cancer,1253,142.7
+2016,North Dakota,Midwest,Diabetes,171,19.4
+2016,North Dakota,Midwest,Heart disease,1338,140.9
+2016,North Dakota,Midwest,Influenza and pneumonia,134,14.5
+2016,North Dakota,Midwest,Kidney disease,106,11.3
+2016,North Dakota,Midwest,Stroke,311,32.7
+2016,North Dakota,Midwest,Suicide,140,19.0
+2016,North Dakota,Midwest,Unintentional injuries,371,45.4
+2016,Ohio,Midwest,Alzheimer's disease,5031,33.4
+2016,Ohio,Midwest,CLRD,7015,47.5
+2016,Ohio,Midwest,Cancer,25509,173.4
+2016,Ohio,Midwest,Diabetes,3568,24.6
+2016,Ohio,Midwest,Heart disease,27410,185.1
+2016,Ohio,Midwest,Influenza and pneumonia,2187,15.0
+2016,Ohio,Midwest,Kidney disease,2262,15.4
+2016,Ohio,Midwest,Stroke,5987,40.6
+2016,Ohio,Midwest,Suicide,1707,14.2
+2016,Ohio,Midwest,Unintentional injuries,7999,66.6
+2016,Oklahoma,South,Alzheimer's disease,1590,36.1
+2016,Oklahoma,South,CLRD,2794,61.4
+2016,Oklahoma,South,Cancer,8115,177.8
+2016,Oklahoma,South,Diabetes,1393,30.8
+2016,Oklahoma,South,Heart disease,10209,228.2
+2016,Oklahoma,South,Influenza and pneumonia,546,12.4
+2016,Oklahoma,South,Kidney disease,577,12.9
+2016,Oklahoma,South,Stroke,1859,41.8
+2016,Oklahoma,South,Suicide,822,21.0
+2016,Oklahoma,South,Unintentional injuries,2592,64.1
+2016,Oregon,West,Alzheimer's disease,1786,34.8
+2016,Oregon,West,CLRD,2080,40.4
+2016,Oregon,West,Cancer,8078,155.9
+2016,Oregon,West,Diabetes,1240,24.0
+2016,Oregon,West,Heart disease,6968,135.0
+2016,Oregon,West,Influenza and pneumonia,452,8.9
+2016,Oregon,West,Kidney disease,398,7.7
+2016,Oregon,West,Stroke,1943,37.8
+2016,Oregon,West,Suicide,772,17.8
+2016,Oregon,West,Unintentional injuries,2105,46.0
+2016,Pennsylvania,Northeast,Alzheimer's disease,4185,21.7
+2016,Pennsylvania,Northeast,CLRD,6523,36.8
+2016,Pennsylvania,Northeast,Cancer,28492,164.7
+2016,Pennsylvania,Northeast,Diabetes,3560,20.3
+2016,Pennsylvania,Northeast,Heart disease,31990,176.2
+2016,Pennsylvania,Northeast,Influenza and pneumonia,2491,13.9
+2016,Pennsylvania,Northeast,Kidney disease,2813,15.7
+2016,Pennsylvania,Northeast,Stroke,6730,37.0
+2016,Pennsylvania,Northeast,Suicide,1970,14.7
+2016,Pennsylvania,Northeast,Unintentional injuries,8410,61.8
+2016,Rhode Island,Northeast,Alzheimer's disease,422,26.7
+2016,Rhode Island,Northeast,CLRD,445,31.3
+2016,Rhode Island,Northeast,Cancer,2171,158.0
+2016,Rhode Island,Northeast,Diabetes,239,16.9
+2016,Rhode Island,Northeast,Heart disease,2256,152.4
+2016,Rhode Island,Northeast,Influenza and pneumonia,165,11.0
+2016,Rhode Island,Northeast,Kidney disease,141,9.9
+2016,Rhode Island,Northeast,Stroke,399,26.8
+2016,Rhode Island,Northeast,Suicide,126,11.2
+2016,Rhode Island,Northeast,Unintentional injuries,675,56.6
+2016,South Carolina,South,Alzheimer's disease,2481,45.3
+2016,South Carolina,South,CLRD,2870,47.5
+2016,South Carolina,South,Cancer,10356,167.7
+2016,South Carolina,South,Diabetes,1369,22.3
+2016,South Carolina,South,Heart disease,10195,173.8
+2016,South Carolina,South,Influenza and pneumonia,690,12.0
+2016,South Carolina,South,Kidney disease,897,15.3
+2016,South Carolina,South,Stroke,2627,45.5
+2016,South Carolina,South,Suicide,815,15.7
+2016,South Carolina,South,Unintentional injuries,3012,58.9
+2016,South Dakota,Midwest,Alzheimer's disease,449,37.1
+2016,South Dakota,Midwest,CLRD,426,38.3
+2016,South Dakota,Midwest,Cancer,1694,156.7
+2016,South Dakota,Midwest,Diabetes,253,23.7
+2016,South Dakota,Midwest,Heart disease,1729,153.4
+2016,South Dakota,Midwest,Influenza and pneumonia,195,16.7
+2016,South Dakota,Midwest,Kidney disease,90,7.6
+2016,South Dakota,Midwest,Stroke,420,35.8
+2016,South Dakota,Midwest,Suicide,163,20.2
+2016,South Dakota,Midwest,Unintentional injuries,505,53.4
+2016,Tennessee,South,Alzheimer's disease,3250,44.2
+2016,Tennessee,South,CLRD,4318,54.7
+2016,Tennessee,South,Cancer,14450,179.9
+2016,Tennessee,South,Diabetes,1883,24.0
+2016,Tennessee,South,Heart disease,15429,198.8
+2016,Tennessee,South,Influenza and pneumonia,1533,20.1
+2016,Tennessee,South,Kidney disease,1150,14.9
+2016,Tennessee,South,Stroke,3508,46.0
+2016,Tennessee,South,Suicide,1111,16.3
+2016,Tennessee,South,Unintentional injuries,4238,61.1
+2016,Texas,South,Alzheimer's disease,9135,37.8
+2016,Texas,South,CLRD,10107,39.5
+2016,Texas,South,Cancer,40195,148.5
+2016,Texas,South,Diabetes,5470,20.3
+2016,Texas,South,Heart disease,43772,167.7
+2016,Texas,South,Influenza and pneumonia,2860,11.1
+2016,Texas,South,Kidney disease,4125,15.8
+2016,Texas,South,Stroke,10673,42.0
+2016,Texas,South,Suicide,3488,12.6
+2016,Texas,South,Unintentional injuries,10536,38.6
+2016,Utah,West,Alzheimer's disease,904,39.3
+2016,Utah,West,CLRD,875,35.8
+2016,Utah,West,Cancer,3125,122.4
+2016,Utah,West,Diabetes,624,24.6
+2016,Utah,West,Heart disease,3636,150.0
+2016,Utah,West,Influenza and pneumonia,380,15.5
+2016,Utah,West,Kidney disease,370,15.2
+2016,Utah,West,Stroke,932,38.8
+2016,Utah,West,Suicide,620,21.8
+2016,Utah,West,Unintentional injuries,1211,43.8
+2016,Vermont,Northeast,Alzheimer's disease,310,35.8
+2016,Vermont,Northeast,CLRD,355,41.3
+2016,Vermont,Northeast,Cancer,1356,158.4
+2016,Vermont,Northeast,Diabetes,166,20.5
+2016,Vermont,Northeast,Heart disease,1366,158.8
+2016,Vermont,Northeast,Influenza and pneumonia,59,7.0
+2016,Vermont,Northeast,Kidney disease,30,3.7
+2016,Vermont,Northeast,Stroke,247,29.2
+2016,Vermont,Northeast,Suicide,118,17.3
+2016,Vermont,Northeast,Unintentional injuries,372,54.8
+2016,Virginia,South,Alzheimer's disease,2408,26.8
+2016,Virginia,South,CLRD,3233,34.6
+2016,Virginia,South,Cancer,15027,156.1
+2016,Virginia,South,Diabetes,2062,21.7
+2016,Virginia,South,Heart disease,14124,150.7
+2016,Virginia,South,Influenza and pneumonia,1177,12.7
+2016,Virginia,South,Kidney disease,1543,16.6
+2016,Virginia,South,Stroke,3502,38.2
+2016,Virginia,South,Suicide,1166,13.2
+2016,Virginia,South,Unintentional injuries,3710,42.4
+2016,Washington,West,Alzheimer's disease,3269,40.7
+2016,Washington,West,CLRD,3036,37.3
+2016,Washington,West,Cancer,12594,150.9
+2016,Washington,West,Diabetes,1673,20.3
+2016,Washington,West,Heart disease,11161,136.1
+2016,Washington,West,Influenza and pneumonia,815,10.0
+2016,Washington,West,Kidney disease,532,6.6
+2016,Washington,West,Stroke,2910,35.8
+2016,Washington,West,Suicide,1141,14.9
+2016,Washington,West,Unintentional injuries,3221,41.4
+2016,West Virginia,South,Alzheimer's disease,786,31.7
+2016,West Virginia,South,CLRD,1599,62.1
+2016,West Virginia,South,Cancer,4659,182.2
+2016,West Virginia,South,Diabetes,860,34.8
+2016,West Virginia,South,Heart disease,4767,191.0
+2016,West Virginia,South,Influenza and pneumonia,423,17.3
+2016,West Virginia,South,Kidney disease,481,19.3
+2016,West Virginia,South,Stroke,1039,41.7
+2016,West Virginia,South,Suicide,362,19.3
+2016,West Virginia,South,Unintentional injuries,1705,89.7
+2016,Wisconsin,Midwest,Alzheimer's disease,2256,29.6
+2016,Wisconsin,Midwest,CLRD,2786,38.3
+2016,Wisconsin,Midwest,Cancer,11498,158.0
+2016,Wisconsin,Midwest,Diabetes,1440,19.9
+2016,Wisconsin,Midwest,Heart disease,11526,154.9
+2016,Wisconsin,Midwest,Influenza and pneumonia,888,11.9
+2016,Wisconsin,Midwest,Kidney disease,960,13.0
+2016,Wisconsin,Midwest,Stroke,2481,33.3
+2016,Wisconsin,Midwest,Suicide,866,14.7
+2016,Wisconsin,Midwest,Unintentional injuries,3575,55.6
+2016,Wyoming,West,Alzheimer's disease,138,21.2
+2016,Wyoming,West,CLRD,327,48.9
+2016,Wyoming,West,Cancer,962,140.9
+2016,Wyoming,West,Diabetes,112,16.6
+2016,Wyoming,West,Heart disease,1051,157.8
+2016,Wyoming,West,Influenza and pneumonia,99,15.0
+2016,Wyoming,West,Kidney disease,66,10.0
+2016,Wyoming,West,Stroke,208,31.7
+2016,Wyoming,West,Suicide,144,25.2
+2016,Wyoming,West,Unintentional injuries,371,61.9
+2017,Alabama,South,Alzheimer's disease,2563,45.2
+2017,Alabama,South,CLRD,3484,57.8
+2017,Alabama,South,Cancer,10410,170.0
+2017,Alabama,South,Diabetes,1173,19.8
+2017,Alabama,South,Heart disease,13110,223.2
+2017,Alabama,South,Influenza and pneumonia,1176,20.2
+2017,Alabama,South,Kidney disease,980,16.5
+2017,Alabama,South,Stroke,2931,50.0
+2017,Alabama,South,Suicide,836,16.6
+2017,Alabama,South,Unintentional injuries,2703,53.8
+2017,Alaska,West,Alzheimer's disease,98,22.1
+2017,Alaska,West,CLRD,204,35.9
+2017,Alaska,West,Cancer,926,139.2
+2017,Alaska,West,Diabetes,130,19.3
+2017,Alaska,West,Heart disease,814,135.0
+2017,Alaska,West,Influenza and pneumonia,66,11.7
+2017,Alaska,West,Kidney disease,54,9.9
+2017,Alaska,West,Stroke,190,35.1
+2017,Alaska,West,Suicide,200,27.0
+2017,Alaska,West,Unintentional injuries,436,63.7
+2017,Arizona,West,Alzheimer's disease,3058,35.1
+2017,Arizona,West,CLRD,3802,42.7
+2017,Arizona,West,Cancer,12008,135.8
+2017,Arizona,West,Diabetes,2054,23.7
+2017,Arizona,West,Heart disease,12398,141.9
+2017,Arizona,West,Influenza and pneumonia,876,10.1
+2017,Arizona,West,Kidney disease,540,6.2
+2017,Arizona,West,Stroke,2681,30.8
+2017,Arizona,West,Suicide,1327,18.2
+2017,Arizona,West,Unintentional injuries,4184,56.2
+2017,Arkansas,South,Alzheimer's disease,1436,39.4
+2017,Arkansas,South,CLRD,2517,66.7
+2017,Arkansas,South,Cancer,6517,173.6
+2017,Arkansas,South,Diabetes,1180,32.4
+2017,Arkansas,South,Heart disease,8270,223.8
+2017,Arkansas,South,Influenza and pneumonia,720,19.8
+2017,Arkansas,South,Kidney disease,725,19.7
+2017,Arkansas,South,Stroke,1612,43.8
+2017,Arkansas,South,Suicide,631,20.8
+2017,Arkansas,South,Unintentional injuries,1625,51.8
+2017,California,West,Alzheimer's disease,16238,37.1
+2017,California,West,CLRD,13881,32.2
+2017,California,West,Cancer,59516,136.8
+2017,California,West,Diabetes,9595,22.1
+2017,California,West,Heart disease,62797,142.9
+2017,California,West,Influenza and pneumonia,6340,14.6
+2017,California,West,Kidney disease,3887,8.9
+2017,California,West,Stroke,16355,37.6
+2017,California,West,Suicide,4312,10.5
+2017,California,West,Unintentional injuries,13840,33.2
+2017,Colorado,West,Alzheimer's disease,1830,34.2
+2017,Colorado,West,CLRD,2604,45.6
+2017,Colorado,West,Cancer,7829,131.0
+2017,Colorado,West,Diabetes,1017,17.2
+2017,Colorado,West,Heart disease,7060,122.7
+2017,Colorado,West,Influenza and pneumonia,577,10.1
+2017,Colorado,West,Kidney disease,503,8.9
+2017,Colorado,West,Stroke,1988,35.8
+2017,Colorado,West,Suicide,1181,20.3
+2017,Colorado,West,Unintentional injuries,3037,53.6
+2017,Connecticut,Northeast,Alzheimer's disease,1077,20.4
+2017,Connecticut,Northeast,CLRD,1471,30.4
+2017,Connecticut,Northeast,Cancer,6608,139.6
+2017,Connecticut,Northeast,Diabetes,694,14.5
+2017,Connecticut,Northeast,Heart disease,7138,141.6
+2017,Connecticut,Northeast,Influenza and pneumonia,675,13.1
+2017,Connecticut,Northeast,Kidney disease,554,11.2
+2017,Connecticut,Northeast,Stroke,1403,27.8
+2017,Connecticut,Northeast,Suicide,405,10.5
+2017,Connecticut,Northeast,Unintentional injuries,2078,53.2
+2017,Delaware,South,Alzheimer's disease,377,30.6
+2017,Delaware,South,CLRD,526,40.8
+2017,Delaware,South,Cancer,2085,160.4
+2017,Delaware,South,Diabetes,244,19.1
+2017,Delaware,South,Heart disease,1990,158.4
+2017,Delaware,South,Influenza and pneumonia,184,14.9
+2017,Delaware,South,Kidney disease,205,16.1
+2017,Delaware,South,Stroke,571,46.2
+2017,Delaware,South,Suicide,112,11.6
+2017,Delaware,South,Unintentional injuries,608,61.9
+2017,District of Columbia,South,Alzheimer's disease,125,17.6
+2017,District of Columbia,South,CLRD,137,19.6
+2017,District of Columbia,South,Cancer,1031,152.8
+2017,District of Columbia,South,Diabetes,138,20.1
+2017,District of Columbia,South,Heart disease,1284,189.8
+2017,District of Columbia,South,Influenza and pneumonia,79,11.4
+2017,District of Columbia,South,Kidney disease,67,10.0
+2017,District of Columbia,South,Stroke,246,35.9
+2017,District of Columbia,South,Suicide,47,6.6
+2017,District of Columbia,South,Unintentional injuries,427,61.0
+2017,Florida,South,Alzheimer's disease,6980,20.7
+2017,Florida,South,CLRD,12619,39.0
+2017,Florida,South,Cancer,45131,145.9
+2017,Florida,South,Diabetes,6172,20.2
+2017,Florida,South,Heart disease,46440,145.8
+2017,Florida,South,Influenza and pneumonia,3057,9.6
+2017,Florida,South,Kidney disease,3172,10.1
+2017,Florida,South,Stroke,12602,38.9
+2017,Florida,South,Suicide,3227,14.0
+2017,Florida,South,Unintentional injuries,13059,56.1
+2017,Georgia,South,Alzheimer's disease,4290,46.0
+2017,Georgia,South,CLRD,4866,46.2
+2017,Georgia,South,Cancer,17135,154.9
+2017,Georgia,South,Diabetes,2348,21.5
+2017,Georgia,South,Heart disease,18389,175.8
+2017,Georgia,South,Influenza and pneumonia,1400,13.8
+2017,Georgia,South,Kidney disease,1942,18.6
+2017,Georgia,South,Stroke,4399,43.5
+2017,Georgia,South,Suicide,1451,13.6
+2017,Georgia,South,Unintentional injuries,4712,45.2
+2017,Hawaii,West,Alzheimer's disease,465,19.7
+2017,Hawaii,West,CLRD,378,19.0
+2017,Hawaii,West,Cancer,2456,128.6
+2017,Hawaii,West,Diabetes,299,15.9
+2017,Hawaii,West,Heart disease,2575,129.8
+2017,Hawaii,West,Influenza and pneumonia,637,29.6
+2017,Hawaii,West,Kidney disease,208,10.7
+2017,Hawaii,West,Stroke,764,37.5
+2017,Hawaii,West,Suicide,227,15.2
+2017,Hawaii,West,Unintentional injuries,585,35.7
+2017,Idaho,West,Alzheimer's disease,672,36.6
+2017,Idaho,West,CLRD,925,47.3
+2017,Idaho,West,Cancer,3020,153.2
+2017,Idaho,West,Diabetes,394,20.3
+2017,Idaho,West,Heart disease,3084,162.5
+2017,Idaho,West,Influenza and pneumonia,255,13.7
+2017,Idaho,West,Kidney disease,170,9.0
+2017,Idaho,West,Stroke,726,38.5
+2017,Idaho,West,Suicide,392,23.2
+2017,Idaho,West,Unintentional injuries,876,49.8
+2017,Illinois,Midwest,Alzheimer's disease,4021,25.6
+2017,Illinois,Midwest,CLRD,5732,37.6
+2017,Illinois,Midwest,Cancer,24150,157.9
+2017,Illinois,Midwest,Diabetes,2927,19.2
+2017,Illinois,Midwest,Heart disease,25394,163.3
+2017,Illinois,Midwest,Influenza and pneumonia,2402,15.6
+2017,Illinois,Midwest,Kidney disease,2565,16.8
+2017,Illinois,Midwest,Stroke,6020,38.9
+2017,Illinois,Midwest,Suicide,1474,11.2
+2017,Illinois,Midwest,Unintentional injuries,6019,44.4
+2017,Indiana,Midwest,Alzheimer's disease,2771,35.3
+2017,Indiana,Midwest,CLRD,4375,55.2
+2017,Indiana,Midwest,Cancer,13462,170.0
+2017,Indiana,Midwest,Diabetes,2096,26.6
+2017,Indiana,Midwest,Heart disease,14445,183.2
+2017,Indiana,Midwest,Influenza and pneumonia,1078,13.8
+2017,Indiana,Midwest,Kidney disease,1440,18.5
+2017,Indiana,Midwest,Stroke,3150,40.2
+2017,Indiana,Midwest,Suicide,1092,16.3
+2017,Indiana,Midwest,Unintentional injuries,3978,58.7
+2017,Iowa,Midwest,Alzheimer's disease,1597,35.3
+2017,Iowa,Midwest,CLRD,1939,46.5
+2017,Iowa,Midwest,Cancer,6449,158.0
+2017,Iowa,Midwest,Diabetes,918,22.8
+2017,Iowa,Midwest,Heart disease,7180,167.4
+2017,Iowa,Midwest,Influenza and pneumonia,578,13.2
+2017,Iowa,Midwest,Kidney disease,367,8.8
+2017,Iowa,Midwest,Stroke,1416,32.8
+2017,Iowa,Midwest,Suicide,479,15.0
+2017,Iowa,Midwest,Unintentional injuries,1536,42.8
+2017,Kansas,Midwest,Alzheimer's disease,894,24.3
+2017,Kansas,Midwest,CLRD,1832,51.7
+2017,Kansas,Midwest,Cancer,5494,157.2
+2017,Kansas,Midwest,Diabetes,874,25.2
+2017,Kansas,Midwest,Heart disease,5723,158.0
+2017,Kansas,Midwest,Influenza and pneumonia,546,15.0
+2017,Kansas,Midwest,Kidney disease,541,15.0
+2017,Kansas,Midwest,Stroke,1355,37.7
+2017,Kansas,Midwest,Suicide,553,19.1
+2017,Kansas,Midwest,Unintentional injuries,1567,49.4
+2017,Kentucky,South,Alzheimer's disease,1765,35.0
+2017,Kentucky,South,CLRD,3480,64.5
+2017,Kentucky,South,Cancer,10145,185.7
+2017,Kentucky,South,Diabetes,1474,27.7
+2017,Kentucky,South,Heart disease,10343,195.9
+2017,Kentucky,South,Influenza and pneumonia,932,18.1
+2017,Kentucky,South,Kidney disease,1024,19.4
+2017,Kentucky,South,Stroke,2050,39.4
+2017,Kentucky,South,Suicide,770,16.9
+2017,Kentucky,South,Unintentional injuries,3264,72.9
+2017,Louisiana,South,Alzheimer's disease,2188,43.7
+2017,Louisiana,South,CLRD,2467,46.6
+2017,Louisiana,South,Cancer,9513,174.9
+2017,Louisiana,South,Diabetes,1272,23.9
+2017,Louisiana,South,Heart disease,11260,214.4
+2017,Louisiana,South,Influenza and pneumonia,785,15.1
+2017,Louisiana,South,Kidney disease,1076,20.6
+2017,Louisiana,South,Stroke,2460,47.4
+2017,Louisiana,South,Suicide,720,15.2
+2017,Louisiana,South,Unintentional injuries,2780,58.9
+2017,Maine,Northeast,Alzheimer's disease,601,30.4
+2017,Maine,Northeast,CLRD,982,48.7
+2017,Maine,Northeast,Cancer,3391,170.8
+2017,Maine,Northeast,Diabetes,395,19.8
+2017,Maine,Northeast,Heart disease,2844,143.5
+2017,Maine,Northeast,Influenza and pneumonia,301,15.2
+2017,Maine,Northeast,Kidney disease,260,13.0
+2017,Maine,Northeast,Stroke,736,37.5
+2017,Maine,Northeast,Suicide,274,18.9
+2017,Maine,Northeast,Unintentional injuries,990,68.0
+2017,Maryland,South,Alzheimer's disease,1191,17.1
+2017,Maryland,South,CLRD,2079,29.9
+2017,Maryland,South,Cancer,10796,151.5
+2017,Maryland,South,Diabetes,1439,20.3
+2017,Maryland,South,Heart disease,11653,164.5
+2017,Maryland,South,Influenza and pneumonia,990,14.0
+2017,Maryland,South,Kidney disease,830,11.9
+2017,Maryland,South,Stroke,2820,40.2
+2017,Maryland,South,Suicide,630,9.9
+2017,Maryland,South,Unintentional injuries,2408,36.9
+2017,Massachusetts,Northeast,Alzheimer's disease,1841,19.9
+2017,Massachusetts,Northeast,CLRD,2842,32.5
+2017,Massachusetts,Northeast,Cancer,12934,149.3
+2017,Massachusetts,Northeast,Diabetes,1321,15.1
+2017,Massachusetts,Northeast,Heart disease,12140,134.7
+2017,Massachusetts,Northeast,Influenza and pneumonia,1433,15.9
+2017,Massachusetts,Northeast,Kidney disease,1193,13.4
+2017,Massachusetts,Northeast,Stroke,2367,26.5
+2017,Massachusetts,Northeast,Suicide,682,9.5
+2017,Massachusetts,Northeast,Unintentional injuries,3821,51.5
+2017,Michigan,Midwest,Alzheimer's disease,4428,34.5
+2017,Michigan,Midwest,CLRD,5688,44.3
+2017,Michigan,Midwest,Cancer,20671,161.3
+2017,Michigan,Midwest,Diabetes,2798,22.1
+2017,Michigan,Midwest,Heart disease,25187,196.1
+2017,Michigan,Midwest,Influenza and pneumonia,1798,14.2
+2017,Michigan,Midwest,Kidney disease,1874,14.7
+2017,Michigan,Midwest,Stroke,5002,39.3
+2017,Michigan,Midwest,Suicide,1457,14.1
+2017,Michigan,Midwest,Unintentional injuries,5623,53.0
+2017,Minnesota,Midwest,Alzheimer's disease,2474,34.9
+2017,Minnesota,Midwest,CLRD,2464,36.3
+2017,Minnesota,Midwest,Cancer,9896,146.8
+2017,Minnesota,Midwest,Diabetes,1312,19.3
+2017,Minnesota,Midwest,Heart disease,8230,119.1
+2017,Minnesota,Midwest,Influenza and pneumonia,697,9.9
+2017,Minnesota,Midwest,Kidney disease,537,7.7
+2017,Minnesota,Midwest,Stroke,2250,32.6
+2017,Minnesota,Midwest,Suicide,783,13.9
+2017,Minnesota,Midwest,Unintentional injuries,2788,44.6
+2017,Mississippi,South,Alzheimer's disease,1626,49.6
+2017,Mississippi,South,CLRD,2037,58.3
+2017,Mississippi,South,Cancer,6526,183.1
+2017,Mississippi,South,Diabetes,1164,33.3
+2017,Mississippi,South,Heart disease,7944,231.6
+2017,Mississippi,South,Influenza and pneumonia,782,23.0
+2017,Mississippi,South,Kidney disease,741,21.7
+2017,Mississippi,South,Stroke,1723,51.1
+2017,Mississippi,South,Suicide,445,15.0
+2017,Mississippi,South,Unintentional injuries,1738,56.3
+2017,Missouri,Midwest,Alzheimer's disease,2545,32.3
+2017,Missouri,Midwest,CLRD,3940,50.7
+2017,Missouri,Midwest,Cancer,12971,167.3
+2017,Missouri,Midwest,Diabetes,1605,21.0
+2017,Missouri,Midwest,Heart disease,14820,191.1
+2017,Missouri,Midwest,Influenza and pneumonia,1281,16.7
+2017,Missouri,Midwest,Kidney disease,1515,19.6
+2017,Missouri,Midwest,Stroke,3159,41.0
+2017,Missouri,Midwest,Suicide,1151,18.5
+2017,Missouri,Midwest,Unintentional injuries,3776,58.8
+2017,Montana,West,Alzheimer's disease,285,20.9
+2017,Montana,West,CLRD,752,53.5
+2017,Montana,West,Cancer,2145,152.6
+2017,Montana,West,Diabetes,292,21.6
+2017,Montana,West,Heart disease,2164,155.0
+2017,Montana,West,Influenza and pneumonia,185,13.3
+2017,Montana,West,Kidney disease,129,9.2
+2017,Montana,West,Stroke,487,35.6
+2017,Montana,West,Suicide,311,28.9
+2017,Montana,West,Unintentional injuries,579,50.2
+2017,Nebraska,Midwest,Alzheimer's disease,698,28.5
+2017,Nebraska,Midwest,CLRD,1224,52.6
+2017,Nebraska,Midwest,Cancer,3502,152.6
+2017,Nebraska,Midwest,Diabetes,575,25.0
+2017,Nebraska,Midwest,Heart disease,3581,149.3
+2017,Nebraska,Midwest,Influenza and pneumonia,393,16.2
+2017,Nebraska,Midwest,Kidney disease,226,9.5
+2017,Nebraska,Midwest,Stroke,760,31.5
+2017,Nebraska,Midwest,Suicide,275,14.7
+2017,Nebraska,Midwest,Unintentional injuries,811,38.5
+2017,Nevada,West,Alzheimer's disease,779,27.3
+2017,Nevada,West,CLRD,1633,50.0
+2017,Nevada,West,Cancer,5283,155.3
+2017,Nevada,West,Diabetes,609,18.3
+2017,Nevada,West,Heart disease,6417,199.3
+2017,Nevada,West,Influenza and pneumonia,636,19.6
+2017,Nevada,West,Kidney disease,299,9.0
+2017,Nevada,West,Stroke,1137,35.9
+2017,Nevada,West,Suicide,627,20.3
+2017,Nevada,West,Unintentional injuries,1496,47.8
+2017,New Hampshire,Northeast,Alzheimer's disease,436,24.8
+2017,New Hampshire,Northeast,CLRD,755,43.0
+2017,New Hampshire,Northeast,Cancer,2760,153.5
+2017,New Hampshire,Northeast,Diabetes,340,19.2
+2017,New Hampshire,Northeast,Heart disease,2721,149.7
+2017,New Hampshire,Northeast,Influenza and pneumonia,230,13.1
+2017,New Hampshire,Northeast,Kidney disease,169,9.4
+2017,New Hampshire,Northeast,Stroke,514,28.9
+2017,New Hampshire,Northeast,Suicide,265,18.9
+2017,New Hampshire,Northeast,Unintentional injuries,907,62.9
+2017,New Jersey,Northeast,Alzheimer's disease,2829,23.6
+2017,New Jersey,Northeast,CLRD,3227,28.6
+2017,New Jersey,Northeast,Cancer,16264,144.6
+2017,New Jersey,Northeast,Diabetes,1908,16.9
+2017,New Jersey,Northeast,Heart disease,18840,162.3
+2017,New Jersey,Northeast,Influenza and pneumonia,1337,11.7
+2017,New Jersey,Northeast,Kidney disease,1591,13.9
+2017,New Jersey,Northeast,Stroke,3474,30.2
+2017,New Jersey,Northeast,Suicide,795,8.3
+2017,New Jersey,Northeast,Unintentional injuries,4482,47.3
+2017,New Mexico,West,Alzheimer's disease,572,22.7
+2017,New Mexico,West,CLRD,1143,44.2
+2017,New Mexico,West,Cancer,3620,138.3
+2017,New Mexico,West,Diabetes,673,26.5
+2017,New Mexico,West,Heart disease,3896,151.4
+2017,New Mexico,West,Influenza and pneumonia,338,13.6
+2017,New Mexico,West,Kidney disease,330,12.9
+2017,New Mexico,West,Stroke,878,34.8
+2017,New Mexico,West,Suicide,491,23.3
+2017,New Mexico,West,Unintentional injuries,1460,68.3
+2017,New York,Northeast,Alzheimer's disease,3521,13.2
+2017,New York,Northeast,CLRD,7258,28.9
+2017,New York,Northeast,Cancer,34956,141.2
+2017,New York,Northeast,Diabetes,4176,16.8
+2017,New York,Northeast,Heart disease,44092,171.2
+2017,New York,Northeast,Influenza and pneumonia,4517,17.7
+2017,New York,Northeast,Kidney disease,2296,9.1
+2017,New York,Northeast,Stroke,6264,24.6
+2017,New York,Northeast,Suicide,1696,8.1
+2017,New York,Northeast,Unintentional injuries,7687,35.5
+2017,North Carolina,South,Alzheimer's disease,4289,37.3
+2017,North Carolina,South,CLRD,5540,45.3
+2017,North Carolina,South,Cancer,19474,157.1
+2017,North Carolina,South,Diabetes,2903,23.6
+2017,North Carolina,South,Heart disease,18808,156.5
+2017,North Carolina,South,Influenza and pneumonia,2076,17.5
+2017,North Carolina,South,Kidney disease,2040,17.1
+2017,North Carolina,South,Stroke,5098,43.0
+2017,North Carolina,South,Suicide,1521,14.3
+2017,North Carolina,South,Unintentional injuries,5985,56.3
+2017,North Dakota,Midwest,Alzheimer's disease,387,36.5
+2017,North Dakota,Midwest,CLRD,358,38.3
+2017,North Dakota,Midwest,Cancer,1280,142.6
+2017,North Dakota,Midwest,Diabetes,194,21.8
+2017,North Dakota,Midwest,Heart disease,1326,137.8
+2017,North Dakota,Midwest,Influenza and pneumonia,147,15.3
+2017,North Dakota,Midwest,Kidney disease,122,12.9
+2017,North Dakota,Midwest,Stroke,337,35.4
+2017,North Dakota,Midwest,Suicide,154,20.1
+2017,North Dakota,Midwest,Unintentional injuries,339,41.3
+2017,Ohio,Midwest,Alzheimer's disease,5117,33.6
+2017,Ohio,Midwest,CLRD,7312,48.5
+2017,Ohio,Midwest,Cancer,25643,171.2
+2017,Ohio,Midwest,Diabetes,3740,25.2
+2017,Ohio,Midwest,Heart disease,28008,186.2
+2017,Ohio,Midwest,Influenza and pneumonia,2243,14.9
+2017,Ohio,Midwest,Kidney disease,2237,15.0
+2017,Ohio,Midwest,Stroke,6425,42.8
+2017,Ohio,Midwest,Suicide,1740,14.8
+2017,Ohio,Midwest,Unintentional injuries,8971,75.1
+2017,Oklahoma,South,Alzheimer's disease,1752,39.4
+2017,Oklahoma,South,CLRD,3035,65.9
+2017,Oklahoma,South,Cancer,8203,177.3
+2017,Oklahoma,South,Diabetes,1398,30.6
+2017,Oklahoma,South,Heart disease,10772,237.2
+2017,Oklahoma,South,Influenza and pneumonia,625,13.9
+2017,Oklahoma,South,Kidney disease,461,10.2
+2017,Oklahoma,South,Stroke,1947,43.3
+2017,Oklahoma,South,Suicide,756,19.1
+2017,Oklahoma,South,Unintentional injuries,2563,62.5
+2017,Oregon,West,Alzheimer's disease,1850,36.0
+2017,Oregon,West,CLRD,2088,39.7
+2017,Oregon,West,Cancer,8083,154.2
+2017,Oregon,West,Diabetes,1243,23.9
+2017,Oregon,West,Heart disease,6942,134.0
+2017,Oregon,West,Influenza and pneumonia,573,11.1
+2017,Oregon,West,Kidney disease,377,7.3
+2017,Oregon,West,Stroke,2066,39.9
+2017,Oregon,West,Suicide,825,19.0
+2017,Oregon,West,Unintentional injuries,2076,44.8
+2017,Pennsylvania,Northeast,Alzheimer's disease,4213,21.7
+2017,Pennsylvania,Northeast,CLRD,6667,37.1
+2017,Pennsylvania,Northeast,Cancer,28387,161.0
+2017,Pennsylvania,Northeast,Diabetes,3704,21.1
+2017,Pennsylvania,Northeast,Heart disease,32312,176.0
+2017,Pennsylvania,Northeast,Influenza and pneumonia,2718,14.6
+2017,Pennsylvania,Northeast,Kidney disease,2898,15.9
+2017,Pennsylvania,Northeast,Stroke,6700,36.5
+2017,Pennsylvania,Northeast,Suicide,2030,15.0
+2017,Pennsylvania,Northeast,Unintentional injuries,9527,70.2
+2017,Rhode Island,Northeast,Alzheimer's disease,435,27.3
+2017,Rhode Island,Northeast,CLRD,521,36.2
+2017,Rhode Island,Northeast,Cancer,2154,154.2
+2017,Rhode Island,Northeast,Diabetes,275,18.8
+2017,Rhode Island,Northeast,Heart disease,2339,155.7
+2017,Rhode Island,Northeast,Influenza and pneumonia,206,13.9
+2017,Rhode Island,Northeast,Kidney disease,176,11.6
+2017,Rhode Island,Northeast,Stroke,425,29.4
+2017,Rhode Island,Northeast,Suicide,129,11.8
+2017,Rhode Island,Northeast,Unintentional injuries,718,60.0
+2017,South Carolina,South,Alzheimer's disease,2549,45.0
+2017,South Carolina,South,CLRD,2983,47.9
+2017,South Carolina,South,Cancer,10356,162.7
+2017,South Carolina,South,Diabetes,1535,24.5
+2017,South Carolina,South,Heart disease,10418,172.0
+2017,South Carolina,South,Influenza and pneumonia,723,12.3
+2017,South Carolina,South,Kidney disease,950,15.5
+2017,South Carolina,South,Stroke,2691,44.9
+2017,South Carolina,South,Suicide,838,16.3
+2017,South Carolina,South,Unintentional injuries,3147,60.2
+2017,South Dakota,Midwest,Alzheimer's disease,444,36.9
+2017,South Dakota,Midwest,CLRD,505,45.3
+2017,South Dakota,Midwest,Cancer,1715,156.9
+2017,South Dakota,Midwest,Diabetes,263,24.9
+2017,South Dakota,Midwest,Heart disease,1710,150.1
+2017,South Dakota,Midwest,Influenza and pneumonia,217,19.0
+2017,South Dakota,Midwest,Kidney disease,75,6.8
+2017,South Dakota,Midwest,Stroke,414,36.7
+2017,South Dakota,Midwest,Suicide,191,22.5
+2017,South Dakota,Midwest,Unintentional injuries,537,56.1
+2017,Tennessee,South,Alzheimer's disease,3522,46.7
+2017,Tennessee,South,CLRD,4657,57.4
+2017,Tennessee,South,Cancer,14302,173.4
+2017,Tennessee,South,Diabetes,1915,24.0
+2017,Tennessee,South,Heart disease,16019,202.2
+2017,Tennessee,South,Influenza and pneumonia,1656,21.3
+2017,Tennessee,South,Kidney disease,1140,14.4
+2017,Tennessee,South,Stroke,3519,45.0
+2017,Tennessee,South,Suicide,1166,16.8
+2017,Tennessee,South,Unintentional injuries,4435,63.0
+2017,Texas,South,Alzheimer's disease,9545,38.5
+2017,Texas,South,CLRD,10650,40.5
+2017,Texas,South,Cancer,40668,146.5
+2017,Texas,South,Diabetes,5832,21.2
+2017,Texas,South,Heart disease,45346,169.2
+2017,Texas,South,Influenza and pneumonia,2954,11.2
+2017,Texas,South,Kidney disease,4256,16.0
+2017,Texas,South,Stroke,10790,41.3
+2017,Texas,South,Suicide,3778,13.4
+2017,Texas,South,Unintentional injuries,10763,38.8
+2017,Utah,West,Alzheimer's disease,991,42.1
+2017,Utah,West,CLRD,826,32.1
+2017,Utah,West,Cancer,3161,120.3
+2017,Utah,West,Diabetes,596,22.9
+2017,Utah,West,Heart disease,3749,150.2
+2017,Utah,West,Influenza and pneumonia,334,13.3
+2017,Utah,West,Kidney disease,384,15.4
+2017,Utah,West,Stroke,888,36.2
+2017,Utah,West,Suicide,663,22.7
+2017,Utah,West,Unintentional injuries,1238,44.2
+2017,Vermont,Northeast,Alzheimer's disease,370,42.9
+2017,Vermont,Northeast,CLRD,375,43.0
+2017,Vermont,Northeast,Cancer,1434,164.5
+2017,Vermont,Northeast,Diabetes,163,19.2
+2017,Vermont,Northeast,Heart disease,1332,152.5
+2017,Vermont,Northeast,Influenza and pneumonia,86,9.7
+2017,Vermont,Northeast,Kidney disease,29,3.3
+2017,Vermont,Northeast,Stroke,249,28.9
+2017,Vermont,Northeast,Suicide,112,18.3
+2017,Vermont,Northeast,Unintentional injuries,394,56.9
+2017,Virginia,South,Alzheimer's disease,2549,27.6
+2017,Virginia,South,CLRD,3363,34.9
+2017,Virginia,South,Cancer,15064,152.6
+2017,Virginia,South,Diabetes,1967,20.1
+2017,Virginia,South,Heart disease,14861,154.5
+2017,Virginia,South,Influenza and pneumonia,1245,13.1
+2017,Virginia,South,Kidney disease,1618,16.9
+2017,Virginia,South,Stroke,3555,37.5
+2017,Virginia,South,Suicide,1179,13.4
+2017,Virginia,South,Unintentional injuries,3922,44.0
+2017,Washington,West,Alzheimer's disease,3710,46.0
+2017,Washington,West,CLRD,3177,38.1
+2017,Washington,West,Cancer,12664,148.4
+2017,Washington,West,Diabetes,1812,21.6
+2017,Washington,West,Heart disease,11582,138.8
+2017,Washington,West,Influenza and pneumonia,1041,12.6
+2017,Washington,West,Kidney disease,439,5.3
+2017,Washington,West,Stroke,3028,36.9
+2017,Washington,West,Suicide,1297,16.9
+2017,Washington,West,Unintentional injuries,3455,44.0
+2017,West Virginia,South,Alzheimer's disease,770,30.6
+2017,West Virginia,South,CLRD,1681,64.3
+2017,West Virginia,South,Cancer,4654,179.4
+2017,West Virginia,South,Diabetes,864,34.0
+2017,West Virginia,South,Heart disease,4849,192.0
+2017,West Virginia,South,Influenza and pneumonia,458,18.2
+2017,West Virginia,South,Kidney disease,436,17.1
+2017,West Virginia,South,Stroke,1058,41.8
+2017,West Virginia,South,Suicide,393,21.1
+2017,West Virginia,South,Unintentional injuries,1892,100.3
+2017,Wisconsin,Midwest,Alzheimer's disease,2428,31.6
+2017,Wisconsin,Midwest,CLRD,2834,38.3
+2017,Wisconsin,Midwest,Cancer,11318,153.2
+2017,Wisconsin,Midwest,Diabetes,1433,19.4
+2017,Wisconsin,Midwest,Heart disease,11860,157.6
+2017,Wisconsin,Midwest,Influenza and pneumonia,974,12.9
+2017,Wisconsin,Midwest,Kidney disease,922,12.5
+2017,Wisconsin,Midwest,Stroke,2513,33.5
+2017,Wisconsin,Midwest,Suicide,926,15.4
+2017,Wisconsin,Midwest,Unintentional injuries,3746,58.3
+2017,Wyoming,West,Alzheimer's disease,212,32.7
+2017,Wyoming,West,CLRD,366,53.8
+2017,Wyoming,West,Cancer,948,136.1
+2017,Wyoming,West,Diabetes,121,18.1
+2017,Wyoming,West,Heart disease,1001,148.9
+2017,Wyoming,West,Influenza and pneumonia,115,17.5
+2017,Wyoming,West,Kidney disease,63,9.5
+2017,Wyoming,West,Stroke,190,28.4
+2017,Wyoming,West,Suicide,157,26.9
+2017,Wyoming,West,Unintentional injuries,348,56.9

@@ -1,0 +1,25 @@
+import type { Config } from '../config';
+
+/** Sends the reset link, or writes it to the server log when no email service is set up. Never throws. */
+export async function sendResetLink(config: Config, to: string, link: string, fetcher: typeof fetch = fetch): Promise<void> {
+  if (!config.email) {
+    console.log(`Password reset link (email is not set up): ${link}`);
+    return;
+  }
+  try {
+    const response = await fetcher('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${config.email.apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: config.email.from,
+        to: [to],
+        subject: 'Reset your VizPilot password',
+        text: `Someone asked to reset the password for this address on VizPilot.\n\nChoose a new password here (the link works once, for one hour):\n${link}\n\nIf it wasn't you, ignore this email.`,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) console.warn(`Sending a reset email failed with status ${response.status}`);
+  } catch (error) {
+    console.warn(`Sending a reset email failed: ${error instanceof Error ? error.name : 'error'}`);
+  }
+}

@@ -1,0 +1,1501 @@
+City,District,Country,Continent,Region,City Population,Is Capital
+Shanghai,Shanghai,China,Asia,Eastern Asia,24874500,No
+Chongqing,Chongqing,China,Asia,Eastern Asia,22000000,No
+Chengdu,Sichuan,China,Asia,Eastern Asia,20937757,No
+Beijing,Beijing,China,Asia,Eastern Asia,18960744,Yes
+Guangzhou,Guangdong,China,Asia,Eastern Asia,18676605,No
+Shenzhen,Guangdong,China,Asia,Eastern Asia,17494398,No
+Kinshasa,Kinshasa,DR Congo,Africa,Central Africa,16000000,Yes
+Istanbul,Istanbul,Turkey,Asia,Middle East,15701602,No
+Lagos,Lagos,Nigeria,Africa,Western Africa,15388000,No
+Ho Chi Minh City,Ho Chi Minh City (HCMC),Vietnam,Asia,Southeast Asia,14002598,No
+Tianjin,Tianjin,China,Asia,Eastern Asia,13866009,No
+Wuhan,Hubei,China,Asia,Eastern Asia,13739000,No
+Lahore,Punjab,Pakistan,Asia,Southern Asia,13004135,No
+Xi’an,Shaanxi,China,Asia,Eastern Asia,12952907,No
+Mumbai,Maharashtra,India,Asia,Southern Asia,12691836,No
+São Paulo,São Paulo,Brazil,South America,Eastern South America,12400232,No
+Mexico City,Mexico City,Mexico,North America,Central America,12294193,Yes
+Hangzhou,Zhejiang,China,Asia,Eastern Asia,11936010,No
+Karachi,Sindh,Pakistan,Asia,Southern Asia,11624219,No
+Delhi,Delhi,India,Asia,Southern Asia,11034555,No
+Moscow,Moscow,Russia,Europe,Eastern Europe,10381222,Yes
+Dhaka,Dhaka Division,Bangladesh,Asia,Southern Asia,10356500,Yes
+Seoul,Seoul,South Korea,Asia,Eastern Asia,10349312,Yes
+Harbin,Heilongjiang,China,Asia,Eastern Asia,10009854,No
+Tokyo,Tokyo,Japan,Asia,Eastern Asia,9733276,Yes
+Dongguan,Guangdong,China,Asia,Eastern Asia,9644871,No
+Cairo,Cairo,Egypt,Africa,Northern Africa,9606916,Yes
+Hefei,Anhui,China,Asia,Eastern Asia,9465881,No
+Johannesburg,Gauteng,South Africa,Africa,Southern Africa,9418183,No
+Weifang,Shandong,China,Asia,Eastern Asia,9386705,No
+Nanjing,Jiangsu,China,Asia,Eastern Asia,9314685,No
+Shenyang,Liaoning,China,Asia,Eastern Asia,9070093,No
+Foshan,Guangdong,China,Asia,Eastern Asia,9042509,No
+London,England,United Kingdom,Europe,Western Europe,8961989,Yes
+New York City,New York,United States,North America,Northern America,8804190,No
+Jakarta,Jakarta,Indonesia,Asia,Southeast Asia,8540121,Yes
+Bengaluru,Karnataka,India,Asia,Southern Asia,8495492,No
+Jinan,Shandong,China,Asia,Eastern Asia,8352574,No
+Hanoi,Hanoi,Vietnam,Asia,Southeast Asia,8053663,Yes
+Taipei,Taiwan,Taiwan,Asia,Eastern Asia,7871900,Yes
+Lima,Lima Province,Peru,South America,Western South America,7737002,Yes
+Bogotá,Bogota D.C.,Colombia,South America,Northern South America,7674366,Yes
+Dalian,Liaoning,China,Asia,Eastern Asia,7450785,No
+Baghdad,Baghdad,Iraq,Asia,Middle East,7216000,Yes
+Wuzhong,Ningxia,China,Asia,Eastern Asia,7202654,No
+Qingdao,Shandong,China,Asia,Eastern Asia,7172451,No
+Tehran,Tehran,Iran,Asia,Middle East,7153309,Yes
+Yantai,Shandong,China,Asia,Eastern Asia,7102100,No
+Hyderabad,Telangana,India,Asia,Southern Asia,6993262,No
+Rio de Janeiro,Rio de Janeiro,Brazil,South America,Eastern South America,6747815,No
+Suzhou,Jiangsu,China,Asia,Eastern Asia,6715559,No
+Zhengzhou,Henan,China,Asia,Eastern Asia,6650532,No
+Ahmedabad,Gujarat,India,Asia,Southern Asia,6357693,No
+Abidjan,Abidjan Autonomous District,Côte d'Ivoire,Africa,Western Africa,6321017,No
+Nanning,Guangxi,China,Asia,Eastern Asia,5977185,No
+Kunming,Yunnan,China,Asia,Eastern Asia,5950578,No
+Shijiazhuang,Hebei,China,Asia,Eastern Asia,5758403,No
+Changchun,Jilin,China,Asia,Eastern Asia,5691024,No
+Pudong,Shanghai,China,Asia,Eastern Asia,5681512,No
+Sydney,New South Wales,Australia,Oceania,Australia and New Zealand,5638830,No
+Singapore,,Singapore,Asia,Southeast Asia,5638700,Yes
+Melbourne,Victoria,Australia,Oceania,Australia and New Zealand,5435590,No
+Dar es Salaam,Dar es Salaam Region,Tanzania,Africa,Eastern Africa,5383728,No
+Saint Petersburg,St. Petersburg,Russia,Europe,Eastern Europe,5351935,No
+Taiyuan,Shanxi,China,Asia,Eastern Asia,5305061,No
+Alexandria,Alexandria,Egypt,Africa,Northern Africa,5263542,No
+Bangkok,Bangkok,Thailand,Asia,Southeast Asia,5104476,Yes
+Kano,Kano State,Nigeria,Africa,Western Africa,4910000,No
+Santiago,Santiago Metropolitan,Chile,South America,Southern South America,4837295,Yes
+Cape Town,Western Cape,South Africa,Africa,Southern Africa,4772846,No
+Peshawar,Khyber Pakhtunkhwa,Pakistan,Asia,Southern Asia,4758762,No
+Zibo,Shandong,China,Asia,Eastern Asia,4704138,No
+Jeddah,Mecca Region,Saudi Arabia,Asia,Middle East,4697000,No
+Chennai,Tamil Nadu,India,Asia,Southern Asia,4681087,No
+Kolkata,West Bengal,India,Asia,Southern Asia,4631392,No
+Xiamen,Fujian,China,Asia,Eastern Asia,4617251,No
+Surat,Gujarat,India,Asia,Southern Asia,4591246,No
+Yangzhou,Jiangsu,China,Asia,Eastern Asia,4559797,No
+Huai'an,Jiangsu,China,Asia,Eastern Asia,4556230,No
+Guiyang,Guizhou,China,Asia,Eastern Asia,4506134,No
+Yangon,Yangon,Burma,Asia,Southeast Asia,4477638,No
+Bao'an,Guangdong,China,Asia,Eastern Asia,4476554,No
+Kabul,Kabul,Afghanistan,Asia,Southern Asia,4434550,Yes
+Nairobi,Nairobi County,Kenya,Africa,Eastern Africa,4397073,Yes
+Wuxi,Jiangsu,China,Asia,Eastern Asia,4396835,No
+Giza,Giza,Egypt,Africa,Northern Africa,4367343,No
+Lanzhou,Gansu,China,Asia,Eastern Asia,4359446,No
+Bamako,Bamako,Mali,Africa,Western Africa,4227569,Yes
+Riyadh,Riyadh Region,Saudi Arabia,Asia,Middle East,4205961,Yes
+Fuzhou,Fujian,China,Asia,Eastern Asia,4094491,No
+Ürümqi,Xinjiang,China,Asia,Eastern Asia,4054000,No
+New Taipei City,Taipei,Taiwan,Asia,Eastern Asia,4004367,No
+Chattogram,Chittagong,Bangladesh,Asia,Southern Asia,3920222,No
+Addis Ababa,Addis Ababa,Ethiopia,Africa,Eastern Africa,3860000,Yes
+Zaozhuang,Shandong,China,Asia,Eastern Asia,3855601,No
+Zhongshan,Guangdong,China,Asia,Eastern Asia,3841873,No
+Shantou,Guangdong,China,Asia,Eastern Asia,3838900,No
+Los Angeles,California,United States,North America,Northern America,3820914,No
+Faisalabad,Punjab,Pakistan,Asia,Southern Asia,3800193,No
+Dubai,Dubai,United Arab Emirates,Asia,Middle East,3790000,No
+Yokohama,Kanagawa,Japan,Asia,Eastern Asia,3777491,No
+Ningbo,Zhejiang,China,Asia,Eastern Asia,3731203,No
+Casablanca,Casablanca-Settat,Morocco,Africa,Northern Africa,3665954,No
+Ibadan,Oyo State,Nigeria,Africa,Western Africa,3649000,No
+Puyang,Zhejiang,China,Asia,Eastern Asia,3590000,No
+Ankara,Ankara,Turkey,Asia,Middle East,3517182,Yes
+Shiyan,Hubei,China,Asia,Eastern Asia,3460000,No
+Hohhot,Inner Mongolia,China,Asia,Eastern Asia,3446100,No
+Berlin,State of Berlin,Germany,Europe,Central Europe,3426354,Yes
+Tangshan,Hebei,China,Asia,Eastern Asia,3372102,No
+Rawalpindi,Punjab,Pakistan,Asia,Southern Asia,3357612,No
+Lüliang,Shanxi,China,Asia,Eastern Asia,3346500,No
+Durban,KwaZulu-Natal,South Africa,Africa,Southern Africa,3338026,No
+Anshan,Liaoning,China,Asia,Eastern Asia,3325372,No
+Changzhou,Jiangsu,China,Asia,Eastern Asia,3290918,No
+Busan,Busan,South Korea,Asia,Eastern Asia,3285147,No
+Madrid,Madrid,Spain,Europe,Southern Europe,3255944,Yes
+Pyongyang,Pyongyang,North Korea,Asia,Eastern Asia,3222000,Yes
+Pune,Maharashtra,India,Asia,Southern Asia,3124458,No
+Datong,Shanxi,China,Asia,Eastern Asia,3105591,No
+Bursa,Bursa Province,Turkey,Asia,Middle East,3101833,No
+Changsha,Hunan,China,Asia,Eastern Asia,3093980,No
+Quezon City,National Capital Region,Philippines,Asia,Southeast Asia,3084270,No
+Jaipur,Rajasthan,India,Asia,Southern Asia,3046163,No
+Huainan,Anhui,China,Asia,Eastern Asia,3033528,No
+Surabaya,East Java,Indonesia,Asia,Southeast Asia,3018022,No
+Incheon,Incheon,South Korea,Asia,Eastern Asia,3015482,No
+Haikou,Hainan,China,Asia,Eastern Asia,3001600,No
+Caracas,Distrito Federal,Venezuela,South America,Northern South America,3000000,Yes
+Kyiv,Kyiv City,Ukraine,Europe,Eastern Europe,2952301,Yes
+İzmir,İzmir Province,Turkey,Asia,Middle East,2938292,No
+Huizhou,Guangdong,China,Asia,Eastern Asia,2900113,No
+Buenos Aires,Buenos Aires F.D.,Argentina,South America,Southern South America,2891082,Yes
+Yinchuan,Ningxia,China,Asia,Eastern Asia,2859074,No
+Taichung,Taiwan,Taiwan,Asia,Eastern Asia,2850285,No
+Kanpur,Uttar Pradesh,India,Asia,Southern Asia,2823249,No
+Toronto,Ontario,Canada,North America,Northern America,2794356,No
+Quito,Pichincha,Ecuador,South America,Western South America,2781641,Yes
+Brisbane,Queensland,Australia,Oceania,Australia and New Zealand,2780063,No
+Luanda,Luanda,Angola,Africa,Southern Africa,2776168,Yes
+Baotou,Inner Mongolia,China,Asia,Eastern Asia,2761700,No
+Osaka,Osaka,Japan,Asia,Eastern Asia,2753862,No
+Linyi,Shandong,China,Asia,Eastern Asia,2743843,No
+Baoding,Hebei,China,Asia,Eastern Asia,2739887,No
+Kaohsiung,Takao,Taiwan,Asia,Eastern Asia,2737660,No
+Brooklyn,New York,United States,North America,Northern America,2736074,No
+Guayaquil,Guayas,Ecuador,South America,Western South America,2723665,No
+Belo Horizonte,Minas Gerais,Brazil,South America,Eastern South America,2721564,No
+Minhang,Shanghai,China,Asia,Eastern Asia,2716600,No
+Bazhong,Sichuan,China,Asia,Eastern Asia,2712894,No
+Salvador,Bahia,Brazil,South America,Eastern South America,2711840,No
+Abuja,FCT,Nigeria,Africa,Western Africa,2690000,Yes
+Gazipur,Dhaka Division,Bangladesh,Asia,Southern Asia,2674697,No
+Chicago,Illinois,United States,North America,Northern America,2664452,No
+Wenzhou,Zhejiang,China,Asia,Eastern Asia,2650000,No
+Bekasi,West Java,Indonesia,Asia,Southeast Asia,2648272,No
+Dakar,Dakar,Senegal,Africa,Western Africa,2646503,Yes
+Haiphong,Hai Phong,Vietnam,Asia,Southeast Asia,2625200,No
+Yunfu,Guangdong,China,Asia,Eastern Asia,2612800,No
+Mogadishu,Banaadir,Somalia,Africa,Eastern Africa,2587183,Yes
+Kumasi,Ashanti,Ghana,Africa,Western Africa,2544530,No
+Bandung,West Java,Indonesia,Asia,Southeast Asia,2528163,No
+Gujranwala,Punjab,Pakistan,Asia,Southern Asia,2511118,No
+Medan,North Sumatra,Indonesia,Asia,Southeast Asia,2486283,No
+Lucknow,Uttar Pradesh,India,Asia,Southern Asia,2472011,No
+Xining,Qinghai,China,Asia,Eastern Asia,2467965,No
+Ouagadougou,Centre,Burkina Faso,Africa,Western Africa,2415266,Yes
+Nagpur,Maharashtra,India,Asia,Southern Asia,2405665,No
+Fortaleza,Ceará,Brazil,South America,Eastern South America,2400000,No
+Cali,Valle del Cauca Department,Colombia,South America,Northern South America,2392877,No
+Perth,Western Australia,Australia,Oceania,Australia and New Zealand,2384371,No
+Daegu,Daegu,South Korea,Asia,Eastern Asia,2365523,No
+Algiers,Algiers,Algeria,Africa,Northern Africa,2364230,Yes
+Nanchang,Jiangxi,China,Asia,Eastern Asia,2357839,No
+Baku,Baki,Azerbaijan,Asia,Caucasus,2351300,Yes
+Nagoya,Aichi,Japan,Asia,Eastern Asia,2332176,No
+Rome,Lazio,Italy,Europe,Southern Europe,2318895,Yes
+Queens,New York,United States,North America,Northern America,2316841,No
+Houston,Texas,United States,North America,Northern America,2314157,No
+Mashhad,Razavi Khorasan,Iran,Asia,Middle East,2307177,No
+Shaoxing,Zhejiang,China,Asia,Eastern Asia,2300000,No
+Nantong,Jiangsu,China,Asia,Eastern Asia,2273326,No
+Baoshan,Shanghai,China,Asia,Eastern Asia,2265900,No
+Gaziantep,Gaziantep,Turkey,Asia,Middle East,2222415,No
+Lubumbashi,Haut-Katanga,DR Congo,Africa,Central Africa,2221925,No
+Manaus,Amazonas,Brazil,South America,Eastern South America,2219580,No
+Lusaka,Lusaka Province,Zambia,Africa,Southern Africa,2212301,Yes
+Brasília,Federal District,Brazil,South America,Eastern South America,2207718,Yes
+Zhuhai,Guangdong,China,Asia,Eastern Asia,2207090,No
+Santo Domingo,Nacional,Dominican Republic,North America,Caribbean,2201941,Yes
+Lomé,Maritime,Togo,Africa,Western Africa,2188376,Yes
+Multan,Punjab,Pakistan,Asia,Southern Asia,2169915,No
+Havana,Havana,Cuba,North America,Caribbean,2163824,Yes
+Depok,West Java,Indonesia,Asia,Southeast Asia,2163635,No
+Ordos,Inner Mongolia,China,Asia,Eastern Asia,2153638,No
+Paris,Île-de-France,France,Europe,Western Europe,2138551,Yes
+Coimbatore,Tamil Nadu,India,Asia,Southern Asia,2136916,No
+Qingyang,Gansu,China,Asia,Eastern Asia,2125400,No
+Port Harcourt,Rivers State,Nigeria,Africa,Western Africa,2120000,No
+Pretoria,Gauteng,South Africa,Africa,Southern Africa,2112693,Yes
+Córdoba,Cordoba,Argentina,South America,Southern South America,2106734,No
+Mbuji-Mayi,East Kasai,DR Congo,Africa,Central Africa,2101332,No
+Aleppo,Aleppo,Syria,Asia,Middle East,2098210,No
+Kunshan,Jiangsu,China,Asia,Eastern Asia,2092496,No
+Zunyi,Guizhou,China,Asia,Eastern Asia,2037775,No
+La Paz,La Paz Department,Bolivia,South America,Central South America,2004652,No
+Lianyungang,Jiangsu,China,Asia,Eastern Asia,2001009,No
+Medellín,Antioquia,Colombia,South America,Northern South America,1999979,No
+Puning,Guangdong,China,Asia,Eastern Asia,1998619,No
+Indore,Madhya Pradesh,India,Asia,Southern Asia,1994397,No
+Brazzaville,Brazzaville,Congo (Brazzaville),Africa,Central Africa,1982000,Yes
+Tashkent,Tashkent,Uzbekistan,Asia,Central Asia,1978028,Yes
+Ganzhou,Jiangxi,China,Asia,Eastern Asia,1977253,No
+Almaty,Almaty,Kazakhstan,Asia,Central Asia,1977011,No
+Khartoum,Khartoum,Sudan,Africa,Northern Africa,1974647,Yes
+Hamburg,Hamburg,Germany,Europe,Central Europe,1973896,No
+Sapporo,Hokkaido,Japan,Asia,Eastern Asia,1973832,No
+Songjiang,Shanghai,China,Asia,Eastern Asia,1973500,No
+Accra,Greater Accra,Ghana,Africa,Western Africa,1963264,Yes
+Curitiba,Paraná,Brazil,South America,Eastern South America,1948626,No
+Sanaa,Amanat Alasimah,Yemen,Asia,Middle East,1937451,Yes
+Conakry,Conakry,Guinea,Africa,Western Africa,1928389,Yes
+Tangerang,Banten,Indonesia,Asia,Southeast Asia,1927815,No
+Tijuana,Baja California,Mexico,North America,Central America,1922523,No
+Hyderabad,Sindh,Pakistan,Asia,Southern Asia,1921275,No
+Beirut,Beirut,Lebanon,Asia,Middle East,1916100,Yes
+Jieyang,Guangdong,China,Asia,Eastern Asia,1899394,No
+Jilin,Jilin,China,Asia,Eastern Asia,1895865,No
+Jiading,Shanghai,China,Asia,Eastern Asia,1886100,No
+Bucharest,Bucharest,Romania,Europe,Southeastern Europe,1877155,Yes
+Camayenne,Conakry,Guinea,Africa,Western Africa,1871242,No
+Kakamega,Kakamega County,Kenya,Africa,Eastern Africa,1867579,No
+Shangqiu,Henan,China,Asia,Eastern Asia,1859723,No
+Nanchong,Sichuan,China,Asia,Eastern Asia,1858875,No
+Tainan,Taiwan,Taiwan,Asia,Eastern Asia,1856642,No
+Kaduna,Kaduna State,Nigeria,Africa,Western Africa,1850000,No
+Omdurman,Khartoum,Sudan,Africa,Northern Africa,1849659,No
+Davao,Davao Region,Philippines,Asia,Southeast Asia,1848947,No
+Thāne,Maharashtra,India,Asia,Southern Asia,1841488,No
+Iztapalapa,Mexico City,Mexico,North America,Central America,1835486,No
+Diyarbakır,Diyarbakır Province,Turkey,Asia,Middle East,1833684,No
+Santa Cruz de la Sierra,Santa Cruz Department,Bolivia,South America,Central South America,1831434,No
+Vadodara,Gujarat,India,Asia,Southern Asia,1822221,No
+Adana,Adana,Turkey,Asia,Middle East,1816750,No
+Nanyang,Henan,China,Asia,Eastern Asia,1811812,No
+Abu Dhabi,Abu Dhabi,United Arab Emirates,Asia,Middle East,1807000,Yes
+Palembang,South Sumatra,Indonesia,Asia,Southeast Asia,1801367,No
+Sharjah,Sharjah,United Arab Emirates,Asia,Middle East,1800000,No
+Bhopal,Madhya Pradesh,India,Asia,Southern Asia,1798218,No
+Jiangmen,Guangdong,China,Asia,Eastern Asia,1795459,No
+Benin City,Edo State,Nigeria,Africa,Western Africa,1782000,No
+Jiangyin,Jiangsu,China,Asia,Eastern Asia,1779515,No
+Fuyang,Anhui,China,Asia,Eastern Asia,1768947,No
+Montréal,Quebec,Canada,North America,Northern America,1762949,No
+Bayan Nur,Inner Mongolia,China,Asia,Eastern Asia,1760000,No
+Chengtangcun,Shandong,China,Asia,Eastern Asia,1756300,No
+Maracaibo,Zulia,Venezuela,South America,Northern South America,1752602,No
+Chaozhou,Guangdong,China,Asia,Eastern Asia,1750945,No
+Minsk,Minsk City,Belarus,Europe,Eastern Europe,1742124,Yes
+Budapest,Budapest,Hungary,Europe,Central Europe,1741041,Yes
+Qingyuan,Guangdong,China,Asia,Eastern Asia,1738424,No
+Tai’an,Shandong,China,Asia,Eastern Asia,1735425,No
+Rasapūdipalem,Andhra Pradesh,India,Asia,Southern Asia,1728128,No
+Pimpri-Chinchwad,Maharashtra,India,Asia,Southern Asia,1727692,No
+Caloocan,National Capital Region,Philippines,Asia,Southeast Asia,1712945,No
+Warsaw,Mazovia,Poland,Europe,Central Europe,1702139,Yes
+Soweto,Gauteng,South Africa,Africa,Southern Africa,1695047,No
+Semarang,Central Java,Indonesia,Asia,Southeast Asia,1694740,No
+Puebla,Puebla,Mexico,North America,Central America,1692181,No
+Vienna,Vienna,Austria,Europe,Central Europe,1691468,Yes
+Barcelona,Catalonia,Spain,Europe,Southern Europe,1686208,No
+Patna,Bihar,India,Asia,Southern Asia,1684297,No
+Mosul,Nineveh,Iraq,Asia,Middle East,1683000,No
+Kallakurichi,Tamil Nadu,India,Asia,Southern Asia,1682687,No
+Kampala,Central Region,Uganda,Africa,Eastern Africa,1680600,Yes
+Changshu,Jiangsu,China,Asia,Eastern Asia,1677050,No
+Rabat,Rabat-Salé-Kénitra,Morocco,Africa,Northern Africa,1655753,Yes
+Recife,Pernambuco,Brazil,South America,Eastern South America,1653461,No
+Phoenix,Arizona,United States,North America,Northern America,1650070,No
+Suzhou,Anhui,China,Asia,Eastern Asia,1647642,No
+Ecatepec de Morelos,México,Mexico,North America,Central America,1645352,No
+Lu’an,Anhui,China,Asia,Eastern Asia,1644344,No
+Valencia,Carabobo,Venezuela,South America,Northern South America,1619470,No
+Ludhiana,Punjab,India,Asia,Southern Asia,1618879,No
+Yancheng,Jiangsu,China,Asia,Eastern Asia,1615717,No
+Novosibirsk,Novosibirsk Oblast,Russia,Europe,Eastern Europe,1612833,No
+Erbil,Erbil,Iraq,Asia,Middle East,1612700,No
+Fukuoka,Fukuoka,Japan,Asia,Eastern Asia,1612392,No
+Taizhou,Jiangsu,China,Asia,Eastern Asia,1607108,No
+Daqing,Heilongjiang,China,Asia,Eastern Asia,1604027,No
+Kisangani,Tshopo,DR Congo,Africa,Central Africa,1602144,No
+Manila,National Capital Region,Philippines,Asia,Southeast Asia,1600000,Yes
+Wuhu,Anhui,China,Asia,Eastern Asia,1598165,No
+Santiago de Querétaro,Querétaro,Mexico,North America,Central America,1594212,No
+Dazhou,Sichuan,China,Asia,Eastern Asia,1589435,No
+León de los Aldama,Guanajuato,Mexico,North America,Central America,1579803,No
+Makkah,Mecca Region,Saudi Arabia,Asia,Middle East,1578722,No
+Philadelphia,Pennsylvania,United States,North America,Northern America,1573916,No
+Phnom Penh,Phnom Penh,Cambodia,Asia,Southeast Asia,1573544,Yes
+Guilin,Guangxi,China,Asia,Eastern Asia,1572300,No
+Damascus,Damascus Governorate,Syria,Asia,Middle East,1569394,Yes
+Quetta,Balochistan,Pakistan,Asia,Southern Asia,1565546,No
+Zhaoqing,Guangdong,China,Asia,Eastern Asia,1553109,No
+Onitsha,Anambra,Nigeria,Africa,Western Africa,1553000,No
+Mianyang,Sichuan,China,Asia,Eastern Asia,1550000,No
+Auckland,Auckland,New Zealand,Oceania,Australia and New Zealand,1547200,No
+Isfahan,Isfahan,Iran,Asia,Middle East,1547164,No
+Wanzhou,Chongqing,China,Asia,Eastern Asia,1545900,No
+Astana,Astana,Kazakhstan,Asia,Central Asia,1544142,Yes
+Harare,Harare,Zimbabwe,Africa,Southern Africa,1542813,Yes
+Monrovia,Montserrado County,Liberia,Africa,Western Africa,1542549,Yes
+Putian,Fujian,China,Asia,Eastern Asia,1539389,No
+Kawasaki,Kanagawa,Japan,Asia,Eastern Asia,1538262,No
+Goiânia,Goiás,Brazil,South America,Eastern South America,1536097,No
+San Antonio,Texas,United States,North America,Northern America,1526656,No
+Kobe,Hyōgo,Japan,Asia,Eastern Asia,1525152,No
+Jinzhou,Liaoning,China,Asia,Eastern Asia,1524362,No
+Stockholm,Stockholm,Sweden,Europe,Northern Europe,1515017,Yes
+Ciudad Juárez,Chihuahua,Mexico,North America,Central America,1512450,No
+Cần Thơ,Can Tho City,Vietnam,Asia,Southeast Asia,1507187,No
+Munich,Bavaria,Germany,Europe,Central Europe,1505005,No
+Khulna,Khulna Division,Bangladesh,Asia,Southern Asia,1500689,No
+Belém,Pará,Brazil,South America,Eastern South America,1499641,No
+Yekaterinburg,Sverdlovsk Oblast,Russia,Europe,Eastern Europe,1495066,No
+Porto Alegre,Rio Grande do Sul,Brazil,South America,Eastern South America,1488252,No
+Manhattan,New York,United States,North America,Northern America,1487536,No
+Nashik,Maharashtra,India,Asia,Southern Asia,1486053,No
+Taizhou,Zhejiang,China,Asia,Eastern Asia,1485502,No
+Asunción,Asuncion,Paraguay,South America,Central South America,1482200,Yes
+Yiwu,Zhejiang,China,Asia,Eastern Asia,1481384,No
+Zapopan,Jalisco,Mexico,North America,Central America,1476491,No
+Makassar,South Sulawesi,Indonesia,Asia,Southeast Asia,1474393,No
+Adelaide,South Australia,Australia,Oceania,Australia and New Zealand,1469163,No
+Quanzhou,Fujian,China,Asia,Eastern Asia,1469157,No
+Madurai,Tamil Nadu,India,Asia,Southern Asia,1465625,No
+Jinhua,Zhejiang,China,Asia,Eastern Asia,1463990,No
+Kyoto,Kyoto,Japan,Asia,Eastern Asia,1463723,No
+Cixi,Zhejiang,China,Asia,Eastern Asia,1457510,No
+Changde,Hunan,China,Asia,Eastern Asia,1457419,No
+Kuala Lumpur,Kuala Lumpur,Malaysia,Asia,Southeast Asia,1453975,Yes
+Kayseri,Kayseri,Turkey,Asia,Middle East,1452458,No
+Kaifeng,Henan,China,Asia,Eastern Asia,1451741,No
+Karaj,Alborz Province,Iran,Asia,Middle East,1448075,No
+Kathmandu,Bagmati Province,Nepal,Asia,Southern Asia,1442271,Yes
+Daejeon,Daejeon,South Korea,Asia,Eastern Asia,1441203,No
+Baoji,Shaanxi,China,Asia,Eastern Asia,1437802,No
+Suqian,Jiangsu,China,Asia,Eastern Asia,1437685,No
+Liuzhou,Guangxi,China,Asia,Eastern Asia,1436599,No
+Tirunelveli,Tamil Nadu,India,Asia,Southern Asia,1435844,No
+Konya,Konya,Turkey,Asia,Middle East,1433861,No
+Zhangjiagang,Jiangsu,China,Asia,Eastern Asia,1432044,No
+Agra,Uttar Pradesh,India,Asia,Southern Asia,1430055,No
+South Tangerang,Banten,Indonesia,Asia,Southeast Asia,1429529,No
+Tabriz,East Azerbaijan,Iran,Asia,Middle East,1424641,No
+Kharkiv,Kharkiv,Ukraine,Europe,Eastern Europe,1421125,No
+Xinyang,Henan,China,Asia,Eastern Asia,1416800,No
+Jinjiang,Fujian,China,Asia,Eastern Asia,1416151,No
+Faridabad,Haryana,India,Asia,Southern Asia,1414050,No
+Bozhou,Anhui,China,Asia,Eastern Asia,1409436,No
+Qujing,Yunnan,China,Asia,Eastern Asia,1408500,No
+San Diego,California,United States,North America,Northern America,1404452,No
+Gwangju,Gwangju,South Korea,Asia,Eastern Asia,1401235,No
+Zhanjiang,Guangdong,China,Asia,Eastern Asia,1400709,No
+Fushun,Liaoning,China,Asia,Eastern Asia,1400646,No
+Rājkot,Gujarat,India,Asia,Southern Asia,1390640,No
+Luoyang,Henan,China,Asia,Eastern Asia,1390581,No
+Guadalajara,Jalisco,Mexico,North America,Central America,1385629,No
+The Bronx,New York,United States,North America,Northern America,1385108,No
+Guankou,Hunan,China,Asia,Eastern Asia,1380000,No
+Huế,Thừa Thiên Huế Province,Vietnam,Asia,Southeast Asia,1380000,No
+Milan,Lombardy,Italy,Europe,Southern Europe,1371498,No
+Najafgarh,Delhi,India,Asia,Southern Asia,1365000,No
+Lianjiang,Guangdong,China,Asia,Eastern Asia,1363470,No
+N'Djamena,N’Djaména,Chad,Africa,Central Africa,1359526,Yes
+Handan,Hebei,China,Asia,Eastern Asia,1358318,No
+Bannu,Khyber Pakhtunkhwa,Pakistan,Asia,Southern Asia,1357890,No
+Yichang,Hubei,China,Asia,Eastern Asia,1350150,No
+Antananarivo,Analamanga,Madagascar,Africa,Southern Africa,1349501,Yes
+Heze,Shandong,China,Asia,Eastern Asia,1346717,No
+Guarulhos,São Paulo,Brazil,South America,Eastern South America,1345364,No
+Abobo,Abidjan Autonomous District,Côte d'Ivoire,Africa,Western Africa,1340083,No
+Jamshedpur,Jharkhand,India,Asia,Southern Asia,1339438,No
+Douala,Littoral,Cameroon,Africa,Central Africa,1338082,No
+Antalya,Antalya,Turkey,Asia,Middle East,1335002,No
+Tbilisi,Tbilisi,Georgia,Asia,Caucasus,1331485,Yes
+Basrah,Basra,Iraq,Asia,Middle East,1326564,No
+Dallas,Texas,United States,North America,Northern America,1326087,No
+Saitama,Saitama,Japan,Asia,Eastern Asia,1324854,No
+Niamey,Niamey,Niger,Africa,Western Africa,1323691,Yes
+Liupanshui,Guizhou,China,Asia,Eastern Asia,1320825,No
+Taguig,National Capital Region,Philippines,Asia,Southeast Asia,1308085,No
+Maoming,Guangdong,China,Asia,Eastern Asia,1307802,No
+Calgary,Alberta,Canada,North America,Northern America,1306784,No
+Tripoli,Tripoli,Libya,Africa,Northern Africa,1302947,Yes
+Madinah,Medina Region,Saudi Arabia,Asia,Middle East,1300000,No
+Yaoundé,Centre,Cameroon,Africa,Central Africa,1299369,Yes
+Batam,Riau,Indonesia,Asia,Southeast Asia,1296960,No
+Qinzhou,Guangxi,China,Asia,Eastern Asia,1296300,No
+Luohe,Henan,China,Asia,Eastern Asia,1294974,No
+Xiangyang,Hubei,China,Asia,Eastern Asia,1294733,No
+Yangjiang,Guangdong,China,Asia,Eastern Asia,1292987,No
+Yixing,Jiangsu,China,Asia,Eastern Asia,1285785,No
+Pimpri,Maharashtra,India,Asia,Southern Asia,1284606,No
+Da Nang,Da Nang City,Vietnam,Asia,Southeast Asia,1276000,No
+Amman,Amman,Jordan,Asia,Middle East,1275857,Yes
+Budta,Autonomous Region in Muslim Mindanao,Philippines,Asia,Southeast Asia,1273715,No
+Belgrade,Central Serbia,Serbia,Europe,Southeastern Europe,1273651,Yes
+Biên Hòa,Dong Nai,Vietnam,Asia,Southeast Asia,1272235,No
+Kananga,Kasai-Central,DR Congo,Africa,Central Africa,1271704,No
+Qingpu,Shanghai,China,Asia,Eastern Asia,1271424,No
+Montevideo,Montevideo Department,Uruguay,South America,Southern South America,1270737,Yes
+Xuchang,Henan,China,Asia,Eastern Asia,1265536,No
+Kalyān,Maharashtra,India,Asia,Southern Asia,1262255,No
+Zigong,Sichuan,China,Asia,Eastern Asia,1262064,No
+Nizhniy Novgorod,Nizhny Novgorod Oblast,Russia,Europe,Eastern Europe,1259013,No
+Jepara,Central Java,Indonesia,Asia,Southeast Asia,1257912,No
+Maputo,Maputo City,Mozambique,Africa,Southern Africa,1254837,Yes
+Xuzhou,Jiangsu,China,Asia,Eastern Asia,1253991,No
+Dammam,Eastern Province,Saudi Arabia,Asia,Middle East,1252523,No
+Neijiang,Sichuan,China,Asia,Eastern Asia,1251095,No
+Shiraz,Fars,Iran,Asia,Middle East,1249942,No
+Heshan,Hunan,China,Asia,Eastern Asia,1249807,No
+Dombivali,Maharashtra,India,Asia,Southern Asia,1247327,No
+Kazan,Tatarstan Republic,Russia,Europe,Eastern Europe,1243500,No
+Jining,Shandong,China,Asia,Eastern Asia,1241012,No
+Barquisimeto,Lara,Venezuela,South America,Northern South America,1240714,No
+Shubrā al Khaymah,Qalyubia,Egypt,Africa,Northern Africa,1240289,No
+Putuo,Shanghai,China,Asia,Eastern Asia,1239100,No
+Port-au-Prince,Ouest,Haiti,North America,Caribbean,1234742,Yes
+Suwon,Gyeonggi-do,South Korea,Asia,Eastern Asia,1234582,No
+Liaocheng,Shandong,China,Asia,Eastern Asia,1229768,No
+Jinzhong,Shanxi,China,Asia,Eastern Asia,1226617,No
+Callao,Callao,Peru,South America,Western South America,1226200,No
+Meerut,Uttar Pradesh,India,Asia,Southern Asia,1223184,No
+Virār,Maharashtra,India,Asia,Southern Asia,1222390,No
+Nowrangapur,Odisha,India,Asia,Southern Asia,1220946,No
+Karbala,Karbala,Iraq,Asia,Middle East,1218732,No
+Changzhi,Shanxi,China,Asia,Eastern Asia,1214940,No
+Tianshui,Gansu,China,Asia,Eastern Asia,1212791,No
+Sadr City,Baghdad,Iraq,Asia,Middle East,1211849,No
+Yangpu,Shanghai,China,Asia,Eastern Asia,1210800,No
+Mombasa,Mombasa County,Kenya,Africa,Eastern Africa,1208333,No
+Mandalay,Mandalay Region,Burma,Asia,Southeast Asia,1208099,No
+Srinagar,Jammu and Kashmir,India,Asia,Southern Asia,1206419,No
+Barranquilla,Atlántico,Colombia,South America,Northern South America,1206319,No
+Chelyabinsk,Chelyabinsk,Russia,Europe,Eastern Europe,1202371,No
+Mérida,Yucatán,Mexico,North America,Central America,1201000,No
+Hiroshima,Hiroshima,Japan,Asia,Eastern Asia,1200754,No
+Santiago de los Caballeros,Santiago Province,Dominican Republic,North America,Caribbean,1200000,No
+Shymkent,Shymkent,Kazakhstan,Asia,Central Asia,1200000,No
+Weinan,Shaanxi,China,Asia,Eastern Asia,1199290,No
+Ghāziābād,Uttar Pradesh,India,Asia,Southern Asia,1199191,No
+Matola,Maputo Province,Mozambique,Africa,Southern Africa,1198988,No
+Dhanbad,Jharkhand,India,Asia,Southern Asia,1196214,No
+Arequipa,Arequipa,Peru,South America,Western South America,1195700,No
+Fes,Fes-Meknes,Morocco,Africa,Northern Africa,1191905,No
+Gustavo Adolfo Madero,Mexico City,Mexico,North America,Central America,1185772,No
+Nouakchott,,Mauritania,Africa,Western Africa,1184530,Yes
+Jiaxing,Zhejiang,China,Asia,Eastern Asia,1180000,No
+Aurangabad,Maharashtra,India,Asia,Southern Asia,1175116,No
+Zhongwei,Ningxia,China,Asia,Eastern Asia,1174600,No
+Omsk,Omsk Oblast,Russia,Europe,Eastern Europe,1172070,No
+Pikine,Dakar,Senegal,Africa,Western Africa,1170791,No
+Pekanbaru,Riau,Indonesia,Asia,Southeast Asia,1167599,No
+Panjin,Liaoning,China,Asia,Eastern Asia,1166481,No
+Prague,Prague,Czechia,Europe,Central Europe,1165581,Yes
+Varanasi,Uttar Pradesh,India,Asia,Southern Asia,1164404,No
+Jiujiang,Jiangxi,China,Asia,Eastern Asia,1164268,No
+Samara,Samara Oblast,Russia,Europe,Eastern Europe,1163399,No
+Aba,Abia State,Nigeria,Africa,Western Africa,1160000,No
+Amritsar,Punjab,India,Asia,Southern Asia,1159227,No
+Birmingham,England,United Kingdom,Europe,Western Europe,1157603,No
+Copenhagen,Capital Region,Denmark,Europe,Northern Europe,1153615,Yes
+Sofia,Sofia-Capital,Bulgaria,Europe,Southeastern Europe,1152556,Yes
+Anyang,Henan,China,Asia,Eastern Asia,1146839,No
+Yerevan,Yerevan,Armenia,Asia,Caucasus,1144700,Yes
+Vijayawada,Andhra Pradesh,India,Asia,Southern Asia,1143232,No
+Fengxiang,Shanghai,China,Asia,Eastern Asia,1140872,No
+Bijie,Guizhou,China,Asia,Eastern Asia,1137383,No
+Monterrey,Nuevo León,Mexico,North America,Central America,1135512,No
+Kigali,Kigali,Rwanda,Africa,Central Africa,1132686,Yes
+Rostov-on-Don,Rostov,Russia,Europe,Eastern Europe,1130305,No
+Zhuzhou,Hunan,China,Asia,Eastern Asia,1129687,No
+Rui’an,Zhejiang,China,Asia,Eastern Asia,1125000,No
+Malingao,Soccsksargen,Philippines,Asia,Southeast Asia,1121974,No
+Touba,Diourbel Region,Senegal,Africa,Western Africa,1120824,No
+Ufa,Bashkortostan Republic,Russia,Europe,Eastern Europe,1120547,No
+Ranchi,Jharkhand,India,Asia,Southern Asia,1120374,No
+Zoucheng,Shandong,China,Asia,Eastern Asia,1116692,No
+Shangrao,Jiangxi,China,Asia,Eastern Asia,1116486,No
+Lilongwe,Central Region,Malawi,Africa,Southern Africa,1115815,Yes
+Huaibei,Anhui,China,Asia,Eastern Asia,1113321,No
+Maiduguri,Borno State,Nigeria,Africa,Western Africa,1110000,No
+Xuhui,Shanghai,China,Asia,Eastern Asia,1109800,No
+Meishan,Sichuan,China,Asia,Eastern Asia,1107742,No
+Mwanza,Mwanza,Tanzania,Africa,Eastern Africa,1104521,No
+Ulsan,Ulsan,South Korea,Asia,Eastern Asia,1098421,No
+Sendai,Miyagi,Japan,Asia,Eastern Asia,1096704,No
+Krasnoyarsk,Krasnoyarsk Krai,Russia,Europe,Eastern Europe,1090811,No
+Fuzhou,Jiangxi,China,Asia,Eastern Asia,1089888,No
+Bandar Lampung,Lampung,Indonesia,Asia,Southeast Asia,1088200,No
+Guigang,Guangxi,China,Asia,Eastern Asia,1086327,No
+Oslo,Oslo,Norway,Europe,Northern Europe,1082575,Yes
+Jabalpur,Madhya Pradesh,India,Asia,Southern Asia,1081677,No
+Ilorin,Kwara State,Nigeria,Africa,Western Africa,1080000,No
+Aden,Aden,Yemen,Asia,Middle East,1079670,No
+Bogor,West Java,Indonesia,Asia,Southeast Asia,1078351,No
+Ciudad Nezahualcoyotl,México,Mexico,North America,Central America,1077208,No
+Hengyang,Hunan,China,Asia,Eastern Asia,1075516,No
+Prayagraj,Uttar Pradesh,India,Asia,Southern Asia,1073438,No
+Trujillo,La Libertad,Peru,South America,Western South America,1067700,No
+Visakhapatnam,Andhra Pradesh,India,Asia,Southern Asia,1063178,No
+Goyang-si,Gyeonggi-do,South Korea,Asia,Eastern Asia,1061752,No
+Yulin,Guangxi,China,Asia,Eastern Asia,1056743,No
+Jodhpur,Rajasthan,India,Asia,Southern Asia,1056191,No
+Gwalior,Madhya Pradesh,India,Asia,Southern Asia,1054420,No
+Jingzhou,Hubei,China,Asia,Eastern Asia,1052282,No
+Gqeberha,Eastern Cape,South Africa,Africa,Southern Africa,1050078,No
+Voronezh,Voronezh Oblast,Russia,Europe,Eastern Europe,1047549,No
+Xinxiang,Henan,China,Asia,Eastern Asia,1047088,No
+Yichun,Jiangxi,China,Asia,Eastern Asia,1045952,No
+Jos,Plateau State,Nigeria,Africa,Western Africa,1040000,No
+Sokoto,Sokoto,Nigeria,Africa,Western Africa,1040000,No
+Tangier,Tanger-Tetouan-Al Hoceima,Morocco,Africa,Northern Africa,1035141,No
+Xianyang,Shaanxi,China,Asia,Eastern Asia,1034081,No
+Mexicali,Baja California,Mexico,North America,Central America,1032686,No
+Pointe-Noire,Pointe-Noire,Congo (Brazzaville),Africa,Central Africa,1032000,No
+Maceió,Alagoas,Brazil,South America,Eastern South America,1031597,No
+Campinas,São Paulo,Brazil,South America,Eastern South America,1031554,No
+Sanya,Hainan,China,Asia,Eastern Asia,1031396,No
+Rangpur,Rangpur Division,Bangladesh,Asia,Southern Asia,1031388,No
+Kirkuk,Kirkuk,Iraq,Asia,Middle East,1031000,No
+Ashgabat,Ashgabat,Turkmenistan,Asia,Central Asia,1030063,Yes
+Shaoguan,Guangdong,China,Asia,Eastern Asia,1028460,No
+Howrah,West Bengal,India,Asia,Southern Asia,1027672,No
+Raipur,Chhattisgarh,India,Asia,Southern Asia,1027264,No
+Changwon,Gyeongsangnam-do,South Korea,Asia,Eastern Asia,1025702,No
+Longyan,Fujian,China,Asia,Eastern Asia,1025087,No
+Köln,North Rhine-Westphalia,Germany,Europe,Central Europe,1024621,No
+Dublin,Leinster,Ireland,Europe,Western Europe,1024027,Yes
+Tiruchirappalli,Tamil Nadu,India,Asia,Southern Asia,1022518,No
+Yongzhou,Hunan,China,Asia,Eastern Asia,1020715,No
+Brussels,Brussels Capital,Belgium,Europe,Western Europe,1019022,Yes
+Zamboanga,Zamboanga Peninsula,Philippines,Asia,Southeast Asia,1018849,No
+Ottawa,Ontario,Canada,North America,Northern America,1017449,Yes
+Huzhou,Zhejiang,China,Asia,Eastern Asia,1015937,No
+Xinyi,Guangdong,China,Asia,Eastern Asia,1014577,No
+Volgograd,Volgograd Oblast,Russia,Europe,Eastern Europe,1013533,No
+Khartoum North,Khartoum,Sudan,Africa,Northern Africa,1012211,No
+Edmonton,Alberta,Canada,North America,Northern America,1010899,No
+Wuwei,Gansu,China,Asia,Eastern Asia,1010295,No
+Jacksonville,Florida,United States,North America,Northern America,1009833,No
+Fort Worth,Texas,United States,North America,Northern America,1008106,No
+Yishui,Shandong,China,Asia,Eastern Asia,1007100,No
+Hanzhong,Shaanxi,China,Asia,Eastern Asia,1006557,No
+Hezhou,Guangxi,China,Asia,Eastern Asia,1005490,No
+Kota,Rajasthan,India,Asia,Southern Asia,1001694,No
+Zhu Cheng City,Shandong,China,Asia,Eastern Asia,1000000,No
+Dongying,Shandong,China,Asia,Eastern Asia,998968,No
+Luzhou,Sichuan,China,Asia,Eastern Asia,998900,No
+San Jose,California,United States,North America,Northern America,997368,No
+Sholapur,Maharashtra,India,Asia,Southern Asia,997281,No
+Marrakesh,Marrakesh-Safi,Morocco,Africa,Northern Africa,995871,No
+Guatemala City,Guatemala,Guatemala,North America,Central America,994938,Yes
+Meizhou,Guangdong,China,Asia,Eastern Asia,992351,No
+Yueyang,Hunan,China,Asia,Eastern Asia,991465,No
+Laiwu,Shandong,China,Asia,Eastern Asia,989535,No
+Lviv,Lviv,Ukraine,Europe,Eastern Europe,986000,No
+Esenyurt,Istanbul,Turkey,Asia,Middle East,983571,No
+Perm,Perm Krai,Russia,Europe,Eastern Europe,982419,No
+Zaria,Kaduna State,Nigeria,Africa,Western Africa,980000,No
+Chiba,Chiba,Japan,Asia,Eastern Asia,979768,No
+Pingdingshan,Henan,China,Asia,Eastern Asia,979130,No
+Ciudad Guayana,Bolívar,Venezuela,South America,Northern South America,978202,No
+Sargodha,Punjab,Pakistan,Asia,Southern Asia,975886,No
+Dnipro,Dnipropetrovsk,Ukraine,Europe,Eastern Europe,975000,No
+Austin,Texas,United States,North America,Northern America,974447,No
+Managua,Managua Department,Nicaragua,North America,Central America,973087,Yes
+Bengbu,Anhui,China,Asia,Eastern Asia,972784,No
+Salé,Rabat-Salé-Kénitra,Morocco,Africa,Northern Africa,972299,No
+Jerusalem,Jerusalem,Israel,Asia,Middle East,971800,No
+Chandigarh,Chandigarh,India,Asia,Southern Asia,970602,No
+Feicheng,Shandong,China,Asia,Eastern Asia,968100,No
+Cebu City,Central Visayas,Philippines,Asia,Southeast Asia,965332,No
+Sanhe,Hebei,China,Asia,Eastern Asia,965075,No
+Guli,Zhejiang,China,Asia,Eastern Asia,964203,No
+Tiruppur,Tamil Nadu,India,Asia,Southern Asia,963173,No
+Guwahati,Assam,India,Asia,Southern Asia,962334,No
+Xiangtan,Hunan,China,Asia,Eastern Asia,959303,No
+Linfen,Shanxi,China,Asia,Eastern Asia,959198,No
+Zhenjiang,Jiangsu,China,Asia,Eastern Asia,950516,No
+Enugu,Enugu State,Nigeria,Africa,Western Africa,950000,No
+Rosario,Santa Fe,Argentina,South America,Southern South America,948312,No
+Sulţānah,Medina Region,Saudi Arabia,Asia,Middle East,946697,No
+Huludao,Liaoning,China,Asia,Eastern Asia,944495,No
+Hubballi,Karnataka,India,Asia,Southern Asia,943788,No
+Padang,West Sumatra,Indonesia,Asia,Southeast Asia,942938,No
+Kitakyushu,Fukuoka,Japan,Asia,Eastern Asia,940978,No
+Taiz,Ta‘izz,Yemen,Asia,Middle East,940600,No
+Kingston,Kingston,Jamaica,North America,Caribbean,937700,Yes
+Baoshan,Yunnan,China,Asia,Eastern Asia,935618,No
+Chihuahua,Chihuahua,Mexico,North America,Central America,925762,No
+Nay Pyi Taw,Nay Pyi Taw,Burma,Asia,Southeast Asia,925000,Yes
+Eskişehir,Eskişehir,Turkey,Asia,Middle East,921630,No
+Mysuru,Karnataka,India,Asia,Southern Asia,920550,No
+Chengde,Hebei,China,Asia,Eastern Asia,920395,No
+Salem,Tamil Nadu,India,Asia,Southern Asia,917414,No
+São Luís,Maranhão,Brazil,South America,Eastern South America,917237,No
+Seongnam-si,Gyeonggi-do,South Korea,Asia,Eastern Asia,914832,No
+Cartagena,Bolívar,Colombia,South America,Northern South America,914552,No
+Antipolo,Calabarzon,Philippines,Asia,Southeast Asia,913712,No
+Columbus,Ohio,United States,North America,Northern America,913175,No
+Sialkot,Punjab,Pakistan,Asia,Southern Asia,911817,No
+Charlotte,North Carolina,United States,North America,Northern America,911311,No
+Laibin,Guangxi,China,Asia,Eastern Asia,910282,No
+Warri,Delta,Nigeria,Africa,Western Africa,910000,No
+Naples,Campania,Italy,Europe,Southern Europe,909048,No
+Xiaogan,Hubei,China,Asia,Eastern Asia,908266,No
+Wuchuan,Guangdong,China,Asia,Eastern Asia,907354,No
+Odesa,Odesa,Ukraine,Europe,Eastern Europe,907000,No
+Campo Grande,Mato Grosso do Sul,Brazil,South America,Eastern South America,906092,No
+Ziyang,Sichuan,China,Asia,Eastern Asia,905729,No
+Bobo-Dioulasso,Hauts-Bassins,Burkina Faso,Africa,Western Africa,904920,No
+Bahawalpur,Punjab,Pakistan,Asia,Southern Asia,903795,No
+Quzhou,Zhejiang,China,Asia,Eastern Asia,902767,No
+Blantyre,Southern Region,Malawi,Africa,Southern Africa,902588,No
+Donetsk,Donetsk,Ukraine,Europe,Eastern Europe,901645,No
+Abū Ghurayb,Baghdad,Iraq,Asia,Middle East,900000,No
+Bishkek,Bishkek,Kyrgyzstan,Asia,Central Asia,900000,Yes
+Qom,Qom Province,Iran,Asia,Middle East,900000,No
+Krasnodar,Krasnodar Krai,Russia,Europe,Eastern Europe,899541,No
+Natal,Rio Grande do Norte,Brazil,South America,Eastern South America,896708,No
+Pingxiang,Jiangxi,China,Asia,Eastern Asia,893550,No
+Malang,East Java,Indonesia,Asia,Southeast Asia,889359,No
+Cancún,Quintana Roo,Mexico,North America,Central America,888797,No
+Indianapolis,Indiana,United States,North America,Northern America,887642,No
+Gurugram,Haryana,India,Asia,Southern Asia,886519,No
+Bhubaneswar,Odisha,India,Asia,Southern Asia,885363,No
+El Alto,La Paz Department,Bolivia,South America,Central South America,885035,No
+Zhoushan,Zhejiang,China,Asia,Eastern Asia,882932,No
+Qiqihar,Heilongjiang,China,Asia,Eastern Asia,882364,No
+Mulenvos,Luanda,Angola,Africa,Southern Africa,882014,No
+Sulaymaniyah,Sulaymaniyah,Iraq,Asia,Middle East,878146,No
+Marseille,Provence-Alpes-Côte d'Azur,France,Europe,Western Europe,877215,No
+Bhiwandi,Maharashtra,India,Asia,Southern Asia,874032,No
+Soshanguve,Gauteng,South Africa,Africa,Southern Africa,872309,No
+Laiyang,Shandong,China,Asia,Eastern Asia,872000,No
+Daye,Hubei,China,Asia,Eastern Asia,871214,No
+Teresina,Piauí,Brazil,South America,Eastern South America,871126,No
+Ankang,Shaanxi,China,Asia,Eastern Asia,870126,No
+Jalandhar,Punjab,India,Asia,Southern Asia,868929,No
+Rotterdam,South Holland,Netherlands,Europe,Western Europe,868135,No
+Langfang,Hebei,China,Asia,Eastern Asia,868066,No
+Lhasa,Tibet,China,Asia,Eastern Asia,867900,No
+Duque de Caxias,Rio de Janeiro,Brazil,South America,Eastern South America,866347,No
+Viana,Luanda,Angola,Africa,Southern Africa,865863,No
+Jiaozuo,Henan,China,Asia,Eastern Asia,865413,No
+Samarinda,East Kalimantan,Indonesia,Asia,Southeast Asia,865306,No
+Benxi,Liaoning,China,Asia,Eastern Asia,865215,No
+Wanxian,Chongqing,China,Asia,Eastern Asia,859662,No
+Guang’an,Sichuan,China,Asia,Eastern Asia,858159,No
+Johor Bahru,Johor,Malaysia,Asia,Southeast Asia,858118,No
+Arifwala,Punjab,Pakistan,Asia,Southern Asia,854462,No
+Pasig City,National Capital Region,Philippines,Asia,Southeast Asia,853050,No
+Cheongju-si,North Chungcheong,South Korea,Asia,Eastern Asia,852147,No
+Kanayannur,Kerala,India,Asia,Southern Asia,851406,No
+Tegucigalpa,Francisco Morazán Department,Honduras,North America,Central America,850848,Yes
+Bucheon-si,Gyeonggi-do,South Korea,Asia,Eastern Asia,850731,No
+Thanh Hóa,Thanh Hóa Province,Vietnam,Asia,Southeast Asia,850000,No
+Turin,Piedmont,Italy,Europe,Southern Europe,847287,No
+Al Ain City,Abu Dhabi,United Arab Emirates,Asia,Middle East,846747,No
+Libreville,Estuaire,Gabon,Africa,Central Africa,846090,Yes
+Saratov,Saratov Oblast,Russia,Europe,Eastern Europe,844858,No
+Ulan Bator,Ulaanbaatar,Mongolia,Asia,Eastern Asia,844818,Yes
+Weihai,Shandong,China,Asia,Eastern Asia,844310,No
+Takeo,Takeo,Cambodia,Asia,Southeast Asia,843931,No
+Nova Iguaçu,Rio de Janeiro,Brazil,South America,Eastern South America,843046,No
+Cochabamba,Cochabamba,Bolivia,South America,Central South America,841276,No
+Ahvaz,Khuzestan,Iran,Asia,Middle East,841145,No
+Vientiane,Vientiane Prefecture,Laos,Asia,Southeast Asia,840940,Yes
+São Bernardo do Campo,São Paulo,Brazil,South America,Eastern South America,840499,No
+Shangyu,Zhejiang,China,Asia,Eastern Asia,839747,No
+Xinyu,Jiangxi,China,Asia,Eastern Asia,839488,No
+Pietermaritzburg,KwaZulu-Natal,South Africa,Africa,Southern Africa,839327,No
+Yibin,Sichuan,China,Asia,Eastern Asia,836340,No
+Naucalpan de Juárez,México,Mexico,North America,Central America,834434,No
+Kampung Baru Subang,Selangor,Malaysia,Asia,Southeast Asia,833571,No
+Bouaké,Vallée du Bandama District,Côte d'Ivoire,Africa,Western Africa,832371,No
+Taicang,Jiangsu,China,Asia,Eastern Asia,831113,No
+San Francisco,California,United States,North America,Northern America,827526,No
+Sakai,Osaka,Japan,Asia,Eastern Asia,826161,No
+Valencia,Valencia,Spain,Europe,Southern Europe,824340,No
+Jinshan,Shanghai,China,Asia,Eastern Asia,822776,No
+Chenzhou,Hunan,China,Asia,Eastern Asia,822534,No
+João Pessoa,Paraíba,Brazil,South America,Eastern South America,817511,No
+Bukavu,South Kivu,DR Congo,Africa,Central Africa,816811,No
+Kraków,Lesser Poland,Poland,Europe,Central Europe,816614,No
+Dandong,Liaoning,China,Asia,Eastern Asia,815858,No
+Barcelona,Anzoátegui,Venezuela,South America,Northern South America,815141,No
+Bangui,Bangui,Central African Republic,Africa,Central Africa,812407,Yes
+Hermosillo,Sonora,Mexico,North America,Central America,812229,No
+Bhayandar,Maharashtra,India,Asia,Southern Asia,809378,No
+Culiacán,Sinaloa,Mexico,North America,Central America,808416,No
+Petaling Jaya,Selangor,Malaysia,Asia,Southeast Asia,807879,No
+Anqing,Anhui,China,Asia,Eastern Asia,804493,No
+Oran,Oran,Algeria,Africa,Northern Africa,803329,No
+Freetown,Western Area,Sierra Leone,Africa,Western Africa,802639,Yes
+San Pedro Sula,Cortés Department,Honduras,North America,Central America,801259,No
+Narela,Delhi,India,Asia,Southern Asia,800000,No
+Xingtai,Hebei,China,Asia,Eastern Asia,798770,No
+Niigata,Niigata,Japan,Asia,Eastern Asia,797591,No
+Muscat,Muscat,Oman,Asia,Middle East,797000,Yes
+Zarqa,Zarqa,Jordan,Asia,Middle East,792665,No
+Çankaya,Ankara,Turkey,Asia,Middle East,792189,No
+Küçükçekmece,Istanbul,Turkey,Asia,Middle East,792030,No
+Hamamatsu,Shizuoka,Japan,Asia,Eastern Asia,791707,No
+Kolwezi,Lualaba,DR Congo,Africa,Central Africa,790248,No
+Vinh,Nghệ An Province,Vietnam,Asia,Southeast Asia,790000,No
+Thiruvananthapuram,Kerala,India,Asia,Southern Asia,788271,No
+Zhaotong,Yunnan,China,Asia,Eastern Asia,787845,No
+Panzhihua,Sichuan,China,Asia,Eastern Asia,787177,No
+Chuzhou,Anhui,China,Asia,Eastern Asia,782671,No
+Seattle,Washington,United States,North America,Northern America,780995,No
+Port Said,Port Said,Egypt,Africa,Northern Africa,780515,No
+Cúcuta,Norte de Santander Department,Colombia,South America,Northern South America,777106,No
+Homs,Homs,Syria,Asia,Middle East,775404,No
+Xuancheng,Anhui,China,Asia,Eastern Asia,774332,No
+Ibb,Ibb Governorate,Yemen,Asia,Middle East,771514,No
+Tasikmalaya,West Java,Indonesia,Asia,Southeast Asia,770839,No
+Nampula,Nampula,Mozambique,Africa,Southern Africa,770379,No
+Bujumbura,Bujumbura Mairie,Burundi,Africa,Central Africa,769317,No
+Tyumen,Tyumen Oblast,Russia,Europe,Eastern Europe,768358,No
+Erzurum,Erzurum,Turkey,Asia,Middle East,767848,No
+Anshun,Guizhou,China,Asia,Eastern Asia,765313,No
+Dodoma,Dodoma,Tanzania,Africa,Eastern Africa,765179,Yes
+Rajshahi,Rajshahi Division,Bangladesh,Asia,Southern Asia,763580,No
+Dera Ismail Khan,Khyber Pakhtunkhwa,Pakistan,Asia,Southern Asia,763195,No
+Sorocaba,São Paulo,Brazil,South America,Eastern South America,762172,No
+Wuzhou,Guangxi,China,Asia,Eastern Asia,761948,No
+Ipoh,Perak,Malaysia,Asia,Southeast Asia,759952,No
+Qinhuangdao,Hebei,China,Asia,Eastern Asia,759718,No
+Benghazi,Banghazi,Libya,Africa,Northern Africa,757490,No
+Uberlândia,Minas Gerais,Brazil,South America,Eastern South America,754954,No
+Alīgarh,Uttar Pradesh,India,Asia,Southern Asia,753207,No
+Shaoyang,Hunan,China,Asia,Eastern Asia,753194,No
+Malatya,Malatya,Turkey,Asia,Middle East,750491,No
+Winnipeg,Manitoba,Canada,North America,Northern America,749607,No
+Ōta,Tokyo,Japan,Asia,Eastern Asia,748081,No
+Andijon,Andijan Region,Uzbekistan,Asia,Central Asia,747800,No
+Bareilly,Uttar Pradesh,India,Asia,Southern Asia,745435,No
+Buraydah,Al-Qassim Region,Saudi Arabia,Asia,Middle East,745353,No
+Hegang,Heilongjiang,China,Asia,Eastern Asia,743307,No
+Morelia,Michoacán,Mexico,North America,Central America,743275,No
+Riga,Riga,Latvia,Europe,Eastern Europe,742572,Yes
+Zhuanghe,Liaoning,China,Asia,Eastern Asia,742496,No
+Amsterdam,North Holland,Netherlands,Europe,Western Europe,741636,Yes
+Cagayan de Oro,Northern Mindanao,Philippines,Asia,Southeast Asia,741617,No
+Ma’anshan,Anhui,China,Asia,Eastern Asia,741531,No
+Shah Alam,Selangor,Malaysia,Asia,Southeast Asia,740750,No
+Bağcılar,Istanbul,Turkey,Asia,Middle East,740069,No
+Shizuishan,Ningxia,China,Asia,Eastern Asia,739400,No
+Kumamoto,Kumamoto,Japan,Asia,Eastern Asia,738907,No
+Oyo,Oyo State,Nigeria,Africa,Western Africa,736072,No
+Serang,Banten,Indonesia,Asia,Southeast Asia,735651,No
+Torreón,Coahuila,Mexico,North America,Central America,735340,No
+Deyang,Sichuan,China,Asia,Eastern Asia,735070,No
+Abeokuta,Ogun State,Nigeria,Africa,Western Africa,735000,No
+Al Ḩudaydah,Al Hudaydah,Yemen,Asia,Middle East,734699,No
+Yangquan,Shanxi,China,Asia,Eastern Asia,731228,No
+Akure,Ondo State,Nigeria,Africa,Western Africa,730000,No
+Denver,Colorado,United States,North America,Northern America,729019,No
+Osasco,São Paulo,Brazil,South America,Eastern South America,728615,No
+Kikolo,Luanda,Angola,Africa,Southern Africa,728205,No
+Maianga,Luanda,Angola,Africa,Southern Africa,727681,No
+São José dos Campos,São Paulo,Brazil,South America,Eastern South America,727078,No
+Aihara,Kanagawa,Japan,Asia,Eastern Asia,725493,No
+Evaton,Gauteng,South Africa,Africa,Southern Africa,725468,No
+Valenzuela,National Capital Region,Philippines,Asia,Southeast Asia,725173,No
+Muzaffarābād,Azad Kashmir,Pakistan,Asia,Southern Asia,725000,No
+Okayama,Okayama,Japan,Asia,Eastern Asia,724691,No
+San Luis Potosí,San Luis Potosí,Mexico,North America,Central America,722772,No
+Aguascalientes,Aguascalientes,Mexico,North America,Central America,722250,No
+General Santos,Soccsksargen,Philippines,Asia,Southeast Asia,722059,No
+Zhumadian,Henan,China,Asia,Eastern Asia,721670,No
+Morādābād,Uttar Pradesh,India,Asia,Southern Asia,721139,No
+Sagamihara,Kanagawa,Japan,Asia,Eastern Asia,720780,No
+Mississauga,Ontario,Canada,North America,Northern America,717961,No
+Namangan,Namangan,Uzbekistan,Asia,Central Asia,713220,No
+Zaporizhzhya,Zaporizhzhia,Ukraine,Europe,Eastern Europe,710052,No
+Zanzibar,Zanzibar Urban/West,Tanzania,Africa,Eastern Africa,709809,No
+Saltillo,Coahuila,Mexico,North America,Central America,709671,No
+Latakia,Latakia,Syria,Asia,Middle East,709000,No
+Warangal,Telangana,India,Asia,Southern Asia,704570,No
+Paranaque City,National Capital Region,Philippines,Asia,Southeast Asia,703245,No
+Tolyatti,Samara Oblast,Russia,Europe,Eastern Europe,702879,No
+Santo Domingo Oeste,Santo Domingo Province,Dominican Republic,North America,Caribbean,701269,No
+Battagram,Khyber Pakhtunkhwa,Pakistan,Asia,Southern Asia,700000,No
+Santo Domingo Este,Santo Domingo Province,Dominican Republic,North America,Caribbean,700000,No
+Suez,Suez,Egypt,Africa,Northern Africa,699541,No
+Changzhi,Shanxi,China,Asia,Eastern Asia,699514,No
+Ribeirão Preto,São Paulo,Brazil,South America,Eastern South America,698642,No
+Agadir,Souss-Massa,Morocco,Africa,Northern Africa,698310,No
+Sarajevo,Federation of B&H,Bosnia and Herzegovina,Europe,Southeastern Europe,696731,Yes
+Balikpapan,East Kalimantan,Indonesia,Asia,Southeast Asia,695287,No
+Changning,Shanghai,China,Asia,Eastern Asia,694900,No
+Bauchi,Bauchi,Nigeria,Africa,Western Africa,693700,No
+Shizuoka,Shizuoka,Japan,Asia,Eastern Asia,693389,No
+Tunis,Tunis Governorate,Tunisia,Africa,Northern Africa,693210,Yes
+Zhangjiakou,Hebei,China,Asia,Eastern Asia,692602,No
+Washington,District of Columbia,United States,North America,Northern America,689545,Yes
+Nashville,Tennessee,United States,North America,Northern America,689447,No
+Fuxin,Liaoning,China,Asia,Eastern Asia,689050,No
+Ta’if,Mecca Region,Saudi Arabia,Asia,Middle East,688693,No
+Changsha,Guangdong,China,Asia,Eastern Asia,688242,No
+Huangshi,Hubei,China,Asia,Eastern Asia,688090,No
+Liaoyang,Liaoning,China,Asia,Eastern Asia,687890,No
+Hlaingthaya,Yangon,Burma,Asia,Southeast Asia,687867,No
+Beira,Sofala,Mozambique,Africa,Southern Africa,687764,No
+Hongkou,Shanghai,China,Asia,Eastern Asia,687500,No
+Zaragoza,Aragon,Spain,Europe,Southern Europe,686986,No
+Sevilla,Andalusia,Spain,Europe,Southern Europe,686741,No
+Baise,Guangxi,China,Asia,Eastern Asia,686078,No
+Pontianak,West Kalimantan,Indonesia,Asia,Southeast Asia,686019,No
+Situbondo,East Java,Indonesia,Asia,Southeast Asia,685967,No
+Agege,Lagos,Nigeria,Africa,Western Africa,683600,No
+Binzhou,Shandong,China,Asia,Eastern Asia,682717,No
+Oklahoma City,Oklahoma,United States,North America,Northern America,681054,No
+Yuncheng,Shanxi,China,Asia,Eastern Asia,680036,No
+Dezhou,Shandong,China,Asia,Eastern Asia,679535,No
+Dushanbe,Dushanbe,Tajikistan,Asia,Central Asia,679400,Yes
+Cotonou,Littoral,Benin,Africa,Western Africa,679012,No
+El Paso,Texas,United States,North America,Northern America,678815,No
+Gorakhpur,Uttar Pradesh,India,Asia,Southern Asia,674246,No
+Guadalupe,Nuevo León,Mexico,North America,Central America,673616,No
+Wrocław,Lower Silesia,Poland,Europe,Central Europe,672545,No
+Denpasar,Bali,Indonesia,Asia,Southeast Asia,670210,No
+Guntur,Andhra Pradesh,India,Asia,Southern Asia,670073,No
+Katsina,Katsina State,Nigeria,Africa,Western Africa,670000,No
+Sanmenxia,Henan,China,Asia,Eastern Asia,669307,No
+E’zhou,Hubei,China,Asia,Eastern Asia,668727,No
+Camama,Luanda,Angola,Africa,Southern Africa,667094,No
+Tabuk,Tabuk Region,Saudi Arabia,Asia,Middle East,667000,No
+Kitwe,Copperbelt,Zambia,Africa,Southern Africa,665961,No
+Bulawayo,Bulawayo,Zimbabwe,Africa,Southern Africa,665952,No
+Mudanjiang,Heilongjiang,China,Asia,Eastern Asia,665915,No
+Aracaju,Sergipe,Brazil,South America,Eastern South America,664908,No
+Joinville,Santa Catarina,Brazil,South America,Eastern South America,664500,No
+Athens,Attica,Greece,Europe,Southern Europe,664046,Yes
+Zagreb,Zagreb,Croatia,Europe,Southeastern Europe,663592,Yes
+Leshan,Sichuan,China,Asia,Eastern Asia,662814,No
+Santo André,São Paulo,Brazil,South America,Eastern South America,662373,No
+Vancouver,British Columbia,Canada,North America,Northern America,662248,No
+Rizhao,Shandong,China,Asia,Eastern Asia,661943,No
+Helsinki,Uusimaa,Finland,Europe,Northern Europe,658864,Yes
+Cheonan,Chungcheongnam-do,South Korea,Asia,Eastern Asia,658831,No
+Acapulco de Juárez,Guerrero,Mexico,North America,Central America,658609,No
+Dongcun,Shandong,China,Asia,Eastern Asia,658000,No
+Banjarmasin,South Kalimantan,Indonesia,Asia,Southeast Asia,657663,No
+Puducherry,Puducherry,India,Asia,Southern Asia,657209,No
+Suining,Sichuan,China,Asia,Eastern Asia,656760,No
+Brampton,Ontario,Canada,North America,Northern America,656480,No
+Huangpu,Shanghai,China,Asia,Eastern Asia,656200,No
+Golfe,Luanda,Angola,Africa,Southern Africa,655796,No
+Puyang,Henan,China,Asia,Eastern Asia,655674,No
+Soacha,Cundinamarca,Colombia,South America,Northern South America,655025,No
+Boston,Massachusetts,United States,North America,Northern America,653833,No
+Tlalnepantla,México,Mexico,North America,Central America,653410,No
+Portland,Oregon,United States,North America,Northern America,652503,No
+Calumbo,Bengo,Angola,Africa,Southern Africa,652270,No
+Tlaquepaque,Jalisco,Mexico,North America,Central America,650123,No
+Frankfurt am Main,Hesse,Germany,Europe,Central Europe,650000,No
+Palermo,Sicily,Italy,Europe,Southern Europe,648260,No
+Izhevsk,Udmurtiya Republic,Russia,Europe,Eastern Europe,648213,No
+Colombo,Western Province,Sri Lanka,Asia,Southern Asia,648034,Yes
+Maturín,Monagas,Venezuela,South America,Northern South America,647459,No
+Amravati,Maharashtra,India,Asia,Southern Asia,647057,No
+Lingyuan,Liaoning,China,Asia,Eastern Asia,646000,No
+Detroit,Michigan,United States,North America,Northern America,645705,No
+Mingguang,Anhui,China,Asia,Eastern Asia,645000,No
+Osogbo,Osun State,Nigeria,Africa,Western Africa,645000,No
+Bikaner,Rajasthan,India,Asia,Southern Asia,644406,No
+Jaboatão dos Guararapes,Pernambuco,Brazil,South America,Eastern South America,644037,No
+Hoji ya Henda,Luanda,Angola,Africa,Southern Africa,642050,No
+Las Vegas,Nevada,United States,North America,Northern America,641903,No
+Hwaseong-si,Gyeonggi-do,South Korea,Asia,Eastern Asia,640890,No
+Gold Coast,Queensland,Australia,Oceania,Australia and New Zealand,640778,No
+Łódź,Łódź Voivodeship,Poland,Europe,Central Europe,639890,No
+Jeonju,Jeollabuk-do,South Korea,Asia,Eastern Asia,638421,No
+Chongming,Shanghai,China,Asia,Eastern Asia,637921,No
+Al Aḩmadī,Al Aḩmadī,Kuwait,Asia,Middle East,637411,No
+Cuenca,Azuay,Ecuador,South America,Western South America,636996,No
+Chisinau,Chișinău Municipality,Moldova,Europe,Eastern Europe,635994,Yes
+Likasi,Haut-Katanga,DR Congo,Africa,Central Africa,635768,No
+Jambi City,Jambi,Indonesia,Asia,Southeast Asia,635101,No
+Hebi,Henan,China,Asia,Eastern Asia,634721,No
+Comilla,Chittagong,Bangladesh,Asia,Southern Asia,634654,No
+Tshikapa,Kasai,DR Congo,Africa,Central Africa,634529,No
+Chunian,Punjab,Pakistan,Asia,Southern Asia,634236,No
+Kochi,Kerala,India,Asia,Southern Asia,633553,No
+Memphis,Tennessee,United States,North America,Northern America,633104,No
+Jingmen,Hubei,China,Asia,Eastern Asia,632954,No
+Barnaul,Altai Krai,Russia,Europe,Eastern Europe,632372,No
+Piura,Piura,Peru,South America,Western South America,630000,No
+Siping,Jilin,China,Asia,Eastern Asia,627957,No
+Bhilai,Chhattisgarh,India,Asia,Southern Asia,627734,No
+Ndola,Copperbelt,Zambia,Africa,Southern Africa,627503,No
+Contagem,Minas Gerais,Brazil,South America,Eastern South America,627123,No
+Ulyanovsk,Ulyanovsk,Russia,Europe,Eastern Europe,626540,No
+Djibouti,Djibouti,Djibouti,Africa,Eastern Africa,626512,Yes
+Glasgow,Scotland,United Kingdom,Europe,Western Europe,626410,No
+Panshan,Liaoning,China,Asia,Eastern Asia,625040,No
+Louisville,Kentucky,United States,North America,Northern America,624444,No
+Irkutsk,Irkutsk Oblast,Russia,Europe,Eastern Europe,623869,No
+Ansan-si,Gyeonggi-do,South Korea,Asia,Eastern Asia,623256,No
+Al Mansurah,Dakahlia,Egypt,Africa,Northern Africa,621953,No
+Kermanshah,Kermanshah Province,Iran,Asia,Middle East,621100,No
+Jiaozhou,Shandong,China,Asia,Eastern Asia,619266,No
+Düsseldorf,North Rhine-Westphalia,Germany,Europe,Central Europe,618685,No
+Suizhou,Hubei,China,Asia,Eastern Asia,618582,No
+Villa Nueva,Guatemala,Guatemala,North America,Central America,618397,No
+Khabarovsk,Khabarovsk,Russia,Europe,Eastern Europe,618150,No
+Cuiabá,Mato Grosso,Brazil,South America,Eastern South America,618124,No
+Arusha,Arusha,Tanzania,Africa,Eastern Africa,617631,No
+Feira de Santana,Bahia,Brazil,South America,Eastern South America,616272,No
+Las Piñas,National Capital Region,Philippines,Asia,Southeast Asia,615549,No
+Chizhou,Anhui,China,Asia,Eastern Asia,615274,No
+Coyoacán,Mexico City,Mexico,North America,Central America,614447,No
+Stuttgart,Baden-Wurttemberg,Germany,Europe,Central Europe,612663,No
+Ya'an,Sichuan,China,Asia,Eastern Asia,612056,No
+Cuttack,Odisha,India,Asia,Southern Asia,610189,No
+Borivli,Maharashtra,India,Asia,Southern Asia,609617,No
+Chiclayo,Lambayeque,Peru,South America,Western South America,609400,No
+Yaroslavl,Yaroslavl Oblast,Russia,Europe,Eastern Europe,608722,No
+Gothenburg,Västra Götaland,Sweden,Europe,Northern Europe,608462,No
+Kawaguchi,Saitama,Japan,Asia,Eastern Asia,607373,No
+Bukit Rahman Putra,Selangor,Malaysia,Asia,Southeast Asia,607000,No
+Jhang Sadr,Punjab,Pakistan,Asia,Southern Asia,606533,No
+Ha'il,Ha'il Region,Saudi Arabia,Asia,Middle East,605930,No
+Bhavnagar,Gujarat,India,Asia,Southern Asia,605882,No
+Benoni,Gauteng,South Africa,Africa,Southern Africa,605344,No
+Vladivostok,Primorye,Russia,Europe,Eastern Europe,604901,No
+Tuxtla,Chiapas,Mexico,North America,Central America,604147,No
+Kryvyy Rih,Dnipropetrovsk,Ukraine,Europe,Eastern Europe,603904,No
+Sanming,Fujian,China,Asia,Eastern Asia,602166,No
+Islamabad,Islamabad,Pakistan,Asia,Southern Asia,601600,Yes
+Sāngli,Maharashtra,India,Asia,Southern Asia,601214,No
+Jamnagar,Gujarat,India,Asia,Southern Asia,600943,No
+Lubango,Huíla,Angola,Africa,Southern Africa,600751,No
+Pokhara,Gandaki Pradesh,Nepal,Asia,Southern Asia,600051,No
+Shuangyashan,Heilongjiang,China,Asia,Eastern Asia,600000,No
+Borama,Awdal,Somalia,Africa,Eastern Africa,597842,No
+Luancheng,Hebei,China,Asia,Eastern Asia,597130,No
+Makhachkala,Dagestan,Russia,Europe,Eastern Europe,596356,No
+Anyang-si,Gyeonggi-do,South Korea,Asia,Eastern Asia,595644,No
+Huambo,Huambo,Angola,Africa,Southern Africa,595304,No
+Samarkand,Samarqand Region,Uzbekistan,Asia,Central Asia,595200,No
+Mengzi,Yunnan,China,Asia,Eastern Asia,595100,No
+Kagoshima,Kagoshima,Japan,Asia,Eastern Asia,595049,No
+Mukalla,Muhafazat Hadramaout,Yemen,Asia,Middle East,594951,No
+Rasht,Gilan Province,Iran,Asia,Middle East,594590,No
+Mar del Plata,Buenos Aires,Argentina,South America,Southern South America,593337,No
+Essen,North Rhine-Westphalia,Germany,Europe,Central Europe,593085,No
+Al Maḩallah al Kubrá,Gharbia,Egypt,Africa,Northern Africa,592573,No
+Málaga,Andalusia,Spain,Europe,Southern Europe,592346,No
+Shekhupura,Punjab,Pakistan,Asia,Southern Asia,591424,No
+Yingkou,Liaoning,China,Asia,Eastern Asia,591159,No
+Zhangzhou,Fujian,China,Asia,Eastern Asia,589831,No
+Reynosa,Tamaulipas,Mexico,North America,Central America,589466,No
+Thuận An,Ho Chi Minh City (HCMC),Vietnam,Asia,Southeast Asia,588616,No
+Dortmund,North Rhine-Westphalia,Germany,Europe,Central Europe,588462,No
+Baltimore,Maryland,United States,North America,Northern America,585708,No
+Pelentong,Johor,Malaysia,Asia,Southeast Asia,583640,No
+Cimahi,West Java,Indonesia,Asia,Southeast Asia,581994,No
+Londrina,Paraná,Brazil,South America,Eastern South America,581382,No
+Bucaramanga,Santander Department,Colombia,South America,Northern South America,581130,No
+Genoa,Liguria,Italy,Europe,Southern Europe,580097,No
+Hachiōji,Tokyo,Japan,Asia,Eastern Asia,579355,No
+Malacca,Melaka,Malaysia,Asia,Southeast Asia,579000,No
+Nha Trang,Khanh Hoa,Vietnam,Asia,Southeast Asia,579000,No
+Kerman,Kerman,Iran,Asia,Middle East,577514,No
+Orūmīyeh,West Azerbaijan,Iran,Asia,Middle East,577307,No
+Bahçelievler,Istanbul,Turkey,Asia,Middle East,576799,No
+Tanta,Gharbia,Egypt,Africa,Northern Africa,576648,No
+Jammu,Jammu and Kashmir,India,Asia,Southern Asia,576198,No
+Iskandar Puteri,Johor,Malaysia,Asia,Southeast Asia,575977,No
+Calamba,Calabarzon,Philippines,Asia,Southeast Asia,575046,No
+Tlalpan,Mexico City,Mexico,North America,Central America,574577,No
+Herāt,Herat,Afghanistan,Asia,Southern Asia,574300,No
+Dongsheng,Inner Mongolia,China,Asia,Eastern Asia,574242,No
+Gujrat,Punjab,Pakistan,Asia,Southern Asia,574240,No
+Tomsk,Tomsk Oblast,Russia,Europe,Eastern Europe,574002,No
+Ümraniye,Istanbul,Turkey,Asia,Middle East,573265,No
+Shihezi,Xinjiang,China,Asia,Eastern Asia,572772,No
+Nakuru,Nakuru County,Kenya,Africa,Eastern Africa,570674,No
+Hamilton,Ontario,Canada,North America,Northern America,569353,No
+Irbid,Irbid,Jordan,Asia,Middle East,569068,No
+Manchester,England,United Kingdom,Europe,Western Europe,568996,No
+Kota Bharu,Kelantan,Malaysia,Asia,Southeast Asia,568900,No
+Surrey,British Columbia,Canada,North America,Northern America,568322,No
+Meknes,Fes-Meknes,Morocco,Africa,Northern Africa,568295,No
+Puente Alto,Santiago Metropolitan,Chile,South America,Southern South America,568106,No
+Nyala,Southern Darfur,Sudan,Africa,Northern Africa,565734,No
+Xinmin,Liaoning,China,Asia,Eastern Asia,565634,No
+Dresden,Saxony,Germany,Europe,Central Europe,564904,No
+Orenburg,Orenburg Oblast,Russia,Europe,Eastern Europe,564773,No
+Albuquerque,New Mexico,United States,North America,Northern America,564559,No
+Bokāro,Jharkhand,India,Asia,Southern Asia,564319,No
+Asmara,Maekel,Eritrea,Africa,Eastern Africa,563930,Yes
+Sukkur,Sindh,Pakistan,Asia,Southern Asia,563851,No
+Milwaukee,Wisconsin,United States,North America,Northern America,563531,No
+Wenchang,Hainan,China,Asia,Eastern Asia,560894,No
+Gombe,Gombe State,Nigeria,Africa,Western Africa,560000,No
+Ile-Ife,Osun State,Nigeria,Africa,Western Africa,560000,No
+Hamhŭng,South Hamgyong,North Korea,Asia,Eastern Asia,559056,No
+Kemerovo,Kuzbass,Russia,Europe,Eastern Europe,558973,No
+Nasiriyah,Dhi Qar,Iraq,Asia,Middle East,558400,No
+Bloemfontein,Free State,South Africa,Africa,Southern Africa,556637,No
+Sheffield,England,United Kingdom,Europe,Western Europe,556500,No
+Santiago de Cuba,Santiago de Cuba Province,Cuba,North America,Caribbean,555865,No
+Cuautitlán Izcalli,México,Mexico,North America,Central America,555163,No
+Benguela,Benguela,Angola,Africa,Southern Africa,555124,No
+Chuxiong,Yunnan,China,Asia,Eastern Asia,555081,No
+Balbala,Djibouti,Djibouti,Africa,Eastern Africa,554350,No
+Huaihua,Hunan,China,Asia,Eastern Asia,552622,No
+Sishui,Shandong,China,Asia,Eastern Asia,552300,No
+Muntinlupa,Calabarzon,Philippines,Asia,Southeast Asia,552225,No
+Zahedan,Sistan and Baluchestan,Iran,Asia,Middle East,551980,No
+Banqiao,Taipei,Taiwan,Asia,Eastern Asia,551221,No
+Nanded,Maharashtra,India,Asia,Southern Asia,550564,No
+Kozhikode,Kerala,India,Asia,Southern Asia,550440,No
+Ulanqab,Inner Mongolia,China,Asia,Eastern Asia,550231,No
+Ajegunle,Lagos,Nigeria,Africa,Western Africa,550000,No
+Cabinda,Cabinda,Angola,Africa,Southern Africa,550000,No
+Pristina,Pristina,Kosovo,Europe,Southeastern Europe,550000,Yes
+Ogbia,Bayelsa State,Nigeria,Africa,Western Africa,549774,No
+Jiamusi,Heilongjiang,China,Asia,Eastern Asia,549549,No
+Korla,Xinjiang,China,Asia,Eastern Asia,549324,No
+Kolhāpur,Maharashtra,India,Asia,Southern Asia,549236,No
+Porto Velho,Rondônia,Brazil,South America,Eastern South America,548952,No
+San Miguel de Tucumán,Tucuman,Argentina,South America,Southern South America,548866,No
+Kuantan,Pahang,Malaysia,Asia,Southeast Asia,548014,No
+Sevastopol,Sevastopol City,Ukraine,Europe,Eastern Europe,547820,No
+Nellore,Andhra Pradesh,India,Asia,Southern Asia,547621,No
+Bremen,Bremen,Germany,Europe,Central Europe,546501,No
+Wanning,Hainan,China,Asia,Eastern Asia,545992,No
+Owerri,Imo State,Nigeria,Africa,Western Africa,545000,No
+Kota Kuala Muda,Kedah,Malaysia,Asia,Southeast Asia,544984,No
+Sungai Petani,Kedah,Malaysia,Asia,Southeast Asia,544851,No
+Xinzhou,Shanxi,China,Asia,Eastern Asia,544683,No
+Kotō,Kumamoto,Japan,Asia,Eastern Asia,543730,No
+Kalaburagi,Karnataka,India,Asia,Southern Asia,543147,No
+Tucson,Arizona,United States,North America,Northern America,542629,No
+Selayang Baru Utara,Selangor,Malaysia,Asia,Southeast Asia,542409,No
+Vilnius,Vilnius,Lithuania,Europe,Eastern Europe,542366,Yes
+Ajmer,Rajasthan,India,Asia,Southern Asia,542321,No
+Pingdu,Shandong,China,Asia,Eastern Asia,542234,No
+Fresno,California,United States,North America,Northern America,542107,No
+Mbeya,Mbeya,Tanzania,Africa,Eastern Africa,541603,No
+Juiz de Fora,Minas Gerais,Brazil,South America,Eastern South America,540756,No
+Jebel Ali,Dubai,United Arab Emirates,Asia,Middle East,540732,No
+Calabar,Cross River State,Nigeria,Africa,Western Africa,540000,No
+Oujda,Oriental,Morocco,Africa,Northern Africa,539711,No
+Novokuznetsk,Kuzbass,Russia,Europe,Eastern Europe,539616,No
+Ryazan’,Ryazan Oblast,Russia,Europe,Eastern Europe,538962,No
+Ji’an,Jiangxi,China,Asia,Eastern Asia,538699,No
+Sahiwal,Punjab,Pakistan,Asia,Southern Asia,538344,No
+Mersin,Mersin,Turkey,Asia,Middle East,537842,No
+Nilüfer,Bursa Province,Turkey,Asia,Middle East,536365,No
+Leeds,England,United Kingdom,Europe,Western Europe,536280,No
+Poznań,Greater Poland,Poland,Europe,Central Europe,536151,No
+Aqsu,Xinjiang,China,Asia,Eastern Asia,535657,No
+Ebute Ikorodu,Lagos,Nigeria,Africa,Western Africa,535619,No
+Ananindeua,Pará,Brazil,South America,Eastern South America,535547,No
+Tanggu,Tianjin,China,Asia,Eastern Asia,535298,No
+Pasir Gudang,Johor,Malaysia,Asia,Southeast Asia,534659,No
+Astrakhan,Astrakhan Oblast,Russia,Europe,Eastern Europe,533925,No
+Okara,Punjab,Pakistan,Asia,Southern Asia,533693,No
+Nansana,Central Region,Uganda,Africa,Eastern Africa,532800,No
+Kimhae,Gyeongsangnam-do,South Korea,Asia,Eastern Asia,531966,No
+Ar Raqqah,Raqqa,Syria,Asia,Middle East,531952,No
+Québec,Quebec,Canada,North America,Northern America,531902,No
+Cuauhtémoc,Mexico City,Mexico,North America,Central America,531831,No
+Shangluo,Shaanxi,China,Asia,Eastern Asia,531696,No
+Himeji,Hyōgo,Japan,Asia,Eastern Asia,530495,No
+Ibagué,Tolima Department,Colombia,South America,Northern South America,529635,No
+Antwerp,Flanders,Belgium,Europe,Western Europe,529247,No
+Assiut,Asyut,Egypt,Africa,Northern Africa,528669,No
+Hamadān,Hamadan Province,Iran,Asia,Middle East,528256,No
+Qionghai,Hainan,China,Asia,Eastern Asia,528238,No
+Aparecida de Goiânia,Goiás,Brazil,South America,Eastern South America,527796,No
+Cangzhou,Hebei,China,Asia,Eastern Asia,527681,No
+Mohammadpur,Rajshahi Division,Bangladesh,Asia,Southern Asia,527571,No
+Surakarta,Central Java,Indonesia,Asia,Southeast Asia,526870,No
+Yuanping,Shanxi,China,Asia,Eastern Asia,526000,No
+San Salvador,San Salvador Department,El Salvador,North America,Central America,525990,Yes
+Beihai,Guangxi,China,Asia,Eastern Asia,525329,No
+Van,Van,Turkey,Asia,Middle East,525016,No
+Sacramento,California,United States,North America,Northern America,524943,No
+Thủ Đức,Ho Chi Minh City (HCMC),Vietnam,Asia,Southeast Asia,524670,No
+Üsküdar,Istanbul,Turkey,Asia,Middle East,524452,No
+Penza,Penza Oblast,Russia,Europe,Eastern Europe,523553,No
+Kandahār,Kandahar,Afghanistan,Asia,Southern Asia,523300,No
+Mazār-e Sharīf,Balkh,Afghanistan,Asia,Southern Asia,523300,No
+Hengshui,Hebei,China,Asia,Eastern Asia,522147,No
+Dehradun,Uttarakhand,India,Asia,Southern Asia,522081,No
+Erode,Tamil Nadu,India,Asia,Southern Asia,521891,No
+Lyon,Auvergne-Rhône-Alpes,France,Europe,Western Europe,520774,No
+Salta,Salta,Argentina,South America,Southern South America,520683,No
+Serra,Espírito Santo,Brazil,South America,Eastern South America,520653,No
+Esenler,Istanbul,Turkey,Asia,Middle East,520235,No
+Daxing’anling,Heilongjiang,China,Asia,Eastern Asia,520000,No
+Qui Nhon,Gia Lai,Vietnam,Asia,Southeast Asia,519208,No
+Al Fayyum,Faiyum,Egypt,Africa,Northern Africa,519047,No
+Durgapur,West Bengal,India,Asia,Southern Asia,518872,No
+Utsunomiya,Tochigi,Japan,Asia,Eastern Asia,518757,No
+Victoria de Durango,Durango,Mexico,North America,Central America,518709,No
+Belford Roxo,Rio de Janeiro,Brazil,South America,Eastern South America,518384,No
+Lisbon,Lisbon,Portugal,Europe,Southern Europe,517802,Yes
+Rahim Yar Khan,Punjab,Pakistan,Asia,Southern Asia,517000,No
+Ulhasnagar,Maharashtra,India,Asia,Southern Asia,516584,No
+Guangyuan,Sichuan,China,Asia,Eastern Asia,516424,No
+Loni,Uttar Pradesh,India,Asia,Southern Asia,516082,No
+Siliguri,West Bengal,India,Asia,Southern Asia,515574,No
+Nuremberg,Bavaria,Germany,Europe,Central Europe,515543,No
+Niterói,Rio de Janeiro,Brazil,South America,Eastern South America,515317,No
+Ujjain,Madhya Pradesh,India,Asia,Southern Asia,515215,No
+Hannover,Lower Saxony,Germany,Europe,Central Europe,515140,No
+Edinburgh,Scotland,United Kingdom,Europe,Western Europe,514990,No
+Macapá,Amapá,Brazil,South America,Eastern South America,512902,No
+Xianning,Hubei,China,Asia,Eastern Asia,512517,No
+Toulouse,Occitanie,France,Europe,Western Europe,511684,No
+Thembisa,Gauteng,South Africa,Africa,Southern Africa,511655,No
+Carrefour,Ouest,Haiti,North America,Caribbean,511345,No
+Matsuyama,Ehime,Japan,Asia,Eastern Asia,511192,No
+Bilimora,Gujarat,India,Asia,Southern Asia,510879,No
+Kasur,Punjab,Pakistan,Asia,Southern Asia,510875,No
+Atlanta,Georgia,United States,North America,Northern America,510823,No
+Heroica Matamoros,Tamaulipas,Mexico,North America,Central America,510739,No
+Makati City,National Capital Region,Philippines,Asia,Southeast Asia,510383,No
+"Mianzhu, Deyang, Sichuan",Sichuan,China,Asia,Eastern Asia,510000,No
+Tonghua,Jilin,China,Asia,Eastern Asia,510000,No
+Naberezhnyye Chelny,Tatarstan Republic,Russia,Europe,Eastern Europe,509870,No
+Lipetsk,Lipetsk Oblast,Russia,Europe,Eastern Europe,509735,No
+Kikwit,Kwilu,DR Congo,Africa,Central Africa,509367,No
+Florianópolis,Santa Catarina,Brazil,South America,Eastern South America,508826,No
+Banan,Chongqing,China,Asia,Eastern Asia,508703,No
+Newcastle,New South Wales,Australia,Oceania,Australia and New Zealand,508437,No
+Zhangye,Gansu,China,Asia,Eastern Asia,507433,No
+Kirov,Kirov Oblast,Russia,Europe,Eastern Europe,507155,No
+Kashgar,Xinjiang,China,Asia,Eastern Asia,506640,No
+Mukim Pulai,Johor,Malaysia,Asia,Southeast Asia,505661,No
+Najrān,Najran Region,Saudi Arabia,Asia,Middle East,505652,No
+Zhoukou,Henan,China,Asia,Eastern Asia,505171,No
+Leipzig,Saxony,Germany,Europe,Central Europe,504971,No
+Pingliang,Gansu,China,Asia,Eastern Asia,504848,No
+Duisburg,North Rhine-Westphalia,Germany,Europe,Central Europe,504358,No
+Āsansol,West Bengal,India,Asia,Southern Asia,504271,No
+Arāk,Markazi,Iran,Asia,Middle East,503647,No
+Maipú,Santiago Metropolitan,Chile,South America,Southern South America,503635,No
+Homyel',Homyel’ Voblasc’,Belarus,Europe,Eastern Europe,501193,No
+Aktobe,Aktobe,Kazakhstan,Asia,Central Asia,500757,No
+Kota Kinabalu,Sabah,Malaysia,Asia,Southeast Asia,500421,No
+Jalalpur Pirwala,Punjab,Pakistan,Asia,Southern Asia,500000,No
+Kampung Larkin Lama,Johor,Malaysia,Asia,Southeast Asia,500000,No
+Kota Damansara,Selangor,Malaysia,Asia,Southeast Asia,500000,No
+Talatona,Luanda,Angola,Africa,Southern Africa,500000,No
+Mangaluru,Karnataka,India,Asia,Southern Asia,499487,No
+Zhucheng,Shandong,China,Asia,Eastern Asia,499285,No
+Santa Marta,Magdalena Department,Colombia,South America,Northern South America,499192,No
+Matsudo,Chiba,Japan,Asia,Eastern Asia,498575,No
+Hāthazāri,Chittagong,Bangladesh,Asia,Southern Asia,498179,No
+Lapu-Lapu City,Central Visayas,Philippines,Asia,Southeast Asia,497813,No
+Karagandy,Karaganda,Kazakhstan,Asia,Central Asia,497777,No
+Loudi,Hunan,China,Asia,Eastern Asia,497171,No
+Liverpool,England,United Kingdom,Europe,Western Europe,496770,No
+Dera Ghazi Khan,Punjab,Pakistan,Asia,Southern Asia,494464,No
+Hecun,Hebei,China,Asia,Eastern Asia,494412,No
+Higashiosaka,Osaka,Japan,Asia,Eastern Asia,493940,No
+Pindi Bhattian,Punjab,Pakistan,Asia,Southern Asia,493222,No
+Cheboksary,Chuvash Republic,Russia,Europe,Eastern Europe,492331,No
+Pohang,Gyeongsangbuk-do,South Korea,Asia,Eastern Asia,492041,No
+Shanwei,Guangdong,China,Asia,Eastern Asia,491766,No
+Montería,Córdoba,Colombia,South America,Northern South America,490935,No
+Ruiru,Kiambu County,Kenya,Africa,Eastern Africa,490120,No
+Valledupar,Cesar Department,Colombia,South America,Northern South America,490075,No
+Belagavi,Karnataka,India,Asia,Southern Asia,490045,No
+Ajman,Ajman,United Arab Emirates,Asia,Middle East,490035,No
+Jianshui,Yunnan,China,Asia,Eastern Asia,490000,No
+Sancaktepe,Istanbul,Turkey,Asia,Middle East,489848,No
+Port Sudan,Red Sea,Sudan,Africa,Northern Africa,489725,No
+Toluca,México,Mexico,North America,Central America,489333,No
+Ciudad López Mateos,México,Mexico,North America,Central America,489160,No
+Al Khuşūş,Qalyubia,Egypt,Africa,Northern Africa,488904,No
+Jeju City,Jeju-do,South Korea,Asia,Eastern Asia,488844,No
+Gdańsk,Pomerania,Poland,Europe,Central Europe,487371,No
+Miami,Florida,United States,North America,Northern America,487014,No
+Omaha,Nebraska,United States,North America,Northern America,486051,No
+Nishinomiya,Hyōgo,Japan,Asia,Eastern Asia,485587,No
+Masina,Kinshasa,DR Congo,Africa,Central Africa,485167,No
+Sahāranpur,Uttar Pradesh,India,Asia,Southern Asia,484873,No
+Vellore,Tamil Nadu,India,Asia,Southern Asia,484690,No
+Kurashiki,Okayama,Japan,Asia,Eastern Asia,483576,No
+Campos dos Goytacazes,Rio de Janeiro,Brazil,South America,Eastern South America,483540,No
+Angeles City,Central Luzon,Philippines,Asia,Southeast Asia,483452,No
+Bhātpāra,West Bengal,India,Asia,Southern Asia,483129,No
+Jijiga,Somali,Ethiopia,Africa,Eastern Africa,483000,No
+Tula,Tula Oblast,Russia,Europe,Eastern Europe,482873,No
+Najaf,Najaf,Iraq,Asia,Middle East,482576,No
+Raleigh,North Carolina,United States,North America,Northern America,482295,No
+Imus,Calabarzon,Philippines,Asia,Southeast Asia,481949,No
+Xichang,Sichuan,China,Asia,Eastern Asia,481796,No
+Malegaon,Maharashtra,India,Asia,Southern Asia,481228,No
+Zaoyang,Hubei,China,Asia,Eastern Asia,481004,No
+São José do Rio Preto,São Paulo,Brazil,South America,Eastern South America,480393,No
+Caxias do Sul,Rio Grande do Sul,Brazil,South America,Eastern South America,479599,No
+Karabağlar,İzmir Province,Turkey,Asia,Middle East,479338,No
+Okene,Kogi State,Nigeria,Africa,Western Africa,479178,No
+Uijeongbu-si,Gyeonggi-do,South Korea,Asia,Eastern Asia,479141,No
+Bristol,England,United Kingdom,Europe,Western Europe,479024,No
+East London,Eastern Cape,South Africa,Africa,Southern Africa,478676,No
+Chéngguān Qū,Tibet,China,Asia,Eastern Asia,478275,No
+Yazd,Yazd Province,Iran,Asia,Middle East,477905,No
+Hargeysa,Woqooyi Galbeed,Somalia,Africa,Eastern Africa,477876,No
+Ōita,Oita,Japan,Asia,Eastern Asia,477715,No
+Jincheng,Shanxi,China,Asia,Eastern Asia,476945,No
+Hongjiang,Hunan,China,Asia,Eastern Asia,476000,No
+Modīnagar,Uttar Pradesh,India,Asia,Southern Asia,475843,No
+Taoyuan,Taiwan,Taiwan,Asia,Eastern Asia,475798,No
+Eldoret,Uasin Gishu County,Kenya,Africa,Eastern Africa,475716,No
+Kansas City,Missouri,United States,North America,Northern America,475378,No
+Yan’an,Shaanxi,China,Asia,Eastern Asia,475234,No
+Kaliningrad,Kaliningrad Oblast,Russia,Europe,Eastern Europe,475056,No
+Skopje,Grad Skopje,North Macedonia,Europe,Southeastern Europe,474889,Yes
+Kupang,East Nusa Tenggara,Indonesia,Asia,Southeast Asia,474801,No
+Vereeniging,Gauteng,South Africa,Africa,Southern Africa,474681,No
+The Hague,South Holland,Netherlands,Europe,Western Europe,474292,No
+Long Beach,California,United States,North America,Northern America,474140,No
+Gaya,Bihar,India,Asia,Southern Asia,474093,No
+Iloilo,Western Visayas,Philippines,Asia,Southeast Asia,473728,No
+Shouguang,Shandong,China,Asia,Eastern Asia,473620,No
+Jingdezhen,Jiangxi,China,Asia,Eastern Asia,473561,No
+Murcia,Murcia,Spain,Europe,Southern Europe,471982,No
+Mesa,Arizona,United States,North America,Northern America,471825,No
+Halifax,Nova Scotia,Canada,North America,Northern America,471559,No
+Morogoro,Morogoro,Tanzania,Africa,Eastern Africa,471409,No
+Marikina City,National Capital Region,Philippines,Asia,Southeast Asia,471323,No
+Kenitra,Rabat-Salé-Kénitra,Morocco,Africa,Northern Africa,470949,No
+Seeb,Muscat,Oman,Asia,Middle East,470878,No
+Cilegon,Banten,Indonesia,Asia,Southeast Asia,470378,No
+Mykolayiv,Mykolaiv,Ukraine,Europe,Eastern Europe,470011,No
+Fukuyama,Hiroshima,Japan,Asia,Eastern Asia,468812,No
+Staten Island,New York,United States,North America,Northern America,468730,No
+Nanping,Fujian,China,Asia,Eastern Asia,467875,No
+Pereira,Risaralda Department,Colombia,South America,Northern South America,467269,No
+Ciudad Apodaca,Nuevo León,Mexico,North America,Central America,467157,No
+São João de Meriti,Rio de Janeiro,Brazil,South America,Eastern South America,466536,No
+Ambattur,Tamil Nadu,India,Asia,Southern Asia,466205,No
+Kanazawa,Ishikawa,Japan,Asia,Eastern Asia,466029,No
+Gonder,Amhara,Ethiopia,Africa,Eastern Africa,466000,No
+Mandaluyong City,National Capital Region,Philippines,Asia,Southeast Asia,465902,No
+Mixco,Guatemala,Guatemala,North America,Central America,465773,No
+Paju,Gyeonggi-do,South Korea,Asia,Eastern Asia,465617,No
+Jardim Presidente Dutra,São Paulo,Brazil,South America,Eastern South America,465467,No
+Longshan,Jilin,China,Asia,Eastern Asia,465249,No
+Ikare,Ondo State,Nigeria,Africa,Western Africa,465000,No
+Nova Vida,Luanda,Angola,Africa,Southern Africa,464985,No
+Vũng Tàu,Ho Chi Minh City (HCMC),Vietnam,Asia,Southeast Asia,464860,No
+Maracay,Aragua,Venezuela,South America,Northern South America,464700,No
+Tamale,Northern,Ghana,Africa,Western Africa,464316,No
+Heyuan,Guangdong,China,Asia,Eastern Asia,463907,No
+Dĩ An,Ho Chi Minh City (HCMC),Vietnam,Asia,Southeast Asia,463023,No
+Kira,Central Region,Uganda,Africa,Eastern Africa,462900,No
+Esna,Qena,Egypt,Africa,Northern Africa,462787,No
+Huangshan,Anhui,China,Asia,Eastern Asia,460786,No
+Ḩamāh,Hama,Syria,Asia,Middle East,460602,No
+Jalgaon,Maharashtra,India,Asia,Southern Asia,460228,No
+Kurnool,Andhra Pradesh,India,Asia,Southern Asia,460184,No
+Yola,Adamawa,Nigeria,Africa,Western Africa,460000,No
+Tieling,Liaoning,China,Asia,Eastern Asia,459985,No
+Rạch Giá,An Giang,Vietnam,Asia,Southeast Asia,459860,No
+Amagasaki,Hyōgo,Japan,Asia,Eastern Asia,459593,No
+Manado,North Sulawesi,Indonesia,Asia,Southeast Asia,458582,No
+Santo Domingo de los Colorados,Santo Domingo de los Tsáchilas,Ecuador,South America,Western South America,458580,No
+Ţarţūs,Tartus,Syria,Asia,Middle East,458327,No
+Mek'ele,Tigray,Ethiopia,Africa,Eastern Africa,457900,No
+Nazrēt,Oromiya,Ethiopia,Africa,Eastern Africa,456900,No
+Colorado Springs,Colorado,United States,North America,Northern America,456568,No
+Huancayo,Junin,Peru,South America,Western South America,456250,No
+Al Hillah,Babil,Iraq,Asia,Middle East,455700,No
+Mbandaka,Équateur,DR Congo,Africa,Central Africa,455011,No
+Malanje,Malanje,Angola,Africa,Southern Africa,455000,No
+Namp’o,Nampo,North Korea,Asia,Eastern Asia,455000,No
+Ciudad General Escobedo,Nuevo León,Mexico,North America,Central America,454967,No
+Bacolod City,Western Visayas,Philippines,Asia,Southeast Asia,454898,No
+Virginia Beach,Virginia,United States,North America,Northern America,454808,No
+Wafangdian,Liaoning,China,Asia,Eastern Asia,454338,No
+Mansilingan,Western Visayas,Philippines,Asia,Southeast Asia,454150,No
+Kahama,Shinyanga,Tanzania,Africa,Eastern Africa,453654,No
+Hsinchu,Taiwan,Taiwan,Asia,Eastern Asia,453536,No
+Katsushika,Tokyo,Japan,Asia,Eastern Asia,453093,No
+Bornova,İzmir Province,Turkey,Asia,Middle East,452479,No
+Rāmgundam,Telangana,India,Asia,Southern Asia,452261,No
+Batman,Batman,Turkey,Asia,Middle East,452157,No
+Yongji,Shanxi,China,Asia,Eastern Asia,452000,No
+Lishui,Zhejiang,China,Asia,Eastern Asia,451418,No
+Udaipur,Rajasthan,India,Asia,Southern Asia,451100,No
+Warder,Somali,Ethiopia,Africa,Eastern Africa,450400,No
+Bắc Giang,Bac Ninh,Vietnam,Asia,Southeast Asia,450000,No
+Eslamshahr,Tehran,Iran,Asia,Middle East,450000,No
+Juba,Central Equatoria,South Sudan,Africa,Eastern Africa,450000,Yes
+Muratpaşa,Antalya,Turkey,Asia,Middle East,450000,No
+Wenshan City,Yunnan,China,Asia,Eastern Asia,450000,No
+Şanlıurfa,Şanlıurfa,Turkey,Asia,Middle East,449549,No
+Kursk,Kursk Oblast,Russia,Europe,Eastern Europe,448733,No
+Maheshtala,West Bengal,India,Asia,Southern Asia,448317,No
+Nam Định,Ninh Binh,Vietnam,Asia,Southeast Asia,448225,No
+Constantine,Constantine,Algeria,Africa,Northern Africa,448028,No
+Patiāla,Punjab,India,Asia,Southern Asia,446246,No
+Boksburg,Gauteng,South Africa,Africa,Southern Africa,445168,No
+Basuo,Hainan,China,Asia,Eastern Asia,444458,No
+Campina Grande,Paraíba,Brazil,South America,Eastern South America,443911,No
+Ensenada,Baja California,Mexico,North America,Central America,443807,No
+Elazığ,Elazığ,Turkey,Asia,Middle East,443363,No
+Jundiaí,São Paulo,Brazil,South America,Eastern South America,443221,No
+Xochimilco,Mexico City,Mexico,North America,Central America,442178,No
+Shyamnagar,West Bengal,India,Asia,Southern Asia,441956,No
+Dasmariñas,Calabarzon,Philippines,Asia,Southeast Asia,441876,No
+Zhangjiajie,Hunan,China,Asia,Eastern Asia,441804,No
+Mataram,West Nusa Tenggara,Indonesia,Asia,Southeast Asia,441147,No
+Korhogo,Savanes District,Côte d'Ivoire,Africa,Western Africa,440926,No
+Piracicaba,São Paulo,Brazil,South America,Eastern South America,440835,No
+Fujisawa,Kanagawa,Japan,Asia,Eastern Asia,439728,No
+Bissau,Bissau,Guinea-Bissau,Africa,Western Africa,439704,Yes
+Zhongxiang,Hubei,China,Asia,Eastern Asia,439394,No
+Sandakan,Sabah,Malaysia,Asia,Southeast Asia,439050,No
+Mawlamyine,Mon,Burma,Asia,Southeast Asia,438861,No
+Laval,Quebec,Canada,North America,Northern America,438366,No
+Palma,Balearic Islands,Spain,Europe,Southern Europe,438234,No
+Montes Claros,Minas Gerais,Brazil,South America,Eastern South America,437601,No
+Sunch’ŏn,South Pyongan,North Korea,Asia,Eastern Asia,437000,No
+Sultangazi,Istanbul,Turkey,Asia,Middle East,436935,No
+Uyo,Akwa Ibom State,Nigeria,Africa,Western Africa,436606,No
+Bei’an,Heilongjiang,China,Asia,Eastern Asia,436444,No
+Davangere,Karnataka,India,Asia,Southern Asia,435128,No
+Macheng,Hubei,China,Asia,Eastern Asia,435076,No
+Ado-Ekiti,Ekiti State,Nigeria,Africa,Western Africa,435000,No
+Manizales,Caldas Department,Colombia,South America,Northern South America,434403,No
+Masan,Gwangju,South Korea,Asia,Eastern Asia,434371,No
+Buôn Ma Thuột,Dak Lak,Vietnam,Asia,Southeast Asia,434256,No
+Stavropol,Stavropol Kray,Russia,Europe,Eastern Europe,433931,No
+Shuozhou,Shanxi,China,Asia,Eastern Asia,433700,No
+Kashiwa,Chiba,Japan,Asia,Eastern Asia,433436,No
+Ogbomoso,Oyo State,Nigeria,Africa,Western Africa,433030,No
+Tel Aviv,Tel Aviv,Israel,Asia,Middle East,432892,No
+Buenaventura,Valle del Cauca Department,Colombia,South America,Northern South America,432385,No
+Welkom,Free State,South Africa,Africa,Southern Africa,431944,No
+Machida,Tokyo,Japan,Asia,Eastern Asia,431079,No
+Zagazig,Sharqia,Egypt,Africa,Northern Africa,430445,No
+Vinnytsya,Vinnytsia,Ukraine,Europe,Eastern Europe,430091,No
+Ismailia,Ismailia,Egypt,Africa,Northern Africa,429465,No
+Ningde,Fujian,China,Asia,Eastern Asia,429260,No
+Akola,Maharashtra,India,Asia,Southern Asia,428857,No
+Kima Kieza,Luanda,Angola,Africa,Southern Africa,428855,No
+Cusco,Cuzco Department,Peru,South America,Western South America,428450,No
+Jiuquan,Gansu,China,Asia,Eastern Asia,428346,No
+Veracruz,Veracruz,Mexico,North America,Central America,428323,No
+Bryansk,Bryansk Oblast,Russia,Europe,Eastern Europe,427236,No
+Maltepe,Istanbul,Turkey,Asia,Middle East,427040,No
+Sumgayit,Sumqayit,Azerbaijan,Asia,Caucasus,427000,No
+Tando Bago,Sindh,Pakistan,Asia,Southern Asia,426535,No
+Kuala Terengganu,Terengganu,Malaysia,Asia,Southeast Asia,426500,No
+Toyota,Aichi,Japan,Asia,Eastern Asia,426162,No
+Matadi,Bas-Congo,DR Congo,Africa,Central Africa,425662,No
+Al Kharj,Riyadh Region,Saudi Arabia,Asia,Middle East,425300,No
+Mandaluyong,National Capital Region,Philippines,Asia,Southeast Asia,425000,No
+Minna,Niger State,Nigeria,Africa,Western Africa,425000,No
+Xalapa de Enríquez,Veracruz,Mexico,North America,Central America,424755,No
+Rajpur Sonarpur,West Bengal,India,Asia,Southern Asia,424368,No
+Bratislava,Bratislava Region,Slovakia,Europe,Central Europe,423737,Yes
+Taman Petaling,Kuala Lumpur,Malaysia,Asia,Southeast Asia,423062,No
+Shinagawa,Ehime,Japan,Asia,Eastern Asia,422488,No
+Al Ḩasakah,Al-Hasakah,Syria,Asia,Middle East,422445,No
+Luxor,Luxor,Egypt,Africa,Northern Africa,422407,No
+London,Ontario,Canada,North America,Northern America,422324,No
+Awasa,Sidama Region,Ethiopia,Africa,Eastern Africa,422200,No
+Chimoio,Manica,Mozambique,Africa,Southern Africa,422046,No
+Tando Allahyar,Sindh,Pakistan,Asia,Southern Asia,421923,No
+Daloa,Sassandra-Marahoue,Côte d'Ivoire,Africa,Western Africa,421871,No
+Bogura,Rajshahi Division,Bangladesh,Asia,Southern Asia,421858,No
+Barra da Tijuca,Rio de Janeiro,Brazil,South America,Eastern South America,421438,No
+Dingxi,Gansu,China,Asia,Eastern Asia,420614,No
+Bamenda,North-West,Cameroon,Africa,Central Africa,420445,No
+Tver,Tver Oblast,Russia,Europe,Eastern Europe,420065,No
+Thái Nguyên,Thai Nguyen,Vietnam,Asia,Southeast Asia,420000,No
+Boa Vista,Roraima,Brazil,South America,Eastern South America,419652,No
+Rio Branco,Acre,Brazil,South America,Eastern South America,419452,No
+Oakland,California,United States,North America,Northern America,419267,No
+Christchurch,Canterbury,New Zealand,Oceania,Australia and New Zealand,419200,No
+Korba,Chhattisgarh,India,Asia,Southern Asia,419146,No
+Takamatsu,Kagawa,Japan,Asia,Eastern Asia,418994,No
+Santos,São Paulo,Brazil,South America,Eastern South America,418608,No
+Tirana,Tirana,Albania,Europe,Southeastern Europe,418495,Yes
+Petrolina,Pernambuco,Brazil,South America,Eastern South America,418444,No
+Mauá,São Paulo,Brazil,South America,Eastern South America,418261,No
+Alor Setar,Kedah,Malaysia,Asia,Southeast Asia,417800,No
+Tongchuan,Shaanxi,China,Asia,Eastern Asia,417740,No
+Pasay,National Capital Region,Philippines,Asia,Southeast Asia,416522,No
+Nuevo Laredo,Tamaulipas,Mexico,North America,Central America,416055,No
+Toyama,Toyama,Japan,Asia,Eastern Asia,415844,No
+Tétouan,Tanger-Tetouan-Al Hoceima,Morocco,Africa,Northern Africa,415810,No
+Zürich,Zurich,Switzerland,Europe,Central Europe,415367,No
+Beylikdüzü,Istanbul,Turkey,Asia,Middle East,415290,No
+Việt Trì,Phu Tho,Vietnam,Asia,Southeast Asia,415280,No
+Azcapotzalco,Mexico City,Mexico,North America,Central America,414711,No
+Tampa,Florida,United States,North America,Northern America,414547,No
+Bunamwaya,Central Region,Uganda,Africa,Eastern Africa,413400,No
+Magnitogorsk,Chelyabinsk,Russia,Europe,Eastern Europe,413351,No
+Tulsa,Oklahoma,United States,North America,Northern America,413066,No
+Jhānsi,Uttar Pradesh,India,Asia,Southern Asia,412927,No
+Ciudad Bolívar,Bolívar,Venezuela,South America,Northern South America,412619,No
+Kampung Kangkar Teberau,Johor,Malaysia,Asia,Southeast Asia,412373,No
+Koumassi,Abidjan Autonomous District,Côte d'Ivoire,Africa,Western Africa,412282,No
+San Nicolás de los Garza,Nuevo León,Mexico,North America,Central America,412199,No
+Guyuan,Ningxia,China,Asia,Eastern Asia,411854,No
+Minneapolis,Minnesota,United States,North America,Northern America,410939,No
+Jayapura,Papua,Indonesia,Asia,Southeast Asia,410852,No
+Thoothukudi,Tamil Nadu,India,Asia,Southern Asia,410760,No
+Ardabīl,Ardabil Province,Iran,Asia,Middle East,410753,No
+Ballari,Karnataka,India,Asia,Southern Asia,410445,No
+Chaoyang,Liaoning,China,Asia,Eastern Asia,410005,No
+Maringá,Paraná,Brazil,South America,Eastern South America,409657,No
+Yokosuka,Kanagawa,Japan,Asia,Eastern Asia,409478,No
+Kom Ombo,Aswan,Egypt,Africa,Northern Africa,409311,No
+Nagasaki,Nagasaki,Japan,Asia,Eastern Asia,409118,No
+Gujangbagh,Xinjiang,China,Asia,Eastern Asia,408894,No
+Tonalá,Jalisco,Mexico,North America,Central America,408759,No
+Zhijiang,Hubei,China,Asia,Eastern Asia,408487,No
+Panama City,Panamá,Panama,North America,Central America,408168,Yes
+Uvira,South Kivu,DR Congo,Africa,Central Africa,407092,No
+Hirakata,Osaka,Japan,Asia,Eastern Asia,406331,No
+Ivanovo,Ivanovo Oblast,Russia,Europe,Eastern Europe,406113,No
+Cumaná,Sucre,Venezuela,South America,Northern South America,405626,No
+Newcastle,KwaZulu-Natal,South Africa,Africa,Southern Africa,404838,No
+Gumi,Gyeongsangbuk-do,South Korea,Asia,Eastern Asia,404691,No
+Brno,South Moravian,Czechia,Europe,Central Europe,404296,No
+Jixi,Heilongjiang,China,Asia,Eastern Asia,403759,No
+Diadema,São Paulo,Brazil,South America,Eastern South America,403579,No
+Kuching,Sarawak,Malaysia,Asia,Southeast Asia,402738,No
+Gifu,Gifu,Japan,Asia,Eastern Asia,402557,No
+Caruaru,Pernambuco,Brazil,South America,Eastern South America,402290,No
+Tongling,Anhui,China,Asia,Eastern Asia,402062,No
+Tarlac City,Central Luzon,Philippines,Asia,Southeast Asia,401892,No
+Toyonaka,Osaka,Japan,Asia,Eastern Asia,401558,No
+Kassala,Kassala,Sudan,Africa,Northern Africa,401477,No
+Miyazaki,Miyazaki,Japan,Asia,Eastern Asia,401339,No
+Lekki,Lagos,Nigeria,Africa,Western Africa,401272,No
+Antofagasta,Antofagasta,Chile,South America,Southern South America,401096,No
+Bhāgalpur,Bihar,India,Asia,Southern Asia,400146,No
+Agartala,Tripura,India,Asia,Southern Asia,400004,No
+Bida,Niger State,Nigeria,Africa,Western Africa,400000,No
+Bunia,Ituri,DR Congo,Africa,Central Africa,399282,No
+Antakya,Hatay,Turkey,Asia,Middle East,399045,No
+Quận Mười,Ho Chi Minh City (HCMC),Vietnam,Asia,Southeast Asia,399000,No
+Sunshine Coast,Queensland,Australia,Oceania,Australia and New Zealand,398840,No
+Kisumu,Kisumu County,Kenya,Africa,Eastern Africa,397957,No
+Luhansk,Luhansk,Ukraine,Europe,Eastern Europe,397677,No
+Bengkulu,Bengkulu,Indonesia,Asia,Southeast Asia,397321,No
+Barinas,Barinas,Venezuela,South America,Northern South America,397279,No
+Hancheng,Shaanxi,China,Asia,Eastern Asia,397020,No
+Vitória da Conquista,Bahia,Brazil,South America,Eastern South America,396613,No
+Wichita,Kansas,United States,North America,Northern America,396119,No
+Al Hoceïma,Tanger-Tetouan-Al Hoceima,Morocco,Africa,Northern Africa,395644,No
+Szczecin,West Pomerania,Poland,Europe,Central Europe,395513,No
+Delmas,Ouest,Haiti,North America,Caribbean,395260,No
+Liaozhong,Liaoning,China,Asia,Eastern Asia,395017,No
+Vila Velha,Espírito Santo,Brazil,South America,Eastern South America,394930,No
+Bologna,Emilia-Romagna,Italy,Europe,Southern Europe,394843,No
+Sejong,Sejong-si,South Korea,Asia,Eastern Asia,394630,No
+Cazenga,Luanda,Angola,Africa,Southern Africa,394170,No
+Samsun,Samsun,Turkey,Asia,Middle East,394050,No
+Tallinn,Harjumaa,Estonia,Europe,Eastern Europe,394024,Yes
+Tanga,Tanga,Tanzania,Africa,Eastern Africa,393429,No
+El Obeid,North Kordofan,Sudan,Africa,Northern Africa,393311,No
+Lobito,Benguela,Angola,Africa,Southern Africa,393079,No
+Saurimo,Lunda Sul,Angola,Africa,Southern Africa,393000,No
+Bauru,São Paulo,Brazil,South America,Eastern South America,392947,No
+Bello,Antioquia,Colombia,South America,Northern South America,392939,No
+Pasto,Nariño,Colombia,South America,Northern South America,392930,No
+Gaomi,Shandong,China,Asia,Eastern Asia,391986,No
+Santa Fe,Santa Fe,Argentina,South America,Southern South America,391164,No
+San-Pédro,Bas-Sassandra District,Côte d'Ivoire,Africa,Western Africa,390654,No
+Gauriganj,Uttar Pradesh,India,Asia,Southern Asia,390395,No
+Makurdi,Benue State,Nigeria,Africa,Western Africa,390000,No
+Palu,Central Sulawesi,Indonesia,Asia,Southeast Asia,389959,No
+Takoradi,Western,Ghana,Africa,Western Africa,389114,No
+Samut Prakan,Samut Prakan,Thailand,Asia,Southeast Asia,388920,No
+Arlington,Texas,United States,North America,Northern America,388125,No
+Khamis Mushait,'Asir Region,Saudi Arabia,Asia,Middle East,387553,No
+Ambato,Tungurahua Province,Ecuador,South America,Western South America,387309,No
+Carapicuíba,São Paulo,Brazil,South America,Eastern South America,386984,No

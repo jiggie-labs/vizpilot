@@ -1,0 +1,9 @@
+export interface Turn {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface AgentProvider {
+  /** The reply's text. Tool calls change the chart on the way. Throws if no answer could be had. */
+  reply(input: { userId: string; vizId: string; history: Turn[]; message: string }): Promise<string>;
+}

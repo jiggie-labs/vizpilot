@@ -1,0 +1,832 @@
+Occupation,Major Group,Employment,Median Annual Wage,Mean Annual Wage,10th Percentile Wage,90th Percentile Wage,Pay Band
+Chief Executives,Management,211850,206420,262930,73710,,$90k and over
+General and Operations Managers,Management,3584420,102950,133120,47420,,$90k and over
+Legislators,Management,26510,44810,67390,20380,137820,$40k to $60k
+Advertising and Promotions Managers,Management,21100,126960,149270,63000,,$90k and over
+Marketing Managers,Management,384980,161030,171520,81900,,$90k and over
+Sales Managers,Management,603710,138060,160930,66910,,$90k and over
+Public Relations Managers,Management,76060,138520,163520,78880,,$90k and over
+Fundraising Managers,Management,36920,123480,137290,73700,216660,$90k and over
+Administrative Services Managers,Management,254140,108390,126030,64740,200010,$90k and over
+Facilities Managers,Management,141090,104690,114520,62550,173080,$90k and over
+Computer and Information Systems Managers,Management,645970,171200,187990,104450,,$90k and over
+Financial Managers,Management,818620,161700,180470,86490,,$90k and over
+Industrial Production Managers,Management,234380,121440,129180,74900,197310,$90k and over
+Purchasing Managers,Management,81240,139510,150630,85500,219140,$90k and over
+"Transportation, Storage, and Distribution Managers",Management,213000,102010,116010,61200,180590,$90k and over
+Compensation and Benefits Managers,Management,20070,140360,156230,81660,,$90k and over
+Human Resources Managers,Management,215520,140030,160480,83790,,$90k and over
+Training and Development Managers,Management,44960,127090,140590,75810,219990,$90k and over
+"Farmers, Ranchers, and Other Agricultural Managers",Management,5910,87980,97240,51700,156530,$60k to $90k
+Construction Managers,Management,348330,106980,119660,65160,176990,$90k and over
+"Education and Childcare Administrators, Preschool and Daycare",Management,71620,56270,62640,37060,96400,$40k to $60k
+"Education Administrators, Kindergarten through Secondary",Management,319630,104070,113360,72400,165820,$90k and over
+"Education Administrators, Postsecondary",Management,176420,103960,124450,63820,212420,$90k and over
+"Education Administrators, All Other",Management,53330,89040,99460,49490,158050,$60k to $90k
+Architectural and Engineering Managers,Management,210340,167740,175710,111450,,$90k and over
+Food Service Managers,Management,244230,65310,72370,42380,105420,$60k to $90k
+Gambling Managers,Management,4620,85580,102480,51670,165220,$60k to $90k
+"Entertainment and Recreation Managers, Except Gambling",Management,36700,77180,87060,45320,134680,$60k to $90k
+Lodging Managers,Management,41350,68130,77460,39490,126990,$60k to $90k
+Medical and Health Services Managers,Management,565840,117960,137730,69680,219080,$90k and over
+Natural Sciences Managers,Management,100870,161180,173500,79830,,$90k and over
+Postmasters and Mail Superintendents,Management,13810,92730,93760,81430,109140,$90k and over
+"Property, Real Estate, and Community Association Managers",Management,296640,66700,82720,39360,141040,$60k to $90k
+Social and Community Service Managers,Management,195490,78240,86100,50020,129820,$60k to $90k
+Emergency Management Directors,Management,12570,86130,97700,51260,160420,$60k to $90k
+Funeral Home Managers,Management,13120,76830,85650,45820,132470,$60k to $90k
+"Personal Service Managers, All Other",Management,10490,61340,70620,36880,111130,$60k to $90k
+"Managers, All Other",Management,630980,136550,149890,68860,227590,$90k and over
+"Agents and Business Managers of Artists, Performers, and Athletes",Business and Financial Operations,14220,96310,165600,48530,,$90k and over
+Buyers and Purchasing Agents,Business and Financial Operations,486900,75650,81720,46460,127520,$60k to $90k
+"Claims Adjusters, Examiners, and Investigators",Business and Financial Operations,305020,76790,78770,47810,112150,$60k to $90k
+"Insurance Appraisers, Auto Damage",Business and Financial Operations,7790,76650,77050,56690,101800,$60k to $90k
+Compliance Officers,Business and Financial Operations,397770,78420,84980,46230,130030,$60k to $90k
+Cost Estimators,Business and Financial Operations,219530,77070,83160,46330,128640,$60k to $90k
+Human Resources Specialists,Business and Financial Operations,917460,72910,79730,45440,126540,$60k to $90k
+Farm Labor Contractors,Business and Financial Operations,410,48690,51910,29800,86860,$40k to $60k
+Labor Relations Specialists,Business and Financial Operations,64590,93500,97130,49880,153440,$90k and over
+Logisticians,Business and Financial Operations,235640,80880,87600,49260,132110,$60k to $90k
+Project Management Specialists,Business and Financial Operations,1006160,100750,108100,59830,165790,$90k and over
+Management Analysts,Business and Financial Operations,893900,101190,114710,59720,174140,$90k and over
+"Meeting, Convention, and Event Planners",Business and Financial Operations,134670,59440,65090,35990,101310,$40k to $60k
+Fundraisers,Business and Financial Operations,105930,66490,73130,43200,106960,$60k to $90k
+"Compensation, Benefits, and Job Analysis Specialists",Business and Financial Operations,102370,77020,82920,48300,128830,$60k to $90k
+Training and Development Specialists,Business and Financial Operations,436610,65850,73760,37510,120190,$60k to $90k
+Market Research Analysts and Marketing Specialists,Business and Financial Operations,861140,76950,86480,42070,144610,$60k to $90k
+"Business Operations Specialists, All Other",Business and Financial Operations,1128200,81270,92380,46230,147830,$60k to $90k
+Accountants and Auditors,Business and Financial Operations,1448290,81680,93520,52780,141420,$60k to $90k
+Property Appraisers and Assessors,Business and Financial Operations,59070,65420,77160,38480,122760,$60k to $90k
+Budget Analysts,Business and Financial Operations,47170,87930,93920,60510,134640,$60k to $90k
+Credit Analysts,Business and Financial Operations,67370,80970,98040,52930,168840,$60k to $90k
+Financial and Investment Analysts,Business and Financial Operations,340580,101350,116490,62410,180550,$90k and over
+Personal Financial Advisors,Business and Financial Operations,270480,102140,160210,49990,,$90k and over
+Insurance Underwriters,Business and Financial Operations,107820,79880,90830,51640,138020,$60k to $90k
+Financial Risk Specialists,Business and Financial Operations,56320,106000,119930,62270,182310,$90k and over
+Financial Examiners,Business and Financial Operations,62830,90400,103650,53420,171540,$90k and over
+Credit Counselors,Business and Financial Operations,28110,50480,55890,38980,77920,$40k to $60k
+Loan Officers,Business and Financial Operations,290530,74180,86020,38490,145780,$60k to $90k
+"Tax Examiners and Collectors, and Revenue Agents",Business and Financial Operations,53530,59740,67570,40020,110300,$40k to $60k
+Tax Preparers,Business and Financial Operations,73570,50560,58860,30500,96240,$40k to $60k
+"Financial Specialists, All Other",Business and Financial Operations,127450,80190,93890,46420,151780,$60k to $90k
+Computer Systems Analysts,Computer and Mathematical,497800,103790,111960,63160,166030,$90k and over
+Information Security Analysts,Computer and Mathematical,179430,124910,127730,69660,186420,$90k and over
+Computer and Information Research Scientists,Computer and Mathematical,38480,140910,152310,80670,232120,$90k and over
+Computer Network Support Specialists,Computer and Mathematical,146450,73340,79610,46010,124470,$60k to $90k
+Computer User Support Specialists,Computer and Mathematical,697210,60340,64990,38780,98010,$60k to $90k
+Computer Network Architects,Computer and Mathematical,177010,130390,135890,79520,198030,$90k and over
+Database Administrators,Computer and Mathematical,73180,104620,107440,56820,160890,$90k and over
+Database Architects,Computer and Mathematical,64770,135980,142620,81630,209990,$90k and over
+Network and Computer Systems Administrators,Computer and Mathematical,318570,96800,101190,60320,150320,$90k and over
+Computer Programmers,Computer and Mathematical,109870,98670,103640,52190,162090,$90k and over
+Software Developers,Computer and Mathematical,1654440,133080,144570,79850,211450,$90k and over
+Software Quality Assurance Analysts and Testers,Computer and Mathematical,199800,102610,110260,60690,166960,$90k and over
+Web Developers,Computer and Mathematical,78860,90930,98790,48560,162870,$90k and over
+Web and Digital Interface Designers,Computer and Mathematical,111400,98090,111450,47840,192180,$90k and over
+"Computer Occupations, All Other",Computer and Mathematical,439380,108970,116700,52650,176800,$90k and over
+Actuaries,Computer and Mathematical,28340,125770,134990,75240,206430,$90k and over
+Mathematicians,Computer and Mathematical,2220,121680,122520,63430,187660,$90k and over
+Operations Research Analysts,Computer and Mathematical,107760,91290,99120,53910,159280,$90k and over
+Statisticians,Computer and Mathematical,29800,103300,112330,60390,170700,$90k and over
+Data Scientists,Computer and Mathematical,233440,112590,124590,63650,194410,$90k and over
+"Mathematical Science Occupations, All Other",Computer and Mathematical,4660,71490,84700,40330,154140,$60k to $90k
+"Architects, Except Landscape and Naval",Architecture and Engineering,111140,96690,103390,60510,159800,$90k and over
+Landscape Architects,Architecture and Engineering,19580,79660,88000,51990,132250,$60k to $90k
+Cartographers and Photogrammetrists,Architecture and Engineering,12790,78380,82860,50500,121440,$60k to $90k
+Surveyors,Architecture and Engineering,53080,72740,76730,43680,116330,$60k to $90k
+Aerospace Engineers,Architecture and Engineering,68440,134830,141180,85350,205850,$90k and over
+Agricultural Engineers,Architecture and Engineering,1680,84630,84240,43020,132700,$60k to $90k
+Bioengineers and Biomedical Engineers,Architecture and Engineering,21860,106950,115020,71860,165060,$90k and over
+Chemical Engineers,Architecture and Engineering,20330,121860,128430,78520,182150,$90k and over
+Civil Engineers,Architecture and Engineering,355410,99590,107050,65920,160990,$90k and over
+Computer Hardware Engineers,Architecture and Engineering,75710,155020,156770,85430,223820,$90k and over
+Electrical Engineers,Architecture and Engineering,188790,111910,120980,74670,175460,$90k and over
+"Electronics Engineers, Except Computer",Architecture and Engineering,93940,127590,132500,79390,199060,$90k and over
+Environmental Engineers,Architecture and Engineering,37950,104170,110570,64950,161910,$90k and over
+"Health and Safety Engineers, Except Mining Safety Engineers and Inspectors",Architecture and Engineering,23220,109660,113770,62050,166670,$90k and over
+Industrial Engineers,Architecture and Engineering,350230,101140,107900,70000,157140,$90k and over
+Marine Engineers and Naval Architects,Architecture and Engineering,8440,105670,116680,79700,167660,$90k and over
+Materials Engineers,Architecture and Engineering,22770,108310,116380,68040,172000,$90k and over
+Mechanical Engineers,Architecture and Engineering,286760,102320,110080,68740,161240,$90k and over
+"Mining and Geological Engineers, Including Mining Safety Engineers",Architecture and Engineering,6770,101020,108940,62500,163740,$90k and over
+Nuclear Engineers,Architecture and Engineering,14740,127520,134980,88290,187430,$90k and over
+Petroleum Engineers,Architecture and Engineering,18970,141280,153560,78840,228790,$90k and over
+"Engineers, All Other",Architecture and Engineering,150750,117750,121720,62840,183510,$90k and over
+Architectural and Civil Drafters,Architecture and Engineering,109550,64280,68860,44040,98190,$60k to $90k
+Electrical and Electronics Drafters,Architecture and Engineering,20020,73720,77960,48680,110180,$60k to $90k
+Mechanical Drafters,Architecture and Engineering,39900,68510,74040,46500,107600,$60k to $90k
+"Drafters, All Other",Architecture and Engineering,16010,62010,66530,42170,96620,$60k to $90k
+Aerospace Engineering and Operations Technologists and Technicians,Architecture and Engineering,9060,79830,86330,53730,120440,$60k to $90k
+Civil Engineering Technologists and Technicians,Architecture and Engineering,62130,64200,68450,43550,97840,$60k to $90k
+Electrical and Electronic Engineering Technologists and Technicians,Architecture and Engineering,92710,77180,78580,48250,111790,$60k to $90k
+Electro-Mechanical and Mechatronics Technologists and Technicians,Architecture and Engineering,14680,70760,75710,47770,109580,$60k to $90k
+Environmental Engineering Technologists and Technicians,Architecture and Engineering,12500,58890,63070,39670,92280,$40k to $60k
+Industrial Engineering Technologists and Technicians,Architecture and Engineering,73410,64790,69780,46370,97670,$60k to $90k
+Mechanical Engineering Technologists and Technicians,Architecture and Engineering,37450,68730,72450,46940,100890,$60k to $90k
+Calibration Technologists and Technicians,Architecture and Engineering,15320,65040,71080,44730,105440,$60k to $90k
+"Engineering Technologists and Technicians, Except Drafters, All Other",Architecture and Engineering,64410,77390,79740,47010,114630,$60k to $90k
+Surveying and Mapping Technicians,Architecture and Engineering,56720,51940,56890,36910,80870,$40k to $60k
+Animal Scientists,"Life, Physical, and Social Science",2470,79120,104970,48440,235750,$60k to $90k
+Food Scientists and Technologists,"Life, Physical, and Social Science",14370,85310,92190,49580,141860,$60k to $90k
+Soil and Plant Scientists,"Life, Physical, and Social Science",16600,71410,83040,45320,131440,$60k to $90k
+Biochemists and Biophysicists,"Life, Physical, and Social Science",34520,103650,115570,64890,168900,$90k and over
+Microbiologists,"Life, Physical, and Social Science",19760,87330,95200,51220,150650,$60k to $90k
+Zoologists and Wildlife Biologists,"Life, Physical, and Social Science",16920,72860,77920,48240,113350,$60k to $90k
+"Biological Scientists, All Other","Life, Physical, and Social Science",59710,93330,100440,54500,159780,$90k and over
+Conservation Scientists,"Life, Physical, and Social Science",25590,67950,74310,45260,107720,$60k to $90k
+Foresters,"Life, Physical, and Social Science",9650,70660,74670,49240,103220,$60k to $90k
+Epidemiologists,"Life, Physical, and Social Science",11460,83980,94160,56950,134860,$60k to $90k
+"Medical Scientists, Except Epidemiologists","Life, Physical, and Social Science",156300,100590,112690,61860,168210,$90k and over
+"Life Scientists, All Other","Life, Physical, and Social Science",7320,87800,101940,52360,168860,$60k to $90k
+Astronomers,"Life, Physical, and Social Science",1560,132170,134430,70730,191880,$90k and over
+Physicists,"Life, Physical, and Social Science",21340,166290,166000,80020,,$90k and over
+Atmospheric and Space Scientists,"Life, Physical, and Social Science",8780,97450,103980,49990,160710,$90k and over
+Chemists,"Life, Physical, and Social Science",83250,84150,95940,53210,154430,$60k to $90k
+Materials Scientists,"Life, Physical, and Social Science",8330,104160,111410,61460,168500,$90k and over
+"Environmental Scientists and Specialists, Including Health","Life, Physical, and Social Science",84930,80060,88640,50130,134830,$60k to $90k
+"Geoscientists, Except Hydrologists and Geographers","Life, Physical, and Social Science",22510,99240,111310,58790,178880,$90k and over
+Hydrologists,"Life, Physical, and Social Science",5720,92060,98130,60010,139420,$90k and over
+"Physical Scientists, All Other","Life, Physical, and Social Science",22580,117960,123070,61990,191880,$90k and over
+Economists,"Life, Physical, and Social Science",15880,115440,130910,62340,212710,$90k and over
+Survey Researchers,"Life, Physical, and Social Science",7720,63380,73470,36950,118730,$60k to $90k
+Industrial-Organizational Psychologists,"Life, Physical, and Social Science",1050,109840,134400,51880,224590,$90k and over
+Clinical and Counseling Psychologists,"Life, Physical, and Social Science",72190,95830,106850,50470,170150,$90k and over
+School Psychologists,"Life, Physical, and Social Science",63830,86930,93610,60880,132320,$60k to $90k
+"Psychologists, All Other","Life, Physical, and Social Science",17790,117580,111340,51410,163570,$90k and over
+Sociologists,"Life, Physical, and Social Science",2950,101690,111670,60710,168590,$90k and over
+Urban and Regional Planners,"Life, Physical, and Social Science",43040,83720,89730,55590,128550,$60k to $90k
+Anthropologists and Archeologists,"Life, Physical, and Social Science",8070,64910,71070,44510,104510,$60k to $90k
+Geographers,"Life, Physical, and Social Science",1380,97200,98160,62390,133680,$90k and over
+Historians,"Life, Physical, and Social Science",3140,74050,78470,38630,128500,$60k to $90k
+Political Scientists,"Life, Physical, and Social Science",5950,139380,137600,74750,191880,$90k and over
+"Social Scientists and Related Workers, All Other","Life, Physical, and Social Science",36970,100340,106440,62570,160810,$90k and over
+Agricultural Technicians,"Life, Physical, and Social Science",14340,46790,49680,32860,69010,$40k to $60k
+Food Science Technicians,"Life, Physical, and Social Science",14200,49430,54400,37760,75100,$40k to $60k
+Biological Technicians,"Life, Physical, and Social Science",76190,52000,58020,38060,81990,$40k to $60k
+Chemical Technicians,"Life, Physical, and Social Science",55640,57790,61300,39030,90990,$40k to $60k
+"Environmental Science and Protection Technicians, Including Health","Life, Physical, and Social Science",39390,49490,56770,36130,85630,$40k to $60k
+"Geological Technicians, Except Hydrologic Technicians","Life, Physical, and Social Science",9710,48390,58220,32830,92210,$40k to $60k
+Hydrologic Technicians,"Life, Physical, and Social Science",2940,58570,64410,40330,94310,$40k to $60k
+Nuclear Technicians,"Life, Physical, and Social Science",5990,104240,100730,64370,126890,$90k and over
+Social Science Research Assistants,"Life, Physical, and Social Science",32940,58040,63560,36410,100620,$40k to $60k
+Forest and Conservation Technicians,"Life, Physical, and Social Science",31080,54310,56660,36190,80790,$40k to $60k
+Forensic Science Technicians,"Life, Physical, and Social Science",19450,67440,75260,45560,110710,$60k to $90k
+"Life, Physical, and Social Science Technicians, All Other","Life, Physical, and Social Science",71400,60130,64640,37310,101870,$60k to $90k
+Occupational Health and Safety Specialists,"Life, Physical, and Social Science",128430,83910,88660,50610,130460,$60k to $90k
+Occupational Health and Safety Technicians,"Life, Physical, and Social Science",31450,58440,63800,40550,94670,$40k to $60k
+"Educational, Guidance, and Career Counselors and Advisors",Community and Social Service,342350,65140,71520,43580,105870,$60k to $90k
+Marriage and Family Therapists,Community and Social Service,65870,63780,72720,42610,111610,$60k to $90k
+Rehabilitation Counselors,Community and Social Service,88930,46110,51260,34480,77200,$40k to $60k
+"Substance Abuse, Behavioral Disorder, and Mental Health Counselors",Community and Social Service,440380,59190,65100,39090,98210,$40k to $60k
+"Counselors, All Other",Community and Social Service,33340,49830,58070,36160,91420,$40k to $60k
+"Child, Family, and School Social Workers",Community and Social Service,382960,58570,62920,40580,94030,$40k to $60k
+Healthcare Social Workers,Community and Social Service,185940,68090,72030,45030,100870,$60k to $90k
+Mental Health and Substance Abuse Social Workers,Community and Social Service,125910,60060,68290,39620,104130,$60k to $90k
+"Social Workers, All Other",Community and Social Service,64940,69480,74680,44530,112740,$60k to $90k
+Health Education Specialists,Community and Social Service,65150,63000,71700,42210,112900,$60k to $90k
+Probation Officers and Correctional Treatment Specialists,Community and Social Service,86820,64520,71530,45390,106290,$60k to $90k
+Social and Human Service Assistants,Community and Social Service,424220,45120,47090,33280,63850,$40k to $60k
+Community Health Workers,Community and Social Service,60730,51030,55970,37930,78560,$40k to $60k
+"Community and Social Service Specialists, All Other",Community and Social Service,110390,54940,58360,36470,83210,$40k to $60k
+Clergy,Community and Social Service,58080,60820,67160,37140,99720,$60k to $90k
+"Directors, Religious Activities and Education",Community and Social Service,21460,54840,65040,33990,106530,$40k to $60k
+"Religious Workers, All Other",Community and Social Service,12170,45120,49830,29120,75920,$40k to $60k
+Lawyers,Legal,747750,151160,182760,72780,,$90k and over
+Judicial Law Clerks,Legal,13220,60400,69850,42000,113150,$60k to $90k
+"Administrative Law Judges, Adjudicators, and Hearing Officers",Legal,16230,115230,122620,56970,203990,$90k and over
+"Arbitrators, Mediators, and Conciliators",Legal,7860,67710,91170,46200,133480,$60k to $90k
+"Judges, Magistrate Judges, and Magistrates",Legal,25580,156210,143110,46520,216540,$90k and over
+Paralegals and Legal Assistants,Legal,367220,61010,66510,39710,98990,$60k to $90k
+"Title Examiners, Abstractors, and Searchers",Legal,48170,54980,59600,36710,87240,$40k to $60k
+"Legal Support Workers, All Other",Legal,47380,68760,86220,41510,176950,$60k to $90k
+"Business Teachers, Postsecondary",Educational Instruction and Library,81780,97270,113840,46460,210530,$90k and over
+"Computer Science Teachers, Postsecondary",Educational Instruction and Library,36240,96690,105830,48910,172380,$90k and over
+"Mathematical Science Teachers, Postsecondary",Educational Instruction and Library,48820,79350,92880,48150,161020,$60k to $90k
+"Architecture Teachers, Postsecondary",Educational Instruction and Library,9120,101480,110360,59590,166720,$90k and over
+"Engineering Teachers, Postsecondary",Educational Instruction and Library,39910,106120,119340,59790,200650,$90k and over
+"Agricultural Sciences Teachers, Postsecondary",Educational Instruction and Library,8700,86350,97790,49080,160870,$60k to $90k
+"Biological Science Teachers, Postsecondary",Educational Instruction and Library,53250,83460,101340,50760,169560,$60k to $90k
+"Forestry and Conservation Science Teachers, Postsecondary",Educational Instruction and Library,1310,100830,103780,58670,154630,$90k and over
+"Atmospheric, Earth, Marine, and Space Sciences Teachers, Postsecondary",Educational Instruction and Library,11480,101390,112950,53310,199260,$90k and over
+"Chemistry Teachers, Postsecondary",Educational Instruction and Library,20390,86220,103030,52870,171600,$60k to $90k
+"Environmental Science Teachers, Postsecondary",Educational Instruction and Library,7130,87710,100360,50670,164290,$60k to $90k
+"Physics Teachers, Postsecondary",Educational Instruction and Library,13590,97360,105460,54880,169740,$90k and over
+"Anthropology and Archeology Teachers, Postsecondary",Educational Instruction and Library,5260,95770,102530,51380,169090,$90k and over
+"Area, Ethnic, and Cultural Studies Teachers, Postsecondary",Educational Instruction and Library,11430,84290,97350,51130,164650,$60k to $90k
+"Economics Teachers, Postsecondary",Educational Instruction and Library,12420,119980,133140,57550,217160,$90k and over
+"Geography Teachers, Postsecondary",Educational Instruction and Library,3290,86730,99020,49990,164350,$60k to $90k
+"Political Science Teachers, Postsecondary",Educational Instruction and Library,17170,94680,105160,50490,173380,$90k and over
+"Psychology Teachers, Postsecondary",Educational Instruction and Library,41610,80330,93530,47870,158900,$60k to $90k
+"Sociology Teachers, Postsecondary",Educational Instruction and Library,12380,82540,97270,49330,167240,$60k to $90k
+"Social Sciences Teachers, Postsecondary, All Other",Educational Instruction and Library,17540,75040,92950,45280,176350,$60k to $90k
+"Health Specialties Teachers, Postsecondary",Educational Instruction and Library,229720,105620,137900,51760,,$90k and over
+"Nursing Instructors and Teachers, Postsecondary",Educational Instruction and Library,74250,79940,87090,47950,130040,$60k to $90k
+"Education Teachers, Postsecondary",Educational Instruction and Library,59090,72090,78500,38650,126450,$60k to $90k
+"Library Science Teachers, Postsecondary",Educational Instruction and Library,4100,78630,84320,53590,126200,$60k to $90k
+"Criminal Justice and Law Enforcement Teachers, Postsecondary",Educational Instruction and Library,13560,71470,84820,45640,143130,$60k to $90k
+"Law Teachers, Postsecondary",Educational Instruction and Library,22800,126650,139950,58330,,$90k and over
+"Social Work Teachers, Postsecondary",Educational Instruction and Library,13350,76210,81880,45370,129280,$60k to $90k
+"Art, Drama, and Music Teachers, Postsecondary",Educational Instruction and Library,97890,80190,102240,47040,194530,$60k to $90k
+"Communications Teachers, Postsecondary",Educational Instruction and Library,29260,77800,90340,47100,160210,$60k to $90k
+"English Language and Literature Teachers, Postsecondary",Educational Instruction and Library,59590,78270,90400,47540,154800,$60k to $90k
+"Foreign Language and Literature Teachers, Postsecondary",Educational Instruction and Library,21170,77010,87670,47090,134960,$60k to $90k
+"History Teachers, Postsecondary",Educational Instruction and Library,19860,81500,93710,47730,158140,$60k to $90k
+"Philosophy and Religion Teachers, Postsecondary",Educational Instruction and Library,20840,78050,88210,47550,134910,$60k to $90k
+"Family and Consumer Sciences Teachers, Postsecondary",Educational Instruction and Library,2630,77280,84450,47580,133180,$60k to $90k
+"Recreation and Fitness Studies Teachers, Postsecondary",Educational Instruction and Library,12680,75890,87980,44150,158240,$60k to $90k
+"Career/Technical Education Teachers, Postsecondary",Educational Instruction and Library,111150,61490,68710,38680,106580,$60k to $90k
+"Postsecondary Teachers, All Other",Educational Instruction and Library,151530,78490,94470,39720,172850,$60k to $90k
+"Preschool Teachers, Except Special Education",Educational Instruction and Library,445080,37120,41450,28300,60070,Under $40k
+"Kindergarten Teachers, Except Special Education",Educational Instruction and Library,114410,61430,67020,45750,99360,$60k to $90k
+"Elementary School Teachers, Except Special Education",Educational Instruction and Library,1393310,62340,69790,46440,102010,$60k to $90k
+"Middle School Teachers, Except Special and Career/Technical Education",Educational Instruction and Library,620370,62970,70040,47050,100980,$60k to $90k
+"Career/Technical Education Teachers, Middle School",Educational Instruction and Library,14200,63620,68690,47090,98430,$60k to $90k
+"Secondary School Teachers, Except Special and Career/Technical Education",Educational Instruction and Library,1072540,64580,73700,47330,104670,$60k to $90k
+"Career/Technical Education Teachers, Secondary School",Educational Instruction and Library,104450,63910,70550,48840,98720,$60k to $90k
+"Special Education Teachers, Preschool",Educational Instruction and Library,28200,62190,72610,38740,132530,$60k to $90k
+"Special Education Teachers, Kindergarten and Elementary School",Educational Instruction and Library,231570,63000,70150,47590,100620,$60k to $90k
+"Special Education Teachers, Middle School",Educational Instruction and Library,95330,64880,72310,48070,102730,$60k to $90k
+"Special Education Teachers, Secondary School",Educational Instruction and Library,162780,69590,74610,47930,106050,$60k to $90k
+"Special Education Teachers, All Other",Educational Instruction and Library,39350,67430,74180,43220,109360,$60k to $90k
+"Adult Basic Education, Adult Secondary Education, and English as a Second Language Instructors",Educational Instruction and Library,36260,59950,64660,39750,95750,$40k to $60k
+Self-Enrichment Teachers,Educational Instruction and Library,308520,45590,53330,28980,90780,$40k to $60k
+"Substitute Teachers, Short-Term",Educational Instruction and Library,481300,38470,44930,26240,63460,Under $40k
+Tutors,Educational Instruction and Library,174660,40090,47780,28430,78810,$40k to $60k
+"Teachers and Instructors, All Other",Educational Instruction and Library,125010,64690,71610,33280,116690,$60k to $90k
+Archivists,Educational Instruction and Library,7050,61570,67620,39330,104780,$60k to $90k
+Curators,Educational Instruction and Library,12280,61770,70060,37110,105520,$60k to $90k
+Museum Technicians and Conservators,Educational Instruction and Library,13070,47460,53630,30720,82790,$40k to $60k
+Librarians and Media Collections Specialists,Educational Instruction and Library,131830,64320,69180,38920,100880,$60k to $90k
+Library Technicians,Educational Instruction and Library,73770,39970,43050,27890,60960,Under $40k
+Farm and Home Management Educators,Educational Instruction and Library,10260,58120,60470,36780,85230,$40k to $60k
+Instructional Coordinators,Educational Instruction and Library,210850,74720,77600,46560,115410,$60k to $90k
+"Teaching Assistants, Postsecondary",Educational Instruction and Library,155010,44930,47560,28020,73560,$40k to $60k
+"Teaching Assistants, Except Postsecondary",Educational Instruction and Library,1375300,35240,35960,23710,48140,Under $40k
+"Educational Instruction and Library Workers, All Other",Educational Instruction and Library,114640,48400,55700,24160,95310,$40k to $60k
+Art Directors,"Arts, Design, Entertainment, Sports, and Media",50370,111040,128100,61060,211410,$90k and over
+Craft Artists,"Arts, Design, Entertainment, Sports, and Media",4370,38480,45340,22620,65850,Under $40k
+"Fine Artists, Including Painters, Sculptors, and Illustrators","Arts, Design, Entertainment, Sports, and Media",10000,60560,76450,26420,140660,$60k to $90k
+Special Effects Artists and Animators,"Arts, Design, Entertainment, Sports, and Media",21280,99800,110110,57220,174630,$90k and over
+"Artists and Related Workers, All Other","Arts, Design, Entertainment, Sports, and Media",7370,72760,79490,33720,133180,$60k to $90k
+Commercial and Industrial Designers,"Arts, Design, Entertainment, Sports, and Media",30250,79450,88000,49390,134840,$60k to $90k
+Fashion Designers,"Arts, Design, Entertainment, Sports, and Media",20910,80690,122430,35970,169620,$60k to $90k
+Floral Designers,"Arts, Design, Entertainment, Sports, and Media",40160,36120,37700,27260,48690,Under $40k
+Graphic Designers,"Arts, Design, Entertainment, Sports, and Media",214260,61300,68610,37600,103030,$60k to $90k
+Interior Designers,"Arts, Design, Entertainment, Sports, and Media",69580,63490,71430,38480,106090,$60k to $90k
+Merchandise Displayers and Window Trimmers,"Arts, Design, Entertainment, Sports, and Media",192480,37350,40540,30050,53800,Under $40k
+Set and Exhibit Designers,"Arts, Design, Entertainment, Sports, and Media",10850,66280,78450,35990,129420,$60k to $90k
+"Designers, All Other","Arts, Design, Entertainment, Sports, and Media",9680,66220,78000,36530,131950,$60k to $90k
+Actors,"Arts, Design, Entertainment, Sports, and Media",38800,,,,,
+Producers and Directors,"Arts, Design, Entertainment, Sports, and Media",145270,83480,114280,43060,198530,$60k to $90k
+Athletes and Sports Competitors,"Arts, Design, Entertainment, Sports, and Media",14370,62360,259750,24960,,$60k to $90k
+Coaches and Scouts,"Arts, Design, Entertainment, Sports, and Media",250940,45920,58910,27490,93980,$40k to $60k
+"Umpires, Referees, and Other Sports Officials","Arts, Design, Entertainment, Sports, and Media",15080,38820,52800,25070,93180,Under $40k
+Dancers,"Arts, Design, Entertainment, Sports, and Media",9060,,,,,
+Choreographers,"Arts, Design, Entertainment, Sports, and Media",3430,55600,62020,33080,94090,$40k to $60k
+Music Directors and Composers,"Arts, Design, Entertainment, Sports, and Media",12330,63670,84230,34990,157010,$60k to $90k
+Musicians and Singers,"Arts, Design, Entertainment, Sports, and Media",38350,,,,,
+"Disc Jockeys, Except Radio","Arts, Design, Entertainment, Sports, and Media",8170,,,,,
+"Entertainers and Performers, Sports and Related Workers, All Other","Arts, Design, Entertainment, Sports, and Media",15040,,,,,
+Broadcast Announcers and Radio Disc Jockeys,"Arts, Design, Entertainment, Sports, and Media",23880,45680,80110,26000,131780,$40k to $60k
+"News Analysts, Reporters, and Journalists","Arts, Design, Entertainment, Sports, and Media",41550,60280,106030,34590,162430,$60k to $90k
+Public Relations Specialists,"Arts, Design, Entertainment, Sports, and Media",280590,69780,80310,40750,129480,$60k to $90k
+Editors,"Arts, Design, Entertainment, Sports, and Media",95480,75260,85700,36200,140840,$60k to $90k
+Technical Writers,"Arts, Design, Entertainment, Sports, and Media",55530,91670,92330,54400,130430,$90k and over
+Writers and Authors,"Arts, Design, Entertainment, Sports, and Media",47800,72270,85780,41080,133680,$60k to $90k
+Interpreters and Translators,"Arts, Design, Entertainment, Sports, and Media",53360,59440,64950,35630,99830,$40k to $60k
+Court Reporters and Simultaneous Captioners,"Arts, Design, Entertainment, Sports, and Media",12630,67310,74630,39100,127020,$60k to $90k
+"Media and Communication Workers, All Other","Arts, Design, Entertainment, Sports, and Media",23590,71770,84870,38530,148070,$60k to $90k
+Audio and Video Technicians,"Arts, Design, Entertainment, Sports, and Media",70080,54830,61370,35290,98190,$40k to $60k
+Broadcast Technicians,"Arts, Design, Entertainment, Sports, and Media",21080,53920,64220,29190,115400,$40k to $60k
+Sound Engineering Technicians,"Arts, Design, Entertainment, Sports, and Media",13050,66430,79280,36600,134980,$60k to $90k
+Lighting Technicians,"Arts, Design, Entertainment, Sports, and Media",10130,60560,70000,36340,117690,$60k to $90k
+Photographers,"Arts, Design, Entertainment, Sports, and Media",51230,42520,55650,29610,94760,$40k to $60k
+"Camera Operators, Television, Video, and Film","Arts, Design, Entertainment, Sports, and Media",24460,68810,79870,36240,131420,$60k to $90k
+Film and Video Editors,"Arts, Design, Entertainment, Sports, and Media",28860,70980,83530,39170,145900,$60k to $90k
+"Media and Communication Equipment Workers, All Other","Arts, Design, Entertainment, Sports, and Media",13020,67190,78350,35670,133650,$60k to $90k
+Chiropractors,Healthcare Practitioners and Technical,37630,79000,91830,44780,149990,$60k to $90k
+"Dentists, General",Healthcare Practitioners and Technical,113490,172790,196100,83860,,$90k and over
+Oral and Maxillofacial Surgeons,Healthcare Practitioners and Technical,5330,,360240,82960,,$90k and over
+Orthodontists,Healthcare Practitioners and Technical,5150,,254620,98560,,$90k and over
+Prosthodontists,Healthcare Practitioners and Technical,760,,258660,97370,,$90k and over
+"Dentists, All Other Specialists",Healthcare Practitioners and Technical,5900,225770,246530,75360,,$90k and over
+Dietitians and Nutritionists,Healthcare Practitioners and Technical,76570,73850,74770,48830,101760,$60k to $90k
+Optometrists,Healthcare Practitioners and Technical,41890,134830,140940,70060,203210,$90k and over
+Pharmacists,Healthcare Practitioners and Technical,328870,137480,137210,86930,172040,$90k and over
+Physician Assistants,Healthcare Practitioners and Technical,155540,133260,136900,95240,182200,$90k and over
+Podiatrists,Healthcare Practitioners and Technical,9520,152800,163960,57500,,$90k and over
+Occupational Therapists,Healthcare Practitioners and Technical,152280,98340,98240,67090,129830,$90k and over
+Physical Therapists,Healthcare Practitioners and Technical,248630,101020,102400,74420,132500,$90k and over
+Radiation Therapists,Healthcare Practitioners and Technical,18700,101990,110820,77860,141550,$90k and over
+Recreational Therapists,Healthcare Practitioners and Technical,15060,60280,65350,39520,96600,$60k to $90k
+Respiratory Therapists,Healthcare Practitioners and Technical,136420,80450,84260,61900,108820,$60k to $90k
+Speech-Language Pathologists,Healthcare Practitioners and Technical,178790,95410,95840,60480,132850,$90k and over
+Exercise Physiologists,Healthcare Practitioners and Technical,8110,58160,59620,40930,79830,$40k to $60k
+"Therapists, All Other",Healthcare Practitioners and Technical,19320,65010,73800,38840,120050,$60k to $90k
+Veterinarians,Healthcare Practitioners and Technical,80630,125510,140270,70350,212890,$90k and over
+Registered Nurses,Healthcare Practitioners and Technical,3282010,93600,98430,66030,135320,$90k and over
+Nurse Anesthetists,Healthcare Practitioners and Technical,50350,223210,231700,137230,,$90k and over
+Nurse Midwives,Healthcare Practitioners and Technical,8280,128790,128110,74670,177040,$90k and over
+Nurse Practitioners,Healthcare Practitioners and Technical,307390,129210,132000,97960,169950,$90k and over
+Audiologists,Healthcare Practitioners and Technical,14730,92120,95320,61930,129830,$90k and over
+Anesthesiologists,Healthcare Practitioners and Technical,41890,,336640,124450,,$90k and over
+Cardiologists,Healthcare Practitioners and Technical,18020,,432490,119970,,$90k and over
+Dermatologists,Healthcare Practitioners and Technical,10080,,347810,118540,,$90k and over
+Emergency Medicine Physicians,Healthcare Practitioners and Technical,33680,,320700,114680,,$90k and over
+Family Medicine Physicians,Healthcare Practitioners and Technical,107950,238380,256830,81330,,$90k and over
+General Internal Medicine Physicians,Healthcare Practitioners and Technical,66640,236350,262710,70100,,$90k and over
+Neurologists,Healthcare Practitioners and Technical,7700,,286310,83500,,$90k and over
+Obstetricians and Gynecologists,Healthcare Practitioners and Technical,19900,,281130,94750,,$90k and over
+"Pediatricians, General",Healthcare Practitioners and Technical,42960,210130,222340,96240,,$90k and over
+"Physicians, Pathologists",Healthcare Practitioners and Technical,11800,,266020,83930,,$90k and over
+Psychiatrists,Healthcare Practitioners and Technical,24800,,269120,77360,,$90k and over
+Radiologists,Healthcare Practitioners and Technical,26290,,359820,82810,,$90k and over
+"Physicians, All Other",Healthcare Practitioners and Technical,315360,,253470,66860,,$90k and over
+"Ophthalmologists, Except Pediatric",Healthcare Practitioners and Technical,12110,,301500,104240,,$90k and over
+"Orthopedic Surgeons, Except Pediatric",Healthcare Practitioners and Technical,14160,,365060,83390,,$90k and over
+Pediatric Surgeons,Healthcare Practitioners and Technical,1050,,450810,189720,,$90k and over
+"Surgeons, All Other",Healthcare Practitioners and Technical,24080,,371280,77290,,$90k and over
+Acupuncturists,Healthcare Practitioners and Technical,8440,78140,89750,41840,158540,$60k to $90k
+Dental Hygienists,Healthcare Practitioners and Technical,219070,94260,93890,66470,120060,$90k and over
+"Healthcare Diagnosing or Treating Practitioners, All Other",Healthcare Practitioners and Technical,30870,113730,128680,65210,194000,$90k and over
+Clinical Laboratory Technologists and Technicians,Healthcare Practitioners and Technical,343040,61890,65320,38020,97990,$60k to $90k
+Cardiovascular Technologists and Technicians,Healthcare Practitioners and Technical,61180,67260,72890,37890,108900,$60k to $90k
+Diagnostic Medical Sonographers,Healthcare Practitioners and Technical,86460,89340,92550,64760,123170,$60k to $90k
+Nuclear Medicine Technologists,Healthcare Practitioners and Technical,16960,97020,99690,75570,128090,$90k and over
+Radiologic Technologists and Technicians,Healthcare Practitioners and Technical,223460,77660,79760,52360,106990,$60k to $90k
+Magnetic Resonance Imaging Technologists,Healthcare Practitioners and Technical,41530,88180,91020,64910,121420,$60k to $90k
+Medical Dosimetrists,Healthcare Practitioners and Technical,3970,138110,141420,103760,176360,$90k and over
+Emergency Medical Technicians,Healthcare Practitioners and Technical,177980,41340,44790,31410,60780,$40k to $60k
+Paramedics,Healthcare Practitioners and Technical,99530,58410,60610,40130,82420,$40k to $60k
+Dietetic Technicians,Healthcare Practitioners and Technical,29950,37040,39560,28280,53440,Under $40k
+Pharmacy Technicians,Healthcare Practitioners and Technical,487920,43460,44800,35100,59450,$40k to $60k
+Psychiatric Technicians,Healthcare Practitioners and Technical,136300,42590,45000,32980,60150,$40k to $60k
+Surgical Technologists,Healthcare Practitioners and Technical,113890,62830,65810,43290,90700,$60k to $90k
+Veterinary Technologists and Technicians,Healthcare Practitioners and Technical,131320,45980,46280,32120,60880,$40k to $60k
+Ophthalmic Medical Technicians,Healthcare Practitioners and Technical,76520,44080,45360,34210,60810,$40k to $60k
+Licensed Practical and Licensed Vocational Nurses,Healthcare Practitioners and Technical,632430,62340,64150,47960,80510,$60k to $90k
+Medical Records Specialists,Healthcare Practitioners and Technical,187910,50250,55970,35780,80950,$40k to $60k
+"Opticians, Dispensing",Healthcare Practitioners and Technical,79690,46560,49970,34470,73240,$40k to $60k
+Orthotists and Prosthetists,Healthcare Practitioners and Technical,9930,78310,81330,46220,118730,$60k to $90k
+Hearing Aid Specialists,Healthcare Practitioners and Technical,10580,61560,63930,36950,91000,$60k to $90k
+"Health Technologists and Technicians, All Other",Healthcare Practitioners and Technical,174060,48790,56370,37290,81290,$40k to $60k
+Health Information Technologists and Medical Registrars,Healthcare Practitioners and Technical,37620,67310,73410,39120,112130,$60k to $90k
+Athletic Trainers,Healthcare Practitioners and Technical,28950,60250,63960,45380,84100,$60k to $90k
+Genetic Counselors,Healthcare Practitioners and Technical,3510,98910,102890,78680,137780,$90k and over
+Surgical Assistants,Healthcare Practitioners and Technical,22860,60290,67190,39540,102390,$60k to $90k
+"Healthcare Practitioners and Technical Workers, All Other",Healthcare Practitioners and Technical,36970,64030,73200,37220,127340,$60k to $90k
+Home Health and Personal Care Aides,Healthcare Support,3988140,34900,34990,25600,44190,Under $40k
+Nursing Assistants,Healthcare Support,1388430,39530,41270,31390,50140,Under $40k
+Orderlies,Healthcare Support,53020,37700,40070,31610,49570,Under $40k
+Psychiatric Aides,Healthcare Support,34900,41590,43610,30920,58530,$40k to $60k
+Occupational Therapy Assistants,Healthcare Support,47910,68340,68540,49070,86930,$60k to $90k
+Occupational Therapy Aides,Healthcare Support,5000,37370,41850,27970,65580,Under $40k
+Physical Therapist Assistants,Healthcare Support,108010,65510,67160,46020,87630,$60k to $90k
+Physical Therapist Aides,Healthcare Support,44010,34520,35510,24960,46930,Under $40k
+Massage Therapists,Healthcare Support,96040,57950,63430,33280,97450,$40k to $60k
+Dental Assistants,Healthcare Support,375430,47300,48860,36190,61780,$40k to $60k
+Medical Assistants,Healthcare Support,793460,44200,44720,35020,57830,$40k to $60k
+Medical Equipment Preparers,Healthcare Support,72760,46490,48990,35400,67070,$40k to $60k
+Medical Transcriptionists,Healthcare Support,43070,37550,39210,26370,53890,Under $40k
+Pharmacy Aides,Healthcare Support,41100,37000,40290,29360,58660,Under $40k
+Veterinary Assistants and Laboratory Animal Caretakers,Healthcare Support,114190,37320,38990,29160,48150,Under $40k
+Phlebotomists,Healthcare Support,138880,43660,44390,34860,57750,$40k to $60k
+"Healthcare Support Workers, All Other",Healthcare Support,103650,46050,48760,32450,68180,$40k to $60k
+First-Line Supervisors of Correctional Officers,Protective Service,53390,76310,82260,50340,125170,$60k to $90k
+First-Line Supervisors of Police and Detectives,Protective Service,153130,105980,110990,62370,165050,$90k and over
+First-Line Supervisors of Firefighting and Prevention Workers,Protective Service,93680,92430,97030,53970,142300,$90k and over
+First-Line Supervisors of Security Workers,Protective Service,70310,58610,62990,37800,93930,$40k to $60k
+"First-Line Supervisors of Protective Service Workers, All Other",Protective Service,20460,74960,73320,40750,102360,$60k to $90k
+Firefighters,Protective Service,332240,59530,63890,34490,101330,$40k to $60k
+Fire Inspectors and Investigators,Protective Service,14050,78060,87440,47580,149870,$60k to $90k
+Forest Fire Inspectors and Prevention Specialists,Protective Service,2780,52380,61820,33590,100450,$40k to $60k
+Bailiffs,Protective Service,16910,57050,62180,32950,93950,$40k to $60k
+Correctional Officers and Jailers,Protective Service,365380,57970,62760,41750,93000,$40k to $60k
+Detectives and Criminal Investigators,Protective Service,110790,93580,98770,54160,159410,$90k and over
+Fish and Game Wardens,Protective Service,6420,68180,67990,35670,94470,$60k to $90k
+Parking Enforcement Workers,Protective Service,7770,47150,51840,35410,76030,$40k to $60k
+Police and Sheriff's Patrol Officers,Protective Service,666990,76290,79320,47640,115280,$60k to $90k
+Transit and Railroad Police,Protective Service,3000,82320,91820,58370,141870,$60k to $90k
+Animal Control Workers,Protective Service,11790,45830,49240,32880,69990,$40k to $60k
+Private Detectives and Investigators,Protective Service,38700,52370,61680,37250,98770,$40k to $60k
+Gambling Surveillance Officers and Gambling Investigators,Protective Service,10000,43900,46710,34020,62360,$40k to $60k
+Security Guards,Protective Service,1241770,38370,42890,29800,59580,Under $40k
+Crossing Guards and Flaggers,Protective Service,90180,37700,42910,29940,61440,Under $40k
+"Lifeguards, Ski Patrol, and Other Recreational Protective Service Workers",Protective Service,143590,33720,34700,24860,44600,Under $40k
+Transportation Security Screeners,Protective Service,46340,63360,61840,45010,75940,$60k to $90k
+School Bus Monitors,Protective Service,72140,34980,35270,27250,43240,Under $40k
+"Protective Service Workers, All Other",Protective Service,83110,41600,48210,30620,72670,$40k to $60k
+Chefs and Head Cooks,Food Preparation and Serving Related,182320,60990,64720,36000,96030,$60k to $90k
+First-Line Supervisors of Food Preparation and Serving Workers,Food Preparation and Serving Related,1187460,42010,44900,29340,63420,$40k to $60k
+"Cooks, Fast Food",Food Preparation and Serving Related,668230,30160,31140,22370,38980,Under $40k
+"Cooks, Institution and Cafeteria",Food Preparation and Serving Related,448260,36450,37310,26800,48320,Under $40k
+"Cooks, Private Household",Food Preparation and Serving Related,900,44530,51290,38240,92480,$40k to $60k
+"Cooks, Restaurant",Food Preparation and Serving Related,1452130,36830,37730,28010,47340,Under $40k
+"Cooks, Short Order",Food Preparation and Serving Related,150420,35620,35660,23770,46010,Under $40k
+"Cooks, All Other",Food Preparation and Serving Related,23590,36210,38000,26430,49600,Under $40k
+Food Preparation Workers,Food Preparation and Serving Related,888770,34220,33940,23490,44260,Under $40k
+Bartenders,Food Preparation and Serving Related,745610,33530,39880,19930,71920,Under $40k
+Fast Food and Counter Workers,Food Preparation and Serving Related,3780930,30480,31350,22620,38800,Under $40k
+Waiters and Waitresses,Food Preparation and Serving Related,2302690,33760,38360,18500,62510,Under $40k
+"Food Servers, Nonrestaurant",Food Preparation and Serving Related,271780,34460,35030,26590,44770,Under $40k
+Dining Room and Cafeteria Attendants and Bartender Helpers,Food Preparation and Serving Related,522010,32670,34190,22260,46380,Under $40k
+Dishwashers,Food Preparation and Serving Related,471670,33670,33220,23960,41600,Under $40k
+"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",Food Preparation and Serving Related,427150,30380,32030,22010,42600,Under $40k
+"Food Preparation and Serving Related Workers, All Other",Food Preparation and Serving Related,89580,34830,35990,24040,47360,Under $40k
+First-Line Supervisors of Housekeeping and Janitorial Workers,Building and Grounds Cleaning and Maintenance,174660,47520,51170,34390,74190,$40k to $60k
+"First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers",Building and Grounds Cleaning and Maintenance,124130,56170,59380,39270,83080,$40k to $60k
+"Janitors and Cleaners, Except Maids and Housekeeping Cleaners",Building and Grounds Cleaning and Maintenance,2199900,35930,37460,27570,49040,Under $40k
+Maids and Housekeeping Cleaners,Building and Grounds Cleaning and Maintenance,854910,34660,36180,26800,47590,Under $40k
+"Building Cleaning Workers, All Other",Building and Grounds Cleaning and Maintenance,16370,42360,44150,30640,61640,$40k to $60k
+Pest Control Workers,Building and Grounds Cleaning and Maintenance,96110,44730,45800,32460,61410,$40k to $60k
+Landscaping and Groundskeeping Workers,Building and Grounds Cleaning and Maintenance,943430,38090,40880,29990,53900,Under $40k
+"Pesticide Handlers, Sprayers, and Applicators, Vegetation",Building and Grounds Cleaning and Maintenance,25200,45200,45960,34590,58910,$40k to $60k
+Tree Trimmers and Pruners,Building and Grounds Cleaning and Maintenance,47870,50430,54970,37660,78900,$40k to $60k
+"Grounds Maintenance Workers, All Other",Building and Grounds Cleaning and Maintenance,13580,43410,47180,30790,76090,$40k to $60k
+First-Line Supervisors of Gambling Services Workers,Personal Care and Service,25530,61590,62600,38360,82370,$60k to $90k
+"First-Line Supervisors of Entertainment and Recreation Workers, Except Gambling Services",Personal Care and Service,92830,46900,51400,32960,76430,$40k to $60k
+First-Line Supervisors of Personal Service Workers,Personal Care and Service,107060,47080,50920,32150,73800,$40k to $60k
+Animal Trainers,Personal Care and Service,20110,38750,45780,29120,70800,Under $40k
+Animal Caretakers,Personal Care and Service,277300,33470,34750,24500,46480,Under $40k
+Gambling Dealers,Personal Care and Service,82980,33280,40420,22340,73530,Under $40k
+Gambling and Sports Book Writers and Runners,Personal Care and Service,7600,30460,32570,22200,45900,Under $40k
+"Gambling Service Workers, All Other",Personal Care and Service,14920,34530,37590,22880,56740,Under $40k
+Motion Picture Projectionists,Personal Care and Service,1950,38180,50290,24160,82040,Under $40k
+"Ushers, Lobby Attendants, and Ticket Takers",Personal Care and Service,119210,31150,31770,22880,40210,Under $40k
+Amusement and Recreation Attendants,Personal Care and Service,371590,30490,31350,21940,39940,Under $40k
+Costume Attendants,Personal Care and Service,6290,54810,65890,33610,115240,$40k to $60k
+"Locker Room, Coatroom, and Dressing Room Attendants",Personal Care and Service,14960,34800,36490,23530,50790,Under $40k
+"Entertainment Attendants and Related Workers, All Other",Personal Care and Service,8060,34550,36180,22700,52860,Under $40k
+Embalmers,Personal Care and Service,3420,56280,57520,35160,78740,$40k to $60k
+Crematory Operators,Personal Care and Service,2950,42880,44790,31970,60260,$40k to $60k
+Funeral Attendants,Personal Care and Service,30560,34610,35900,26820,46690,Under $40k
+"Morticians, Undertakers, and Funeral Arrangers",Personal Care and Service,25700,49800,56340,31470,85940,$40k to $60k
+Barbers,Personal Care and Service,18100,38960,47800,27770,78440,Under $40k
+"Hairdressers, Hairstylists, and Cosmetologists",Personal Care and Service,295460,35250,43460,24580,70220,Under $40k
+"Makeup Artists, Theatrical and Performance",Personal Care and Service,3320,50280,75410,22010,157090,$40k to $60k
+Manicurists and Pedicurists,Personal Care and Service,147820,34660,36910,27910,47990,Under $40k
+Shampooers,Personal Care and Service,8890,31470,30830,22880,35970,Under $40k
+Skincare Specialists,Personal Care and Service,70240,41560,48670,27160,77330,$40k to $60k
+Baggage Porters and Bellhops,Personal Care and Service,31220,36020,36960,25480,48490,Under $40k
+Concierges,Personal Care and Service,44200,37320,40770,30770,58050,Under $40k
+Tour and Travel Guides,Personal Care and Service,49010,36660,43090,26890,59930,Under $40k
+Childcare Workers,Personal Care and Service,520180,32050,33140,22900,44560,Under $40k
+Exercise Trainers and Group Fitness Instructors,Personal Care and Service,303620,46180,51360,27580,82050,$40k to $60k
+Recreation Workers,Personal Care and Service,309640,35380,37170,25640,49460,Under $40k
+Residential Advisors,Personal Care and Service,82810,39180,41590,28490,58350,Under $40k
+"Personal Care and Service Workers, All Other",Personal Care and Service,62390,37900,37990,24980,49300,Under $40k
+First-Line Supervisors of Retail Sales Workers,Sales and Related,1113160,47320,52350,31120,76560,$40k to $60k
+First-Line Supervisors of Non-Retail Sales Workers,Sales and Related,219010,84130,97870,48880,162120,$60k to $90k
+Cashiers,Sales and Related,3148030,31190,31810,23070,38220,Under $40k
+Gambling Change Persons and Booth Cashiers,Sales and Related,21930,34810,36820,22810,49190,Under $40k
+Counter and Rental Clerks,Sales and Related,398620,38540,43700,28580,62030,Under $40k
+Parts Salespersons,Sales and Related,265060,37440,42390,27770,61750,Under $40k
+Retail Salespersons,Sales and Related,3800250,34580,37150,25600,47930,Under $40k
+Advertising Sales Agents,Sales and Related,97470,61460,76350,33480,133540,$60k to $90k
+Insurance Sales Agents,Sales and Related,469480,60370,81510,36390,135660,$60k to $90k
+"Securities, Commodities, and Financial Services Sales Agents",Sales and Related,472300,78140,110400,47080,215210,$60k to $90k
+Travel Agents,Sales and Related,59150,48450,52690,33280,74160,$40k to $60k
+"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",Sales and Related,1189330,66260,81260,36930,142040,$60k to $90k
+"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",Sales and Related,293930,100070,114520,48840,194890,$90k and over
+"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",Sales and Related,1266860,66780,81470,37860,134470,$60k to $90k
+Demonstrators and Product Promoters,Sales and Related,64770,37960,43730,30910,60320,Under $40k
+Models,Sales and Related,5350,89990,81540,38010,124380,$60k to $90k
+Real Estate Brokers,Sales and Related,49590,72280,91660,36920,166730,$60k to $90k
+Real Estate Sales Agents,Sales and Related,190600,56320,70970,31940,125140,$40k to $60k
+Sales Engineers,Sales and Related,56690,121520,130410,70580,202670,$90k and over
+Telemarketers,Sales and Related,66430,34410,36340,24620,48930,Under $40k
+"Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",Sales and Related,4590,34530,39890,23440,55970,Under $40k
+"Sales and Related Workers, All Other",Sales and Related,99070,46370,57030,28060,95850,$40k to $60k
+First-Line Supervisors of Office and Administrative Support Workers,Office and Administrative Support,1495580,66140,71560,43920,102980,$60k to $90k
+"Switchboard Operators, Including Answering Service",Office and Administrative Support,35730,38370,42130,29820,60940,Under $40k
+Telephone Operators,Office and Administrative Support,3950,39130,42880,31440,57510,Under $40k
+"Communications Equipment Operators, All Other",Office and Administrative Support,1390,49910,55890,35980,89110,$40k to $60k
+Bill and Account Collectors,Office and Administrative Support,165020,46040,48370,33960,65830,$40k to $60k
+Billing and Posting Clerks,Office and Administrative Support,417500,47170,49490,35760,64990,$40k to $60k
+"Bookkeeping, Accounting, and Auditing Clerks",Office and Administrative Support,1455770,49210,52020,34600,72660,$40k to $60k
+Gambling Cage Workers,Office and Administrative Support,13490,36990,38600,27940,49350,Under $40k
+Payroll and Timekeeping Clerks,Office and Administrative Support,156950,55290,56870,36670,78830,$40k to $60k
+Procurement Clerks,Office and Administrative Support,59900,48510,50430,36810,65890,$40k to $60k
+Tellers,Office and Administrative Support,339340,39340,40940,31270,48270,Under $40k
+"Financial Clerks, All Other",Office and Administrative Support,37030,52150,55330,38770,75860,$40k to $60k
+Brokerage Clerks,Office and Administrative Support,40090,62940,67680,47730,91650,$60k to $90k
+Correspondence Clerks,Office and Administrative Support,6260,46740,46610,33530,62200,$40k to $60k
+"Court, Municipal, and License Clerks",Office and Administrative Support,170010,47700,51200,34860,72370,$40k to $60k
+"Credit Authorizers, Checkers, and Clerks",Office and Administrative Support,11960,49130,51270,34590,71730,$40k to $60k
+Customer Service Representatives,Office and Administrative Support,2725930,42830,45380,30690,62730,$40k to $60k
+"Eligibility Interviewers, Government Programs",Office and Administrative Support,156260,51500,53970,37690,72280,$40k to $60k
+File Clerks,Office and Administrative Support,78980,41270,43700,29620,61080,$40k to $60k
+"Hotel, Motel, and Resort Desk Clerks",Office and Administrative Support,261430,34270,34740,26600,44720,Under $40k
+"Interviewers, Except Eligibility and Loan",Office and Administrative Support,157310,43830,45400,31980,60960,$40k to $60k
+"Library Assistants, Clerical",Office and Administrative Support,80070,36010,37910,25090,52790,Under $40k
+Loan Interviewers and Clerks,Office and Administrative Support,173100,48950,51050,36360,65910,$40k to $60k
+New Accounts Clerks,Office and Administrative Support,38030,46610,47610,36980,60110,$40k to $60k
+Order Clerks,Office and Administrative Support,83420,44660,46270,33530,61680,$40k to $60k
+"Human Resources Assistants, Except Payroll and Timekeeping",Office and Administrative Support,92580,49440,50950,36090,67140,$40k to $60k
+Receptionists and Information Clerks,Office and Administrative Support,964530,37230,38480,28280,48870,Under $40k
+Reservation and Transportation Ticket Agents and Travel Clerks,Office and Administrative Support,127440,41460,47720,34550,75050,$40k to $60k
+"Information and Record Clerks, All Other",Office and Administrative Support,143910,48360,50200,34170,68850,$40k to $60k
+Cargo and Freight Agents,Office and Administrative Support,97800,49900,55420,37240,76350,$40k to $60k
+Couriers and Messengers,Office and Administrative Support,71920,38340,40060,29880,50590,Under $40k
+Public Safety Telecommunicators,Office and Administrative Support,101140,50730,54800,35640,78110,$40k to $60k
+"Dispatchers, Except Police, Fire, and Ambulance",Office and Administrative Support,211000,48880,53150,34600,76130,$40k to $60k
+"Meter Readers, Utilities",Office and Administrative Support,19620,49180,55810,33980,86480,$40k to $60k
+Postal Service Clerks,Office and Administrative Support,78060,61630,61070,42600,74050,$60k to $90k
+Postal Service Mail Carriers,Office and Administrative Support,336040,57490,59880,42390,76880,$40k to $60k
+"Postal Service Mail Sorters, Processors, and Processing Machine Operators",Office and Administrative Support,111930,56530,58310,42600,74050,$40k to $60k
+"Production, Planning, and Expediting Clerks",Office and Administrative Support,385000,57770,60420,38570,84810,$40k to $60k
+"Shipping, Receiving, and Inventory Clerks",Office and Administrative Support,857630,43190,44890,32900,60300,$40k to $60k
+"Weighers, Measurers, Checkers, and Samplers, Recordkeeping",Office and Administrative Support,49720,45650,46660,34580,60120,$40k to $60k
+Executive Secretaries and Executive Administrative Assistants,Office and Administrative Support,472770,74260,77060,48300,107710,$60k to $90k
+Legal Secretaries and Administrative Assistants,Office and Administrative Support,154540,54140,60320,35530,87660,$40k to $60k
+Medical Secretaries and Administrative Assistants,Office and Administrative Support,830760,44640,45580,35050,60050,$40k to $60k
+"Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",Office and Administrative Support,1737820,46290,47640,31600,64150,$40k to $60k
+Data Entry Keyers,Office and Administrative Support,135280,39850,42070,30100,56930,Under $40k
+Word Processors and Typists,Office and Administrative Support,36030,47850,49730,35300,64370,$40k to $60k
+Desktop Publishers,Office and Administrative Support,4000,53620,60250,34650,92880,$40k to $60k
+Insurance Claims and Policy Processing Clerks,Office and Administrative Support,229070,48450,51980,36900,73100,$40k to $60k
+"Mail Clerks and Mail Machine Operators, Except Postal Service",Office and Administrative Support,62730,38150,40200,29460,52150,Under $40k
+"Office Clerks, General",Office and Administrative Support,2510550,43630,45470,29120,63840,$40k to $60k
+"Office Machine Operators, Except Computer",Office and Administrative Support,24740,39020,41620,29850,56340,Under $40k
+Proofreaders and Copy Markers,Office and Administrative Support,5160,49210,52730,33530,78040,$40k to $60k
+Statistical Assistants,Office and Administrative Support,5900,51440,55470,38050,79410,$40k to $60k
+"Office and Administrative Support Workers, All Other",Office and Administrative Support,195890,46040,48700,30480,71840,$40k to $60k
+"First-Line Supervisors of Farming, Fishing, and Forestry Workers","Farming, Fishing, and Forestry",29530,59330,63360,39610,90840,$40k to $60k
+Agricultural Inspectors,"Farming, Fishing, and Forestry",12090,50990,55650,37440,80240,$40k to $60k
+Animal Breeders,"Farming, Fishing, and Forestry",1730,52000,56150,37130,89970,$40k to $60k
+"Graders and Sorters, Agricultural Products","Farming, Fishing, and Forestry",26870,35430,36080,30490,43280,Under $40k
+Agricultural Equipment Operators,"Farming, Fishing, and Forestry",30940,42580,43920,31240,57790,$40k to $60k
+"Farmworkers and Laborers, Crop, Nursery, and Greenhouse","Farming, Fishing, and Forestry",261690,35690,37850,32260,46370,Under $40k
+"Farmworkers, Farm, Ranch, and Aquacultural Animals","Farming, Fishing, and Forestry",35420,36150,38580,27110,51840,Under $40k
+"Agricultural Workers, All Other","Farming, Fishing, and Forestry",4980,40390,45780,27860,76730,$40k to $60k
+Forest and Conservation Workers,"Farming, Fishing, and Forestry",5630,43680,42830,33050,54190,$40k to $60k
+Fallers,"Farming, Fishing, and Forestry",4110,53900,59120,35620,84510,$40k to $60k
+Logging Equipment Operators,"Farming, Fishing, and Forestry",22520,49210,52020,35050,72280,$40k to $60k
+Log Graders and Scalers,"Farming, Fishing, and Forestry",3310,46710,48130,35050,63370,$40k to $60k
+"Logging Workers, All Other","Farming, Fishing, and Forestry",2160,52000,53820,37260,72070,$40k to $60k
+First-Line Supervisors of Construction Trades and Extraction Workers,Construction and Extraction,806080,78690,84500,51290,126690,$60k to $90k
+Boilermakers,Construction and Extraction,10170,73340,76900,48390,107600,$60k to $90k
+Brickmasons and Blockmasons,Construction and Extraction,53520,60800,65390,41330,95560,$60k to $90k
+Stonemasons,Construction and Extraction,8750,51990,57220,37420,83200,$40k to $60k
+Carpenters,Construction and Extraction,697740,59310,64040,38760,98370,$40k to $60k
+Carpet Installers,Construction and Extraction,14980,49850,55860,32830,83200,$40k to $60k
+"Floor Layers, Except Carpet, Wood, and Hard Tiles",Construction and Extraction,24850,54340,60550,37190,97180,$40k to $60k
+Floor Sanders and Finishers,Construction and Extraction,4140,49150,50880,35790,66510,$40k to $60k
+Tile and Stone Setters,Construction and Extraction,38740,52240,57590,36140,82960,$40k to $60k
+Cement Masons and Concrete Finishers,Construction and Extraction,205230,54660,59360,38290,87620,$40k to $60k
+Terrazzo Workers and Finishers,Construction and Extraction,1450,57260,62330,39360,104510,$40k to $60k
+Construction Laborers,Construction and Extraction,1057660,46730,51260,34200,77530,$40k to $60k
+"Paving, Surfacing, and Tamping Equipment Operators",Construction and Extraction,45680,51650,58660,38030,90110,$40k to $60k
+Pile Driver Operators,Construction and Extraction,3040,70510,79000,46690,121990,$60k to $90k
+Operating Engineers and Other Construction Equipment Operators,Construction and Extraction,469270,58710,65180,40080,100690,$40k to $60k
+Drywall and Ceiling Tile Installers,Construction and Extraction,82900,58140,62810,37810,101380,$40k to $60k
+Tapers,Construction and Extraction,12500,64700,70390,43450,106160,$60k to $90k
+Electricians,Construction and Extraction,742580,62350,69630,39430,106030,$60k to $90k
+Glaziers,Construction and Extraction,57000,55440,60260,37710,98780,$40k to $60k
+"Insulation Workers, Floor, Ceiling, and Wall",Construction and Extraction,38610,48680,53440,35950,77160,$40k to $60k
+"Insulation Workers, Mechanical",Construction and Extraction,25640,57250,63540,39450,94110,$40k to $60k
+"Painters, Construction and Maintenance",Construction and Extraction,224180,48660,53710,36680,76550,$40k to $60k
+Paperhangers,Construction and Extraction,1520,48260,51900,35020,69470,$40k to $60k
+Pipelayers,Construction and Extraction,33580,48710,54270,36840,80710,$40k to $60k
+"Plumbers, Pipefitters, and Steamfitters",Construction and Extraction,455940,62970,69940,40670,105150,$60k to $90k
+Plasterers and Stucco Masons,Construction and Extraction,20880,56020,61000,38610,92930,$40k to $60k
+Reinforcing Iron and Rebar Workers,Construction and Extraction,14140,59280,62640,39470,95530,$40k to $60k
+Roofers,Construction and Extraction,136740,50970,57090,37060,80780,$40k to $60k
+Sheet Metal Workers,Construction and Extraction,117470,60850,66110,38030,102680,$60k to $90k
+Structural Iron and Steel Workers,Construction and Extraction,64720,62700,69270,42000,107520,$60k to $90k
+Solar Photovoltaic Installers,Construction and Extraction,28280,51860,57380,39070,80150,$40k to $60k
+"Helpers--Brickmasons, Blockmasons, Stonemasons, and Tile and Marble Setters",Construction and Extraction,15660,46480,49730,35570,68330,$40k to $60k
+Helpers--Carpenters,Construction and Extraction,24610,41600,42080,31540,52380,$40k to $60k
+Helpers--Electricians,Construction and Extraction,64440,39890,42900,31200,56770,Under $40k
+"Helpers--Painters, Paperhangers, Plasterers, and Stucco Masons",Construction and Extraction,7220,38140,40880,31360,51720,Under $40k
+"Helpers--Pipelayers, Plumbers, Pipefitters, and Steamfitters",Construction and Extraction,43640,39270,41720,31050,54860,Under $40k
+Helpers--Roofers,Construction and Extraction,5170,40590,42070,27780,55310,$40k to $60k
+"Helpers, Construction Trades, All Other",Construction and Extraction,25510,40760,44040,31200,59280,$40k to $60k
+Construction and Building Inspectors,Construction and Extraction,137210,72120,76430,46560,112320,$60k to $90k
+Elevator and Escalator Installers and Repairers,Construction and Extraction,23340,106580,104860,54720,149250,$90k and over
+Fence Erectors,Construction and Extraction,22640,46940,50550,35090,74660,$40k to $60k
+Hazardous Materials Removal Workers,Construction and Extraction,50570,48490,55740,37330,82480,$40k to $60k
+Highway Maintenance Workers,Construction and Extraction,151750,49070,51410,35030,69210,$40k to $60k
+Rail-Track Laying and Maintenance Equipment Operators,Construction and Extraction,16480,67370,68270,45720,84840,$60k to $90k
+Septic Tank Servicers and Sewer Pipe Cleaners,Construction and Extraction,29050,49140,52730,36500,73670,$40k to $60k
+Miscellaneous Construction and Related Workers,Construction and Extraction,33530,48120,52910,35160,77540,$40k to $60k
+"Derrick Operators, Oil and Gas",Construction and Extraction,11040,62740,62490,42930,84620,$60k to $90k
+"Rotary Drill Operators, Oil and Gas",Construction and Extraction,13090,65010,70080,42750,98510,$60k to $90k
+"Service Unit Operators, Oil and Gas",Construction and Extraction,44120,57980,61530,40010,93820,$40k to $60k
+"Excavating and Loading Machine and Dragline Operators, Surface Mining",Construction and Extraction,34210,52550,57860,39650,80970,$40k to $60k
+"Earth Drillers, Except Oil and Gas",Construction and Extraction,17410,59600,63260,44450,87760,$40k to $60k
+"Explosives Workers, Ordnance Handling Experts, and Blasters",Construction and Extraction,5680,59110,66840,45160,104210,$40k to $60k
+Continuous Mining Machine Operators,Construction and Extraction,14340,63380,63920,41450,84420,$60k to $90k
+"Roof Bolters, Mining",Construction and Extraction,2230,76640,74760,50880,87420,$60k to $90k
+"Loading and Moving Machine Operators, Underground Mining",Construction and Extraction,6130,68860,68470,48310,82900,$60k to $90k
+"Underground Mining Machine Operators, All Other",Construction and Extraction,3480,67220,67830,46930,82750,$60k to $90k
+"Rock Splitters, Quarry",Construction and Extraction,3080,47460,50540,37240,68380,$40k to $60k
+"Roustabouts, Oil and Gas",Construction and Extraction,45330,47510,49060,35650,64010,$40k to $60k
+Helpers--Extraction Workers,Construction and Extraction,6720,48400,50330,35770,68240,$40k to $60k
+"Extraction Workers, All Other",Construction and Extraction,6070,50110,54780,35720,80780,$40k to $60k
+"First-Line Supervisors of Mechanics, Installers, and Repairers","Installation, Maintenance, and Repair",600680,78300,82930,48460,124280,$60k to $90k
+"Computer, Automated Teller, and Office Machine Repairers","Installation, Maintenance, and Repair",73010,46860,49820,35120,69560,$40k to $60k
+"Radio, Cellular, and Tower Equipment Installers and Repairers","Installation, Maintenance, and Repair",11400,64190,69180,42360,102550,$60k to $90k
+"Telecommunications Equipment Installers and Repairers, Except Line Installers","Installation, Maintenance, and Repair",153890,62630,66650,42440,94970,$60k to $90k
+Avionics Technicians,"Installation, Maintenance, and Repair",20900,81390,82350,49770,113580,$60k to $90k
+"Electric Motor, Power Tool, and Related Repairers","Installation, Maintenance, and Repair",16570,53990,56820,36310,79230,$40k to $60k
+"Electrical and Electronics Installers and Repairers, Transportation Equipment","Installation, Maintenance, and Repair",7310,82730,80980,49490,106110,$60k to $90k
+"Electrical and Electronics Repairers, Commercial and Industrial Equipment","Installation, Maintenance, and Repair",59990,71300,72950,44980,103060,$60k to $90k
+"Electrical and Electronics Repairers, Powerhouse, Substation, and Relay","Installation, Maintenance, and Repair",23040,100940,97460,60820,127970,$90k and over
+"Electronic Equipment Installers and Repairers, Motor Vehicles","Installation, Maintenance, and Repair",10140,47940,50240,31680,70480,$40k to $60k
+Audiovisual Equipment Installers and Repairers,"Installation, Maintenance, and Repair",22170,50620,55740,36310,82150,$40k to $60k
+Security and Fire Alarm Systems Installers,"Installation, Maintenance, and Repair",81510,59300,60040,38410,81980,$40k to $60k
+Aircraft Mechanics and Service Technicians,"Installation, Maintenance, and Repair",136390,78680,80780,47790,120080,$60k to $90k
+Automotive Body and Related Repairers,"Installation, Maintenance, and Repair",155220,51680,58830,36390,87040,$40k to $60k
+Automotive Glass Installers and Repairers,"Installation, Maintenance, and Repair",18940,47260,49580,35080,67480,$40k to $60k
+Automotive Service Technicians and Mechanics,"Installation, Maintenance, and Repair",688840,49670,55260,33660,80850,$40k to $60k
+Bus and Truck Mechanics and Diesel Engine Specialists,"Installation, Maintenance, and Repair",287230,60640,62480,41670,85980,$60k to $90k
+Farm Equipment Mechanics and Service Technicians,"Installation, Maintenance, and Repair",36880,52080,55290,36920,76860,$40k to $60k
+"Mobile Heavy Equipment Mechanics, Except Engines","Installation, Maintenance, and Repair",180270,63980,67580,45450,92360,$60k to $90k
+Rail Car Repairers,"Installation, Maintenance, and Repair",18300,65680,67610,45670,92000,$60k to $90k
+Motorboat Mechanics and Service Technicians,"Installation, Maintenance, and Repair",24250,54950,56450,35950,78820,$40k to $60k
+Motorcycle Mechanics,"Installation, Maintenance, and Repair",14010,47200,49650,31770,70210,$40k to $60k
+Outdoor Power Equipment and Other Small Engine Mechanics,"Installation, Maintenance, and Repair",34240,46560,48200,33600,64540,$40k to $60k
+Bicycle Repairers,"Installation, Maintenance, and Repair",12590,40360,41550,30640,52130,$40k to $60k
+Recreational Vehicle Service Technicians,"Installation, Maintenance, and Repair",18710,50540,55380,35480,76650,$40k to $60k
+Tire Repairers and Changers,"Installation, Maintenance, and Repair",106620,37120,39140,29880,48900,Under $40k
+Mechanical Door Repairers,"Installation, Maintenance, and Repair",27970,51050,54110,37160,73160,$40k to $60k
+"Control and Valve Installers and Repairers, Except Mechanical Door","Installation, Maintenance, and Repair",46920,74690,75970,43840,109050,$60k to $90k
+"Heating, Air Conditioning, and Refrigeration Mechanics and Installers","Installation, Maintenance, and Repair",396870,59810,62690,39130,91020,$40k to $60k
+Home Appliance Repairers,"Installation, Maintenance, and Repair",31940,49410,53580,33280,77800,$40k to $60k
+Industrial Machinery Mechanics,"Installation, Maintenance, and Repair",421940,63760,67160,45090,92730,$60k to $90k
+"Maintenance Workers, Machinery","Installation, Maintenance, and Repair",56540,60500,61820,40080,83560,$60k to $90k
+Millwrights,"Installation, Maintenance, and Repair",40660,65170,68640,45100,93740,$60k to $90k
+"Refractory Materials Repairers, Except Brickmasons","Installation, Maintenance, and Repair",1100,58540,61480,37050,81440,$40k to $60k
+Electrical Power-Line Installers and Repairers,"Installation, Maintenance, and Repair",123680,92560,90110,50020,126610,$90k and over
+Telecommunications Line Installers and Repairers,"Installation, Maintenance, and Repair",98360,70500,72440,42940,104840,$60k to $90k
+Camera and Photographic Equipment Repairers,"Installation, Maintenance, and Repair",2010,49300,53420,36020,76550,$40k to $60k
+Medical Equipment Repairers,"Installation, Maintenance, and Repair",60830,62630,66810,39060,99290,$60k to $90k
+Musical Instrument Repairers and Tuners,"Installation, Maintenance, and Repair",5730,45320,49020,30130,73430,$40k to $60k
+Watch and Clock Repairers,"Installation, Maintenance, and Repair",1300,60690,62450,39920,92570,$60k to $90k
+"Precision Instrument and Equipment Repairers, All Other","Installation, Maintenance, and Repair",9680,67080,70420,44530,100730,$60k to $90k
+"Maintenance and Repair Workers, General","Installation, Maintenance, and Repair",1531700,48620,52430,33860,76110,$40k to $60k
+Wind Turbine Service Technicians,"Installation, Maintenance, and Repair",11220,62580,67580,49110,88090,$60k to $90k
+"Coin, Vending, and Amusement Machine Servicers and Repairers","Installation, Maintenance, and Repair",28260,47350,48530,31420,64720,$40k to $60k
+Commercial Divers,"Installation, Maintenance, and Repair",3430,61130,78110,39130,152580,$60k to $90k
+Locksmiths and Safe Repairers,"Installation, Maintenance, and Repair",15550,50490,55200,34750,79340,$40k to $60k
+Manufactured Building and Mobile Home Installers,"Installation, Maintenance, and Repair",2610,41080,42620,30280,57190,$40k to $60k
+Riggers,"Installation, Maintenance, and Repair",24190,62060,66600,38930,100480,$60k to $90k
+Signal and Track Switch Repairers,"Installation, Maintenance, and Repair",8210,83600,84940,57410,104860,$60k to $90k
+"Helpers--Installation, Maintenance, and Repair Workers","Installation, Maintenance, and Repair",97540,38860,40750,28770,54650,Under $40k
+"Installation, Maintenance, and Repair Workers, All Other","Installation, Maintenance, and Repair",183690,48640,53270,35270,77150,$40k to $60k
+First-Line Supervisors of Production and Operating Workers,Production,685140,71190,74540,45790,106960,$60k to $90k
+"Aircraft Structure, Surfaces, Rigging, and Systems Assemblers",Production,32890,61680,66510,46040,94950,$60k to $90k
+"Coil Winders, Tapers, and Finishers",Production,12170,47260,48940,35180,62790,$40k to $60k
+"Electrical, Electronic, and Electromechanical Assemblers, Except Coil Winders, Tapers, and Finishers",Production,261140,44040,45930,34110,61080,$40k to $60k
+Engine and Other Machine Assemblers,Production,38420,52540,56040,37950,74300,$40k to $60k
+Structural Metal Fabricators and Fitters,Production,53380,49900,52740,37370,70510,$40k to $60k
+Fiberglass Laminators and Fabricators,Production,18520,45760,47320,35950,61370,$40k to $60k
+Timing Device Assemblers and Adjusters,Production,230,40790,42410,26240,65580,$40k to $60k
+Miscellaneous Assemblers and Fabricators,Production,1457800,42210,44860,31650,62030,$40k to $60k
+Bakers,Production,231890,36650,37670,27560,48260,Under $40k
+Butchers and Meat Cutters,Production,140040,38960,41300,28850,57130,Under $40k
+"Meat, Poultry, and Fish Cutters and Trimmers",Production,141090,37700,38640,29200,48680,Under $40k
+Slaughterers and Meat Packers,Production,67500,39790,40710,31470,49460,Under $40k
+"Food and Tobacco Roasting, Baking, and Drying Machine Operators and Tenders",Production,19500,42730,44140,32390,60070,$40k to $60k
+Food Batchmakers,Production,171660,40790,42830,30850,57800,$40k to $60k
+Food Cooking Machine Operators and Tenders,Production,27660,40550,41930,30540,54170,$40k to $60k
+"Food Processing Workers, All Other",Production,57920,38420,39260,30290,47470,Under $40k
+"Extruding and Drawing Machine Setters, Operators, and Tenders, Metal and Plastic",Production,65700,46980,48170,35390,62470,$40k to $60k
+"Forging Machine Setters, Operators, and Tenders, Metal and Plastic",Production,8760,49240,50900,35150,69540,$40k to $60k
+"Rolling Machine Setters, Operators, and Tenders, Metal and Plastic",Production,22350,48630,50940,37090,67500,$40k to $60k
+"Cutting, Punching, and Press Machine Setters, Operators, and Tenders, Metal and Plastic",Production,174430,45590,47060,35000,62650,$40k to $60k
+"Drilling and Boring Machine Tool Setters, Operators, and Tenders, Metal and Plastic",Production,5310,46630,50330,35360,65200,$40k to $60k
+"Grinding, Lapping, Polishing, and Buffing Machine Tool Setters, Operators, and Tenders, Metal and Plastic",Production,70110,45190,46600,34980,61550,$40k to $60k
+"Lathe and Turning Machine Tool Setters, Operators, and Tenders, Metal and Plastic",Production,18970,48620,50190,36200,65450,$40k to $60k
+"Milling and Planing Machine Setters, Operators, and Tenders, Metal and Plastic",Production,13810,48310,52940,36810,75000,$40k to $60k
+Machinists,Production,298790,56150,57390,38100,78760,$40k to $60k
+Metal-Refining Furnace Operators and Tenders,Production,20330,55770,57290,38760,80280,$40k to $60k
+"Pourers and Casters, Metal",Production,5830,48940,51320,37250,68030,$40k to $60k
+"Model Makers, Metal and Plastic",Production,3230,62700,65840,38430,95780,$60k to $90k
+"Patternmakers, Metal and Plastic",Production,1570,54540,57930,39150,79690,$40k to $60k
+Foundry Mold and Coremakers,Production,12720,45700,46910,36220,61390,$40k to $60k
+"Molding, Coremaking, and Casting Machine Setters, Operators, and Tenders, Metal and Plastic",Production,154820,41230,44130,31990,60110,$40k to $60k
+"Multiple Machine Tool Setters, Operators, and Tenders, Metal and Plastic",Production,129850,46060,48590,34130,72850,$40k to $60k
+Tool and Die Makers,Production,55130,63180,65100,44200,87660,$60k to $90k
+"Welders, Cutters, Solderers, and Brazers",Production,424040,51000,55100,38130,75850,$40k to $60k
+"Welding, Soldering, and Brazing Machine Setters, Operators, and Tenders",Production,36290,47060,49270,35780,66190,$40k to $60k
+"Heat Treating Equipment Setters, Operators, and Tenders, Metal and Plastic",Production,14590,47450,49030,35260,64290,$40k to $60k
+"Layout Workers, Metal and Plastic",Production,5610,61870,65770,40430,93230,$60k to $90k
+"Plating Machine Setters, Operators, and Tenders, Metal and Plastic",Production,31510,41600,43820,31940,58320,$40k to $60k
+"Tool Grinders, Filers, and Sharpeners",Production,5730,48970,51790,33770,74120,$40k to $60k
+"Metal Workers and Plastic Workers, All Other",Production,20270,42750,45850,33850,62800,$40k to $60k
+Prepress Technicians and Workers,Production,23070,47300,49130,34270,65530,$40k to $60k
+Printing Press Operators,Production,145110,45160,46620,31450,63060,$40k to $60k
+Print Binding and Finishing Workers,Production,36470,39820,43040,31110,57980,Under $40k
+Laundry and Dry-Cleaning Workers,Production,195360,33800,33990,26270,42370,Under $40k
+"Pressers, Textile, Garment, and Related Materials",Production,26830,33880,33370,24960,41410,Under $40k
+Sewing Machine Operators,Production,109590,36000,36680,26860,47060,Under $40k
+Shoe and Leather Workers and Repairers,Production,7640,35950,36280,25170,48090,Under $40k
+Shoe Machine Operators and Tenders,Production,3270,38160,37230,24160,47860,Under $40k
+"Sewers, Hand",Production,2240,33760,34810,25530,46320,Under $40k
+"Tailors, Dressmakers, and Custom Sewers",Production,16290,40860,44050,27110,62490,$40k to $60k
+Textile Bleaching and Dyeing Machine Operators and Tenders,Production,5820,37320,39000,28990,47660,Under $40k
+"Textile Cutting Machine Setters, Operators, and Tenders",Production,8960,37940,38500,27230,49080,Under $40k
+"Textile Knitting and Weaving Machine Setters, Operators, and Tenders",Production,14530,38260,39470,29640,48070,Under $40k
+"Textile Winding, Twisting, and Drawing Out Machine Setters, Operators, and Tenders",Production,20600,37660,38440,30380,46940,Under $40k
+"Extruding and Forming Machine Setters, Operators, and Tenders, Synthetic and Glass Fibers",Production,14900,44980,47420,35590,63650,$40k to $60k
+Fabric and Apparel Patternmakers,Production,2860,67670,71630,34590,112540,$60k to $90k
+Upholsterers,Production,20990,46190,46960,32190,63600,$40k to $60k
+"Textile, Apparel, and Furnishings Workers, All Other",Production,14450,37010,40410,30290,53710,Under $40k
+Cabinetmakers and Bench Carpenters,Production,79540,46020,47460,34700,63220,$40k to $60k
+Furniture Finishers,Production,14230,42530,44310,31200,59820,$40k to $60k
+"Model Makers, Wood",Production,360,51850,59780,24710,95850,$40k to $60k
+"Patternmakers, Wood",Production,180,52520,57920,40730,83330,$40k to $60k
+"Sawing Machine Setters, Operators, and Tenders, Wood",Production,43140,39950,42390,29670,56560,Under $40k
+"Woodworking Machine Setters, Operators, and Tenders, Except Sawing",Production,63350,40440,42290,30920,54340,$40k to $60k
+"Woodworkers, All Other",Production,6590,41220,43730,30470,60870,$40k to $60k
+Nuclear Power Reactor Operators,Production,5720,122610,122830,99300,152690,$90k and over
+Power Distributors and Dispatchers,Production,9180,107240,109620,70760,144900,$90k and over
+Power Plant Operators,Production,30720,99670,95990,59930,128760,$90k and over
+Stationary Engineers and Boiler Operators,Production,30780,75190,79710,47310,121200,$60k to $90k
+Water and Wastewater Treatment Plant and System Operators,Production,126750,58260,60620,37870,86160,$40k to $60k
+Chemical Plant and System Operators,Production,17840,73540,76290,48000,107790,$60k to $90k
+Gas Plant Operators,Production,15910,83400,85470,59040,109350,$60k to $90k
+"Petroleum Pump System Operators, Refinery Operators, and Gaugers",Production,34860,97540,90970,59790,112920,$90k and over
+"Plant and System Operators, All Other",Production,15950,61710,64490,40250,92750,$60k to $90k
+Chemical Equipment Operators and Tenders,Production,127410,57090,59800,37270,88460,$40k to $60k
+"Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders",Production,54200,49500,53830,35810,75860,$40k to $60k
+"Crushing, Grinding, and Polishing Machine Setters, Operators, and Tenders",Production,28550,46890,49400,35380,65980,$40k to $60k
+"Grinding and Polishing Workers, Hand",Production,11850,41690,43550,32120,57250,$40k to $60k
+"Mixing and Blending Machine Setters, Operators, and Tenders",Production,100840,47680,49990,35000,67570,$40k to $60k
+"Cutters and Trimmers, Hand",Production,7070,38800,41960,29910,57820,Under $40k
+"Cutting and Slicing Machine Setters, Operators, and Tenders",Production,47540,45700,46420,34890,60430,$40k to $60k
+"Extruding, Forming, Pressing, and Compacting Machine Setters, Operators, and Tenders",Production,57310,45130,47040,34790,64660,$40k to $60k
+"Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders",Production,16160,47010,49250,35010,66190,$40k to $60k
+"Inspectors, Testers, Sorters, Samplers, and Weighers",Production,591180,47460,51670,34590,75510,$40k to $60k
+Jewelers and Precious Stone and Metal Workers,Production,23420,49140,55030,33890,81610,$40k to $60k
+Dental Laboratory Technicians,Production,33920,48310,54060,36100,78680,$40k to $60k
+Medical Appliance Technicians,Production,11490,47060,51410,36560,74570,$40k to $60k
+Ophthalmic Laboratory Technicians,Production,18740,38420,41760,31250,55480,Under $40k
+Packaging and Filling Machine Operators and Tenders,Production,383860,40900,43630,31890,58910,$40k to $60k
+"Painting, Coating, and Decorating Workers",Production,8470,40860,44130,28490,62770,$40k to $60k
+"Coating, Painting, and Spraying Machine Setters, Operators, and Tenders",Production,159500,47590,51610,35480,72800,$40k to $60k
+Semiconductor Processing Technicians,Production,32150,51180,59640,35980,87190,$40k to $60k
+Photographic Process Workers and Processing Machine Operators,Production,5550,40100,46050,30840,69290,$40k to $60k
+Computer Numerically Controlled Tool Operators,Production,176950,49970,52900,37160,71160,$40k to $60k
+Computer Numerically Controlled Tool Programmers,Production,28230,65670,69880,45760,97930,$60k to $90k
+Adhesive Bonding Machine Operators and Tenders,Production,12170,45210,45670,31290,60420,$40k to $60k
+"Cleaning, Washing, and Metal Pickling Equipment Operators and Tenders",Production,13890,41460,43380,32770,56590,$40k to $60k
+Cooling and Freezing Equipment Operators and Tenders,Production,6590,40160,44290,33710,62760,$40k to $60k
+Etchers and Engravers,Production,8390,40450,43280,29530,60430,$40k to $60k
+"Molders, Shapers, and Casters, Except Metal and Plastic",Production,34750,45690,46730,34950,61050,$40k to $60k
+"Paper Goods Machine Setters, Operators, and Tenders",Production,96950,49390,51750,36610,68640,$40k to $60k
+Tire Builders,Production,20970,55580,56230,39990,70250,$40k to $60k
+Helpers--Production Workers,Production,167490,38220,40080,30060,52120,Under $40k
+"Production Workers, All Other",Production,277060,38820,42940,30370,59600,Under $40k
+Aircraft Cargo Handling Supervisors,Transportation and Material Moving,10160,63940,66190,38010,96300,$60k to $90k
+"First-Line Supervisors of Transportation and Material Moving Workers, Except Aircraft Cargo Handling Supervisors",Transportation and Material Moving,605510,61890,65670,41290,94830,$60k to $90k
+"Airline Pilots, Copilots, and Flight Engineers",Transportation and Material Moving,99300,226600,280570,98560,,$90k and over
+Commercial Pilots,Transportation and Material Moving,51830,122670,142960,59330,,$90k and over
+Air Traffic Controllers,Transportation and Material Moving,22400,144580,142740,76090,210410,$90k and over
+Airfield Operations Specialists,Transportation and Material Moving,16640,56750,67120,35200,111030,$40k to $60k
+Flight Attendants,Transportation and Material Moving,130110,67130,78950,34030,138040,$60k to $90k
+"Ambulance Drivers and Attendants, Except Emergency Medical Technicians",Transportation and Material Moving,12080,34330,35550,25460,46630,Under $40k
+Driver/Sales Workers,Transportation and Material Moving,417420,37130,39670,21760,59730,Under $40k
+Heavy and Tractor-Trailer Truck Drivers,Transportation and Material Moving,2070480,57440,58400,38640,78800,$40k to $60k
+Light Truck Drivers,Transportation and Material Moving,994410,44140,47950,29580,79630,$40k to $60k
+"Bus Drivers, School",Transportation and Material Moving,387920,47040,46660,27680,63810,$40k to $60k
+"Bus Drivers, Transit and Intercity",Transportation and Material Moving,148980,57440,58390,38250,82640,$40k to $60k
+Shuttle Drivers and Chauffeurs,Transportation and Material Moving,229630,36670,39070,27490,52910,Under $40k
+Taxi Drivers,Transportation and Material Moving,17510,36220,39310,27280,61920,Under $40k
+"Motor Vehicle Operators, All Other",Transportation and Material Moving,50330,36260,40980,25690,64940,Under $40k
+Locomotive Engineers,Transportation and Material Moving,31990,77400,81540,60980,100690,$60k to $90k
+"Rail Yard Engineers, Dinkey Operators, and Hostlers",Transportation and Material Moving,3300,58030,60810,44510,79070,$40k to $60k
+"Railroad Brake, Signal, and Switch Operators and Locomotive Firers",Transportation and Material Moving,12460,65480,63170,43750,80840,$60k to $90k
+Railroad Conductors and Yardmasters,Transportation and Material Moving,42710,74080,75490,53490,103350,$60k to $90k
+Subway and Streetcar Operators,Transportation and Material Moving,9200,84830,75620,52260,87940,$60k to $90k
+"Rail Transportation Workers, All Other",Transportation and Material Moving,1520,49330,53500,34690,82620,$40k to $60k
+Sailors and Marine Oilers,Transportation and Material Moving,31360,49610,55320,33350,81890,$40k to $60k
+"Captains, Mates, and Pilots of Water Vessels",Transportation and Material Moving,35390,85540,97660,46260,164230,$60k to $90k
+Motorboat Operators,Transportation and Material Moving,2380,51880,55370,31970,82330,$40k to $60k
+Ship Engineers,Transportation and Material Moving,8580,101320,105600,56620,162370,$90k and over
+Bridge and Lock Tenders,Transportation and Material Moving,2720,58490,56520,32690,74400,$40k to $60k
+Parking Attendants,Transportation and Material Moving,134650,34600,34190,24960,43840,Under $40k
+Automotive and Watercraft Service Attendants,Transportation and Material Moving,98270,34850,35800,27870,45240,Under $40k
+Aircraft Service Attendants,Transportation and Material Moving,27310,41540,43630,34320,55950,$40k to $60k
+Traffic Technicians,Transportation and Material Moving,7580,58480,61310,38060,85810,$40k to $60k
+Transportation Inspectors,Transportation and Material Moving,23320,85750,86490,40090,137120,$60k to $90k
+Passenger Attendants,Transportation and Material Moving,25340,37560,38480,29120,49510,Under $40k
+"Transportation Workers, All Other",Transportation and Material Moving,10960,39630,45040,27780,65810,Under $40k
+Conveyor Operators and Tenders,Transportation and Material Moving,26060,41230,44800,34940,60390,$40k to $60k
+Crane and Tower Operators,Transportation and Material Moving,42000,66370,71560,41670,102400,$60k to $90k
+Dredge Operators,Transportation and Material Moving,1030,48430,55820,42060,75050,$40k to $60k
+Hoist and Winch Operators,Transportation and Material Moving,2480,52310,64070,33910,116120,$40k to $60k
+Industrial Truck and Tractor Operators,Transportation and Material Moving,805770,46390,47830,36500,61540,$40k to $60k
+Cleaners of Vehicles and Equipment,Transportation and Material Moving,373960,35270,36290,26740,47150,Under $40k
+"Laborers and Freight, Stock, and Material Movers, Hand",Transportation and Material Moving,2982530,38940,41420,30810,53180,Under $40k
+Machine Feeders and Offbearers,Transportation and Material Moving,46690,39700,42840,31480,57010,Under $40k
+"Packers and Packagers, Hand",Transportation and Material Moving,601440,35580,36600,27050,46260,Under $40k
+Stockers and Order Fillers,Transportation and Material Moving,2779530,37090,38910,29850,49200,Under $40k
+Gas Compressor and Gas Pumping Station Operators,Transportation and Material Moving,5110,71510,71750,43950,98350,$60k to $90k
+"Pump Operators, Except Wellhead Pumpers",Transportation and Material Moving,12600,60020,61950,37850,89660,$60k to $90k
+Wellhead Pumpers,Transportation and Material Moving,17350,70010,70070,39110,97470,$60k to $90k
+Refuse and Recyclable Material Collectors,Transportation and Material Moving,139180,48350,51210,31810,75200,$40k to $60k
+"Tank Car, Truck, and Ship Loaders",Transportation and Material Moving,10920,58070,60010,38260,88120,$40k to $60k
+"Material Moving Workers, All Other",Transportation and Material Moving,25190,41690,46650,33280,64850,$40k to $60k
