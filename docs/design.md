@@ -1,0 +1,106 @@
+# Design
+
+VizPilot: upload a dataset, see which charts suit it, shape a chart by clicking or by asking an assistant. Every change is a step in a saved history.
+
+## Parts
+
+| Folder | What | Runs |
+|---|---|---|
+| `vizkit/` | The visualization library: chart types as data, actions, views, descriptions for agents. No DOM | server, browser, tests |
+| `shared/api.ts` | The HTTP contract | types only |
+| `server/` | Express 5 API: sign-in, datasets, visualizations, history, chat, agent tools | Cloud Run `vizpilot` |
+| `web/` | React 19 + Vite. Charts drawn with D3 and Observable Plot from vizkit views | served by `server` |
+| `agents/` | This app's copy of the MultiPaaS agent service: its image plus `agents.json` | Cloud Run `vizpilot-agents` |
+| `data/` | Sample datasets and the example visualizations | loaded at startup |
+
+Postgres on Neon in production, PGlite (in memory) in development and tests. Imports between folders are relative (`../../vizkit/src`), no aliases.
+
+## The one idea
+
+`computeView(state, rows, profile) -> ChartView`. A chart's whole configuration is a `VizState`. It changes only through `VizAction`s, applied by `applyAction`. The browser's controls and the assistant's tool both send actions to `POST /api/visualizations/:id/actions`-equivalent code on the server, which applies them and saves a step. So an assistant's change is identical to a person's clicks.
+
+The server always holds the current state (it is the source of truth). The browser applies an action optimistically with the same vizkit code, then takes the server's answer.
+
+## vizkit functions (`vizkit/src/index.ts`)
+
+```ts
+profileDataset(rows: Record<string, unknown>[], columns?: string[]): DatasetProfile
+coerceRows(rows: Record<string, unknown>[], profile: DatasetProfile): Row[]
+CHART_SPECS: ChartSpec[];  getChartSpec(id: string): ChartSpec   // throws VizError for an unknown id
+recommendCharts(profile: DatasetProfile): Recommendation[]
+defaultState(chartType: string, profile: DatasetProfile): VizState
+applyAction(state: VizState, action: VizAction, profile: DatasetProfile): ActionResult
+applyActions(state: VizState, actions: VizAction[], profile: DatasetProfile): ActionResult  // summaries joined with ", then "
+validateState(state: VizState, profile: DatasetProfile): string | null
+computeView(state: VizState, rows: Row[], profile: DatasetProfile): ChartView
+describeView(state: VizState, view: ChartView, profile: DatasetProfile): string
+describeChartType(id: string): string
+describeState(state: VizState, profile: DatasetProfile): string
+describeProfile(profile: DatasetProfile): string
+ACTION_SCHEMA: object            // JSON Schema of one VizAction (a oneOf on `type`)
+parseActions(value: unknown): VizAction[]
+```
+
+Chart ids (20): `bar`, `grouped_bar`, `stacked_bar`, `lollipop`, `line`, `multi_line`, `area`, `stacked_area`, `pie`, `donut`, `histogram`, `box`, `strip`, `scatter`, `bubble`, `heatmap`, `treemap`, `sunburst`, `radar`, `treelike`.
+
+Views: `series` for bar, grouped_bar, stacked_bar, lollipop, line, multi_line, area, stacked_area, pie, donut, heatmap, radar. `bins` for histogram. `boxes` for box. `points` for strip (x is the group index, y the value), scatter, bubble. `hierarchy` for treemap, sunburst, treelike.
+
+Rules:
+- Type inference: a column is `number` if at least 95% of its values parse as numbers; `date` if they parse as ISO dates or common date formats (a 4-digit year column stays `number`, but charts accept it on a time axis); `boolean` for true/false/yes/no; `category` if distinct values <= max(20, 5% of rows) or <= 50; otherwise `text`.
+- `group_by` on a cartesian chart sets `color`, and may switch the type: `bar` -> `grouped_bar`, `line` -> `multi_line`, `area` -> `stacked_area`. With `null` it clears `color` and switches back. On a hierarchy chart it appends a level (null removes the last level).
+- `set_chart_type` keeps every role and option the new type can use, and fills required roles from `defaultState` where missing. `x` + `color` become `levels: [x, color]` when moving to a hierarchy, and back.
+- Views are capped: at most 200 x values, 20 groups (the rest become "Other"), 2,000 points (even sample, seeded so it is stable), 2,000 hierarchy nodes (smallest children folded into `hiddenChildren`).
+- `Labels` are always filled: title such as "Mean GNP by Continent", axis titles with the aggregate ("Mean of GNP"), subtitle with filters and limits ("Top 10 · Continent is Asia, Europe").
+
+## Treelike
+
+A modern rewrite (D3 v7) of Sigfried Gold's [TreeLike](https://sigfried.github.io/blog/treelike/) (2013, D3 v3). Nothing is copied from it: the original has no licence.
+
+Kept: columns nested into a left-to-right tree, one tree column per data column; each node a value with its record count and a pie arc for its share; click to fold; a sidebar of columns with a small bar chart of each column's values; move columns in and out of the tree and reorder them.
+Added: a header row naming each tree column (the "axis labels") with its number of distinct values; a legend that explains the pie arc, link width and bar; link width by share; colour by first-level value, carried down the branch; hover highlights the path to the root and shows "x of y rows, z% of parent, w% of all"; "+N more" nodes instead of an unreadable column of hundreds; zoom and pan; a measure other than row count (sum or mean of a number column).
+
+## Server
+
+Tables (all ids are UUID text, times `timestamptz`):
+
+| Table | Columns |
+|---|---|
+| `users` | id, email (unique, lower case), name, password_hash (null for OAuth-only), created_at |
+| `oauth_accounts` | provider, provider_user_id, user_id; primary key (provider, provider_user_id) |
+| `sessions` | id (random 32 bytes, stored hashed), user_id, expires_at |
+| `password_resets` | token_hash, user_id, expires_at, used_at |
+| `datasets` | id, owner_id (null = shared sample), name, description, source, row_count, column_count, profile jsonb, data bytea (gzipped JSON rows), created_at |
+| `visualizations` | id, owner_id (null = example), dataset_id, name, description, chart_type, head int, rev int, created_at, updated_at |
+| `steps` | viz_id, idx, state jsonb, summary, by, actions jsonb, created_at; primary key (viz_id, idx) |
+| `chat_messages` | id, viz_id, role, content, steps jsonb (int[]), steps_discarded bool, created_at |
+| `agent_turns` | user_id primary key, viz_id, started_at. The chat a user has in flight, so a tool call knows its visualization |
+
+- Sign-in: email + password (scrypt), a random session id in an HttpOnly, Secure, SameSite=Lax cookie, 30 days. Google and GitHub OAuth (authorization code, `state` in a short cookie) when `GOOGLE_CLIENT_ID`/`_SECRET` or `GITHUB_CLIENT_ID`/`_SECRET` are set. An OAuth sign-in with a verified email joins the account with that email.
+- Forgot password: a single-use token, 1 hour. Sent with Resend when `RESEND_API_KEY` and `MAIL_FROM` are set. Otherwise the link is only written to the server log (in development it is also returned as `devLink`).
+- Changes need `X-Requested-With: vizpilot` (stops cross-site forms) and are rate limited. Helmet, no `X-Powered-By`, `robots.txt` disallows all.
+- History: `POST .../actions` deletes steps with idx > head, appends one step, sets head to it. A chat message whose steps were deleted gets `steps_discarded = true`. `POST .../head` only moves the pointer.
+- Seeds: at startup, upsert the shared datasets from `data/datasets/*.csv` + `data/datasets/index.json`, and the examples from `data/examples/*.json`, by fixed ids.
+
+## The assistant
+
+The browser never talks to the agent service. `POST .../chat`:
+
+1. Saves the user's message, writes `agent_turns`, and asks the provider.
+2. **MultiPaaS provider** (when `AGENTS_URL` is set): `POST {AGENTS_URL}/v1/runs?wait=50` with `Authorization: Bearer AGENTS_APP_KEY`, `X-Org-Id: <user id>`, `{request_id, agent: "viz", user_id, message, history}`. The service calls our tools at `POST /agent-tools/:tool` with a signed pass (see MultiPaaS `docs/api.md`); we check it and take the user from `pass.sub`, then the visualization from `agent_turns`.
+3. **Built-in provider** (no `AGENTS_URL`, and the fallback when the service fails): simple rules over the message ("group by X", "sort by Y", "top 10", "make it a pie", "how do I read this") using the same tools. It keeps the app usable with no model.
+4. Saves the reply with the steps that were added, bumps `rev`, emits `changed`.
+
+Tools (the same functions for both providers, in `server/agents/tools.ts`):
+
+| Tool | Changes | Returns |
+|---|---|---|
+| `look_at_chart` | no | `describeState` + `describeView` of the current step, the dataset's `describeProfile`, and the history's summaries |
+| `chart_guide` `{chart_type?}` | no | `describeChartType` (current type by default), plus the list of all types with one line each |
+| `suggest_charts` | no | `recommendCharts`: top 8 with reasons |
+| `column_values` `{column}` | no | The column's profile and up to 50 distinct values with counts |
+| `change_chart` `{actions: VizAction[], note}` | yes | Applies them as one step by `agent`. Returns the new `describeState` + `describeView`, or the VizError message with status 422 |
+| `go_to_step` `{index}` | yes | Moves `head` (undo and redo) |
+
+## Limits
+
+Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`). 30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, and the agent service's own daily dollar limit.

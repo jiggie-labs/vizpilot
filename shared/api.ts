@@ -1,0 +1,136 @@
+/**
+ * The HTTP contract between web/ and server/. All routes are under /api, JSON in and out, cookie session.
+ * Errors: `{ error: { code: string; message: string } }` with a 4xx or 5xx status. Changes need the header `X-Requested-With: vizpilot`.
+ */
+import type { ChartView, DatasetProfile, Recommendation, Row, VizAction, VizState } from '../vizkit/src/types';
+
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+}
+
+/** GET /api/auth/me -> { user: User | null, providers: AuthProviders } */
+export interface AuthProviders {
+  /** Which sign-in buttons to show. A provider is on when its client id and secret are set on the server. */
+  google: boolean;
+  github: boolean;
+  /** Whether "forgot password" can send email. When false the page says so. */
+  email: boolean;
+}
+
+/*
+ * Auth
+ * POST /api/auth/signup   { email, password, name }        -> { user }      (also signs in)
+ * POST /api/auth/login    { email, password }              -> { user }
+ * POST /api/auth/logout                                    -> { ok: true }
+ * POST /api/auth/forgot   { email }                        -> { ok: true }  (always, whether or not the address exists)
+ * POST /api/auth/reset    { token, password }              -> { ok: true }
+ * GET  /api/auth/oauth/:provider/start                     -> 302 to the provider   (provider: google | github)
+ * GET  /api/auth/oauth/:provider/callback                  -> 302 to / (signed in) or /login?error=...
+ */
+
+export interface DatasetSummary {
+  id: string;
+  name: string;
+  description: string;
+  /** Where the data came from, for samples. */
+  source: string | null;
+  /** True for the samples that every user sees. */
+  shared: boolean;
+  rowCount: number;
+  columnCount: number;
+  createdAt: string;
+}
+
+export interface Dataset extends DatasetSummary {
+  profile: DatasetProfile;
+}
+
+/*
+ * Datasets
+ * GET    /api/datasets                       -> { datasets: DatasetSummary[] }   (shared samples + the user's own)
+ * POST   /api/datasets  multipart: file (.csv, .tsv or .json array of objects, up to 10 MB), name?  -> { dataset: Dataset }
+ *        Limits: 50,000 rows and 20 columns by default (env MAX_ROWS, MAX_COLUMNS). Over the limit: 413 with a clear message.
+ * GET    /api/datasets/:id                   -> { dataset: Dataset, recommendations: Recommendation[] }
+ * GET    /api/datasets/:id/rows              -> { rows: Row[] }   (all rows, typed; cache privately by id)
+ * DELETE /api/datasets/:id                   -> { ok: true }      (own only; 409 if a visualization uses it)
+ */
+
+export interface VisualizationSummary {
+  id: string;
+  name: string;
+  datasetId: string;
+  datasetName: string;
+  chartType: string;
+  /** True for the examples every user sees. They are read-only: open one with POST .../copy. */
+  example: boolean;
+  /** For an example: one or two sentences on what it shows. */
+  description: string;
+  stepCount: number;
+  updatedAt: string;
+}
+
+/** One entry in a visualization's history. Step 0 is how it started. */
+export interface Step {
+  index: number;
+  state: VizState;
+  /** "Grouped by Continent". For step 0: "Started as a bar chart". */
+  summary: string;
+  by: 'user' | 'agent';
+  /** The actions that led here from the previous step. Empty for step 0. */
+  actions: VizAction[];
+  createdAt: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  /** For an assistant message that changed the chart: the steps it added (indexes into the history). */
+  steps: number[];
+  /** True if those steps were later cut off by going back and making a new change. */
+  stepsDiscarded: boolean;
+  createdAt: string;
+}
+
+export interface Visualization extends VisualizationSummary {
+  dataset: Dataset;
+  /** The whole chain, oldest first. */
+  steps: Step[];
+  /** The index of the step being shown. Less than steps.length - 1 after going back. */
+  head: number;
+  /** = steps[head].state */
+  state: VizState;
+  /** Bumped on every change. Send it back as `rev`; a stale one gets 409 with the current visualization. */
+  rev: number;
+  chat: ChatMessage[];
+}
+
+/*
+ * Visualizations
+ * GET    /api/visualizations                          -> { visualizations: VisualizationSummary[] }  (examples first, then own by updatedAt desc)
+ * POST   /api/visualizations  { datasetId, chartType?, name? }  -> { visualization }
+ *        Without chartType, the best recommendation is used.
+ * GET    /api/visualizations/:id                      -> { visualization: Visualization }
+ * PATCH  /api/visualizations/:id  { name }            -> { visualization }
+ * DELETE /api/visualizations/:id                      -> { ok: true }
+ * POST   /api/visualizations/:id/copy  { name? }      -> { visualization }   (fork: own copy with its history and chat. The only way to open an example.)
+ * POST   /api/visualizations/:id/actions  { rev, actions: VizAction[] }   -> { visualization }
+ *        Applies them in order as ONE new step after `head`. Steps after `head` are deleted first (no branches).
+ *        400 with the VizError's message if an action can't be done; nothing is saved then.
+ * POST   /api/visualizations/:id/head  { rev, head }  -> { visualization }   (undo, redo, or jump to any step. Deletes nothing.)
+ * POST   /api/visualizations/:id/chat  { rev, message } -> { visualization, reply: ChatMessage }
+ *        Runs the assistant. It may add steps; the returned visualization has them. Up to ~75 s.
+ * DELETE /api/visualizations/:id/chat                 -> { visualization }   (clears the conversation, keeps the history)
+ * GET    /api/visualizations/:id/events               -> text/event-stream: `event: changed\ndata: {"rev": n}` whenever it changes,
+ *        so a second tab (or a slow chat reply) picks changes up. The browser then refetches.
+ */
+
+/*
+ * Chart knowledge (no sign-in needed)
+ * GET /api/charts -> { charts: ChartSpec[] }
+ * GET /api/health -> { ok: true }
+ */
+
+export type { ChartView, DatasetProfile, Recommendation, Row, VizAction, VizState };
