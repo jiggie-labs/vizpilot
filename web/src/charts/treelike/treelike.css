@@ -20,7 +20,6 @@
 .tl-tools { position: absolute; right: 6px; bottom: 6px; display: flex; gap: 4px; }
 
 .tl-links path { transition: opacity 0.15s; pointer-events: none; }
-.n { transition: opacity 0.15s; }
 .n .hit { fill: transparent; }
 .n:hover .hit { fill: var(--viz-hover); }
 .n .name { font-size: 12.5px; font-weight: 550; fill: var(--viz-text); }
@@ -28,6 +27,8 @@
 .n .name, .n .value { paint-order: stroke; stroke: var(--viz-surface); stroke-width: 3px; stroke-linejoin: round; }
 .n.more .name { fill: var(--viz-muted); font-weight: 450; }
 .n.shut .disc { stroke-width: 2.5; }
+/* Only while dimmed: a permanent transition would hold new nodes at 0 while the tree is off screen. */
+.dim .n { transition: opacity 0.15s; }
 .dim .n:not(.lit) { opacity: 0.28; }
 .dim .tl-links path:not(.lit) { opacity: 0.25; }
 

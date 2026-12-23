@@ -92,7 +92,7 @@ export function Bars({ ctx, width, height }: { ctx: Ctx<SeriesView> } & Sized) {
         const length2 = horizontal ? size.width - m.marginLeft - m.marginRight : h - m.marginTop - m.marginBottom;
         const band = (length / n) * 0.8;
         const inner = grouped ? band / count : band;
-        const inset = Math.max(grouped ? 0.5 : 0, (inner - (lollipop ? 14 : MAX_BAR)) / 2);
+        const inset = Math.max(grouped && !thumbnail ? 0.5 : 0, (inner - (lollipop ? 14 : MAX_BAR)) / 2);
         const cat = grouped ? (horizontal ? 'fy' : 'fx') : horizontal ? 'y' : 'x';
         const val = horizontal ? 'x' : 'y';
         const insets = horizontal ? { insetTop: inset, insetBottom: inset } : { insetLeft: inset, insetRight: inset };
@@ -336,7 +336,7 @@ export function Heatmap({ ctx, width, height }: { ctx: Ctx<SeriesView> } & Sized
         const scrolls = h > size.height;
         const xRoom = rotate ? Math.min(widest, 96) * 0.66 + 18 : 24;
         // The column names go on top when the grid is taller than its box, so they are seen first.
-        const m = thumbnail ? { margin: 2 } : { marginTop: scrolls ? xRoom : 4, marginRight: 8, marginBottom: scrolls ? 6 : xRoom, marginLeft: rowW + 12 };
+        const m = thumbnail ? { margin: 2 } : { marginTop: scrolls ? xRoom : 4, marginRight: scrolls && rotate ? Math.max(8, Math.min(widest, 96) * 0.77 - slot / 3) : 8, marginBottom: scrolls ? 6 : xRoom, marginLeft: rowW + 12 };
         const every = rotate ? Math.max(1, Math.ceil(14 / slot)) : 1;
         const cellH = (h - (thumbnail ? 4 : 30)) / Math.max(1, view.groups.length);
         const numbers = state.options.showValues === true && !thumbnail && cellH >= 18 && slot >= Math.max(...vals.map((v) => textWidth(fmtShort(v), 11))) + 8;

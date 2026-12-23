@@ -145,3 +145,4 @@ button.viz-axis-title:hover { color: var(--viz-text); text-decoration: underline
 
 .viz-pie-wrap { display: flex; height: 100%; gap: 16px; align-items: center; }
 .viz.thumb { pointer-events: none; }
+.viz.thumb .viz-empty { padding: 4px; font-size: 11px; line-height: 1.3; }

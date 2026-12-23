@@ -42,6 +42,8 @@ export interface TreeLayout {
   width: number;
   top: number;
   height: number;
+  /** Parents sit level with their first child rather than in the middle. */
+  long: boolean;
 }
 
 interface Item { node: TreeNode; more: number }
@@ -64,6 +66,11 @@ export function layoutTree(view: HierarchyView, available: number, room = 0): Tr
   // The scale the tree will open at. Headers keep their text size, so they need more tree units when it is small.
   const down = laid.descendants().map((d) => d.x);
   const k = Math.max(MIN_SCALE, Math.min(1, available / (Math.max(...down) - Math.min(...down) + 36)));
+
+  // Centring a parent on hundreds of children puts it far from most of them, and the opening view would be empty. A tree
+  // much taller than its box lines each parent up with its first child instead, and is read from the top.
+  const long = (Math.max(...down) - Math.min(...down)) * k > available * 1.6;
+  if (long) laid.eachAfter((d) => { if (d.children) d.x = d.children[0]!.x; });
 
   const columns: TreeLayout['columns'] = [];
   const bars: number[] = [];
@@ -122,7 +129,7 @@ export function layoutTree(view: HierarchyView, available: number, room = 0): Tr
   const nodes = [...placed.values()];
   const ys = nodes.map((n) => n.y);
   const top = Math.min(...ys) - 18;
-  return { nodes, columns, bars, width: x, top, height: Math.max(...ys) + 18 - top };
+  return { nodes, columns, bars, width: x, top, height: Math.max(...ys) + 18 - top, long };
 }
 
 /** Runs level from the end of the parent's text, then curves to the child. */

@@ -64,7 +64,7 @@ function Tree({ ctx, width, height, onColumns }: { ctx: Ctx<HierarchyView>; onCo
 
   useLayoutEffect(() => {
     const s = select(svg.current!);
-    const z = zoom<SVGSVGElement, unknown>().scaleExtent([0.15, 3]).on('zoom', (e) => {
+    const z = zoom<SVGSVGElement, unknown>().scaleExtent([0.02, 3]).on('zoom', (e) => {
       transform.current = e.transform;
       if (e.sourceEvent) { moved.current = true; ctx.overlay.hideTip(); }
       scene.current!.setAttribute('transform', String(e.transform));
@@ -92,7 +92,7 @@ function Tree({ ctx, width, height, onColumns }: { ctx: Ctx<HierarchyView>; onCo
     const l = current.current;
     const k = Math.max(MIN_SCALE, Math.min(1.1, (width - 8) / l.width, treeH / l.height));
     const tall = l.height * k > treeH;
-    go(zoomIdentity.translate(4, tall ? treeH / 2 : (treeH - l.height * k) / 2 - l.top * k).scale(k), animate);
+    go(zoomIdentity.translate(4, l.long ? 6 - l.top * k : tall ? treeH / 2 : (treeH - l.height * k) / 2 - l.top * k).scale(k), animate);
   };
 
   useLayoutEffect(() => {
