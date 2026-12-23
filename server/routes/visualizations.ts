@@ -10,7 +10,8 @@ import type { DbRow, Queryable } from '../db';
 import { emitChanged, onChanged } from '../events';
 import { badRequest, HttpError } from '../http/errors';
 import { limiter } from '../http/security';
-import { appendStep, findOwnViz, findViz, fullViz, insertStep, listVisualizations, setHead } from '../viz/store';
+import { appendStep, bumpRev, findOwnViz, findViz, fullViz, insertStep, listVisualizations, setHead } from '../viz/store';
+import { publish, unpublish } from '../viz/publish';
 import type { Services } from './shared';
 
 const MAX_VISUALIZATIONS = 200;
@@ -169,6 +170,32 @@ export function visualizationRoutes(services: Services) {
     });
     emitChanged(id(req), newRev);
     res.json({ visualization });
+  });
+
+  /** Publishing and unpublishing. `rev` makes sure that what goes public is what the owner is looking at. */
+  async function setPublic(vizId: string, userId: string, given: number | null) {
+    const { visualization, newRev } = await db.transaction(async (tx) => {
+      const viz = await findOwnViz(tx, vizId, userId, true);
+      if (given === null) await unpublish(tx, viz.id);
+      else {
+        await checkRev(viz, given, userId, tx);
+        await publish(db, tx, viz, userId);
+      }
+      const newRev = await bumpRev(tx, viz.id);
+      return { visualization: await fullViz(tx, viz.id, userId), newRev };
+    });
+    emitChanged(vizId, newRev);
+    return visualization;
+  }
+
+  router.post(`${base}/:id/publish`, signedIn, limiter(30, 60_000, { key: (req) => req.user!.id }), async (req, res) => {
+    const body = z.object({ rev }).parse(req.body);
+    res.json({ visualization: await setPublic(id(req), req.user!.id, body.rev) });
+  });
+
+  // Needs no rev: making a chart private must never be refused.
+  router.delete(`${base}/:id/publish`, signedIn, async (req, res) => {
+    res.json({ visualization: await setPublic(id(req), req.user!.id, null) });
   });
 
   router.get(`${base}/:id/events`, signedIn, async (req, res) => {

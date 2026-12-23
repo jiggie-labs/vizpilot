@@ -11,6 +11,7 @@ import { headers, limiter, requireAppHeader } from './http/security';
 import { agentToolRoutes } from './routes/agent-tools';
 import { authRoutes } from './routes/auth';
 import { datasetRoutes } from './routes/datasets';
+import { publicRoutes } from './routes/public';
 import type { Services } from './routes/shared';
 import { visualizationRoutes } from './routes/visualizations';
 
@@ -61,6 +62,7 @@ export function createApp({ db, config = loadConfig(), agents, webDir }: AppOpti
   app.use(authRoutes(services));
   app.use(datasetRoutes(services));
   app.use(visualizationRoutes(services));
+  app.use(publicRoutes(services));
 
   app.use('/api', () => {
     throw notFound();

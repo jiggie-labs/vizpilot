@@ -5,8 +5,10 @@ import type { VizAction, VizState } from '../../vizkit/src/types';
 import { findDataset, toDataset } from '../datasets/store';
 import type { DbRow, Queryable } from '../db';
 import { forbidden, notFound } from '../http/errors';
+import { findPublication } from './publish';
 
-const SUMMARY = `SELECT v.*, d.name AS dataset_name, (SELECT count(*) FROM steps s WHERE s.viz_id = v.id) AS step_count
+const SUMMARY = `SELECT v.*, d.name AS dataset_name, (SELECT count(*) FROM steps s WHERE s.viz_id = v.id) AS step_count,
+  EXISTS (SELECT 1 FROM publications p WHERE p.viz_id = v.id) AS published
   FROM visualizations v JOIN datasets d ON d.id = v.dataset_id`;
 
 const iso = (value: unknown) => new Date(value as string).toISOString();
@@ -20,6 +22,7 @@ export const toSummary = (row: DbRow): VisualizationSummary => ({
   example: row.owner_id === null,
   description: row.description,
   stepCount: Number(row.step_count),
+  published: row.published,
   updatedAt: iso(row.updated_at),
 });
 
@@ -76,6 +79,7 @@ export async function fullViz(q: Queryable, id: string, userId: string): Promise
     state: steps[row.head]!.state,
     rev: row.rev,
     chat: await listChat(q, id),
+    publication: await findPublication(q, id, row.name, steps[row.head]!.state),
   };
 }
 

@@ -75,6 +75,8 @@ export interface VisualizationSummary {
   /** For an example: one or two sentences on what it shows. */
   description: string;
   stepCount: number;
+  /** Whether anyone with the link can see it. */
+  published: boolean;
   updatedAt: string;
 }
 
@@ -112,6 +114,29 @@ export interface Visualization extends VisualizationSummary {
   /** Bumped on every change. Send it back as `rev`; a stale one gets 409 with the current visualization. */
   rev: number;
   chat: ChatMessage[];
+  /** Null: private. */
+  publication: Publication | null;
+}
+
+export interface Publication {
+  /** The public page is /p/:slug. Unguessable, and never used again after unpublishing. */
+  slug: string;
+  publishedAt: string;
+  /** False when the chart or its name has changed since. The public page keeps the published version. */
+  current: boolean;
+}
+
+/** What anyone with the link gets: the drawn view, never the dataset's rows, the history or the chat. */
+export interface PublicChart {
+  name: string;
+  publishedAt: string;
+  view: ChartView;
+  /** Without filters and folded branches. */
+  state: VizState;
+  /** Only the columns the chart uses, without statistics. */
+  profile: DatasetProfile;
+  /** For the sample datasets, to give credit. */
+  source: { name: string; credit: string | null } | null;
 }
 
 /*
@@ -130,6 +155,9 @@ export interface Visualization extends VisualizationSummary {
  * POST   /api/visualizations/:id/chat  { rev, message } -> { visualization, reply: ChatMessage }
  *        Runs the assistant. It may add steps; the returned visualization has them. Up to ~75 s.
  * DELETE /api/visualizations/:id/chat                 -> { visualization }   (clears the conversation, keeps the history)
+ * POST   /api/visualizations/:id/publish  { rev }     -> { visualization }   (makes the chart public as it is now, or updates the public version)
+ * DELETE /api/visualizations/:id/publish              -> { visualization }   (the link stops working at once)
+ * GET    /api/public/:slug                            -> { chart: PublicChart }   (no sign-in needed)
  * GET    /api/visualizations/:id/events               -> text/event-stream: `event: changed\ndata: {"rev": n}` whenever it changes,
  *        so a second tab (or a slow chat reply) picks changes up. The browser then refetches.
  */
