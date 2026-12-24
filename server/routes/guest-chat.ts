@@ -1,0 +1,107 @@
+/**
+ * The assistant for someone without an account: a few messages for each address, ever. The chart and, for an upload, the file
+ * come with each message. They are saved under a throwaway user while the assistant works, so that it runs exactly as it does
+ * for an account, and deleted before the answer is sent.
+ */
+import { createHmac, randomUUID } from 'node:crypto';
+import { Router, type Request } from 'express';
+import multer from 'multer';
+import type { GuestAllowance } from '../../shared/api';
+import { runChat } from '../agents/chat';
+import { parseUpload } from '../datasets/parse';
+import { prepare } from '../datasets/store';
+import { badRequest, HttpError } from '../http/errors';
+import { addressKey, limiter } from '../http/security';
+import { browserChart, restoreChart, type BrowserChart } from '../viz/restore';
+import { cleanMessage } from '../agents/chat';
+import type { Services } from './shared';
+
+/** All guests are one company to the agent service, so that together they have one daily limit, apart from the accounts'. */
+export const GUEST_ORG = 'guests';
+export const GUEST_PREFIX = 'guest-';
+export const GUEST_MESSAGES = 2;
+/** Each one holds a whole file in memory. */
+const AT_ONCE = 3;
+
+export function guestChatRoutes(services: Services) {
+  const { db, config } = services;
+  const router = Router();
+  const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: config.maxBytes, files: 1, fields: 3, fieldSize: 1024 * 1024, parts: 4 },
+  }).single('file');
+  let running = 0;
+
+  // The address itself is not kept.
+  const who = (req: Request) => createHmac('sha256', config.agents?.passKey ?? 'vizpilot').update(addressKey(req)).digest('hex');
+  const left = async (address: string) => {
+    const [row] = await db.query('SELECT used FROM guest_chats WHERE address = $1', [address]);
+    return Math.max(0, GUEST_MESSAGES - Number(row?.used ?? 0));
+  };
+  const spent = () => new HttpError(403, 'guest_limit', 'You have used your free messages. Sign up or sign in to keep talking to the assistant.');
+
+  router.get('/api/guest/chat', limiter(120, 60_000), async (req, res) => {
+    const allowance: GuestAllowance = { remaining: await left(who(req)), limit: GUEST_MESSAGES };
+    res.json(allowance);
+  });
+
+  router.post('/api/guest/chat', limiter(10, 60_000), async (req, res, next) => {
+    // Before the upload is read.
+    if (!(await left(who(req)))) throw spent();
+    if (running >= AT_ONCE) throw new HttpError(429, 'busy', 'The assistant is busy. Please try again in a moment.');
+    running++;
+    res.once('close', () => { running--; });
+    next();
+  }, upload, async (req, res) => {
+    let chart: BrowserChart;
+    try {
+      chart = browserChart.parse(JSON.parse(String(req.body?.chart)));
+    } catch (error) {
+      if (error instanceof SyntaxError) throw badRequest('The chart was not understood.');
+      throw error;
+    }
+    const message = cleanMessage(String(req.body?.message ?? '').slice(0, 2000));
+    const userId = `${GUEST_PREFIX}${randomUUID()}`;
+    const vizId = randomUUID();
+    const address = who(req);
+
+    // Left over from a crash.
+    await db.query(`DELETE FROM users WHERE id LIKE $1 AND created_at < now() - interval '10 minutes'`, [`${GUEST_PREFIX}%`]);
+    try {
+      await db.transaction(async (tx) => {
+        await tx.query('INSERT INTO users (id, email, name) VALUES ($1,$2,$3)', [userId, `${userId}@guest.invalid`, 'Guest']);
+        let datasetId = chart.datasetId;
+        if (req.file) {
+          const table = parseUpload(Buffer.from(req.file.originalname, 'latin1').toString('utf8'), req.file.buffer, config);
+          const { profile, rows, data } = prepare(table);
+          datasetId = randomUUID();
+          await tx.query(
+            `INSERT INTO datasets (id, owner_id, name, description, source, row_count, column_count, profile, data)
+             VALUES ($1,$2,'Your data','',NULL,$3,$4,$5,$6)`,
+            [datasetId, userId, rows.length, table.columns.length, JSON.stringify(profile), data],
+          );
+        }
+        await restoreChart(tx, userId, vizId, { ...chart, datasetId });
+      });
+
+      // Counted only once the chart is good, and in one statement, so that messages sent together can't slip past.
+      const [counted] = await db.query(
+        `INSERT INTO guest_chats (address, used) VALUES ($1,1)
+         ON CONFLICT (address) DO UPDATE SET used = guest_chats.used + 1 WHERE guest_chats.used < $2 RETURNING used`,
+        [address, GUEST_MESSAGES],
+      );
+      if (!counted) throw spent();
+      try {
+        const { visualization } = await runChat(services, userId, vizId, message, GUEST_ORG);
+        res.json({ visualization, remaining: await left(address), limit: GUEST_MESSAGES });
+      } catch (error) {
+        await db.query('UPDATE guest_chats SET used = used - 1 WHERE address = $1', [address]);
+        throw error;
+      }
+    } finally {
+      await db.query('DELETE FROM users WHERE id = $1', [userId]);
+    }
+  });
+
+  return router;
+}

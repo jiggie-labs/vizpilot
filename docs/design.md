@@ -75,6 +75,7 @@ Tables (all ids are UUID text, times `timestamptz`):
 | `chat_messages` | id, viz_id, role, content, steps jsonb (int[]), steps_discarded bool, created_at |
 | `agent_turns` | user_id primary key, viz_id, started_at. The chat a user has in flight, so a tool call knows its visualization |
 | `imports` | user_id, client_id, target_id. What was brought over from a browser, so asking twice saves once |
+| `guest_chats` | address (hashed), used. Assistant messages sent without an account |
 
 - Sign-in: email + password (scrypt), a random session id in an HttpOnly, Secure, SameSite=Lax cookie, 30 days. Google and GitHub OAuth (authorization code, `state` in a short cookie) when `GOOGLE_CLIENT_ID`/`_SECRET` or `GITHUB_CLIENT_ID`/`_SECRET` are set. An OAuth sign-in with a verified email joins the account with that email.
 - The account page is `/signup`; `/signin` is linked from it (`/login` redirects). Signing up with a taken address answers `409 email_taken`, and the page moves to sign-in with the address filled in. This tells the caller the address has an account, so sign-up is limited to 20 an address in 15 minutes.
@@ -88,17 +89,23 @@ Tables (all ids are UUID text, times `timestamptz`):
 The app works without signing in. `web/src/lib/api.ts` has one `api` object: for a guest, the calls about their work are answered by `web/src/lib/guest/store.ts`, in the browser, with the same vizkit and the same file parser as the server. So the pages don't know the difference.
 
 - **Stored in IndexedDB** (uploads can be 10 MB, too much for localStorage): uploaded datasets (the file and its typed rows), charts with their history and name, and copies of examples with their conversation. The same limits as an account (30 datasets, 200 charts). A full browser gets a message; one that gives no database keeps the work in memory and says so.
-- **Read from the server:** the sample datasets and examples, by `GET /api/samples/*`. These queries can only find rows with no owner. Guests write nothing to the server.
+- **Read from the server:** the sample datasets and examples, by `GET /api/samples/*`. These queries can only find rows with no owner. Apart from the assistant's free messages (below), guests write nothing to the server.
 - **Needs an account**, enforced by the server (`401`):
 
 | Feature | Why |
 |---|---|
 | Publish, update, unpublish | A public link lives on the server, and only an owner can change it or take it down |
-| The assistant (chat) | A paid model with daily caps counted per user |
+| The assistant, after two messages | A paid model with daily caps |
 | Saving beyond this browser, opening on another device | There is nobody to give the data back to |
 | Opening an account's chart or dataset by its address | It is private |
 
 Nothing else does. Public pages (`/p/:slug`) never did.
+
+**The assistant's free messages** (`server/routes/guest-chat.ts`): two for each IP address (IPv6: each /56), over any chart, never reset. The count is in `guest_chats`, under a hash of the address, so it survives restarts and clearing the browser. People behind one address share them.
+
+- Each message carries the chart and, for an upload, the file. The server saves them under a throwaway `guest-…` user, runs the same chat turn and tools as for an account, and deletes it all before answering. The conversation lives in the browser, and moves into the account with the chart.
+- At the agent service all guests are one company, `guests`, so together they can spend at most one account's daily limit, and can't use up what accounts have. The built-in assistant answers after that.
+- At most three guest turns run at once.
 
 **Moving into an account** (`web/src/lib/guest/move.ts`), on sign-up, sign-in, or any later start with work still in the browser:
 

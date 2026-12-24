@@ -1,13 +1,20 @@
 import type { ChatMessage, Visualization } from '../../shared/api';
 import { emitChanged } from '../events';
-import { HttpError } from '../http/errors';
+import { badRequest, HttpError } from '../http/errors';
 import type { Services } from '../routes/shared';
 import { bumpRev, fullViz, insertMessage, listChat, listSteps } from '../viz/store';
 import { builtinReply } from './builtin';
 
+/** Control characters are refused by the database and by the agent service. */
+export function cleanMessage(text: string): string {
+  const message = text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]|[\uD800-\uDFFF]/gu, '').trim();
+  if (!message) throw badRequest('Type a message.');
+  return message;
+}
+
 /** One chat turn: saves the question, asks the assistant, saves the answer with the steps it added. */
 export async function runChat(
-  { db, agents }: Services, userId: string, vizId: string, message: string,
+  { db, agents }: Services, userId: string, vizId: string, message: string, orgId?: string,
 ): Promise<{ visualization: Visualization; reply: ChatMessage }> {
   // One at a time for each user, so that a tool call knows its visualization. An old row is left over from a crash.
   const claimed = await db.query(
@@ -28,7 +35,7 @@ export async function runChat(
     if (!agents) content = await builtinReply({ db, userId, vizId }, message);
     else {
       try {
-        content = await agents.reply({ userId, vizId, history, message });
+        content = await agents.reply({ userId, orgId, vizId, history, message });
       } catch (error) {
         console.warn(`The agent service gave no answer: ${error instanceof Error ? error.message : 'error'}`);
         // If it already changed something, say what, and don't change it a second time.

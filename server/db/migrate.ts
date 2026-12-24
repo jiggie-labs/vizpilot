@@ -98,6 +98,11 @@ CREATE TABLE IF NOT EXISTS imports (
   created_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (user_id, client_id)
 );
+-- How many assistant messages each address has sent without an account. The address is stored hashed.
+CREATE TABLE IF NOT EXISTS guest_chats (
+  address text PRIMARY KEY,
+  used int NOT NULL
+);
 CREATE INDEX IF NOT EXISTS datasets_owner ON datasets (owner_id);
 CREATE INDEX IF NOT EXISTS visualizations_owner ON visualizations (owner_id);
 CREATE INDEX IF NOT EXISTS chat_viz ON chat_messages (viz_id, seq);

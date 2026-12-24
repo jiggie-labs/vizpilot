@@ -198,6 +198,8 @@ tbody th { font-weight: 600; }
 .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--app-border); }
 .auth-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
 .auth-links.end { justify-content: flex-end; }
+.chat-free { padding: 8px 20px 0; font-size: 13px; border-top: 1px solid var(--app-border); }
+.chat-free + .chat-input { border-top: 0; }
 .chat-signin { display: grid; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--app-border); }
 
 /* Dialogs */

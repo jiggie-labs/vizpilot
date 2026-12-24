@@ -1,5 +1,5 @@
 import type {
-  AuthProviders, ChatMessage, Dataset, DatasetSummary, PublicChart, Recommendation, Row, UploadLimits, User, VizAction, Visualization, VisualizationSummary,
+  AuthProviders, ChatMessage, Dataset, DatasetSummary, GuestAllowance, PublicChart, Recommendation, Row, UploadLimits, User, VizAction, Visualization, VisualizationSummary,
 } from '../../../shared/api';
 
 export class ApiError extends Error {
@@ -56,8 +56,7 @@ export interface ImportViz {
   head: number;
   steps: { by: 'user' | 'agent'; actions: VizAction[] }[];
   exampleId: string | null;
-  keepChat: boolean;
-  keptSteps: number;
+  chat: Pick<ChatMessage, 'role' | 'content' | 'steps' | 'stepsDiscarded'>[];
 }
 
 /** Calls to the server. */
@@ -99,6 +98,14 @@ export const server = {
   sampleRows: (id: string) => get<{ rows: Row[] }>(`/samples/datasets/${encodeURIComponent(id)}/rows`).then((r) => r.rows),
   examples: () => get<{ visualizations: VisualizationSummary[] }>('/samples/visualizations').then((r) => r.visualizations),
   example: (id: string) => get<V>(`/samples/visualizations/${encodeURIComponent(id)}`).then((r) => r.visualization),
+  guestAllowance: () => get<GuestAllowance>('/guest/chat'),
+  guestChat: (message: string, chart: Omit<ImportViz, 'clientId'>, file: File | null) => {
+    const form = new FormData();
+    form.append('message', message);
+    form.append('chart', JSON.stringify(chart));
+    if (file) form.append('file', file);
+    return post<V & GuestAllowance>('/guest/chat', form);
+  },
   publicChart: (slug: string) => get<{ chart: PublicChart }>(`/public/${encodeURIComponent(slug)}`).then((r) => r.chart),
   eventsUrl: (id: string) => `/api${viz(id, '/events')}`,
 };

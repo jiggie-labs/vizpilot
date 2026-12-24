@@ -43,32 +43,32 @@ export function earlierTurns(history: Turn[]): Turn[] {
 export class AgentServiceProvider implements AgentProvider {
   constructor(private readonly config: AgentServiceConfig, private readonly fetcher: typeof fetch = fetch) {}
 
-  async reply({ userId, history, message }: Parameters<AgentProvider['reply']>[0]): Promise<string> {
-    const run = await this.ask(userId, {
+  async reply({ userId, orgId = userId, history, message }: Parameters<AgentProvider['reply']>[0]): Promise<string> {
+    const run = await this.ask(orgId, {
       request_id: randomUUID(), agent: 'viz', user_id: userId, message, history: earlierTurns(history),
     });
     if (run.status === 'done' && (run.outcome === 'refused' || run.outcome === 'not_here')) return REFUSAL;
     if (run.status === 'done' && run.answer?.trim()) return run.answer.trim();
     // A run that goes on could change the chart after we've answered.
-    if (run.status === 'running' && run.id && /^[0-9a-f]{32}$/.test(run.id)) await this.stop(userId, run.id);
+    if (run.status === 'running' && run.id && /^[0-9a-f]{32}$/.test(run.id)) await this.stop(orgId, userId, run.id);
     // The reason is one of the service's own fixed sentences. It holds no client text.
     throw new Error(`the run ended as ${run.status}: ${run.reason ?? 'no answer'}`);
   }
 
-  private headers(userId: string) {
-    return { Authorization: `Bearer ${this.config.appKey}`, 'X-Org-Id': userId, 'Content-Type': 'application/json' };
+  private headers(orgId: string) {
+    return { Authorization: `Bearer ${this.config.appKey}`, 'X-Org-Id': orgId, 'Content-Type': 'application/json' };
   }
 
-  private async stop(userId: string, runId: string): Promise<void> {
+  private async stop(orgId: string, userId: string, runId: string): Promise<void> {
     await this.fetcher(`${this.config.url}/v1/runs/${runId}/stop`, {
-      method: 'POST', headers: this.headers(userId), body: JSON.stringify({ by: userId }), redirect: 'error', signal: AbortSignal.timeout(5000),
+      method: 'POST', headers: this.headers(orgId), body: JSON.stringify({ by: userId }), redirect: 'error', signal: AbortSignal.timeout(5000),
     }).catch(() => {});
   }
 
-  private async ask(userId: string, body: Record<string, unknown>): Promise<Run> {
+  private async ask(orgId: string, body: Record<string, unknown>): Promise<Run> {
     const request = () => this.fetcher(`${this.config.url}/v1/runs?wait=${WAIT_SECONDS}`, {
       method: 'POST',
-      headers: this.headers(userId),
+      headers: this.headers(orgId),
       body: JSON.stringify(body),
       redirect: 'error',
       signal: AbortSignal.timeout((WAIT_SECONDS + START_SECONDS) * 1000),

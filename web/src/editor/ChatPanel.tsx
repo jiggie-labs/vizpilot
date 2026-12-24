@@ -34,15 +34,20 @@ function StepChips({ message, viz, onGo }: { message: ChatMessage; viz: Visualiz
   );
 }
 
-interface Props { viz: Visualization; snap: VizSnapshot; store: VizStore; chart: ReactNode; onClose: () => void; signInNext: string | null }
+interface Props {
+  viz: Visualization; snap: VizSnapshot; store: VizStore; chart: ReactNode; onClose: () => void;
+  /** Null when signed in. */
+  guest: { next: string; remaining: number | null } | null;
+}
 
-/** `signInNext` is set for a guest: they can read a conversation, and are asked to sign in instead of writing. */
-export function ChatPanel({ viz, snap, store, chart, onClose, signInNext }: Props) {
+/** A guest has a few free messages, and is then asked to sign in instead of writing. */
+export function ChatPanel({ viz, snap, store, chart, onClose, guest }: Props) {
   const [draft, setDraft] = useState('');
   const input = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const prompts = useMemo(() => suggestions(viz), [viz]);
   const busy = snap.asking !== null;
+  const usedUp = guest !== null && guest.remaining === 0 && !busy;
   const [showChart, setShowChart] = useState(true);
   // The server may already hold the message being answered, if a refetch came in the middle.
   const last = viz.chat.at(-1);
@@ -71,7 +76,7 @@ export function ChatPanel({ viz, snap, store, chart, onClose, signInNext }: Prop
     >
       {showChart && <div className="chat-chart">{chart}</div>}
       <div className="chat-log" role="log" aria-label="Conversation" tabIndex={0}>
-        {!viz.chat.length && !busy && !signInNext && (
+        {!viz.chat.length && !busy && !usedUp && (
           <div className="chat-empty">
             <p>Ask how to read this chart, which chart to use, or tell the assistant what to change. Its changes appear above and in the history, so you can undo them.</p>
             <div className="chips">{prompts.map((p) => <button key={p} type="button" className="chip" onClick={() => send(p)}>{p}</button>)}</div>
@@ -89,14 +94,20 @@ export function ChatPanel({ viz, snap, store, chart, onClose, signInNext }: Prop
         {snap.chatError && <LoadError message={snap.chatError} />}
         <div ref={end} />
       </div>
-      {signInNext ? (
+      {usedUp ? (
         <div className="chat-signin">
-          <p><strong>Sign up or sign in to talk to the assistant.</strong></p>
+          <p><strong>You've used your free messages. Sign up or sign in to keep talking to the assistant.</strong></p>
           <p className="muted">It reads your chart, explains it and changes it for you. Your work comes with you.</p>
-          <AccountButtons next={signInNext} />
+          <AccountButtons next={guest.next} />
         </div>
       ) : (
-        <form className="chat-input" onSubmit={submit}>
+        <>
+          {guest && guest.remaining !== null && (
+            <p className="chat-free muted" role="status">
+              {guest.remaining} free {guest.remaining === 1 ? 'message' : 'messages'} left without an account. Your chart and its data are sent to the assistant.
+            </p>
+          )}
+          <form className="chat-input" onSubmit={submit}>
           <textarea
             ref={input} rows={2} maxLength={MAX_MESSAGE} aria-label="Message to the assistant" placeholder={busy ? 'Waiting for the reply…' : 'Ask a question or say what to change'}
             value={draft} disabled={busy} onChange={(e) => setDraft(e.target.value)}
@@ -104,6 +115,7 @@ export function ChatPanel({ viz, snap, store, chart, onClose, signInNext }: Prop
           />
           <button className="btn btn-primary" disabled={busy || !draft.trim()}>Send</button>
         </form>
+        </>
       )}
     </Modal>
   );

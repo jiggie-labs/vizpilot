@@ -190,7 +190,7 @@ describe('moving a guest’s work into an account', () => {
   it('works out the states itself, and refuses what can’t be done', async () => {
     const user = await signUp(t.app, 'forger@example.com');
     const body = {
-      clientId: 'c1', datasetId: 'ds-sales', name: 'x', chartType: 'bar', head: 1, exampleId: null, keepChat: false, keptSteps: 0,
+      clientId: 'c1', datasetId: 'ds-sales', name: 'x', chartType: 'bar', head: 1, exampleId: null, chat: [],
       steps: [{ by: 'user', actions: [{ type: 'group_by', column: 'nope' }] }],
     };
     expect((await user.post('/api/visualizations/import', body)).status).toBe(400);
