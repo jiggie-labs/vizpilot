@@ -1,7 +1,7 @@
 // What the assistant is told, and which tools it has. `npm run agents` writes agents.json, which the agent service reads.
 // Raise VERSION with every change to the words, so that saved runs say which ones they used.
 import { REFUSAL } from '../server/agents/service';
-import { ACTION_SCHEMA } from '../vizkit/src/index';
+import { ACTION_SCHEMA } from 'vizkit';
 
 export const VERSION = '1';
 
@@ -66,3 +66,6 @@ export const agentsFile = {
     },
   },
 };
+
+/** The exact text of agents.json. */
+export const agentsJson = () => `${JSON.stringify(agentsFile, null, 2)}\n`;
