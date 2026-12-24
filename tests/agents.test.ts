@@ -1,7 +1,8 @@
 import { createHash, createHmac } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { agentsFile } from '../agents/agents';
+import { agentsFile, agentsJson } from '../agents/agents';
 import { AgentServiceProvider, REFUSAL } from '../server/agents/service';
 import { tools } from '../server/agents/tools';
 import type { AgentProvider } from '../server/agents/provider';
@@ -146,4 +147,9 @@ describe('the agents file', () => {
       expect(JSON.stringify(tool.parameters)).not.toContain('$ref');
     }
   });
+});
+
+it('agents.json is what `npm run agents` would write', () => {
+  const committed = readFileSync(new URL('../agents/agents.json', import.meta.url), 'utf8');
+  expect(committed, 'agents.json is stale: run `npm run agents`').toBe(agentsJson());
 });
