@@ -19,7 +19,8 @@
     "start": "node dist/server/index.js",
     "agents": "tsx scripts/write-agents.ts",
     "test:e2e": "playwright test --project=app --project=lab",
-    "test:assistant": "playwright test --project=assistant"
+    "test:assistant": "playwright test --project=assistant",
+    "eval": "tsx evals/run.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
