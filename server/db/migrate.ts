@@ -103,6 +103,25 @@ CREATE TABLE IF NOT EXISTS guest_chats (
   address text PRIMARY KEY,
   used int NOT NULL
 );
+-- Added by the security pass. Only additions, so that an older release keeps working beside them.
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS created_at timestamptz;
+ALTER TABLE sessions ALTER COLUMN created_at SET DEFAULT now();
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS device text;
+ALTER TABLE tool_calls ADD COLUMN IF NOT EXISTS user_id text;
+-- Rate limit counters, so that a limit holds across instances and restarts. The key is a hash.
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key text PRIMARY KEY,
+  hits int NOT NULL,
+  reset_at timestamptz NOT NULL
+);
+-- Who did what, and when. No names, addresses or content. It outlives the account, so no reference to users.
+CREATE TABLE IF NOT EXISTS audit_log (
+  id bigserial PRIMARY KEY,
+  at timestamptz NOT NULL DEFAULT now(),
+  user_id text,
+  action text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS audit_user ON audit_log (user_id, at);
 CREATE INDEX IF NOT EXISTS datasets_owner ON datasets (owner_id);
 CREATE INDEX IF NOT EXISTS visualizations_owner ON visualizations (owner_id);
 CREATE INDEX IF NOT EXISTS chat_viz ON chat_messages (viz_id, seq);

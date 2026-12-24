@@ -34,6 +34,7 @@ export default function PublicPage() {
       <main className="canvas" aria-label="Chart"><Chart view={chart.view} state={chart.state} profile={chart.profile} /></main>
       <footer className="public-foot muted">
         <span>Published {new Date(chart.publishedAt).toLocaleDateString(undefined, { dateStyle: 'medium' })}</span>
+        <Link to="/privacy">Privacy</Link>
         {chart.source && <span>Data: {chart.source.name}{chart.source.credit && <>. {linked(chart.source.credit)}</>}</span>}
       </footer>
     </div>

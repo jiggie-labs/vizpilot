@@ -30,6 +30,8 @@ const badRequest = (message: string) => new ParseError(400, message);
 const clean = (text: string) => text.replace(/\u0000|[\uD800-\uDFFF]/gu, '');
 const RESERVED = new Set(['__proto__', 'constructor', 'prototype']);
 const MAX_CELL = 10_000;
+/** Far more than a row of cells this long needs. A longer line is one that would be split into millions of cells. */
+const MAX_LINE = 1_000_000;
 
 /** Trims names, fills empty ones, and numbers repeats: "a", "a 2", "a 3". */
 export function cleanHeaders(names: string[]): string[] {
@@ -61,10 +63,77 @@ function checkSize(rows: number, columns: number, { maxRows, maxColumns }: Limit
 
 const toCell = (value: string) => clean(value).slice(0, MAX_CELL);
 
+const tooMany = (maxRows: number) => tooBig(`The file has more than ${maxRows.toLocaleString('en-US')} rows. The limit is ${maxRows.toLocaleString('en-US')}.`);
+
+/** Zip (and so Excel), PDF, gzip, old Office and Linux programs. */
+const BINARY_STARTS = [[0x50, 0x4b, 0x03, 0x04], [0x25, 0x50, 0x44, 0x46, 0x2d], [0x1f, 0x8b], [0xd0, 0xcf, 0x11, 0xe0], [0x7f, 0x45, 0x4c, 0x46]];
+
+/** A renamed spreadsheet or image is refused by what is in it, whatever its name says. Text holds no zero bytes. */
+function checkIsText(data: Uint8Array) {
+  if (BINARY_STARTS.some((start) => start.every((byte, i) => data[i] === byte)) || data.includes(0)) {
+    throw badRequest('This isn’t a text file. Save it as CSV (UTF-8), TSV or JSON and upload that.');
+  }
+}
+
+function checkLines(text: string) {
+  for (let start = 0; start < text.length;) {
+    let end = text.indexOf('\n', start);
+    if (end < 0) end = text.indexOf('\r', start);
+    if (end < 0) end = text.length;
+    // Old Mac files end lines with \r alone.
+    if (end - start > MAX_LINE && text.slice(start, end).split('\r').some((line) => line.length > MAX_LINE)) {
+      throw tooBig('The file has a line that is too long.');
+    }
+    start = end + 1;
+  }
+}
+
+/**
+ * Looks over JSON before it is turned into objects: a small file can ask for millions of them. Only brackets and commas
+ * outside strings are counted, in one pass that keeps nothing.
+ */
+function checkJsonShape(text: string, { maxRows, maxColumns }: Limits) {
+  let depth = 0;
+  let objects = 0;
+  let commas = 0;
+  let inObject = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (c === 34) {
+      for (i++; i < text.length && text.charCodeAt(i) !== 34; i++) if (text.charCodeAt(i) === 92) i++;
+    } else if (c === 91 || c === 123) {
+      if (++depth > 2) throw badRequest('A JSON file needs to be an array of flat objects, one per row.');
+      if (c === 123) inObject = 0;
+      if (c === 123 && ++objects > maxRows) throw tooMany(maxRows);
+    } else if (c === 93 || c === 125) depth--;
+    else if (c === 44) {
+      if (depth > 1 && ++inObject > 1000) throw tooBig(`The file has too many columns. The limit is ${maxColumns}.`);
+      if (++commas > (maxRows + 1) * (maxColumns + 1)) throw tooBig('The file has too many values.');
+    }
+  }
+}
+
 function parseDelimited(text: string, delimiter: string, limits: Limits): Table {
-  const parsed = Papa.parse<string[]>(text, { delimiter, header: false, skipEmptyLines: 'greedy' });
-  if (parsed.errors.some((e) => e.type === 'Quotes')) throw badRequest('The file has a quote that is never closed.');
-  const [header, ...body] = parsed.data;
+  checkLines(text);
+  const data: string[][] = [];
+  let unclosed = false;
+  let over = false;
+  // Row by row, so that reading stops at the limit instead of after the whole file is in memory.
+  Papa.parse<string[]>(text, {
+    delimiter, header: false, skipEmptyLines: 'greedy',
+    step: (result, parser) => {
+      unclosed ||= result.errors.some((e) => e.type === 'Quotes');
+      if (data.length === 0 && result.data.length > limits.maxColumns) checkSize(1, result.data.length, limits);
+      data.push(result.data);
+      if (data.length > limits.maxRows + 1) {
+        over = true;
+        parser.abort();
+      }
+    },
+  });
+  if (unclosed) throw badRequest('The file has a quote that is never closed.');
+  if (over) throw tooMany(limits.maxRows);
+  const [header, ...body] = data;
   if (!header) throw badRequest('The file is empty.');
   checkSize(body.length, header.length, limits);
   // A row longer than the header means the header doesn't name every column.
@@ -76,6 +145,7 @@ function parseDelimited(text: string, delimiter: string, limits: Limits): Table 
 }
 
 function parseJson(text: string, limits: Limits): Table {
+  checkJsonShape(text, limits);
   let data: unknown;
   try {
     data = JSON.parse(text);
@@ -106,6 +176,7 @@ function parseJson(text: string, limits: Limits): Table {
 /** A .csv, .tsv or .json upload as text cells. Throws a 400 or 413 with words for the person. */
 export function parseUpload(filename: string, data: Uint8Array, limits: Limits): Table {
   const extension = /\.([a-z]+)$/i.exec(filename)?.[1]?.toLowerCase();
+  checkIsText(data);
   const text = decode(data).replace(/^\uFEFF/, '');
   if (extension === 'csv') return parseDelimited(text, '', limits);
   if (extension === 'tsv') return parseDelimited(text, '\t', limits);

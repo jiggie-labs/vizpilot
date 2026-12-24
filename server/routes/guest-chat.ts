@@ -4,14 +4,14 @@
  * for an account, and deleted before the answer is sent.
  */
 import { createHmac, randomUUID } from 'node:crypto';
-import { Router, type Request } from 'express';
+import { Router, type Request, type Response } from 'express';
 import multer from 'multer';
 import type { GuestAllowance } from '../../shared/api';
 import { runChat } from '../agents/chat';
 import { parseUpload } from '../datasets/parse';
 import { prepare } from '../datasets/store';
 import { badRequest, HttpError } from '../http/errors';
-import { addressKey, limiter } from '../http/security';
+import { addressKey, limiters } from '../http/security';
 import { browserChart, restoreChart, type BrowserChart } from '../viz/restore';
 import { cleanMessage } from '../agents/chat';
 import type { Services } from './shared';
@@ -26,6 +26,7 @@ const AT_ONCE = 3;
 export function guestChatRoutes(services: Services) {
   const { db, config } = services;
   const router = Router();
+  const limit = limiters(services);
   const upload = multer({
     storage: multer.memoryStorage(),
     limits: { fileSize: config.maxBytes, files: 1, fields: 3, fieldSize: 1024 * 1024, parts: 4 },
@@ -40,19 +41,31 @@ export function guestChatRoutes(services: Services) {
   };
   const spent = () => new HttpError(403, 'guest_limit', 'You have used your free messages. Sign up or sign in to keep talking to the assistant.');
 
-  router.get('/api/guest/chat', limiter(120, 60_000), async (req, res) => {
+  router.get('/api/guest/chat', limit('guest-allowance', 120, 60_000), async (req, res) => {
     const allowance: GuestAllowance = { remaining: await left(who(req)), limit: GUEST_MESSAGES };
     res.json(allowance);
   });
 
-  router.post('/api/guest/chat', limiter(10, 60_000), async (req, res, next) => {
+  const receive = (req: Request, res: Response) =>
+    new Promise<void>((resolve, reject) => upload(req, res, (error?: unknown) => (error ? reject(error) : resolve())));
+
+  router.post('/api/guest/chat', limit('guest-chat', 10, 60_000), async (req, res) => {
     // Before the upload is read.
     if (!(await left(who(req)))) throw spent();
+    // Gone already: there is nothing to read, and the reading would never end.
+    if (req.socket.destroyed) return;
     if (running >= AT_ONCE) throw new HttpError(429, 'busy', 'The assistant is busy. Please try again in a moment.');
     running++;
-    res.once('close', () => { running--; });
-    next();
-  }, upload, async (req, res) => {
+    // Held until the work is over, not until the connection closes: the work goes on without its caller.
+    try {
+      await receive(req, res);
+      await turn(req, res);
+    } finally {
+      running--;
+    }
+  });
+
+  async function turn(req: Request, res: Response) {
     let chart: BrowserChart;
     try {
       chart = browserChart.parse(JSON.parse(String(req.body?.chart)));
@@ -99,9 +112,10 @@ export function guestChatRoutes(services: Services) {
         throw error;
       }
     } finally {
+      await db.query('DELETE FROM tool_calls WHERE user_id = $1', [userId]);
       await db.query('DELETE FROM users WHERE id = $1', [userId]);
     }
-  });
+  }
 
   return router;
 }

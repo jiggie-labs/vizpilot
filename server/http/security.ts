@@ -2,7 +2,9 @@ import type { Request, RequestHandler } from 'express';
 import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import type { Config } from '../config';
+import type { Db } from '../db';
 import { HttpError } from './errors';
+import { DbLimitStore } from './limit-store';
 
 export const headers = (config: Config) =>
   helmet({
@@ -11,10 +13,17 @@ export const headers = (config: Config) =>
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'"],
-        // Charts set inline styles.
-        styleSrc: ["'self'", "'unsafe-inline'"],
+        // Observable Plot draws each chart with a <style> element and style attributes, so both kinds stay allowed. No
+        // markup from data is ever parsed, and the other directives leave a style nowhere to send anything.
+        styleSrc: ["'self'"],
+        styleSrcElem: ["'self'", "'unsafe-inline'"],
+        styleSrcAttr: ["'unsafe-inline'"],
+        scriptSrcAttr: ["'none'"],
         imgSrc: ["'self'", 'data:', 'blob:'],
-        fontSrc: ["'self'", 'data:'],
+        fontSrc: ["'self'"],
+        workerSrc: ["'none'"],
+        frameSrc: ["'none'"],
+        mediaSrc: ["'none'"],
         connectSrc: ["'self'"],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
@@ -27,6 +36,12 @@ export const headers = (config: Config) =>
     referrerPolicy: { policy: 'no-referrer' },
   });
 
+/** Helmet has no setting for this one. Nothing here uses any of these. */
+export const permissions: RequestHandler = (_req, res, next) => {
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()');
+  next();
+};
+
 /** A page on another site can't set this header without a CORS preflight, which we never allow. */
 export const requireAppHeader: RequestHandler = (req, _res, next) => {
   if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && req.headers['x-requested-with'] !== 'vizpilot') {
@@ -37,10 +52,14 @@ export const requireAppHeader: RequestHandler = (req, _res, next) => {
 
 export const addressKey = (req: Request) => ipKeyGenerator(req.ip ?? '');
 
-export function limiter(limit: number, windowMs: number, options: { key?: (req: Request) => string; failuresOnly?: boolean } = {}) {
-  return rateLimit({
+export type Limiter = (name: string, limit: number, windowMs: number, options?: { key?: (req: Request) => string; failuresOnly?: boolean }) => RequestHandler;
+
+/** Limits counted in the database. Each needs its own `name`: two limits with one name would share their counts. */
+export function limiters({ db, config }: { db: Db; config: Config }): Limiter {
+  return (name, limit, windowMs, options = {}) => rateLimit({
     limit,
     windowMs,
+    store: new DbLimitStore(db, name, config.agents?.passKey ?? 'vizpilot'),
     keyGenerator: options.key ?? addressKey,
     skipSuccessfulRequests: options.failuresOnly ?? false,
     standardHeaders: 'draft-8',

@@ -3,16 +3,19 @@ import { Router } from 'express';
 import multer from 'multer';
 import { recommendCharts } from 'vizkit';
 import { MAX_DATASETS } from '../../shared/parse';
+import { audit } from '../audit';
 import { requireUser } from '../auth/sessions';
 import { parseUpload } from '../datasets/parse';
 import { findDataset, loadRows, prepare, SUMMARY_COLUMNS, toDataset, toSummary } from '../datasets/store';
-import type { Queryable } from '../db';
+import { lockUser, type Queryable } from '../db';
 import { badRequest, forbidden, HttpError } from '../http/errors';
-import { limiter } from '../http/security';
+import { limiters } from '../http/security';
 import { once } from '../imports';
 import type { Services } from './shared';
 
-export function datasetRoutes({ db, config }: Services) {
+export function datasetRoutes(services: Services) {
+  const { db, config } = services;
+  const limit = limiters(services);
   const router = Router();
   const signedIn = requireUser(db);
   const upload = multer({
@@ -28,7 +31,7 @@ export function datasetRoutes({ db, config }: Services) {
     res.json({ datasets: rows.map(toSummary) });
   });
 
-  router.post('/api/datasets', signedIn, limiter(30, 10 * 60_000, { key: (req) => req.user!.id }), upload, async (req, res) => {
+  router.post('/api/datasets', signedIn, limit('upload', 30, 10 * 60_000, { key: (req) => req.user!.id }), upload, async (req, res) => {
     const file = req.file;
     if (!file) throw badRequest('Choose a file to upload.');
     const userId = req.user!.id;
@@ -43,7 +46,8 @@ export function datasetRoutes({ db, config }: Services) {
     const { profile, rows, data } = prepare(table);
     const name = (typeof req.body?.name === 'string' && req.body.name.trim()) || filename.replace(/\.[a-z]+$/i, '') || 'Dataset';
     const insert = async (q: Queryable, id: string) => {
-      if (clientId && (await count(q)) >= MAX_DATASETS) throw full();
+      // Again, with the account locked, so that uploads sent together can't get past the limit.
+      if ((await count(q)) >= MAX_DATASETS) throw full();
       await q.query(
         `INSERT INTO datasets (id, owner_id, name, description, source, row_count, column_count, profile, data)
          VALUES ($1,$2,$3,'',NULL,$4,$5,$6,$7)`,
@@ -51,8 +55,13 @@ export function datasetRoutes({ db, config }: Services) {
       );
     };
     let id: string = randomUUID();
-    if (clientId) id = await db.transaction((tx) => once(tx, userId, clientId, 'datasets', (newId) => insert(tx, newId), id));
-    else await insert(db, id);
+    id = await db.transaction(async (tx) => {
+      await lockUser(tx, userId);
+      if (clientId) return once(tx, userId, clientId, 'datasets', (newId) => insert(tx, newId), id);
+      await insert(tx, id);
+      return id;
+    });
+    await audit(db, userId, 'dataset_uploaded');
     res.json({ dataset: toDataset(await findDataset(db, id, userId)) });
   });
 
@@ -77,6 +86,7 @@ export function datasetRoutes({ db, config }: Services) {
     const [used] = await db.query('SELECT 1 FROM visualizations WHERE dataset_id = $1 LIMIT 1', [found.id]);
     if (used) throw inUse();
     await db.query('DELETE FROM datasets WHERE id = $1 AND owner_id = $2', [found.id, req.user!.id]);
+    await audit(db, req.user!.id, 'dataset_deleted');
     res.json({ ok: true });
   });
 

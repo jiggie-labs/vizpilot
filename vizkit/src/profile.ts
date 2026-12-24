@@ -8,15 +8,26 @@ const BLANK_IN_TYPED = /^\s*(na|none|-|–|\.|\?|missing|unknown)\s*$/i;
 const YES = /^(true|yes)$/i;
 const NO = /^(false|no)$/i;
 
+/**
+ * No number, date or blank word is longer. Some of the patterns here take time that grows with the square of the text's
+ * length, so longer cells must never reach them.
+ */
+const LONGEST_TYPED = 100;
+const matches = (pattern: RegExp, v: string): boolean => {
+  const text = v.trim();
+  return text.length <= LONGEST_TYPED && pattern.test(text);
+};
+
 const isBlank = (v: unknown): boolean =>
-  v === null || v === undefined || (typeof v === 'number' && !Number.isFinite(v)) || (typeof v === 'string' && BLANK.test(v));
-const isTypedBlank = (v: unknown): boolean => isBlank(v) || (typeof v === 'string' && BLANK_IN_TYPED.test(v));
+  v === null || v === undefined || (typeof v === 'number' && !Number.isFinite(v)) || (typeof v === 'string' && matches(BLANK, v));
+const isTypedBlank = (v: unknown): boolean => isBlank(v) || (typeof v === 'string' && matches(BLANK_IN_TYPED, v));
 
 /** Reads "1,234.5", "$12", "45%", "(3)" and plain numbers. Codes with leading zeros, such as "02139", are not numbers. */
 export function parseNumber(v: unknown): number | null {
   if (typeof v === 'number') return Number.isFinite(v) ? v : null;
   if (typeof v !== 'string') return null;
   let s = v.trim();
+  if (s.length > LONGEST_TYPED) return null;
   if (/^[-+]?0\d/.test(s)) return null;
   let sign = 1;
   if (/^\(.+\)$/.test(s)) {
@@ -43,6 +54,7 @@ export function parseDate(v: unknown, dayFirst = false): string | null {
   if (v instanceof Date) return Number.isNaN(v.getTime()) ? null : v.toISOString();
   if (typeof v !== 'string') return null;
   const s = v.trim();
+  if (s.length > LONGEST_TYPED) return null;
   let m = /^(\d{4})[-/.](\d{1,2})(?:[-/.](\d{1,2}))?$/.exec(s);
   if (m) return isoDay(+m[1]!, +m[2]!, m[3] ? +m[3] : 1);
   if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(s)) {

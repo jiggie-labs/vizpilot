@@ -76,11 +76,20 @@ Tables (all ids are UUID text, times `timestamptz`):
 | `agent_turns` | user_id primary key, viz_id, started_at. The chat a user has in flight, so a tool call knows its visualization |
 | `imports` | user_id, client_id, target_id. What was brought over from a browser, so asking twice saves once |
 | `guest_chats` | address (hashed), used. Assistant messages sent without an account |
+| `tool_calls` | key, answer, user_id. Changes already made for the agent service, kept a day |
+| `rate_limits` | key (limit's name and a keyed hash), hits, reset_at |
+| `audit_log` | at, user_id, action. No personal content, and no reference to `users`, so it outlives the account |
 
-- Sign-in: email + password (scrypt), a random session id in an HttpOnly, Secure, SameSite=Lax cookie, 30 days. Google and GitHub OAuth (authorization code, `state` in a short cookie) when `GOOGLE_CLIENT_ID`/`_SECRET` or `GITHUB_CLIENT_ID`/`_SECRET` are set. An OAuth sign-in with a verified email joins the account with that email.
+`sessions` also has `created_at` and `device` ("Firefox on Windows"), both empty for sign-ins from before they were recorded. The schema only ever grows, so an older release can run against it.
+
+- Sign-in: email + password (scrypt), a random session id in an HttpOnly, Secure, SameSite=Lax cookie, 30 days. Google and GitHub OAuth (authorization code, `state` in a short cookie) when `GOOGLE_CLIENT_ID`/`_SECRET` or `GITHUB_CLIENT_ID`/`_SECRET` are set. An OAuth sign-in with a verified email joins the account with that email only if that account has no password: sign-up doesn't check addresses, so whoever set a password may not own it ([issue #3](https://github.com/joeflack4/vizpilot/issues/3)).
 - The account page is `/signup`; `/signin` is linked from it (`/login` redirects). Signing up with a taken address answers `409 email_taken`, and the page moves to sign-in with the address filled in. This tells the caller the address has an account, so sign-up is limited to 20 an address in 15 minutes.
-- Forgot password: a single-use token, 1 hour. Sent with Resend when `RESEND_API_KEY` and `MAIL_FROM` are set. Otherwise the link is only written to the server log (in development it is also returned as `devLink`).
+- Forgot password: a single-use token, 1 hour. Sent with Resend when `RESEND_API_KEY` and `MAIL_FROM` are set. Without them no link is made, and reset doesn't work (in development the link is returned as `devLink`). A link is never logged, and its token is after the `#`, so it isn't in request logs either.
 - Changes need `X-Requested-With: vizpilot` (stops cross-site forms) and are rate limited. Helmet, no `X-Powered-By`, `robots.txt` disallows all.
+- Rate limits are counted in the database (`server/http/limit-store.ts`), so they hold across instances and restarts. The guest assistant's three places and the live-update streams (8 an account) are per instance, because they guard that instance's memory and request slots.
+- CSP: everything from the site itself. Inline `<style>` elements and style attributes are allowed because Observable Plot draws with both; `style-src` itself, scripts, frames and workers are not loosened.
+- Account (`server/routes/account.ts`, `/account`): sessions with sign-out one or everywhere; a JSON export, streamed; deletion, confirmed by typing the email and the password. Deletion doesn't reach the agent service's own database.
+- `/privacy` says what is kept and where it goes. Change it with the code.
 - History: `POST .../actions` deletes steps with idx > head, appends one step, sets head to it. A chat message whose steps were deleted gets `steps_discarded = true`. `POST .../head` only moves the pointer.
 - Seeds: at startup, upsert the shared datasets from `data/datasets/*.csv` + `data/datasets/index.json`, and the examples from `data/examples/*.json`, by fixed ids.
 
@@ -145,4 +154,4 @@ Tools (the same functions for both providers, in `server/agents/tools.ts`):
 
 ## Limits
 
-Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`). 30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, and the agent service's own daily dollar limit.
+Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`), text only. Reading stops at a limit instead of loading the whole file, and a cell over 100 characters is never tried as a number or date. 30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, and the agent service's own daily dollar limit.

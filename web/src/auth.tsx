@@ -22,6 +22,8 @@ interface Auth {
   /** Also brings the guest's work into the account, before the app shows it. */
   signedIn: (user: User) => Promise<void>;
   signOut: () => Promise<void>;
+  /** The server has already ended the session, or deleted the account: forget them here. */
+  forget: (how: { deleted: boolean }) => Promise<void>;
   /** Guest work that couldn't be moved into the account. */
   leftover: { count: number; problem: string | null } | null;
   retryMove: () => Promise<void>;
@@ -121,12 +123,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [asGuest, load, nav]);
 
   const signOut = useCallback(async () => { await api.logout(); clearCaches(); asGuest(); }, [asGuest]);
+  const forget = useCallback(async ({ deleted }: { deleted: boolean }) => {
+    clearCaches();
+    asGuest();
+    // What never made it into a deleted account goes with it.
+    if (deleted && leftover) await discardGuestWork().catch(() => {});
+  }, [asGuest, leftover]);
   const retryMove = useCallback(async () => { if (userRef.current) await move(userRef.current); }, [move]);
   const discardLeftover = useCallback(async () => { await discardGuestWork(); setLeftover(null); }, []);
 
   const value = useMemo(
-    () => ({ user, providers, limits, loading, error, retry, signedIn, signOut, leftover, retryMove, discardLeftover }),
-    [user, providers, limits, loading, error, retry, signedIn, signOut, leftover, retryMove, discardLeftover],
+    () => ({ user, providers, limits, loading, error, retry, signedIn, signOut, forget, leftover, retryMove, discardLeftover }),
+    [user, providers, limits, loading, error, retry, signedIn, signOut, forget, leftover, retryMove, discardLeftover],
   );
   return (
     <Ctx.Provider value={value}>

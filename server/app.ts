@@ -7,7 +7,8 @@ import { AgentServiceProvider } from './agents/service';
 import { loadConfig, type Config } from './config';
 import type { Db } from './db';
 import { errorHandler, notFound } from './http/errors';
-import { headers, limiter, requireAppHeader } from './http/security';
+import { headers, limiters, permissions, requireAppHeader } from './http/security';
+import { accountRoutes } from './routes/account';
 import { agentToolRoutes } from './routes/agent-tools';
 import { authRoutes } from './routes/auth';
 import { datasetRoutes } from './routes/datasets';
@@ -32,6 +33,7 @@ export function createApp({ db, config = loadConfig(), agents, webDir }: AppOpti
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.use(headers(config));
+  app.use(permissions);
 
   app.get('/robots.txt', (_req, res) => {
     res.type('text/plain').send('User-agent: *\nDisallow: /\n');
@@ -40,7 +42,7 @@ export function createApp({ db, config = loadConfig(), agents, webDir }: AppOpti
   // Before the header check and the JSON reader: the agent service is no browser, and its pass covers the body as it was sent.
   app.use(agentToolRoutes(services));
 
-  const writes = limiter(600, 60_000);
+  const writes = limiters(services)('writes', 600, 60_000);
   const json = express.json({ limit: '100kb' });
   const bigJson = express.json({ limit: '2mb' });
   app.use(
@@ -65,6 +67,7 @@ export function createApp({ db, config = loadConfig(), agents, webDir }: AppOpti
 
   // Routers carry full paths.
   app.use(authRoutes(services));
+  app.use(accountRoutes(services));
   app.use(datasetRoutes(services));
   app.use(visualizationRoutes(services));
   app.use(publicRoutes(services));

@@ -33,6 +33,8 @@ function classify(err: any): HttpError | null {
       ? new HttpError(413, 'too_large', 'That file is too large.')
       : badRequest('The upload was not understood. Send one file in the field "file".');
   }
+  // The sender hung up partway through an upload.
+  if (err?.message === 'Request aborted') return new HttpError(400, 'invalid', 'The upload was cut off.');
   if (err?.type === 'entity.too.large') return new HttpError(413, 'too_large', 'The request is too large.');
   if (err?.code === '23505') return new HttpError(409, 'conflict', 'That value is already in use.');
   if (err?.code === '23503') return badRequest('It refers to something that does not exist, or is still in use.');

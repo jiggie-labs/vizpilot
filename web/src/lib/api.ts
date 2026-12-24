@@ -1,5 +1,5 @@
 import type {
-  AuthProviders, ChatMessage, Dataset, DatasetSummary, GuestAllowance, PublicChart, Recommendation, Row, UploadLimits, User, VizAction, Visualization, VisualizationSummary,
+  AccountInfo, AuthProviders, ChatMessage, Dataset, DatasetSummary, GuestAllowance, PublicChart, Recommendation, Row, UploadLimits, SessionInfo, User, VizAction, Visualization, VisualizationSummary,
 } from '../../../shared/api';
 
 export class ApiError extends Error {
@@ -67,6 +67,12 @@ export const server = {
   logout: () => post<{ ok: true }>('/auth/logout'),
   forgot: (email: string) => post<{ ok: true; devLink?: string }>('/auth/forgot', { email }),
   reset: (token: string, password: string) => post<{ ok: true }>('/auth/reset', { token, password }),
+
+  account: () => get<{ account: AccountInfo }>('/account').then((r) => r.account),
+  sessions: () => get<{ sessions: SessionInfo[] }>('/account/sessions').then((r) => r.sessions),
+  endSession: (id: string) => request<{ ok: true }>('DELETE', `/account/sessions/${encodeURIComponent(id)}`),
+  endAllSessions: () => request<{ ok: true }>('DELETE', '/account/sessions'),
+  deleteAccount: (b: { email: string; password?: string }) => request<{ ok: true }>('DELETE', '/account', b),
 
   datasets: () => get<{ datasets: DatasetSummary[] }>('/datasets').then((r) => r.datasets),
   dataset: (id: string) => get<DatasetDetail>(ds(id)),

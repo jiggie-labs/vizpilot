@@ -1,9 +1,9 @@
 import type { Config } from '../config';
 
-/** Sends the reset link, or writes it to the server log when no email service is set up. Never throws. */
+/** Sends the reset link. The link is as good as the password, so it is never written to a log. Never throws. */
 export async function sendResetLink(config: Config, to: string, link: string, fetcher: typeof fetch = fetch): Promise<void> {
   if (!config.email) {
-    console.log(`Password reset link (email is not set up): ${link}`);
+    console.warn('A password reset was asked for, but email is not set up, so nothing was sent.');
     return;
   }
   try {
