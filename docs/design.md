@@ -151,6 +151,10 @@ The browser never talks to the agent service. `POST .../chat`:
 
 Tools (the same functions for both providers, in `server/agents/tools.ts`):
 
+**What belongs.** The service checks each message with one short model call, and answers anything else with a fixed refusal. That check sees the `scope` words in [`agents/agents.ts`](../agents/agents.ts), the message and the person's last three messages: **not the chart, its columns or its values**. So the words say that an unknown name is probably the person's data, and refuse only what is clearly unrelated. The agent can still refuse (`not_here`), and it sees the chart.
+
+"Group by" a column means `group_by`: the column is added as coloured groups and x and y stay. On box, strip, pie and donut charts it sets x; on a hierarchy it adds a level.
+
 | Tool | Changes | Returns |
 |---|---|---|
 | `look_at_chart` | no | `describeState` + `describeView` of the current step, the dataset's `describeProfile`, and the history's summaries |

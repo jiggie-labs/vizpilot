@@ -74,6 +74,19 @@ describe('group_by', () => {
   });
 });
 
+describe('what the assistant is told about group_by', () => {
+  it('holds on every chart type that has it: it keeps x, y and the aggregate, except where x is the grouping', () => {
+    for (const spec of CHART_SPECS.filter((c) => c.supports.groupBy && c.view !== 'hierarchy')) {
+      const start = { ...defaultState(spec.id, countries.profile), encoding: { ...defaultState(spec.id, countries.profile).encoding } };
+      const column = ['Island', 'Continent', 'Region'].find((c) => !Object.values(start.encoding).includes(c))!;
+      const after = applyAction(start, { type: 'group_by', column }, countries.profile).state;
+      if (['pie', 'donut', 'box', 'strip'].includes(spec.id)) expect(after.encoding, spec.id).toEqual({ ...start.encoding, x: column });
+      else expect(after.encoding, spec.id).toEqual({ ...start.encoding, color: column });
+      expect([after.aggregate, after.filters], spec.id).toEqual([start.aggregate, start.filters]);
+    }
+  });
+});
+
 describe('set_chart_type', () => {
   it('carries roles between charts with the same roles', () => {
     const sorted = act(bar, { type: 'set_sort', by: 'label', order: 'desc' }).state;
