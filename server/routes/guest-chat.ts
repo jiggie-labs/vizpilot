@@ -47,9 +47,25 @@ export function guestChatRoutes(services: Services) {
   });
 
   const receive = (req: Request, res: Response) =>
-    new Promise<void>((resolve, reject) => upload(req, res, (error?: unknown) => (error ? reject(error) : resolve())));
+    new Promise<void>((resolve, reject) => {
+      const late = setTimeout(() => {
+        // Answer, then hang up: the rest of the body is not wanted.
+        res.setHeader('Connection', 'close');
+        res.once('finish', () => req.destroy());
+        reject(new HttpError(408, 'too_slow', 'The upload took too long. Try a smaller file or a faster connection.'));
+      }, config.guestUploadMs);
+      upload(req, res, (error?: unknown) => {
+        clearTimeout(late);
+        if (error) reject(error);
+        else resolve();
+      });
+    });
 
-  router.post('/api/guest/chat', limit('guest-chat', 10, 60_000), async (req, res) => {
+  // Attempts that came to nothing, counted before the file is read and apart from the free messages, so that a refused file
+  // costs none of those. Being busy is not the sender's doing.
+  const refused = limit('guest-refused', 10, 60 * 60_000, { failuresOnly: true, succeeded: (status) => status < 400 || status === 429 });
+
+  router.post('/api/guest/chat', limit('guest-chat', 10, 60_000), refused, async (req, res) => {
     // Before the upload is read.
     if (!(await left(who(req)))) throw spent();
     // Gone already: there is nothing to read, and the reading would never end.

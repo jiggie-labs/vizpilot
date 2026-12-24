@@ -1,5 +1,6 @@
 /** Reading an uploaded file. The server uses it for accounts, the browser for guests, so both see the same data. */
 import Papa from 'papaparse';
+import { guessDelimiter, guessNewline, walk } from './csv-guard';
 
 export interface Limits {
   maxRows: number;
@@ -30,8 +31,13 @@ const badRequest = (message: string) => new ParseError(400, message);
 const clean = (text: string) => text.replace(/\u0000|[\uD800-\uDFFF]/gu, '');
 const RESERVED = new Set(['__proto__', 'constructor', 'prototype']);
 const MAX_CELL = 10_000;
-/** Far more than a row of cells this long needs. A longer line is one that would be split into millions of cells. */
-const MAX_LINE = 1_000_000;
+/** What reading a delimited file may cost, well past anything real. A longer cell is refused; a shorter one is cut to MAX_CELL. */
+const MAX_CELL_IN_FILE = 1_000_000;
+/** Cells in one row, counting the empty ones that spreadsheets leave after the last column. */
+const MAX_ROW_CELLS = 10_000;
+/** Twice what the largest file allowed holds. */
+const MAX_CELLS = 2_000_000;
+const MAX_BLANK_ROWS = 100_000;
 
 /** Trims names, fills empty ones, and numbers repeats: "a", "a 2", "a 3". */
 export function cleanHeaders(names: string[]): string[] {
@@ -75,17 +81,33 @@ function checkIsText(data: Uint8Array) {
   }
 }
 
-function checkLines(text: string) {
-  for (let start = 0; start < text.length;) {
-    let end = text.indexOf('\n', start);
-    if (end < 0) end = text.indexOf('\r', start);
-    if (end < 0) end = text.length;
-    // Old Mac files end lines with \r alone.
-    if (end - start > MAX_LINE && text.slice(start, end).split('\r').some((line) => line.length > MAX_LINE)) {
-      throw tooBig('The file has a line that is too long.');
-    }
-    start = end + 1;
-  }
+/** Refuses a file that would cost too much to read, or that Papa would refuse after reading it. */
+function checkDelimited(text: string, delimiter: string, newline: string, limits: Limits) {
+  const unclosed = () => badRequest('The file has a quote that is never closed.');
+  let cells = 0;
+  let rows = 0;
+  let blank = 0;
+  let header = false;
+  walk(text, delimiter, newline, {
+    badQuote: () => {
+      throw unclosed();
+    },
+    cell: (length, inRow) => {
+      if (length > MAX_CELL_IN_FILE) throw tooBig('The file has a cell that is too long.');
+      // The header's cells are all counted, to say how many columns there are.
+      if (header && inRow > MAX_ROW_CELLS) throw tooBig('The file has a row with too many values.');
+      if (++cells > MAX_CELLS && header) throw tooBig('The file has too many values.');
+    },
+    row: (row) => {
+      if (row.blank) {
+        if (++blank > MAX_BLANK_ROWS) throw tooBig('The file has too many empty lines.');
+        if (cells > MAX_CELLS) throw tooBig('The file has too many values.');
+      } else if (!header) {
+        header = true;
+        if (row.fields > limits.maxColumns) checkSize(1, row.fields, limits);
+      } else if (++rows > limits.maxRows) throw tooMany(limits.maxRows);
+    },
+  });
 }
 
 /**
@@ -102,7 +124,8 @@ function checkJsonShape(text: string, { maxRows, maxColumns }: Limits) {
     if (c === 34) {
       for (i++; i < text.length && text.charCodeAt(i) !== 34; i++) if (text.charCodeAt(i) === 92) i++;
     } else if (c === 91 || c === 123) {
-      if (++depth > 2) throw badRequest('A JSON file needs to be an array of flat objects, one per row.');
+      // An array, then objects in it, and nothing inside those.
+      if (++depth > 2 || (depth === 2 && c === 91)) throw badRequest('A JSON file needs to be an array of flat objects, one per row.');
       if (c === 123) inObject = 0;
       if (c === 123 && ++objects > maxRows) throw tooMany(maxRows);
     } else if (c === 93 || c === 125) depth--;
@@ -113,27 +136,15 @@ function checkJsonShape(text: string, { maxRows, maxColumns }: Limits) {
   }
 }
 
-function parseDelimited(text: string, delimiter: string, limits: Limits): Table {
-  checkLines(text);
-  const data: string[][] = [];
-  let unclosed = false;
-  let over = false;
-  // Row by row, so that reading stops at the limit instead of after the whole file is in memory.
-  Papa.parse<string[]>(text, {
-    delimiter, header: false, skipEmptyLines: 'greedy',
-    step: (result, parser) => {
-      unclosed ||= result.errors.some((e) => e.type === 'Quotes');
-      if (data.length === 0 && result.data.length > limits.maxColumns) checkSize(1, result.data.length, limits);
-      data.push(result.data);
-      if (data.length > limits.maxRows + 1) {
-        over = true;
-        parser.abort();
-      }
-    },
-  });
-  if (unclosed) throw badRequest('The file has a quote that is never closed.');
-  if (over) throw tooMany(limits.maxRows);
-  const [header, ...body] = data;
+function parseDelimited(input: string, given: string, limits: Limits): Table {
+  // Papa drops a second byte order mark itself, so the check has to as well.
+  const text = input.replace(/^\uFEFF/, '');
+  const newline = guessNewline(text);
+  const delimiter = given || guessDelimiter(text, newline);
+  checkDelimited(text, delimiter, newline, limits);
+  const parsed = Papa.parse<string[]>(text, { delimiter, newline, header: false, skipEmptyLines: 'greedy' });
+  if (parsed.errors.some((e) => e.type === 'Quotes')) throw badRequest('The file has a quote that is never closed.');
+  const [header, ...body] = parsed.data;
   if (!header) throw badRequest('The file is empty.');
   checkSize(body.length, header.length, limits);
   // A row longer than the header means the header doesn't name every column.

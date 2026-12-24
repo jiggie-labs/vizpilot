@@ -44,6 +44,8 @@ export default function PrivacyPage() {
 
       <h2>Where it is, and who sees it</h2>
       <ul>
+        <li>To stop abuse we count requests, with or without an account, against a scrambled form of your network address or account
+          number. A count stops mattering within an hour and is then cleared out.</li>
         <li>VizPilot runs on Google Cloud, and its database is hosted by Neon. The database provider may keep deleted data for a short time
           in its own recovery history.</li>
         <li>The server's logs hold network addresses, the kind of browser and the pages asked for. They are kept for 30 days.</li>

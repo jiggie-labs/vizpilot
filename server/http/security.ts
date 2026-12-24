@@ -52,7 +52,7 @@ export const requireAppHeader: RequestHandler = (req, _res, next) => {
 
 export const addressKey = (req: Request) => ipKeyGenerator(req.ip ?? '');
 
-export type Limiter = (name: string, limit: number, windowMs: number, options?: { key?: (req: Request) => string; failuresOnly?: boolean }) => RequestHandler;
+export type Limiter = (name: string, limit: number, windowMs: number, options?: { key?: (req: Request) => string; failuresOnly?: boolean; succeeded?: (status: number) => boolean }) => RequestHandler;
 
 /** Limits counted in the database. Each needs its own `name`: two limits with one name would share their counts. */
 export function limiters({ db, config }: { db: Db; config: Config }): Limiter {
@@ -62,6 +62,7 @@ export function limiters({ db, config }: { db: Db; config: Config }): Limiter {
     store: new DbLimitStore(db, name, config.agents?.passKey ?? 'vizpilot'),
     keyGenerator: options.key ?? addressKey,
     skipSuccessfulRequests: options.failuresOnly ?? false,
+    ...(options.succeeded && { requestWasSuccessful: (_req, res) => options.succeeded!(res.statusCode) }),
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     handler: () => {

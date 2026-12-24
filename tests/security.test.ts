@@ -1,6 +1,7 @@
 /** What the security pass fixed. */
 import { connect } from 'node:net';
 import type { AddressInfo } from 'node:net';
+import Papa from 'papaparse';
 import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { profileDataset } from 'vizkit';
@@ -32,7 +33,7 @@ describe('uploads', () => {
     expect(() => parse('a.csv', `a\n${'1\n'.repeat(5 * MB)}`)).toThrow('more than 50,000 rows');
     expect(() => parse('a.json', `[${'{},'.repeat(3 * MB)}{}]`)).toThrow('more than 50,000 rows');
     expect(() => parse('a.json', '['.repeat(5 * MB))).toThrow('array of flat objects');
-    expect(() => parse('a.csv', `a\n${'x,'.repeat(5 * MB)}`)).toThrow('too long');
+    expect(() => parse('a.csv', `a\n${'x,'.repeat(5 * MB)}`)).toThrow('too many values');
     expect(() => parse('a.json', `[{${'"a":1,'.repeat(MB)}"a":1}]`)).toThrow('too many columns');
   });
 
@@ -50,6 +51,23 @@ describe('uploads', () => {
     expect(profileDataset(rows, ['a']).columns[0]!.type).toBe('category');
     // Minutes, before the fix.
     expect(Date.now() - started).toBeLessThan(2000);
+  });
+
+  it('take a moment whatever the line endings', () => {
+    const started = Date.now();
+    expect(() => parse('a.csv', '\r'.repeat(2 * MB))).toThrow('too many empty lines');
+    expect(() => parse('a.csv', 'a\r'.repeat(2 * MB))).toThrow('more than 50,000 rows');
+    // Tens of seconds, before the fix.
+    expect(Date.now() - started).toBeLessThan(2000);
+  });
+
+  it('are refused before Papa builds anything, when a row would be vast or a quote is out of place', () => {
+    const papa = vi.spyOn(Papa, 'parse');
+    expect(() => parse('a.csv', `x\n"${'a"'.repeat(1000)}`)).toThrow('quote that is never closed');
+    expect(() => parse('a.csv', `h\n${'"\n",'.repeat(20_000)}`)).toThrow('too many values');
+    expect(() => parse('a.csv', `a\r${'x,'.repeat(20_000)}`)).toThrow('too many values');
+    expect(() => parse('a.csv', `h\n"${'a'.repeat(2 * MB)}"\n`)).toThrow('cell that is too long');
+    expect(papa).not.toHaveBeenCalled();
   });
 
   it('refuse files that are not text, whatever they are called', () => {
@@ -104,6 +122,47 @@ describe('rate limits', () => {
     // A window that has run out starts again.
     await t.db.query(`UPDATE rate_limits SET reset_at = now() - interval '1 second'`);
     expect((await attempt()).status).toBe(401);
+  });
+});
+
+describe('the guest assistant', () => {
+  const chart = JSON.stringify({ datasetId: 'local-1', name: 'M', chartType: 'bar', head: 0, steps: [] });
+  const send = (file: string) => request(t.app).post('/api/guest/chat').set('X-Requested-With', 'vizpilot')
+    .field('message', 'group by product').field('chart', chart).attach('file', Buffer.from(file), 'mine.csv');
+
+  it('limits attempts that fail, without using up a free message', async () => {
+    t = await setup();
+    const nextMinute = () => t.db.query(`DELETE FROM rate_limits WHERE key LIKE 'guest-chat:%'`);
+    for (let i = 0; i < 10; i++) {
+      await nextMinute();
+      expect((await send('a\n"')).status).toBe(400);
+    }
+    await nextMinute();
+    expect((await send('a\n"')).status).toBe(429);
+    expect((await request(t.app).get('/api/guest/chat')).body.remaining).toBe(2);
+  });
+
+  it('gives up on a message that is too slow to arrive, and frees its place', async () => {
+    t = await setup({ config: { guestUploadMs: 300 } });
+    const server = t.app.listen(0);
+    await new Promise((resolve) => server.once('listening', resolve));
+    const { port } = server.address() as AddressInfo;
+    const slow = () => new Promise<string>((resolve) => {
+      const socket = connect(port, '127.0.0.1', () => socket.write(
+        'POST /api/guest/chat HTTP/1.1\r\nHost: x\r\nX-Requested-With: vizpilot\r\nContent-Type: multipart/form-data; boundary=b\r\nContent-Length: 5000\r\n\r\n--b\r\n',
+      ));
+      let answer = '';
+      socket.on('data', (data) => { answer += data; });
+      socket.on('close', () => resolve(answer));
+      setTimeout(() => socket.destroy(), 3000);
+    });
+    const answers = await Promise.all([slow(), slow(), slow()]);
+    for (const answer of answers) expect(answer).toMatch(/^HTTP\/1\.1 408/);
+    const next = await request(server).post('/api/guest/chat').set('X-Requested-With', 'vizpilot')
+      .field('message', 'group by product').field('chart', JSON.stringify({ datasetId: 'ds-sales', name: 'M', chartType: 'bar', head: 0, steps: [] }));
+    server.closeAllConnections();
+    server.close();
+    expect(next.status).toBe(200);
   });
 });
 

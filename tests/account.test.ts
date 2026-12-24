@@ -1,7 +1,7 @@
 /** Account deletion, data export, sessions and the audit log. */
 import { createHash, createHmac } from 'node:crypto';
 import request from 'supertest';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AgentProvider } from '../server/agents/provider';
 import { cookieFrom, newViz, PASSWORD, SALES, setup, signUp, visitor, type Client } from './helpers';
 
@@ -20,6 +20,7 @@ async function fill(user: Client) {
   const published = (await user.post(`/api/visualizations/${viz.id}/publish`, { rev: now.rev })).body.visualization;
   await newViz(user);
   await t.db.query(`INSERT INTO tool_calls (key, answer, user_id) VALUES ($1,'{}',$2)`, [`call-${user.id}`, user.id]);
+  await t.db.query(`INSERT INTO oauth_accounts (provider, provider_user_id, user_id) VALUES ('google', $1, $2)`, [`g-${user.id}`, user.id]);
   await t.db.query(`INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES ($1,$2, now() + interval '1 hour')`, [`reset-${user.id}`, user.id]);
   return { dataset, viz, slug: published.publication.slug as string };
 }
@@ -49,6 +50,8 @@ describe('deleting an account', () => {
     const others = await everything();
     const ann = await signUp(t.app, 'ann@example.com');
     const mine = await fill(ann);
+    // As the release before wrote them: nothing says whose.
+    await t.db.query(`INSERT INTO tool_calls (key, answer, created_at) VALUES ('old', '{}', now() - interval '1 hour')`);
     await request(t.app).get(`/api/public/${mine.slug}`).expect(200);
 
     const res = await remove(ann, { email: ' Ann@Example.com ', password: PASSWORD });
@@ -63,6 +66,31 @@ describe('deleting an account', () => {
     // The samples and examples are still there, and the log still says it happened.
     expect((await bo.get('/api/visualizations')).body.visualizations.some((v: { example: boolean }) => v.example)).toBe(true);
     expect(await t.db.query(`SELECT 1 FROM audit_log WHERE user_id = $1 AND action = 'account_deleted'`, [ann.id])).toHaveLength(1);
+  });
+
+  // PGlite runs one transaction at a time, so a deadlock can't happen here. What prevents it is the order.
+  it('locks the account before anything that points at it, as everything that adds to one does', async () => {
+    t = await setup();
+    const ann = await signUp(t.app, 'ann@example.com');
+    const viz = await newViz(ann);
+    const transaction = t.db.transaction.bind(t.db);
+    let statements: string[] = [];
+    vi.spyOn(t.db, 'transaction').mockImplementation((work) => transaction((tx) => work({
+      ...tx,
+      query: (sql, params) => {
+        statements.push(sql);
+        return tx.query(sql, params);
+      },
+    })));
+    const first = async (request: PromiseLike<{ status: number }>) => {
+      statements = [];
+      expect((await request).status).toBe(200);
+      return statements[0];
+    };
+    const lock = 'SELECT id FROM users WHERE id = $1 FOR NO KEY UPDATE';
+    expect(await first(ann.post(`/api/visualizations/${viz.id}/copy`))).toBe(lock);
+    expect(await first(ann.post('/api/visualizations/import', { clientId: 'c', datasetId: 'ds-sales', name: 'M', chartType: 'bar', head: 0, steps: [] }))).toBe(lock);
+    expect(await first(remove(ann, { email: 'ann@example.com', password: PASSWORD }))).toBe(lock);
   });
 
   it('works for an account without a password, with the email typed', async () => {
@@ -136,9 +164,15 @@ describe('sessions', () => {
   it('from before this release still work and can be ended', async () => {
     t = await setup();
     const ann = await signUp(t.app, 'ann@example.com');
+    const older = await login();
     await t.db.query('UPDATE sessions SET created_at = NULL, device = NULL');
+    expect((await older.get('/api/account')).status).toBe(200);
     const { sessions } = (await ann.get('/api/account/sessions')).body;
-    expect(sessions[0]).toMatchObject({ device: null, signedInAt: null, current: true });
+    expect(sessions).toHaveLength(2);
+    expect(sessions[0]).toMatchObject({ device: null, signedInAt: null });
+    expect((await ann.delete(`/api/account/sessions/${sessions.find((s: { current: boolean }) => !s.current).id}`)).status).toBe(200);
+    expect((await older.get('/api/account')).status).toBe(401);
+    expect((await ann.get('/api/account')).status).toBe(200);
   });
 });
 

@@ -29,6 +29,8 @@ export interface Config {
   maxColumns: number;
   /** Largest upload, in bytes. */
   maxBytes: number;
+  /** How long a guest's message may take to arrive: it holds one of the assistant's few places meanwhile. */
+  guestUploadMs: number;
   loginLimits: { perAddress: number; perLogin: number; windowMs: number };
 }
 
@@ -61,6 +63,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, overrides: Part
     maxRows: positive(env.MAX_ROWS, 50_000),
     maxColumns: positive(env.MAX_COLUMNS, 20),
     maxBytes: 10 * 1024 * 1024,
+    guestUploadMs: 30_000,
     loginLimits: { perAddress: 30, perLogin: 8, windowMs: 15 * 60_000 },
     ...overrides,
   };

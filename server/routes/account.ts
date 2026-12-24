@@ -8,6 +8,7 @@ import { passwordChecker } from '../auth/passwords';
 import { clearSessionCookie, currentSession, requireUser, sessionHandle } from '../auth/sessions';
 import { HttpError, notFound } from '../http/errors';
 import { limiters } from '../http/security';
+import { lockUser } from '../db';
 import { listChat, listSteps } from '../viz/store';
 import type { Services } from './shared';
 
@@ -169,7 +170,10 @@ export function accountRoutes(services: Services) {
       // Only rows that are this person's. Everything that hangs off them goes with them: steps, chats, published links,
       // sessions, reset links, sign-in links and import records.
       await db.transaction(async (tx) => {
-        await tx.query('DELETE FROM tool_calls WHERE user_id = $1', [userId]);
+        // First, as everything that adds to an account does: taken later, the two could each wait for the other.
+        await lockUser(tx, userId);
+        // The release before didn't say whose these were. After ten minutes their runs are long over, whoever's they are.
+        await tx.query(`DELETE FROM tool_calls WHERE user_id = $1 OR (user_id IS NULL AND created_at < now() - interval '10 minutes')`, [userId]);
         await tx.query('DELETE FROM visualizations WHERE owner_id = $1', [userId]);
         await tx.query('DELETE FROM datasets WHERE owner_id = $1', [userId]);
         await tx.query('DELETE FROM users WHERE id = $1', [userId]);

@@ -79,10 +79,14 @@ export function visualizationRoutes(services: Services) {
   router.post(`${base}/import`, signedIn, limit('import', 400, 10 * 60_000, { key: (req) => req.user!.id }), async (req, res) => {
     const body = imported.parse(req.body);
     const userId = req.user!.id;
-    const vizId = await db.transaction((tx) => once(tx, userId, body.clientId, 'visualizations', async (newId) => {
-      await checkRoom(tx, userId);
-      await restoreChart(tx, userId, newId, body);
-    }, randomUUID()));
+    const vizId = await db.transaction(async (tx) => {
+      // Before `once` writes anything that points at the account.
+      await lockUser(tx, userId);
+      return once(tx, userId, body.clientId, 'visualizations', async (newId) => {
+        await checkRoom(tx, userId);
+        await restoreChart(tx, userId, newId, body);
+      }, randomUUID());
+    });
     res.json({ visualization: await fullViz(db, vizId, userId) });
   });
 
@@ -115,8 +119,9 @@ export function visualizationRoutes(services: Services) {
     const userId = req.user!.id;
     const copyId = randomUUID();
     const visualization = await db.transaction(async (tx): Promise<Visualization> => {
-      const source = await findViz(tx, id(req), userId, true);
+      // The account before the chart, which is the order that deleting the account takes them in.
       await checkRoom(tx, userId);
+      const source = await findViz(tx, id(req), userId, true);
       const copyName = body.name ?? (source.owner_id === null ? source.name : `Copy of ${source.name}`).slice(0, 120);
       await tx.query(
         `INSERT INTO visualizations (id, owner_id, dataset_id, name, description, chart_type, head)

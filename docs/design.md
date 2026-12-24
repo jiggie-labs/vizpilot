@@ -96,7 +96,7 @@ Tables (all ids are UUID text, times `timestamptz`):
 - Changes need `X-Requested-With: vizpilot` (stops cross-site forms) and are rate limited. Helmet, no `X-Powered-By`, `robots.txt` disallows all.
 - Rate limits are counted in the database (`server/http/limit-store.ts`), so they hold across instances and restarts. The guest assistant's three places and the live-update streams (8 an account) are per instance, because they guard that instance's memory and request slots.
 - CSP: everything from the site itself. Inline `<style>` elements and style attributes are allowed because Observable Plot draws with both; `style-src` itself, scripts, frames and workers are not loosened.
-- Account (`server/routes/account.ts`, `/account`): sessions with sign-out one or everywhere; a JSON export, streamed; deletion, confirmed by typing the email and the password. Deletion doesn't reach the agent service's own database.
+- Account (`server/routes/account.ts`, `/account`): sessions with sign-out one or everywhere; a JSON export, streamed; deletion, confirmed by typing the email and the password. Deletion and everything that adds to an account lock the `users` row first, so they can't deadlock. Deletion doesn't reach the agent service's own database.
 - `/privacy` says what is kept and where it goes. Change it with the code.
 - History: `POST .../actions` deletes steps with idx > head, appends one step, sets head to it. A chat message whose steps were deleted gets `steps_discarded = true`. `POST .../head` only moves the pointer.
 - Seeds: at startup, upsert the shared datasets from `data/datasets/*.csv` + `data/datasets/index.json`, and the examples from `data/examples/*.json`, by fixed ids.
@@ -122,7 +122,7 @@ Nothing else does. Public pages (`/p/:slug`) never did.
 
 - Each message carries the chart and, for an upload, the file. The server saves them under a throwaway `guest-…` user, runs the same chat turn and tools as for an account, and deletes it all before answering. The conversation lives in the browser, and moves into the account with the chart.
 - At the agent service all guests are one company, `guests`, so together they can spend at most one account's daily limit, and can't use up what accounts have. The built-in assistant answers after that.
-- At most three guest turns run at once.
+- At most three guest turns run at once. A message that takes over 30 seconds to arrive is refused, and an address gets 10 failed attempts an hour.
 
 **Moving into an account** (`web/src/lib/guest/move.ts`), on sign-up, sign-in, or any later start with work still in the browser:
 
@@ -162,4 +162,4 @@ Tools (the same functions for both providers, in `server/agents/tools.ts`):
 
 ## Limits
 
-Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`), text only. Reading stops at a limit instead of loading the whole file, and a cell over 100 characters is never tried as a number or date. 30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, and the agent service's own daily dollar limit.
+Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`), text only. Before Papa Parse or `JSON.parse` sees a file, a pass that keeps only counts refuses what would cost too much (`shared/csv-guard.ts` reads delimited text by Papa's own rules, and a test holds the two together: check it when Papa is upgraded). Also refused: a cell over 1 MB, a row over 10,000 cells, over 2 million cells or 100,000 blank lines. and a cell over 100 characters is never tried as a number or date. 30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, and the agent service's own daily dollar limit.
