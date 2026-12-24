@@ -1,0 +1,16 @@
+# A push to the prod branch deploys that commit to prod. It starts deploy.yml on main, because Google trusts only main.
+name: Deploy the prod branch
+on:
+  push:
+    branches: [prod]
+permissions:
+  actions: write
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f target=prod -f commit="$GITHUB_SHA"
+          echo "Started: see the newest run of Deploy, https://github.com/$GITHUB_REPOSITORY/actions/workflows/deploy.yml" >> "$GITHUB_STEP_SUMMARY"
