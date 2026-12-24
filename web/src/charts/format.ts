@@ -1,6 +1,6 @@
 /** Number, date and label formatting shared by every chart. */
 import { utcFormat } from 'd3';
-import type { ColumnType } from '../../../vizkit/src/types';
+import type { ColumnType } from 'vizkit';
 
 const full = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 const small = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 3 });

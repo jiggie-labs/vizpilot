@@ -1,7 +1,7 @@
 import type { ErrorRequestHandler } from 'express';
 import multer from 'multer';
 import { ZodError } from 'zod';
-import { VizError } from '../../vizkit/src/index';
+import { VizError } from 'vizkit';
 
 export class HttpError extends Error {
   status: number;

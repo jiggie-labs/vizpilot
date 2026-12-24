@@ -9,7 +9,7 @@ A chart is `(rows, VizState) -> ChartView`. A `VizState` holds every setting, an
 ## Example
 
 ```ts
-import { applyActions, coerceRows, computeView, describeView, parseActions, profileDataset, recommendCharts } from '../vizkit/src';
+import { applyActions, coerceRows, computeView, describeView, parseActions, profileDataset, recommendCharts } from 'vizkit';
 
 const raw = [
   { Country: 'Japan', Continent: 'Asia', Population: '125,000,000' },

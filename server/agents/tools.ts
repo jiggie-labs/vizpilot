@@ -1,7 +1,7 @@
 import {
   CHART_SPECS, describeChartType, describeProfile, describeState, describeView, computeView, parseActions, recommendCharts, getChartSpec, VizError,
-} from '../../vizkit/src/index';
-import type { DatasetProfile, VizState } from '../../vizkit/src/types';
+} from 'vizkit';
+import type { DatasetProfile, VizState } from 'vizkit';
 import { findDataset, loadRows } from '../datasets/store';
 import type { Db, DbRow, Queryable } from '../db';
 import { emitChanged } from '../events';

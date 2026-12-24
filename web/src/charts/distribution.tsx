@@ -1,6 +1,6 @@
 /** Histograms, box plots, strips, scatters and bubbles. */
 import * as Plot from '@observablehq/plot';
-import type { BinsView, BoxesView, PointsView } from '../../../vizkit/src/types';
+import type { BinsView, BoxesView, PointsView } from 'vizkit';
 import { Axes, marksOf, PlotHost, titleTicks, type Figure } from './Axes';
 import type { Ctx, Sized } from './context';
 import { fitText, fmtExact, fmtPercent, fmtShort, looksLikeYears, plural, textWidth, tickFormatter } from './format';

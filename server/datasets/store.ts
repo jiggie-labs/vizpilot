@@ -1,7 +1,7 @@
 import { gunzipSync, gzipSync } from 'node:zlib';
 import type { Dataset, DatasetSummary } from '../../shared/api';
-import type { Row } from '../../vizkit/src/types';
-import { coerceRows, profileDataset } from '../../vizkit/src/index';
+import type { Row } from 'vizkit';
+import { coerceRows, profileDataset } from 'vizkit';
 import type { DbRow, Queryable } from '../db';
 import { notFound } from '../http/errors';
 import type { Table } from './parse';

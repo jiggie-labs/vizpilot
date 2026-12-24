@@ -1,7 +1,7 @@
 /** Pies, donuts and radars, drawn with D3 from a SeriesView. */
 import { arc, pie, scaleLinear } from 'd3';
 import { useLayoutEffect, useRef } from 'react';
-import type { SeriesView } from '../../../vizkit/src/types';
+import type { SeriesView } from 'vizkit';
 import type { Ctx, Sized } from './context';
 import { fitText, fmtExact, fmtPercent, fmtShort, plural, textWidth, tickFormatter, xFormatter } from './format';
 import { bindMarks } from './marks';

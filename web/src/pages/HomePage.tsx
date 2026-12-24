@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { VisualizationSummary } from '../../../shared/api';
-import { getChartSpec } from '../../../vizkit/src/index';
+import { getChartSpec } from 'vizkit';
 import { api, errorMessage } from '../lib/api';
 import { dropMirror } from '../lib/cache';
 import { ago, count } from '../lib/format';

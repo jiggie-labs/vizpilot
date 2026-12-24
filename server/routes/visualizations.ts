@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
 import type { Visualization } from '../../shared/api';
-import { defaultState, getChartSpec, parseActions, recommendCharts } from '../../vizkit/src/index';
+import { defaultState, getChartSpec, parseActions, recommendCharts } from 'vizkit';
 import { runChat } from '../agents/chat';
 import { requireUser } from '../auth/sessions';
 import { findDataset } from '../datasets/store';

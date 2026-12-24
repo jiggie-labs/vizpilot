@@ -6,7 +6,7 @@
  */
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import type { Step, Visualization, VizAction } from '../../../shared/api';
-import { applyActions } from '../../../vizkit/src/index';
+import { applyActions } from 'vizkit';
 import { ApiError, api, errorMessage } from './api';
 import { dropMirror, readMirror, writeMirror } from './cache';
 

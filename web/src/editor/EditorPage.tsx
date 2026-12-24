@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { computeView, getChartSpec, recommendCharts, type VizAction } from '../../../vizkit/src/index';
+import { computeView, getChartSpec, recommendCharts, type VizAction } from 'vizkit';
 import { Chart } from '../charts/Chart';
 import { api, errorMessage } from '../lib/api';
 import { getRows } from '../lib/cache';

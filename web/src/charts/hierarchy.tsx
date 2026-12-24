@@ -1,7 +1,7 @@
 /** Treemap and sunburst, drawn with D3 from a HierarchyView. Treelike has its own folder. */
 import { arc, hierarchy, partition, treemap, treemapSquarify, type HierarchyNode, type HierarchyRectangularNode } from 'd3';
 import { useLayoutEffect, useMemo, useRef } from 'react';
-import type { HierarchyView, TreeNode } from '../../../vizkit/src/types';
+import type { HierarchyView, TreeNode } from 'vizkit';
 import type { Ctx, Sized, TipContent } from './context';
 import { fitText, fmtExact, fmtPercent, fmtShort, plural, textWidth } from './format';
 import { bindMarks, type MarkInfo } from './marks';

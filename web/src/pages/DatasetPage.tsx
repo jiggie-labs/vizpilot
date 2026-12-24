@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { Dataset, Recommendation } from '../../../shared/api';
-import { getChartSpec, type ColumnProfile } from '../../../vizkit/src/index';
+import { getChartSpec, type ColumnProfile } from 'vizkit';
 import { api, errorMessage } from '../lib/api';
 import { getDataset, getRows } from '../lib/cache';
 import { TYPE_LABEL, cell, count, num } from '../lib/format';

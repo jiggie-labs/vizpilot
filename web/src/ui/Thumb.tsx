@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import type { DatasetProfile, Row, VizState } from '../../../shared/api';
-import { computeView } from '../../../vizkit/src/index';
+import { computeView } from 'vizkit';
 import { Chart } from '../charts/Chart';
 import { getRows, getVizForThumb } from '../lib/cache';
 import { useAsync, useSeen } from '../lib/hooks';

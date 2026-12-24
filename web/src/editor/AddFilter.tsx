@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import type { Dataset, Row } from '../../../shared/api';
-import type { Cell, ColumnProfile, Filter, FilterOp } from '../../../vizkit/src/index';
+import type { Cell, ColumnProfile, Filter, FilterOp } from 'vizkit';
 import { OP_LABEL, TYPE_LABEL, cell, opsFor } from '../lib/format';
 
 const MAX_SHOWN = 60;

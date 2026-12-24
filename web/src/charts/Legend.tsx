@@ -1,4 +1,4 @@
-import type { ChartView, PointsView, VizState } from '../../../vizkit/src/types';
+import type { ChartView, PointsView, VizState } from 'vizkit';
 import { SEQ } from './color';
 import { canFilter, heatLabels, type Ctx } from './context';
 import { fmtShort, xFormatter } from './format';

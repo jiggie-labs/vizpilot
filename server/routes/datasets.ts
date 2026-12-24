@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import multer from 'multer';
-import { recommendCharts } from '../../vizkit/src/index';
+import { recommendCharts } from 'vizkit';
 import { requireUser } from '../auth/sessions';
 import { parseUpload } from '../datasets/parse';
 import { findDataset, loadRows, prepare, SUMMARY_COLUMNS, toDataset, toSummary } from '../datasets/store';

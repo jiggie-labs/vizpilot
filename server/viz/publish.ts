@@ -1,8 +1,8 @@
 import { randomBytes } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import type { Publication, PublicChart } from '../../shared/api';
-import { computeView } from '../../vizkit/src/index';
-import type { ChartView, DatasetProfile, TreeNode, VizState } from '../../vizkit/src/types';
+import { computeView } from 'vizkit';
+import type { ChartView, DatasetProfile, TreeNode, VizState } from 'vizkit';
 import { findDataset, loadRows } from '../datasets/store';
 import type { Db, DbRow, Queryable } from '../db';
 import { badRequest, notFound } from '../http/errors';
