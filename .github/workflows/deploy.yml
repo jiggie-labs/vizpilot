@@ -1,94 +1,152 @@
-# Deploys both services to Google Cloud Run on every push to main. No Google key is stored: GitHub's short-lived token is exchanged for one.
+# Deploys both services (the app and its agent service) to Google Cloud Run. See docs/deploy.md.
+#   Push to main:              staging
+#   Push to the prod branch:   prod, by way of deploy-prod.yml, which starts this workflow
+#   Actions > Deploy > "Run workflow": either one, by hand
+# No Google key is stored: GitHub's short-lived token is exchanged for one. Google accepts it only from workflows on main,
+# so this one always runs on main and checks out the commit to deploy.
 name: Deploy
+run-name: Deploy ${{ inputs.commit || github.sha }} to ${{ inputs.target || 'staging' }}
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      target:
+        description: Where to
+        type: choice
+        options: [staging, prod]
+        default: staging
+      commit:
+        description: Full commit hash, already on main. Empty means the newest on main
+        type: string
+        default: ""
 permissions:
   contents: read
+concurrency:
+  group: deploy-${{ inputs.target || 'staging' }}
+  cancel-in-progress: false
 jobs:
   verify:
     if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ inputs.commit || github.sha }}
   deploy:
     needs: verify
     if: vars.GCP_PROJECT_ID != ''
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       id-token: write
-    concurrency:
-      group: deploy
-      cancel-in-progress: false
     env:
-      SERVICE: vizpilot
-      AGENTS_SERVICE: vizpilot-agents
+      TARGET: ${{ inputs.target || 'staging' }}
+      COMMIT: ${{ inputs.commit || github.sha }}
       PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
       PROJECT_NUMBER: ${{ vars.GCP_PROJECT_NUMBER }}
       REGION: ${{ vars.GCP_REGION }}
-      RUNTIME_SA: ${{ vars.GCP_RUNTIME_SA }}
       BUILDER_SA: ${{ vars.GCP_BUILDER_SA }}
-      AGENTS_RUNTIME_SA: ${{ vars.AGENTS_RUNTIME_SA }}
-      # Names of Google secrets, never their values
-      DATABASE_URL_SECRET: ${{ vars.DATABASE_URL_SECRET }}
-      AGENTS_DATABASE_URL_SECRET: ${{ vars.AGENTS_DATABASE_URL_SECRET }}
-      # Without a model key, the agent service isn't deployed and the app's built-in assistant answers.
-      AGENTS_MODEL_KEY_SECRET: ${{ vars.AGENTS_MODEL_KEY_SECRET }}
-      # More secrets for the app, as "ENV_NAME=secret-name:latest,...": OAuth clients and the mail key.
-      APP_EXTRA_SECRETS: ${{ vars.APP_EXTRA_SECRETS }}
-      MAIL_FROM: ${{ vars.MAIL_FROM }}
+      # Prod only. More secrets for the app, as "ENV_NAME=secret-name:latest,...": OAuth clients and the mail key.
+      APP_EXTRA_SECRETS: ${{ inputs.target == 'prod' && vars.APP_EXTRA_SECRETS || '' }}
+      MAIL_FROM: ${{ inputs.target == 'prod' && vars.MAIL_FROM || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ env.COMMIT }}
+          fetch-depth: 0
           persist-credentials: false
+      - name: Only deploy what is on main
+        run: |
+          git merge-base --is-ancestor HEAD origin/main || { echo "::error::$COMMIT is not on main. Merge it to main (staging) first."; exit 1; }
+      - name: Settings for ${{ env.TARGET }}
+        run: |
+          set -euo pipefail
+          # Names only, never values. Prod's names are older than staging's, so they don't follow the same pattern.
+          case "$TARGET" in
+            staging) cat <<EOF
+          SERVICE=vizpilot-staging
+          AGENTS_SERVICE=vizpilot-staging-agents
+          RUNTIME_SA=vizpilot-staging-runtime@$PROJECT_ID.iam.gserviceaccount.com
+          AGENTS_RUNTIME_SA=vizpilot-staging-agents@$PROJECT_ID.iam.gserviceaccount.com
+          DATABASE_SECRET=vizpilot-staging-database-url
+          AGENTS_DATABASE_SECRET=vizpilot-staging-agents-database-url
+          APP_KEY_SECRET=vizpilot-staging-agents-app-key
+          PASS_KEY_SECRET=vizpilot-staging-agents-pass-key
+          USD_PER_DAY=0.10
+          USD_PER_DAY_PER_USER=0.10
+          EOF
+              ;;
+            prod) cat <<EOF
+          SERVICE=vizpilot
+          AGENTS_SERVICE=vizpilot-agents
+          RUNTIME_SA=vizpilot-runtime@$PROJECT_ID.iam.gserviceaccount.com
+          AGENTS_RUNTIME_SA=vizpilot-agents-runtime@$PROJECT_ID.iam.gserviceaccount.com
+          DATABASE_SECRET=vizpilot-database-url
+          AGENTS_DATABASE_SECRET=vizpilot-agents-database-url
+          APP_KEY_SECRET=vizpilot-agents-app-key
+          PASS_KEY_SECRET=vizpilot-agents-pass-key
+          USD_PER_DAY=0.75
+          USD_PER_DAY_PER_USER=0.25
+          EOF
+              ;;
+            *) echo "::error::Unknown target"; exit 1 ;;
+          esac >> "$GITHUB_ENV"
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOYER_SA }}
       - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
       - name: Deploy the agent service
-        if: env.AGENTS_MODEL_KEY_SECRET != ''
         run: |
           set -euo pipefail
           ENV_FILE="$RUNNER_TEMP/agents-env.json"
           MODEL=deepseek-ai/DeepSeek-V4.1-Flash-1214
           # The limits are in dollars, and keep a runaway day under a dollar.
-          jq -n --arg tools "https://$SERVICE-$PROJECT_NUMBER.$REGION.run.app/agent-tools" --arg model "$MODEL" '{
+          jq -n --arg tools "https://$SERVICE-$PROJECT_NUMBER.$REGION.run.app/agent-tools" --arg model "$MODEL" \
+            --arg day "$USD_PER_DAY" --arg user "$USD_PER_DAY_PER_USER" '{
             AGENTS_CLIENT: "vizpilot", AGENTS_TOOLS_URL: $tools,
             AGENTS_MODEL: "\($model):fireworks-ai", AGENTS_BACKUP_MODELS: "\($model):cloudflare",
-            AGENTS_USD_PER_RUN: "0.02", AGENTS_USD_PER_DAY: "0.75", AGENTS_USD_PER_DAY_PER_COMPANY: "0.25",
+            AGENTS_USD_PER_RUN: "0.02", AGENTS_USD_PER_DAY: $day, AGENTS_USD_PER_DAY_PER_COMPANY: $user,
             AGENTS_RUNS_PER_MINUTE: "15", AGENTS_MODEL_CALLS_PER_RUN: "10"}' > "$ENV_FILE"
-          SECRETS="AGENTS_APP_KEY=vizpilot-agents-app-key:latest,AGENTS_PASS_KEY=vizpilot-agents-pass-key:latest"
-          SECRETS="$SECRETS,AGENTS_MODEL_API_KEY=$AGENTS_MODEL_KEY_SECRET:latest,AGENTS_DATABASE_URL=$AGENTS_DATABASE_URL_SECRET:latest"
+          SECRETS="AGENTS_APP_KEY=$APP_KEY_SECRET:latest,AGENTS_PASS_KEY=$PASS_KEY_SECRET:latest"
+          SECRETS="$SECRETS,AGENTS_MODEL_API_KEY=vizpilot-agents-hf-token:latest,AGENTS_DATABASE_URL=$AGENTS_DATABASE_SECRET:latest"
           gcloud run deploy "$AGENTS_SERVICE" --source agents \
             --project "$PROJECT_ID" --region "$REGION" \
             --build-service-account "projects/$PROJECT_ID/serviceAccounts/$BUILDER_SA" \
             --service-account "$AGENTS_RUNTIME_SA" --no-invoker-iam-check \
             --min-instances 0 --max-instances 1 --concurrency 20 --timeout 120 \
             --cpu 1 --memory 512Mi --env-vars-file "$ENV_FILE" --set-secrets "$SECRETS" --quiet
-          rm -f "$ENV_FILE"
           curl -fsS --retry 10 --retry-delay 3 --retry-all-errors "https://$AGENTS_SERVICE-$PROJECT_NUMBER.$REGION.run.app/api/health"
       - name: Deploy the app
         run: |
           set -euo pipefail
           URL="https://$SERVICE-$PROJECT_NUMBER.$REGION.run.app"
           ENV_FILE="$RUNNER_TEMP/env.json"
-          jq -n --arg url "$URL" '{NODE_ENV: "production", APP_URL: $url}' > "$ENV_FILE"
-          add() { jq "$@" "$ENV_FILE" > "$ENV_FILE.new" && mv "$ENV_FILE.new" "$ENV_FILE"; }
-          NAMES=("DATABASE_URL=$DATABASE_URL_SECRET:latest")
-          if [ -n "$AGENTS_MODEL_KEY_SECRET" ]; then
-            add --arg url "https://$AGENTS_SERVICE-$PROJECT_NUMBER.$REGION.run.app" '. + {AGENTS_URL: $url, AGENTS_CLIENT: "vizpilot"}'
-            NAMES+=("AGENTS_APP_KEY=vizpilot-agents-app-key:latest" "AGENTS_PASS_KEY=vizpilot-agents-pass-key:latest")
-          fi
-          if [ -n "$MAIL_FROM" ]; then add --arg from "$MAIL_FROM" '. + {MAIL_FROM: $from}'; fi
-          if [ -n "$APP_EXTRA_SECRETS" ]; then NAMES+=("$APP_EXTRA_SECRETS"); fi
+          jq -n --arg url "$URL" --arg agents "https://$AGENTS_SERVICE-$PROJECT_NUMBER.$REGION.run.app" --arg from "$MAIL_FROM" \
+            '{NODE_ENV: "production", APP_URL: $url, AGENTS_URL: $agents, AGENTS_CLIENT: "vizpilot"}
+             + (if $from == "" then {} else {MAIL_FROM: $from} end)' > "$ENV_FILE"
+          SECRETS="DATABASE_URL=$DATABASE_SECRET:latest,AGENTS_APP_KEY=$APP_KEY_SECRET:latest,AGENTS_PASS_KEY=$PASS_KEY_SECRET:latest"
+          if [ -n "$APP_EXTRA_SECRETS" ]; then SECRETS="$SECRETS,$APP_EXTRA_SECRETS"; fi
           # One instance: the live-update stream and rate limits are kept in memory.
           gcloud run deploy "$SERVICE" --source . \
             --project "$PROJECT_ID" --region "$REGION" \
             --build-service-account "projects/$PROJECT_ID/serviceAccounts/$BUILDER_SA" \
             --service-account "$RUNTIME_SA" --no-invoker-iam-check \
             --min-instances 0 --max-instances 1 --concurrency 40 --timeout 120 \
-            --cpu 1 --memory 512Mi --env-vars-file "$ENV_FILE" --set-secrets "$(IFS=,; echo "${NAMES[*]}")" --quiet
-          rm -f "$ENV_FILE"
+            --cpu 1 --memory 512Mi --env-vars-file "$ENV_FILE" --set-secrets "$SECRETS" --quiet
           curl -fsS --retry 10 --retry-delay 3 --retry-all-errors "$URL/api/health"
-          echo "Live at $URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "$TARGET runs $COMMIT at $URL" >> "$GITHUB_STEP_SUMMARY"
+  # After a deploy by hand, the prod branch still says what is live. A push made with GitHub's own token starts no workflow.
+  mark-prod:
+    needs: deploy
+    if: inputs.target == 'prod'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ inputs.commit || github.sha }}
+        run: |
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/prod" -f sha="$COMMIT" -F force=true --jq .object.sha \
+            || echo "::warning::Prod runs $COMMIT, but the prod branch could not be moved to it. Move it by hand."

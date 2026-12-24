@@ -4,6 +4,8 @@ Shape charts of your own data by clicking, or by asking an assistant. Every chan
 
 **Live:** https://vizpilot-358109219573.us-central1.run.app (the first visit after a quiet spell is slower)
 
+**Staging:** https://vizpilot-staging-358109219573.us-central1.run.app. Merging to `main` deploys here. See [deploying](docs/deploy.md).
+
 - Upload a CSV, TSV or JSON file (up to 50,000 rows and 20 columns), or start from a sample dataset.
 - See which of 20 chart types fit it, and why.
 - Change a chart with its controls or in the chat panel. The assistant can explain a chart ("how would I use this to...?") and change it. Its changes are the same actions as your clicks.
@@ -38,7 +40,7 @@ npm run build && npm start
 | `agents/` | This app's copy of the [MultiPaaS](https://github.com/joeflack4/MultiPaaS) agent service |
 | [`data/`](data/README.md) | Sample datasets and example visualizations, with sources and licences |
 
-More: [design](docs/design.md), [open questions](docs/questions.md), [issues](https://github.com/joeflack4/agent-powered-viz-app/issues).
+More: [design](docs/design.md), [deploying](docs/deploy.md), [open questions](docs/questions.md), [issues](https://github.com/joeflack4/vizpilot/issues).
 
 ## Known gaps
 
