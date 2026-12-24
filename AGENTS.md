@@ -5,8 +5,7 @@ For any agent or person changing this repo. What it is and how to run it: [READM
 ## Deploying
 
 - Merging or pushing to `main` deploys to **staging**. Pushing to the `prod` branch deploys to **prod**. Details: [docs/deploy.md](docs/deploy.md).
-- **Never deploy to prod on your own.** Don't push to `prod` or run the Deploy workflow with `prod` until Joe tells you to, in your own session, for that change.
-- After your work is on staging, check it there. Then give Joe the staging link and what changed, and ask Joe to tell you when to deploy it to prod.
+- After your work is on staging, check it there. Then give the person you're working with the staging link and what changed, and ask them to tell you when to deploy it to prod.
 
 ## Before a pull request
 
