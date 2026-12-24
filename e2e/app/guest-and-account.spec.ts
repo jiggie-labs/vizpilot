@@ -12,6 +12,8 @@ test('a guest opens an example, changes it, keeps it, and has two messages', asy
   await page.getByRole('complementary', { name: 'Chart controls' }).getByLabel('Show only the first').fill('3');
   await page.keyboard.press('Enter');
   await expect(canvas(page).locator('.viz-subtitle')).toContainText('Top 3');
+  // The change shows before it is stored.
+  await expect(page.getByText('Saved in this browser')).toBeVisible();
   await page.reload();
   await expect(canvas(page).locator('.viz-subtitle')).toContainText('Top 3');
   await expectDrawn(canvas(page), 3);
