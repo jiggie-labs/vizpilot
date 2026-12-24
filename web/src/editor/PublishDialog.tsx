@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Publication } from '../../../shared/api';
-import { nameColumn, type ChartView, type DatasetProfile } from '../../../vizkit/src/index';
+import { nameColumn, type ChartView, type DatasetProfile } from 'vizkit';
 import { ago } from '../lib/format';
 import type { VizStore } from '../lib/vizStore';
 import { LoadError, useSubmit } from '../ui/bits';

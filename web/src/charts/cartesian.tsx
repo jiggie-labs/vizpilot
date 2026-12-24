@@ -1,6 +1,6 @@
 /** Bars, lollipops, lines, areas and heatmaps, drawn with Observable Plot from a SeriesView. */
 import * as Plot from '@observablehq/plot';
-import type { SeriesView } from '../../../vizkit/src/types';
+import type { SeriesView } from 'vizkit';
 import { Axes, marksOf, PlotHost, titleTicks, type Figure } from './Axes';
 import { seqStep } from './color';
 import { heatLabels, type Ctx, type Sized, type TipContent } from './context';

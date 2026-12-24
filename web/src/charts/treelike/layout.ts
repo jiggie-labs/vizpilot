@@ -1,6 +1,6 @@
 /** Where each node of the tree goes. Pure: no DOM apart from measuring text. */
 import { hierarchy, tree, type HierarchyPointNode } from 'd3';
-import type { HierarchyView, TreeNode } from '../../../../vizkit/src/types';
+import type { HierarchyView, TreeNode } from 'vizkit';
 import { fitText, fmtShort, textWidth } from '../format';
 
 export const R = 8;

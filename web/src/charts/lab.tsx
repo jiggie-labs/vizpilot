@@ -5,9 +5,9 @@
  */
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { VizAction } from '../../../vizkit/src/types';
+import type { VizAction } from 'vizkit';
 import { Chart } from './Chart';
-import { applyAction, CHART_SPECS, computeView, defaultState, profileDataset } from '../../../vizkit/src';
+import { applyAction, CHART_SPECS, computeView, defaultState, profileDataset } from 'vizkit';
 import { FIXTURES, PROFILE, ROWS, treeView, type Fixture } from './fixtures';
 
 const params = new URLSearchParams(location.search);

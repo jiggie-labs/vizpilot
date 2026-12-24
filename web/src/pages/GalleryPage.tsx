@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { DatasetSummary } from '../../../shared/api';
-import { CHART_SPECS, type ChartSpec } from '../../../vizkit/src/index';
+import { CHART_SPECS, type ChartSpec } from 'vizkit';
 import { api, errorMessage } from '../lib/api';
 import { getDataset } from '../lib/cache';
 import { FAMILY_LABEL, count, typesText } from '../lib/format';

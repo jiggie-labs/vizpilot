@@ -1,5 +1,5 @@
 /** Which colour a group gets. The hexes live in charts.css. */
-import type { DatasetProfile } from '../../../vizkit/src/types';
+import type { DatasetProfile } from 'vizkit';
 import { isFolded } from './context';
 
 export const SLOTS = 10;

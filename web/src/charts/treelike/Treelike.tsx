@@ -1,7 +1,7 @@
 /** The treelike chart: dataset columns nested into a tree that grows to the right. See docs/design.md. */
 import { easeCubicOut, select, zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { HierarchyView } from '../../../../vizkit/src/types';
+import type { HierarchyView } from 'vizkit';
 import type { Ctx, Sized } from '../context';
 import { fmtExact, plural } from '../format';
 import { canFold, nodeTip } from '../hierarchy';

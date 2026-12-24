@@ -1,5 +1,5 @@
 /** What every renderer gets, and the actions a click can send. */
-import type { Cell, ChartView, DatasetProfile, Filter, VizAction, VizState } from '../../../vizkit/src/types';
+import type { Cell, ChartView, DatasetProfile, Filter, VizAction, VizState } from 'vizkit';
 import type { Palette } from './color';
 
 export interface TipContent {

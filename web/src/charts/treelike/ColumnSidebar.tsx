@@ -1,5 +1,5 @@
 /** Every column of the dataset: the ones in the tree first, in order, then the rest to add. */
-import type { ColumnProfile, HierarchyView } from '../../../../vizkit/src/types';
+import type { ColumnProfile, HierarchyView } from 'vizkit';
 import type { Ctx } from '../context';
 import { fmtExact, fmtShort, plural } from '../format';
 

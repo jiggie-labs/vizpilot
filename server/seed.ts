@@ -2,7 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
-import { applyActions, defaultState, getChartSpec, parseActions } from '../vizkit/src/index';
+import { applyActions, defaultState, getChartSpec, parseActions } from 'vizkit';
 import { parseUpload } from './datasets/parse';
 import { prepare } from './datasets/store';
 import type { Db } from './db';

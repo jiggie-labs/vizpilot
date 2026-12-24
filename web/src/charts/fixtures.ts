@@ -1,5 +1,5 @@
 /** Hand-made views for the chart lab: one per chart type, with no need for vizkit. Figures are rounded or invented. */
-import type { BinsView, BoxesView, ChartView, ColumnProfile, DatasetProfile, HierarchyView, Labels, PointsView, SeriesView, TreeNode, VizState } from '../../../vizkit/src/types';
+import type { BinsView, BoxesView, ChartView, ColumnProfile, DatasetProfile, HierarchyView, Labels, PointsView, SeriesView, TreeNode, VizState } from 'vizkit';
 
 /** continent > region > [country, population in millions, GDP per person, life expectancy, government] */
 const WORLD: Record<string, Record<string, [string, number, number, number, string][]>> = {

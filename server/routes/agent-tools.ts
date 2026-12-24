@@ -1,5 +1,5 @@
 import express, { Router } from 'express';
-import { VizError } from '../../vizkit/src/index';
+import { VizError } from 'vizkit';
 import { checkPass } from '../agents/pass';
 import { CHANGING_TOOLS, tools } from '../agents/tools';
 import { HttpError } from '../http/errors';

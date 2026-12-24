@@ -1,5 +1,5 @@
 import type { Recommendation } from '../../../shared/api';
-import { CHART_SPECS, type ChartSpec } from '../../../vizkit/src/index';
+import { CHART_SPECS, type ChartSpec } from 'vizkit';
 import { FitBadge } from '../ui/bits';
 import { ChartGlyph } from '../ui/ChartGlyph';
 import { Popover } from '../ui/Popover';

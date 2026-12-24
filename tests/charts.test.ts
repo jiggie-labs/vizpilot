@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { TreeNode } from '../vizkit/src/types';
+import type { TreeNode } from 'vizkit';
 import { colorDepth, colorNodes } from '../web/src/charts/hierarchy';
 
 const node = (name: string, children: TreeNode[] = []) => ({ name, children, hiddenChildren: 0 }) as unknown as TreeNode;

@@ -1,5 +1,5 @@
 /** The same numbers as the chart, as a table. Column headers sort like axis titles do. */
-import type { TreeNode } from '../../../vizkit/src/types';
+import type { TreeNode } from 'vizkit';
 import { heatLabels, sortAction, sortMark, type Ctx } from './context';
 import { fmtExact, fmtPercent, xFormatter } from './format';
 

@@ -1,6 +1,6 @@
 // The assistant without a model: simple rules over the message, using the same tools as the real one.
-import { applyAction, CHART_SPECS, VizError } from '../../vizkit/src/index';
-import type { Aggregate, DatasetProfile, FilterOp, Row, VizAction, VizState } from '../../vizkit/src/types';
+import { applyAction, CHART_SPECS, VizError } from 'vizkit';
+import type { Aggregate, DatasetProfile, FilterOp, Row, VizAction, VizState } from 'vizkit';
 import { findDataset, loadRows } from '../datasets/store';
 import { findOwnViz, listSteps } from '../viz/store';
 import { tools, type ToolContext } from './tools';

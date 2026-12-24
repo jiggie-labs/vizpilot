@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import express from 'express';
-import { CHART_SPECS } from '../vizkit/src/index';
+import { CHART_SPECS } from 'vizkit';
 import type { AgentProvider } from './agents/provider';
 import { AgentServiceProvider } from './agents/service';
 import { loadConfig, type Config } from './config';

@@ -1,4 +1,4 @@
-import type { Aggregate, Cell, ColumnProfile, ColumnType, Filter, FilterOp } from '../../../vizkit/src/index';
+import type { Aggregate, Cell, ColumnProfile, ColumnType, Filter, FilterOp } from 'vizkit';
 
 export const count = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 

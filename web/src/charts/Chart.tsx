@@ -1,6 +1,6 @@
 /** Draws any ChartView. See ChartProps. */
 import { memo, useLayoutEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
-import type { ChartView, DatasetProfile, VizAction, VizState } from '../../../vizkit/src/types';
+import type { ChartView, DatasetProfile, VizAction, VizState } from 'vizkit';
 import { Boxes, Histogram, Points } from './distribution';
 import { Bars, Heatmap, Lines } from './cartesian';
 import { canFilter, filterAction, sortable, type Ctx, type OverlayApi, type Sized } from './context';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Dataset, Row, VizAction } from '../../../shared/api';
-import type { Aggregate, ChartSpec, OptionSpec, RoleSpec, VizState } from '../../../vizkit/src/index';
+import type { Aggregate, ChartSpec, OptionSpec, RoleSpec, VizState } from 'vizkit';
 import { AGGREGATE_LABEL, TYPE_LABEL, filterText } from '../lib/format';
 import { CommitInput } from '../ui/bits';
 import { AddFilter } from './AddFilter';

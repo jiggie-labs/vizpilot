@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { ChatMessage, Step, Visualization, VisualizationSummary } from '../../shared/api';
-import { applyActions } from '../../vizkit/src/index';
-import type { VizAction, VizState } from '../../vizkit/src/types';
+import { applyActions } from 'vizkit';
+import type { VizAction, VizState } from 'vizkit';
 import { findDataset, toDataset } from '../datasets/store';
 import type { DbRow, Queryable } from '../db';
 import { forbidden, notFound } from '../http/errors';

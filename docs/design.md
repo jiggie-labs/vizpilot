@@ -13,7 +13,7 @@ VizPilot: upload a dataset, see which charts suit it, shape a chart by clicking 
 | `agents/` | This app's copy of the MultiPaaS agent service: its image plus `agents.json` | Cloud Run `vizpilot-agents` |
 | `data/` | Sample datasets and the example visualizations | loaded at startup |
 
-Postgres on Neon in production, PGlite (in memory) in development and tests. Imports between folders are relative (`../../vizkit/src`), no aliases.
+Postgres on Neon in production, PGlite (in memory) in development and tests. `vizkit` is an npm workspace package (TypeScript source, no build step), imported by name; the server build bundles it. Other imports between folders are relative.
 
 ## The one idea
 

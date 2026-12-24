@@ -2,7 +2,7 @@
  * The HTTP contract between web/ and server/. All routes are under /api, JSON in and out, cookie session.
  * Errors: `{ error: { code: string; message: string } }` with a 4xx or 5xx status. Changes need the header `X-Requested-With: vizpilot`.
  */
-import type { ChartView, DatasetProfile, Recommendation, Row, VizAction, VizState } from '../vizkit/src/types';
+import type { ChartView, DatasetProfile, Recommendation, Row, VizAction, VizState } from 'vizkit';
 
 export interface User {
   id: string;
