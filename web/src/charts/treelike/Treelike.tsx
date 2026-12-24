@@ -78,7 +78,8 @@ function Tree({ ctx, width, height, onColumns }: { ctx: Ctx<HierarchyView>; onCo
     });
     behavior.current = z;
     s.call(z).on('dblclick.zoom', null);
-    return () => { s.on('.zoom', null); };
+    // An animated move still running when the tree goes away (a filter left nothing, say) would call into what is gone.
+    return () => { s.interrupt(); s.on('.zoom', null); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

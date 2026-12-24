@@ -24,6 +24,8 @@ export { validateState } from './actions';
 
 /** The data the chart draws. Never throws for a valid state: returns an EmptyView that says what is missing. */
 export { computeView } from './view';
+/** What an empty chart says when nothing explains it. */
+export { NO_REASON } from './empty';
 /** The column whose value names each dot of a scatter, bubble or strip chart in its tooltip. */
 export { nameColumn } from './view';
 

@@ -1,0 +1,84 @@
+# Browser tests. See docs/testing.md.
+#   Pull requests:                  the main flows and the chart lab
+#   Fridays:                        the assistant suite
+#   Actions > Browser tests > Run:  both
+# The assistant suite runs a local copy of the app with the built-in assistant, which costs nothing. It asks staging's real model,
+# which costs money, only when switched on: the box on "Run workflow", or for Fridays the repository variable
+# ASSISTANT_E2E_REAL_MODEL set to "true". Both are off.
+name: Browser tests
+run-name: Browser tests (${{ github.event_name }})
+on:
+  pull_request:
+  schedule:
+    - cron: "23 13 * * 5"
+  workflow_dispatch:
+    inputs:
+      real_model:
+        description: Ask staging's real model. This spends money
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  main-flows:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: main-flows-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 30
+  assistant:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      REAL: ${{ (inputs.real_model || (github.event_name == 'schedule' && vars.ASSISTANT_E2E_REAL_MODEL == 'true')) && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Test a local copy with the built-in assistant
+        if: env.REAL != 'true'
+        run: |
+          npm run build
+          npm run test:assistant
+      - name: Test staging's real model (spends money)
+        if: env.REAL == 'true'
+        env:
+          ASSISTANT_REAL_MODEL: "true"
+          E2E_BASE_URL: https://vizpilot-staging-358109219573.us-central1.run.app
+          # An account made by hand on staging, for these tests.
+          E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
+          E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+        run: npm run test:assistant
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: assistant-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 30

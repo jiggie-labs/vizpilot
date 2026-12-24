@@ -175,7 +175,7 @@ describe('every chart type', () => {
   it('says what is missing instead of throwing', () => {
     const names = load([{ Name: 'a' }, { Name: 'b' }]);
     expect(view<EmptyView>(names, 'scatter')).toMatchObject({ kind: 'empty', message: expect.stringMatching(/Horizontal axis and Vertical axis/) });
-    expect(view<EmptyView>(countries, 'bar', [{ type: 'add_filter', filter: { column: 'GDP', op: 'gt', value: 1e9 } }])).toMatchObject({ kind: 'empty', message: expect.stringMatching(/No rows match the filters \(GDP above 1000000000\)/) });
+    expect(view<EmptyView>(countries, 'bar', [{ type: 'add_filter', filter: { column: 'GDP', op: 'gt', value: 1e9 } }])).toMatchObject({ kind: 'empty', message: expect.stringMatching(/No rows match the filter "GDP above 1000000000"/) });
     expect(view<EmptyView>(countries, 'treelike', [levels()]).kind).toBe('empty');
     expect(computeView({ ...defaultState('bar', countries.profile), encoding: { x: 'Gone' } }, countries.rows, countries.profile).kind).toBe('empty');
   });

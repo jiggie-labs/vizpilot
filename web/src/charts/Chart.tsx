@@ -1,6 +1,6 @@
 /** Draws any ChartView. See ChartProps. */
-import { memo, useLayoutEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
-import type { ChartView, DatasetProfile, VizAction, VizState } from 'vizkit';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type JSX, type ReactNode, type RefObject } from 'react';
+import { NO_REASON, type ChartView, type DatasetProfile, type VizAction, type VizState } from 'vizkit';
 import { Boxes, Histogram, Points } from './distribution';
 import { Bars, Heatmap, Lines } from './cartesian';
 import { canFilter, filterAction, sortable, type Ctx, type OverlayApi, type Sized } from './context';
@@ -9,6 +9,7 @@ import { Legend, RampLegend, SizeNote } from './Legend';
 import { Overlay } from './Overlay';
 import { Pie, Radar } from './polar';
 import { DataTable } from './DataTable';
+import { countMarks } from './drawn';
 import { colorDepth, colorNodes, Sunburst, Treemap } from './hierarchy';
 import { Treelike } from './treelike/Treelike';
 import './charts.css';
@@ -19,10 +20,15 @@ export interface ChartProps {
   profile: DatasetProfile;
   /** Send a change exactly as a control would. Omit for a read-only chart. */
   onAction?: (action: VizAction) => void;
+  /** Offered as the way back when the chart has nothing on it. Omit when there is nothing to undo. */
+  onUndo?: () => void;
   /** Small, non-interactive preview for galleries: no legend, no axis titles, few ticks. */
   thumbnail?: boolean;
   className?: string;
 }
+
+/** Longer than any chart takes to draw and settle. */
+const SETTLE_MS = 1500;
 
 /** Measures its box and draws once the size is known. */
 function Body({ children }: { children: (size: Sized) => ReactNode }) {
@@ -93,7 +99,45 @@ function colorGroups(view: ChartView, state: VizState): { names: string[]; colum
   }
 }
 
-export function Chart({ view, state, profile, onAction, thumbnail = false, className }: ChartProps): JSX.Element {
+/** What to say in place of marks, and the ways back from it. */
+function Nothing({ message, state, onAction, onUndo }: { message: string } & Pick<ChartProps, 'state' | 'onAction' | 'onUndo'>) {
+  const last = onAction && state.filters.at(-1);
+  return (
+    <div className="viz-empty">
+      <div>
+        <p role="status">{message}</p>
+        {(onUndo || last) && (
+          <div className="viz-empty-actions">
+            {onUndo && <button type="button" className="viz-btn" onClick={onUndo}>Undo the last change</button>}
+            {last && <button type="button" className="viz-btn" onClick={() => onAction({ type: 'remove_filter', column: last.column })}>Remove the filter on {last.column}</button>}
+            {last && state.filters.length > 1 && <button type="button" className="viz-btn" onClick={() => onAction({ type: 'clear_filters' })}>Clear all filters</button>}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A last check on what was really drawn, for the faults that nothing in the data or settings can show. True when the drawing
+ * has been given time and there is still no mark with any size.
+ */
+function useUndrawn(box: RefObject<HTMLDivElement | null>, watch: boolean, redrawn: unknown): boolean {
+  const [undrawn, setUndrawn] = useState(false);
+  useEffect(() => {
+    setUndrawn(false);
+    if (!watch) return;
+    const timer = setTimeout(() => {
+      const body = box.current?.querySelector('.viz-body');
+      // A box too small to draw in is not a fault.
+      if (body && body.clientWidth > 120 && body.clientHeight > 120) setUndrawn(countMarks(body) === 0);
+    }, SETTLE_MS);
+    return () => clearTimeout(timer);
+  }, [box, watch, redrawn]);
+  return undrawn;
+}
+
+export function Chart({ view, state, profile, onAction, onUndo, thumbnail = false, className }: ChartProps): JSX.Element {
   const root = useRef<HTMLDivElement>(null);
   const overlay = useRef<OverlayApi>(null);
   const [table, setTable] = useState(false);
@@ -112,6 +156,8 @@ export function Chart({ view, state, profile, onAction, thumbnail = false, class
     },
     palette: makePalette(groups.names, groups.column, profile),
   }), [view, state, profile, thumbnail, interactive, groups]);
+
+  const undrawn = useUndrawn(root, !thumbnail && !table && view.kind !== 'empty', ctx);
 
   const cls = `viz${thumbnail ? ' thumb' : ''}${className ? ` ${className}` : ''}`;
   const body = <Body>{(size) => <Draw ctx={ctx} {...size} />}</Body>;
@@ -134,7 +180,8 @@ export function Chart({ view, state, profile, onAction, thumbnail = false, class
           <button type="button" className="viz-btn" aria-pressed={table} onClick={() => setTable(!table)}>{table ? 'Chart' : 'Table'}</button>
         )}
       </div>
-      {view.kind === 'empty' ? <div className="viz-empty"><p>{view.message}</p></div>
+      {undrawn && <Nothing message={NO_REASON} state={state} onAction={onAction} onUndo={onUndo} />}
+      {view.kind === 'empty' ? <Nothing message={view.message} state={state} onAction={onAction} onUndo={onUndo} />
         : table ? <div className="viz-body"><div className="viz-scroll"><DataTable ctx={ctx} canSort={sort} /></div></div>
         : (
           <>
