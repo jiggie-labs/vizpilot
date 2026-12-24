@@ -39,10 +39,11 @@ npm run build && npm start
 | [`vizkit/`](vizkit/README.md) | The visualization library: chart types as data, actions, views, and descriptions for agents. No DOM |
 | `server/` | Express API: sign-in, datasets, visualizations, history, chat, agent tools |
 | `web/` | React app. Charts drawn with D3 and Observable Plot |
+| [`evals/`](docs/evals.md) | Questions that test the assistant, and their runner: `npm run eval` |
 | `agents/` | This app's copy of the [MultiPaaS](https://github.com/joeflack4/MultiPaaS) agent service |
 | [`data/`](data/README.md) | Sample datasets and example visualizations, with sources and licences |
 
-More: [design](docs/design.md), [deploying](docs/deploy.md), [open questions](docs/questions.md), [issues](https://github.com/joeflack4/vizpilot/issues).
+More: [design](docs/design.md), [deploying](docs/deploy.md), [evals](docs/evals.md), [open questions](docs/questions.md), [issues](https://github.com/joeflack4/vizpilot/issues).
 
 ## Known gaps
 
