@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { countries, load } from './fixtures';
-import { coerceRows, profileDataset } from './index';
+import { coerceRows, prepareDataset, profileDataset } from './index';
 
 const typeOf = (values: unknown[]) => profileDataset(values.map((v) => ({ v }))).columns[0]!.type;
 
@@ -57,4 +57,15 @@ describe('profile and coercion', () => {
   it('copes with an empty dataset', () => {
     expect(profileDataset([], ['a'])).toEqual({ rowCount: 0, columns: [{ name: 'a', type: 'category', count: 0, missing: 0, distinct: 0, sample: [] }] });
   });
+});
+
+it('types a large file in one pass exactly as in two', () => {
+  const raw = [
+    { n: '1,234', d: '13/02/2020', b: 'yes', c: ' x ', e: '' },
+    { n: 'NA', d: '01/03/2020', b: 'no', c: 'NA', e: '' },
+    { n: '7', d: '', b: '', c: null as unknown as string, e: '' },
+  ];
+  const columns = ['n', 'd', 'b', 'c', 'e'];
+  const profile = profileDataset(raw, columns);
+  expect(prepareDataset(raw, columns)).toEqual({ profile, rows: coerceRows(raw, profile) });
 });

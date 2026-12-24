@@ -4,7 +4,7 @@
  */
 import { applyActions, coerceRows, defaultState, getChartSpec, profileDataset, recommendCharts, type DatasetProfile, type VizAction } from 'vizkit';
 import type { ChatMessage, Dataset, DatasetSummary, Step, UploadLimits, Visualization, VisualizationSummary, Row } from '../../../../shared/api';
-import { MAX_DATASETS, MAX_VISUALIZATIONS, ParseError, parseUpload } from '../../../../shared/parse';
+import { MAX_DATASETS, MAX_STEPS, MAX_VISUALIZATIONS, ParseError, parseUpload } from '../../../../shared/parse';
 import { ApiError, server, type Api } from '../api';
 import { guestDb, StorageFull } from './db';
 
@@ -201,6 +201,8 @@ export function guestApi(limits: () => UploadLimits | null): Partial<Api> {
     actions: async (id, rev, actions: VizAction[]) => {
       const { dataset } = await datasetDetail((await localViz(id)).datasetId);
       return change(id, rev, (v) => {
+        // As many as an account takes, or the chart couldn't move into one.
+        if (v.head >= MAX_STEPS) throw new ApiError(400, 'viz_error', `This chart has ${MAX_STEPS.toLocaleString('en-US')} steps, the most it can keep. Go back to an earlier step to carry on from there.`, null);
         const { state, summary } = applyActions(v.steps[v.head]!.state, actions, dataset.profile);
         const index = v.head + 1;
         const dropped = v.steps.length > index;

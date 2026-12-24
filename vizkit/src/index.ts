@@ -8,6 +8,8 @@ export * from './types';
 export { profileDataset } from './profile';
 /** Turns parsed CSV text cells into numbers, booleans and nulls, using the profile's types. */
 export { coerceRows } from './profile';
+/** Both at once, for less work. */
+export { prepareDataset } from './profile';
 
 /** All chart types, in gallery order. */
 export { CHART_SPECS, getChartSpec } from './charts';

@@ -9,7 +9,7 @@ import multer from 'multer';
 import type { GuestAllowance } from '../../shared/api';
 import { runChat } from '../agents/chat';
 import { parseUpload } from '../datasets/parse';
-import { prepare } from '../datasets/store';
+import { keepRows, prepare } from '../datasets/store';
 import { badRequest, HttpError } from '../http/errors';
 import { addressKey, limiters } from '../http/security';
 import { browserChart, restoreChart, type BrowserChart } from '../viz/restore';
@@ -62,8 +62,9 @@ export function guestChatRoutes(services: Services) {
     });
 
   // Attempts that came to nothing, counted before the file is read and apart from the free messages, so that a refused file
-  // costs none of those. Being busy is not the sender's doing.
-  const refused = limit('guest-refused', 10, 60 * 60_000, { failuresOnly: true, succeeded: (status) => status < 400 || status === 429 });
+  // costs none of those. Being busy (429) is not the sender's doing, and having no free message left (403) reads no file:
+  // that answer has to go on saying "sign up".
+  const refused = limit('guest-refused', 10, 60 * 60_000, { failuresOnly: true, succeeded: (status) => status < 400 || status === 429 || status === 403 });
 
   router.post('/api/guest/chat', limit('guest-chat', 10, 60_000), refused, async (req, res) => {
     // Before the upload is read.
@@ -104,6 +105,7 @@ export function guestChatRoutes(services: Services) {
           const table = parseUpload(Buffer.from(req.file.originalname, 'latin1').toString('utf8'), req.file.buffer, config);
           const { profile, rows, data } = prepare(table);
           datasetId = randomUUID();
+          keepRows(db, datasetId, rows);
           await tx.query(
             `INSERT INTO datasets (id, owner_id, name, description, source, row_count, column_count, profile, data)
              VALUES ($1,$2,'Your data','',NULL,$3,$4,$5,$6)`,

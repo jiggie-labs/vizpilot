@@ -142,6 +142,16 @@ describe('the guest assistant', () => {
     expect((await request(t.app).get('/api/guest/chat')).body.remaining).toBe(2);
   });
 
+  it('keeps telling a guest with none left to sign up, however often they ask', async () => {
+    t = await setup();
+    await send('a,b\nx,1\n').expect(200);
+    await send('a,b\nx,1\n').expect(200);
+    for (let i = 0; i < 12; i++) {
+      await t.db.query(`DELETE FROM rate_limits WHERE key LIKE 'guest-chat:%'`);
+      expect((await send('a,b\nx,1\n')).body.error.code).toBe('guest_limit');
+    }
+  });
+
   it('gives up on a message that is too slow to arrive, and frees its place', async () => {
     t = await setup({ config: { guestUploadMs: 300 } });
     const server = t.app.listen(0);

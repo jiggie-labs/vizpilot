@@ -162,4 +162,8 @@ Tools (the same functions for both providers, in `server/agents/tools.ts`):
 
 ## Limits
 
-Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`), text only. Before Papa Parse or `JSON.parse` sees a file, a pass that keeps only counts refuses what would cost too much (`shared/csv-guard.ts` reads delimited text by Papa's own rules, and a test holds the two together: check it when Papa is upgraded). Also refused: a cell over 1 MB, a row over 10,000 cells, over 2 million cells or 100,000 blank lines. and a cell over 100 characters is never tried as a number or date. 30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, and the agent service's own daily dollar limit.
+Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`), text only. Before Papa Parse or `JSON.parse` sees a file, a pass that keeps only counts refuses what would cost too much (`shared/csv-guard.ts` reads delimited text by Papa's own rules, and a test holds the two together: check it when Papa is upgraded). Also refused: a cell over 1 MB, a row over 10,000 cells, over 2 million cells or 100,000 blank lines. A cell over 100 characters is never tried as a number or date.
+
+A chart holds at most 50 filters, 500 values in one filter, 5,000 characters of filters, 500 folded nodes (or 5,000 characters of them) and 500 steps, and the actions of one step are at most 8,000 characters (`MAX_*` in `vizkit/src/actions.ts` and `shared/parse.ts`): every filter tests every row, and every step keeps a copy of the settings. A chart already past a limit opens, and can be made smaller.
+
+30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, and the agent service's own daily dollar limit.

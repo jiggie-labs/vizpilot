@@ -117,7 +117,24 @@ function matcher(filter: Filter, column: ColumnProfile | undefined): (v: Cell) =
     case 'between': return (v) => v !== null && compare(v, values[0]!) >= 0 && compare(v, values[1]!) <= 0;
     default: {
       const keys = new Set(values.map(key));
-      const has = isDate ? (v: Cell) => (v === null ? keys.has(key(null)) : values.some((b) => b !== null && compare(v, b) === 0)) : (v: Cell) => keys.has(key(v));
+      let has = (v: Cell) => keys.has(key(v));
+      if (isDate) {
+        // A date matches as much of it as was given. Grouped by length, so that a long list costs no more for each row.
+        const byLength = new Map<number, Set<string>>();
+        for (const b of values) {
+          if (b === null) continue;
+          const bound = String(b);
+          const same = byLength.get(bound.length);
+          if (same) same.add(bound);
+          else byLength.set(bound.length, new Set([bound]));
+        }
+        has = (v) => {
+          if (v === null) return keys.has(key(null));
+          const date = String(v);
+          for (const [length, bounds] of byLength) if (bounds.has(date.slice(0, length))) return true;
+          return false;
+        };
+      }
       return op === 'in' || op === 'eq' ? has : (v) => !has(v);
     }
   }

@@ -24,6 +24,8 @@ export class ParseError extends Error {
 /** How much one person can keep, in an account or in a browser. */
 export const MAX_DATASETS = 30;
 export const MAX_VISUALIZATIONS = 200;
+/** Changes in one chart's history. Every answer about a chart carries all of it. */
+export const MAX_STEPS = 500;
 
 const tooBig = (message: string) => new ParseError(413, message);
 const badRequest = (message: string) => new ParseError(400, message);
@@ -136,9 +138,7 @@ function checkJsonShape(text: string, { maxRows, maxColumns }: Limits) {
   }
 }
 
-function parseDelimited(input: string, given: string, limits: Limits): Table {
-  // Papa drops a second byte order mark itself, so the check has to as well.
-  const text = input.replace(/^\uFEFF/, '');
+function parseDelimited(text: string, given: string, limits: Limits): Table {
   const newline = guessNewline(text);
   const delimiter = given || guessDelimiter(text, newline);
   checkDelimited(text, delimiter, newline, limits);
@@ -188,7 +188,9 @@ function parseJson(text: string, limits: Limits): Table {
 export function parseUpload(filename: string, data: Uint8Array, limits: Limits): Table {
   const extension = /\.([a-z]+)$/i.exec(filename)?.[1]?.toLowerCase();
   checkIsText(data);
-  const text = decode(data).replace(/^\uFEFF/, '');
+  // Every byte order mark at the start, here and only here. Papa would drop one itself, and then the check before it and Papa
+  // would not be reading the same text.
+  const text = decode(data).replace(/^\uFEFF+/, '');
   if (extension === 'csv') return parseDelimited(text, '', limits);
   if (extension === 'tsv') return parseDelimited(text, '\t', limits);
   if (extension === 'json') return parseJson(text, limits);

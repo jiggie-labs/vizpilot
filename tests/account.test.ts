@@ -90,6 +90,9 @@ describe('deleting an account', () => {
     const lock = 'SELECT id FROM users WHERE id = $1 FOR NO KEY UPDATE';
     expect(await first(ann.post(`/api/visualizations/${viz.id}/copy`))).toBe(lock);
     expect(await first(ann.post('/api/visualizations/import', { clientId: 'c', datasetId: 'ds-sales', name: 'M', chartType: 'bar', head: 0, steps: [] }))).toBe(lock);
+    const [own] = (await ann.get('/api/visualizations')).body.visualizations.filter((v: { example: boolean }) => !v.example);
+    const now = (await ann.get(`/api/visualizations/${own.id}`)).body.visualization;
+    expect(await first(ann.post(`/api/visualizations/${own.id}/chat`, { rev: now.rev, message: 'group by product' }))).toBe(lock);
     expect(await first(remove(ann, { email: 'ann@example.com', password: PASSWORD }))).toBe(lock);
   });
 

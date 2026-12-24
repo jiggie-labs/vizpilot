@@ -111,34 +111,49 @@ function converter(type: ColumnType, values: unknown[]): (v: unknown) => Cell {
   return (v) => (isBlank(v) ? null : typeof v === 'object' ? JSON.stringify(v) : String(v).trim());
 }
 
-function profileColumn(name: string, raw: unknown[]): ColumnProfile {
+/** The column's summary, and its cells as that summary types them. */
+function typeColumn(name: string, raw: unknown[]): { profile: ColumnProfile; cells: Cell[] } {
   const type = inferType(raw, raw.length);
   const convert = converter(type, raw);
-  const values = raw.map(convert).filter((v) => v !== null);
+  const cells = raw.map(convert);
+  const values = cells.filter((v) => v !== null);
   const counts = new Map<string, number>();
   for (const v of values) counts.set(String(v), (counts.get(String(v)) ?? 0) + 1);
   const profile: ColumnProfile = {
     name, type, count: values.length, missing: raw.length - values.length, distinct: counts.size, sample: [...counts.keys()].slice(0, 5),
   };
-  if (!values.length) return profile;
+  if (!values.length) return { profile, cells };
   if (type === 'number') {
     const numbers = values as number[];
     const s = summarize(numbers);
     const variance = numbers.length > 1 ? numbers.reduce((a, v) => a + (v - s.mean) ** 2, 0) / (numbers.length - 1) : 0;
     profile.numeric = { ...s, sd: Math.sqrt(variance) };
-    return profile;
+    return { profile, cells };
   }
   if (type === 'date') {
     const sorted = (values as string[]).sort();
     profile.dateRange = { min: sorted[0]!, max: sorted[sorted.length - 1]! };
   }
   profile.top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([value, count]) => ({ value, count }));
-  return profile;
+  return { profile, cells };
 }
 
 export function profileDataset(rows: Record<string, unknown>[], columns?: string[]): DatasetProfile {
   const names = columns ?? Object.keys(rows[0] ?? {});
-  return { rowCount: rows.length, columns: names.map((name) => profileColumn(name, rows.map((r) => r[name]))) };
+  return { rowCount: rows.length, columns: names.map((name) => typeColumn(name, rows.map((r) => r[name])).profile) };
+}
+
+/** profileDataset and coerceRows in one go, which reads each cell once less. For a server with a large file to take in. */
+export function prepareDataset(rows: Record<string, unknown>[], columns: string[]): { profile: DatasetProfile; rows: Row[] } {
+  const typed = columns.map((name) => typeColumn(name, rows.map((r) => r[name])));
+  return {
+    profile: { rowCount: rows.length, columns: typed.map((t) => t.profile) },
+    rows: rows.map((_, i) => {
+      const out: Row = {};
+      for (let c = 0; c < columns.length; c++) out[columns[c]!] = typed[c]!.cells[i]!;
+      return out;
+    }),
+  };
 }
 
 export function coerceRows(rows: Record<string, unknown>[], profile: DatasetProfile): Row[] {

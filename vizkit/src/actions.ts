@@ -7,6 +7,24 @@ import { VizError, type ActionResult, type Aggregate, type ChartSpec, type Datas
 export const AGGREGATES: Aggregate[] = ['count', 'sum', 'mean', 'median', 'min', 'max', 'distinct'];
 export const SORTS = ['value', 'label', 'none'] as const;
 
+/**
+ * How much a chart can carry. Every filter is another test of every row, and every step of the history keeps a whole copy of
+ * the settings, so both are bounded. A chart already past a limit still opens, and can always be made smaller.
+ */
+export const MAX_FILTERS = 50;
+export const MAX_FILTER_VALUES = 500;
+export const MAX_FILTER_TEXT = 5_000;
+export const MAX_FOLDED = 500;
+export const MAX_FOLDED_TEXT = 5_000;
+/** The actions of one step, written out. The history keeps them as they were asked for. */
+export const MAX_ACTIONS_TEXT = 8_000;
+
+/** True when a list has grown, and is past what a chart may have. */
+function tooMuch(next: unknown[], now: unknown[], count: number, text: number): boolean {
+  const size = (list: unknown[]) => JSON.stringify(list).length;
+  return (next.length > count && next.length > now.length) || (size(next) > text && size(next) > size(now));
+}
+
 /** What grouping turns a one-series chart into, and what clearing the group turns it back into. */
 const SPLIT: Record<string, string> = { bar: 'grouped_bar', lollipop: 'grouped_bar', line: 'multi_line', area: 'stacked_area' };
 const UNSPLIT: Record<string, string> = { grouped_bar: 'bar', stacked_bar: 'bar', multi_line: 'line', stacked_area: 'area' };
@@ -336,8 +354,17 @@ export function applyAction(state: VizState, action: VizAction, profile: Dataset
     }
 
     case 'add_filter': {
+      // Before the values are looked at one by one.
+      const given = action.filter?.value;
+      if (Array.isArray(given) && given.length > MAX_FILTER_VALUES) {
+        throw new VizError(`A filter can list at most ${MAX_FILTER_VALUES.toLocaleString('en-US')} values. List fewer, or use "contains" or a range.`);
+      }
       const filter = normalizeFilter(action.filter, profile);
-      return { state: { ...state, filters: [...state.filters.filter((f) => !replaces(filter, f)), filter] }, summary: `Filtered to ${filterText(filter)}` };
+      const filters = [...state.filters.filter((f) => !replaces(filter, f)), filter];
+      if (tooMuch(filters, state.filters, MAX_FILTERS, MAX_FILTER_TEXT)) {
+        throw new VizError(`That is more filtering than one chart can hold: at most ${MAX_FILTERS} filters, with short lists of values. Remove a filter first.`);
+      }
+      return { state: { ...state, filters }, summary: `Filtered to ${filterText(filter)}` };
     }
 
     case 'remove_filter': {
@@ -393,6 +420,7 @@ export function applyAction(state: VizState, action: VizAction, profile: Dataset
       if (typeof action.path !== 'string' || !action.path) throw new VizError('toggle_node needs the path of a node, such as "Asia / Eastern Asia".');
       const folded = state.collapsed.includes(action.path);
       const collapsed = folded ? state.collapsed.filter((p) => p !== action.path) : [...state.collapsed, action.path];
+      if (!folded && tooMuch(collapsed, state.collapsed, MAX_FOLDED, MAX_FOLDED_TEXT)) throw new VizError('Too many nodes are folded. Unfold some, or use Unfold all, first.');
       return { state: { ...state, collapsed }, summary: `${folded ? 'Unfolded' : 'Folded'} ${action.path}` };
     }
 
@@ -418,6 +446,7 @@ function measureFirst(state: VizState, actions: VizAction[]): VizAction[] {
 }
 
 export function applyActions(state: VizState, actions: VizAction[], profile: DatasetProfile): ActionResult {
+  if (JSON.stringify(actions).length > MAX_ACTIONS_TEXT) throw new VizError('That is too much to change at once. Use shorter lists, or fewer changes.');
   const summaries: { text: string; measure: boolean }[] = [];
   let current = state;
   measureFirst(state, actions).forEach((action) => {
