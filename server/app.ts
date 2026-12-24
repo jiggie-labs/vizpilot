@@ -11,6 +11,7 @@ import { headers, limiter, requireAppHeader } from './http/security';
 import { agentToolRoutes } from './routes/agent-tools';
 import { authRoutes } from './routes/auth';
 import { datasetRoutes } from './routes/datasets';
+import { guestChatRoutes } from './routes/guest-chat';
 import { publicRoutes } from './routes/public';
 import { sampleRoutes } from './routes/samples';
 import type { Services } from './routes/shared';
@@ -68,6 +69,7 @@ export function createApp({ db, config = loadConfig(), agents, webDir }: AppOpti
   app.use(visualizationRoutes(services));
   app.use(publicRoutes(services));
   app.use(sampleRoutes(services));
+  app.use(guestChatRoutes(services));
 
   app.use('/api', () => {
     throw notFound();

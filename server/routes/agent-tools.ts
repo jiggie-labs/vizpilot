@@ -3,6 +3,7 @@ import { VizError } from 'vizkit';
 import { checkPass } from '../agents/pass';
 import { CHANGING_TOOLS, tools } from '../agents/tools';
 import { HttpError } from '../http/errors';
+import { GUEST_ORG, GUEST_PREFIX } from './guest-chat';
 import type { Services } from './shared';
 
 /** The service takes no longer answer than this. */
@@ -21,7 +22,9 @@ export function agentToolRoutes({ db, config }: Services) {
     const pass = config.agents && checkPass(req.headers.authorization, {
       key: config.agents.passKey, client: config.agents.client, tool: name, body,
     });
-    if (!pass || pass.orgId !== pass.userId) {
+    // An account is its own company. Guests are all in one.
+    const known = pass && (pass.orgId === pass.userId || (pass.orgId === GUEST_ORG && pass.userId.startsWith(GUEST_PREFIX)));
+    if (!pass || !known) {
       res.status(401).json({ error: 'Not allowed' });
       return;
     }

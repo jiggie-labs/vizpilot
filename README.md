@@ -10,7 +10,7 @@ Shape charts of your own data by clicking, or by asking an assistant. Every chan
 - See which of 20 chart types fit it, and why.
 - Change a chart with its controls or in the chat panel. The assistant can explain a chart ("how would I use this to...?") and change it. Its changes are the same actions as your clicks.
 - Step back and forward through the history. One chain: going back and changing something drops the later steps.
-- No account needed to try it: a guest's datasets, charts and history are saved in their browser. Publishing and the assistant ask them to sign up or sign in, and their work moves into the account. See [what needs an account](docs/design.md#without-an-account).
+- No account needed to try it: a guest's datasets, charts and history are saved in their browser. A guest gets two messages to the assistant for each IP address; more, and publishing, ask them to sign up or sign in, and their work moves into the account. See [what needs an account](docs/design.md#without-an-account).
 - Charts are private. Publish one to get a link that anyone can open without an account: a read-only copy of the chart, never the dataset. Unpublish to switch the link off.
 - Includes Treelike, a rewrite of Sigfried Gold's [TreeLike](https://sigfried.github.io/blog/treelike/) with column headers, a legend and hover details.
 
@@ -23,7 +23,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173. You can use it straight away; to publish or chat, sign up with any email and a password of 8 or more characters.
+Then open http://localhost:5173. You can use it straight away; to publish, or to chat beyond two messages, sign up with any email and a password of 8 or more characters.
 
 ```bash
 npm test

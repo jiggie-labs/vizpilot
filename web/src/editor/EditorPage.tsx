@@ -82,6 +82,16 @@ function Editor({ id, guest }: { id: string; guest: boolean }) {
     return () => document.removeEventListener('keydown', key);
   }, [store]);
 
+  // A guest's free messages. Asked again after each answer or failure.
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const answered = `${viz?.rev}:${snap.chatError}`;
+  useEffect(() => {
+    if (!guest || !chatOpen) return;
+    let live = true;
+    api.guestAllowance().then((a) => live && setRemaining(a.remaining), () => {});
+    return () => { live = false; };
+  }, [guest, chatOpen, answered]);
+
   // Back from signing in, to what they were about to do.
   useEffect(() => {
     if (guest || !todo || !viz) return;
@@ -145,7 +155,7 @@ function Editor({ id, guest }: { id: string; guest: boolean }) {
       {publishing && (guest
         ? <SignInPrompt title="Sign up or sign in to publish" next={`/v/${viz.id}?do=publish`} onClose={() => setPublishing(false)}>A public link belongs to an account, so that you can update it or take it down later.</SignInPrompt>
         : <PublishDialog publication={viz.publication} view={view} profile={profile} saving={snap.saving} store={store} onClose={() => setPublishing(false)} />)}
-      {chatOpen && <ChatPanel viz={viz} snap={snap} store={store} onClose={closeChat} chart={chart('chat')} signInNext={guest ? `/v/${viz.id}?do=ask` : null} />}
+      {chatOpen && <ChatPanel viz={viz} snap={snap} store={store} onClose={closeChat} chart={chart('chat')} guest={guest ? { next: `/v/${viz.id}?do=ask`, remaining } : null} />}
     </div>
   );
 }

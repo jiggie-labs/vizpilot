@@ -39,6 +39,12 @@ export interface UploadLimits {
  * Signup with a taken address: 409 `email_taken`.
  */
 
+export interface GuestAllowance {
+  /** Assistant messages this address can still send without an account. */
+  remaining: number;
+  limit: number;
+}
+
 export interface DatasetSummary {
   id: string;
   name: string;
@@ -147,7 +153,7 @@ export interface PublicChart {
  * GET    /api/visualizations                          -> { visualizations: VisualizationSummary[] }  (examples first, then own by updatedAt desc)
  * POST   /api/visualizations  { datasetId, chartType?, name? }  -> { visualization }
  *        Without chartType, the best recommendation is used.
- * POST   /api/visualizations/import  { clientId, datasetId, name, chartType, head, steps: { by, actions }[], exampleId, keepChat, keptSteps } -> { visualization }
+ * POST   /api/visualizations/import  { clientId, datasetId, name, chartType, head, steps: { by, actions }[], exampleId, chat } -> { visualization }
  *        A guest's chart. The actions are replayed here. The same clientId again returns the same visualization.
  * GET    /api/visualizations/:id                      -> { visualization: Visualization }
  * PATCH  /api/visualizations/:id  { name }            -> { visualization }
@@ -171,6 +177,11 @@ export interface PublicChart {
  * Without an account: the shared samples and examples, read only. All other routes above need a session.
  * GET /api/samples/datasets | /api/samples/datasets/:id | /api/samples/datasets/:id/rows
  * GET /api/samples/visualizations | /api/samples/visualizations/:id
+ *
+ * The assistant without an account: two messages for each IP address, ever.
+ * GET  /api/guest/chat                      -> GuestAllowance
+ * POST /api/guest/chat  multipart: message, chart (JSON, as for import), file? (the upload it draws)
+ *      -> { visualization, remaining, limit }. 403 `guest_limit` when used up. Nothing is kept.
  */
 
 /*

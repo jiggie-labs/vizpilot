@@ -30,7 +30,6 @@ export interface LocalViz {
   chat: ChatMessage[];
   updatedAt: string;
   exampleId: string | null;
-  keptSteps: number;
   claimedBy?: string;
 }
 
@@ -85,6 +84,14 @@ async function localViz(id: string): Promise<LocalViz> {
   if (!found) throw missing();
   return found;
 }
+
+/** What the server needs to draw this chart for itself. */
+export const asSent = (v: LocalViz, datasetId = v.datasetId) => ({
+  datasetId, name: v.name, chartType: v.steps[0]!.state.chartType, head: v.head,
+  steps: v.steps.slice(1).map((s) => ({ by: s.by, actions: s.actions })),
+  exampleId: v.exampleId,
+  chat: v.chat.slice(-200).map((m) => ({ role: m.role, content: m.content, steps: m.steps, stepsDiscarded: m.stepsDiscarded })),
+});
 
 /** Changes a chart. A stale `rev` gets the current one back, as from the server. */
 async function change(id: string, rev: number | null, apply: (v: LocalViz) => LocalViz): Promise<Visualization> {
@@ -170,7 +177,7 @@ export function guestApi(limits: () => UploadLimits | null): Partial<Api> {
       };
       return add({
         id: newId(), datasetId, name: name ?? `${spec.name} of ${dataset.name}`.slice(0, 120), description: '', head: 0, rev: 1,
-        steps: [step], chat: [], updatedAt: now(), exampleId: null, keptSteps: 0,
+        steps: [step], chat: [], updatedAt: now(), exampleId: null,
       });
     },
     viz: async (id) => (isLocal(id) ? full(await localViz(id)) : example(id)),
@@ -183,7 +190,7 @@ export function guestApi(limits: () => UploadLimits | null): Partial<Api> {
       const source = await example(id);
       return add({
         id: newId(), datasetId: source.datasetId, name: name ?? source.name, description: source.description, head: source.head, rev: 1,
-        steps: source.steps, chat: source.chat, updatedAt: now(), exampleId: source.id, keptSteps: source.steps.length - 1,
+        steps: source.steps, chat: source.chat, updatedAt: now(), exampleId: source.id,
       });
     },
     renameViz: (id, name) => change(id, null, (v) => ({ ...v, name: name.trim().slice(0, 120) || v.name })),
@@ -201,7 +208,6 @@ export function guestApi(limits: () => UploadLimits | null): Partial<Api> {
           ...v, head: index,
           steps: [...v.steps.slice(0, index), { index, state, summary, by: 'user', actions, createdAt: now() }],
           chat: dropped ? v.chat.map((m) => (m.steps.some((s) => s > v.head) ? { ...m, stepsDiscarded: true } : m)) : v.chat,
-          keptSteps: Math.min(v.keptSteps, v.head),
         };
       });
     },
@@ -211,7 +217,33 @@ export function guestApi(limits: () => UploadLimits | null): Partial<Api> {
     }),
     clearChat: (id) => change(id, null, (v) => ({ ...v, chat: [] })),
 
-    chat: async () => { throw needsAccount('Sign up or sign in to talk to the assistant.'); },
+    // A few messages are free. The chart goes along, and the upload it draws: nothing of it is kept on the server.
+    chat: async (id, rev, message) => {
+      const before = await localViz(id);
+      // Before sending, so that an out-of-date copy doesn't use up a message.
+      if (before.rev !== rev) throw new ApiError(409, 'stale', 'This visualization changed somewhere else. It has been reloaded.', { visualization: await full(before) });
+      let file: File | null = null;
+      if (isLocal(before.datasetId)) {
+        const stored = await (await guestDb()).get<LocalFile>('files', before.datasetId);
+        if (!stored) throw missing();
+        file = new File([stored.bytes], stored.filename);
+      }
+      const { visualization } = await server.guestChat(message, asSent(before), file);
+      let moved = false;
+      let next = before;
+      await saving(async () => (await guestDb()).update<LocalViz>('vizs', id, (v) => {
+        if (!v || v.rev !== rev) { moved = true; return undefined; }
+        next = {
+          ...v, head: visualization.head, rev: v.rev + 1, updatedAt: now(), chat: visualization.chat,
+          // Steps that didn't change keep their own times.
+          steps: visualization.steps.map((s, i) => (v.steps[i] && JSON.stringify(v.steps[i]!.actions) === JSON.stringify(s.actions) ? v.steps[i]! : s)),
+        };
+        return next;
+      }));
+      // Not a 409: that would send the message again.
+      if (moved) throw new ApiError(400, 'changed', 'The chart was changed in another tab while the assistant answered. Reload and ask again.', null);
+      return full(next);
+    },
     publish: async () => { throw needsAccount('Sign up or sign in to publish.'); },
     unpublish: async () => { throw needsAccount(); },
     // No server, no live updates.

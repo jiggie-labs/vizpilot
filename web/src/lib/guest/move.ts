@@ -4,7 +4,7 @@
  */
 import { ApiError, errorMessage, server } from '../api';
 import { guestDb } from './db';
-import { isLocal, type LocalDataset, type LocalFile, type LocalViz } from './store';
+import { asSent, isLocal, type LocalDataset, type LocalFile, type LocalViz } from './store';
 
 export interface Moved {
   charts: number;
@@ -58,9 +58,7 @@ async function move(userId: string): Promise<Moved> {
       const saved = await server.importViz({
         // A chart changed since it was last sent is sent as a new one, so that the changes aren't lost.
         clientId: `${viz.id}:${viz.rev}`,
-        datasetId, name: viz.name, chartType: viz.steps[0]!.state.chartType, head: viz.head,
-        steps: viz.steps.slice(1).map((s) => ({ by: s.by, actions: s.actions })),
-        exampleId: viz.exampleId, keepChat: viz.chat.length > 0, keptSteps: viz.keptSteps,
+        ...asSent(viz, datasetId),
       });
       moved.ids[viz.id] = saved.id;
       moved.charts++;
