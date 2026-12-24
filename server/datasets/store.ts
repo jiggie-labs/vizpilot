@@ -40,7 +40,7 @@ export function prepare(table: Table) {
 
 // A dataset's rows never change for one user, so the last few are kept unpacked.
 const cache = new WeakMap<object, Map<string, Row[]>>();
-const CACHED = 4;
+const CACHED = 2;
 
 const forDatabase = (owner: object) => {
   const found = cache.get(owner) ?? new Map<string, Row[]>();
@@ -56,6 +56,9 @@ function keep(mine: Map<string, Row[]>, id: string, rows: Row[]) {
 
 /** For rows that are needed as soon as they are saved: they need not be unpacked again. */
 export const keepRows = (owner: object, id: string, rows: Row[]) => keep(forDatabase(owner), id, rows);
+
+/** For a dataset that is about to be deleted: its rows are no use to anyone, and take memory. */
+export const dropRows = (owner: object, id: string) => void forDatabase(owner).delete(id);
 
 /** Call findDataset first: this checks no ownership. `owner` is the database, so that tests don't share a cache. */
 export async function loadRows(owner: object, q: Queryable, id: string): Promise<Row[]> {

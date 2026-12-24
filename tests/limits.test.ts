@@ -52,6 +52,20 @@ describe('filters', () => {
     expect(() => applyAction(tree, { type: 'toggle_node', path: 'x'.repeat(6000) }, profile)).toThrow('Too many nodes are folded');
   });
 
+  it('look for short text only, and a chart saved with longer text still opens and can be put right', () => {
+    const contains = (value: string) => add({ column: 'name', op: 'contains', value });
+    expect(applyAction(start, contains('n'.repeat(200)), profile).state.filters).toHaveLength(1);
+    expect(() => applyAction(start, contains('n'.repeat(201)), profile)).toThrow('at most 200 characters');
+    expect(() => applyAction(start, add({ column: 'name', op: 'contains', value: ['n'.repeat(201)] }), profile)).toThrow('at most 200 characters');
+    const long = Array.from({ length: 2000 }, () => ({ name: `${'a'.repeat(5000)}` }));
+    const big = prepareDataset(long, ['name']);
+    const saved: VizState = { ...defaultState('bar', big.profile), filters: [{ column: 'name', op: 'contains', value: `${'a'.repeat(2400)}b${'a'.repeat(2400)}` }] };
+    const started = Date.now();
+    expect(computeView(saved, big.rows, big.profile)).toMatchObject({ kind: 'empty', message: expect.stringContaining('at most 200 characters') });
+    expect(Date.now() - started).toBeLessThan(1000);
+    expect(applyAction(saved, { type: 'remove_filter', column: 'name' }, big.profile).state.filters).toHaveLength(0);
+  });
+
   it('on dates match as before, a whole year or month or day', () => {
     const count = (value: string[], op: 'in' | 'not_in' = 'in') => {
       // Every mark, not the first few.
@@ -89,6 +103,15 @@ describe('every way of changing a chart has the same limits', () => {
     const guest = await request(t.app).post('/api/guest/chat').set('X-Requested-With', 'vizpilot')
       .field('message', 'hello').field('chart', JSON.stringify(chart(steps(many))));
     expect(guest.body.error.message).toContain('at most 50 filters');
+  });
+
+  it('limits the text of “contains” in an import and in a guest’s chart', async () => {
+    t = await setup();
+    const ann = await signUp(t.app, 'ann@example.com');
+    const long = chart(steps([add({ column: 'product', op: 'contains', value: 'a'.repeat(201) })]));
+    expect((await ann.post('/api/visualizations/import', { clientId: 'c', ...long })).body.error.message).toContain('at most 200 characters');
+    const guest = await request(t.app).post('/api/guest/chat').set('X-Requested-With', 'vizpilot').field('message', 'hello').field('chart', JSON.stringify(long));
+    expect(guest.body.error.message).toContain('at most 200 characters');
   });
 
   it('keeps at most 500 steps, and lets a full chart carry on from an earlier one', async () => {

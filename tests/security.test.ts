@@ -6,6 +6,7 @@ import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { profileDataset } from 'vizkit';
 import { createApp } from '../server/app';
+import { loadRows } from '../server/datasets/store';
 import { parseUpload } from '../shared/parse';
 import { cookieFrom, newViz, SALES, setup, signUp, visitor } from './helpers';
 
@@ -150,6 +151,18 @@ describe('the guest assistant', () => {
       await t.db.query(`DELETE FROM rate_limits WHERE key LIKE 'guest-chat:%'`);
       expect((await send('a,b\nx,1\n')).body.error.code).toBe('guest_limit');
     }
+  });
+
+  it('keeps nothing of a guest’s file in memory after the turn', async () => {
+    let id = '';
+    t = await setup({ agents: { async reply({ userId }) {
+      id = (await t.db.query('SELECT id FROM datasets WHERE owner_id = $1', [userId]))[0]!.id;
+      return 'Seen.';
+    } } });
+    await send('a,b\nx,1\n').expect(200);
+    expect(id).not.toBe('');
+    // Its row is gone, so rows can only come from the cache.
+    await expect(loadRows(t.db, t.db, id)).rejects.toMatchObject({ status: 404 });
   });
 
   it('gives up on a message that is too slow to arrive, and frees its place', async () => {

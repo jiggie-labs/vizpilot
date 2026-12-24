@@ -9,7 +9,7 @@ import multer from 'multer';
 import type { GuestAllowance } from '../../shared/api';
 import { runChat } from '../agents/chat';
 import { parseUpload } from '../datasets/parse';
-import { keepRows, prepare } from '../datasets/store';
+import { dropRows, keepRows, prepare } from '../datasets/store';
 import { badRequest, HttpError } from '../http/errors';
 import { addressKey, limiters } from '../http/security';
 import { browserChart, restoreChart, type BrowserChart } from '../viz/restore';
@@ -97,6 +97,8 @@ export function guestChatRoutes(services: Services) {
 
     // Left over from a crash.
     await db.query(`DELETE FROM users WHERE id LIKE $1 AND created_at < now() - interval '10 minutes'`, [`${GUEST_PREFIX}%`]);
+    /** The guest's own upload, if this message brought one. */
+    let uploaded: string | null = null;
     try {
       await db.transaction(async (tx) => {
         await tx.query('INSERT INTO users (id, email, name) VALUES ($1,$2,$3)', [userId, `${userId}@guest.invalid`, 'Guest']);
@@ -105,6 +107,7 @@ export function guestChatRoutes(services: Services) {
           const table = parseUpload(Buffer.from(req.file.originalname, 'latin1').toString('utf8'), req.file.buffer, config);
           const { profile, rows, data } = prepare(table);
           datasetId = randomUUID();
+          uploaded = datasetId;
           keepRows(db, datasetId, rows);
           await tx.query(
             `INSERT INTO datasets (id, owner_id, name, description, source, row_count, column_count, profile, data)
@@ -130,6 +133,7 @@ export function guestChatRoutes(services: Services) {
         throw error;
       }
     } finally {
+      if (uploaded) dropRows(db, uploaded);
       await db.query('DELETE FROM tool_calls WHERE user_id = $1', [userId]);
       await db.query('DELETE FROM users WHERE id = $1', [userId]);
     }

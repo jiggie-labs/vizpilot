@@ -6,6 +6,11 @@ import { VizError, type Cell, type ColumnProfile, type DatasetProfile, type Filt
 
 export const FILTER_OPS: FilterOp[] = ['in', 'not_in', 'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'between', 'contains'];
 const RANGE_OPS: FilterOp[] = ['gt', 'gte', 'lt', 'lte', 'between'];
+/**
+ * "contains" searches inside every cell, and the time a search can take grows with the length of what is looked for. A chart
+ * saved with longer text still opens: it says this instead of searching, and the filter can be removed.
+ */
+export const MAX_CONTAINS = 200;
 
 /** Turns a filter value into the column's own type, so "1990" works on a number column and "yes" on a boolean one. */
 function toCell(value: unknown, column: ColumnProfile): Cell {
@@ -54,6 +59,9 @@ export function normalizeFilter(filter: Filter, profile: DatasetProfile): Filter
   if (op === 'contains') {
     const text = Array.isArray(filter.value) ? filter.value[0] : filter.value;
     if (text === null || text === undefined || String(text) === '') throw new VizError('"contains" needs some text to look for.');
+    if (String(text).length > MAX_CONTAINS) {
+      throw new VizError(`"contains" can look for at most ${MAX_CONTAINS} characters, and the filter on "${column.name}" has more. Use shorter text, or remove that filter.`);
+    }
     return { column: column.name, op, value: String(text) };
   }
   const values = (Array.isArray(filter.value) ? filter.value : [filter.value]).map((v) => knownSpelling(toCell(v, column), column));
