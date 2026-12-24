@@ -2,14 +2,15 @@ import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import multer from 'multer';
 import { recommendCharts } from 'vizkit';
+import { MAX_DATASETS } from '../../shared/parse';
 import { requireUser } from '../auth/sessions';
 import { parseUpload } from '../datasets/parse';
 import { findDataset, loadRows, prepare, SUMMARY_COLUMNS, toDataset, toSummary } from '../datasets/store';
+import type { Queryable } from '../db';
 import { badRequest, forbidden, HttpError } from '../http/errors';
 import { limiter } from '../http/security';
+import { once } from '../imports';
 import type { Services } from './shared';
-
-const MAX_DATASETS = 30;
 
 export function datasetRoutes({ db, config }: Services) {
   const router = Router();
@@ -30,21 +31,29 @@ export function datasetRoutes({ db, config }: Services) {
   router.post('/api/datasets', signedIn, limiter(30, 10 * 60_000, { key: (req) => req.user!.id }), upload, async (req, res) => {
     const file = req.file;
     if (!file) throw badRequest('Choose a file to upload.');
+    const userId = req.user!.id;
     const full = () => new HttpError(409, 'limit', `You can keep at most ${MAX_DATASETS} datasets. Delete one first.`);
-    const count = async () => Number((await db.query('SELECT count(*) AS n FROM datasets WHERE owner_id = $1', [req.user!.id]))[0]!.n);
-    if ((await count()) >= MAX_DATASETS) throw full();
+    const count = async (q: Queryable) => Number((await q.query('SELECT count(*) AS n FROM datasets WHERE owner_id = $1', [userId]))[0]!.n);
+    // Set when the file is work brought over from the browser.
+    const clientId = typeof req.body?.clientId === 'string' && req.body.clientId ? req.body.clientId.slice(0, 100) : null;
+    if (!clientId && (await count(db)) >= MAX_DATASETS) throw full();
     // Multer reads the name as latin1.
     const filename = Buffer.from(file.originalname, 'latin1').toString('utf8');
     const table = parseUpload(filename, file.buffer, config);
     const { profile, rows, data } = prepare(table);
     const name = (typeof req.body?.name === 'string' && req.body.name.trim()) || filename.replace(/\.[a-z]+$/i, '') || 'Dataset';
-    const id = randomUUID();
-    await db.query(
-      `INSERT INTO datasets (id, owner_id, name, description, source, row_count, column_count, profile, data)
-       VALUES ($1,$2,$3,'',NULL,$4,$5,$6,$7)`,
-      [id, req.user!.id, name.replace(/\u0000/g, '').slice(0, 120), rows.length, table.columns.length, JSON.stringify(profile), data],
-    );
-    res.json({ dataset: toDataset(await findDataset(db, id, req.user!.id)) });
+    const insert = async (q: Queryable, id: string) => {
+      if (clientId && (await count(q)) >= MAX_DATASETS) throw full();
+      await q.query(
+        `INSERT INTO datasets (id, owner_id, name, description, source, row_count, column_count, profile, data)
+         VALUES ($1,$2,$3,'',NULL,$4,$5,$6,$7)`,
+        [id, userId, name.replace(/\u0000/g, '').slice(0, 120), rows.length, table.columns.length, JSON.stringify(profile), data],
+      );
+    };
+    let id: string = randomUUID();
+    if (clientId) id = await db.transaction((tx) => once(tx, userId, clientId, 'datasets', (newId) => insert(tx, newId), id));
+    else await insert(db, id);
+    res.json({ dataset: toDataset(await findDataset(db, id, userId)) });
   });
 
   router.get('/api/datasets/:id', signedIn, async (req, res) => {

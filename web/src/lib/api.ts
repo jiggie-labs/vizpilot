@@ -48,8 +48,20 @@ const viz = (id: string, rest = '') => `/visualizations/${encodeURIComponent(id)
 const ds = (id: string, rest = '') => `/datasets/${encodeURIComponent(id)}${rest}`;
 
 export interface DatasetDetail { dataset: Dataset; recommendations: Recommendation[] }
+export interface ImportViz {
+  clientId: string;
+  datasetId: string;
+  name: string;
+  chartType: string;
+  head: number;
+  steps: { by: 'user' | 'agent'; actions: VizAction[] }[];
+  exampleId: string | null;
+  keepChat: boolean;
+  keptSteps: number;
+}
 
-export const api = {
+/** Calls to the server. */
+export const server = {
   me: () => get<{ user: User | null; providers: AuthProviders; limits: UploadLimits }>('/auth/me'),
   signup: (b: { email: string; password: string; name: string }) => post<{ user: User }>('/auth/signup', b),
   login: (b: { email: string; password: string }) => post<{ user: User }>('/auth/login', b),
@@ -60,9 +72,10 @@ export const api = {
   datasets: () => get<{ datasets: DatasetSummary[] }>('/datasets').then((r) => r.datasets),
   dataset: (id: string) => get<DatasetDetail>(ds(id)),
   rows: (id: string) => get<{ rows: Row[] }>(ds(id, '/rows')).then((r) => r.rows),
-  upload: (file: File, name?: string) => {
+  upload: (file: File, name?: string, clientId?: string) => {
     const form = new FormData();
     if (name) form.append('name', name);
+    if (clientId) form.append('clientId', clientId);
     form.append('file', file);
     return post<{ dataset: Dataset }>('/datasets', form).then((r) => r.dataset);
   },
@@ -80,8 +93,25 @@ export const api = {
   clearChat: (id: string) => request<V>('DELETE', viz(id, '/chat')).then((r) => r.visualization),
   publish: (id: string, rev: number) => post<V>(viz(id, '/publish'), { rev }).then((r) => r.visualization),
   unpublish: (id: string) => request<V>('DELETE', viz(id, '/publish')).then((r) => r.visualization),
+  importViz: (b: ImportViz) => post<V>('/visualizations/import', b).then((r) => r.visualization),
+  sampleDatasets: () => get<{ datasets: DatasetSummary[] }>('/samples/datasets').then((r) => r.datasets),
+  sampleDataset: (id: string) => get<DatasetDetail>(`/samples/datasets/${encodeURIComponent(id)}`),
+  sampleRows: (id: string) => get<{ rows: Row[] }>(`/samples/datasets/${encodeURIComponent(id)}/rows`).then((r) => r.rows),
+  examples: () => get<{ visualizations: VisualizationSummary[] }>('/samples/visualizations').then((r) => r.visualizations),
+  example: (id: string) => get<V>(`/samples/visualizations/${encodeURIComponent(id)}`).then((r) => r.visualization),
   publicChart: (slug: string) => get<{ chart: PublicChart }>(`/public/${encodeURIComponent(slug)}`).then((r) => r.chart),
   eventsUrl: (id: string) => `/api${viz(id, '/events')}`,
 };
+
+export type Api = typeof server;
+
+let guest: Partial<Api> | null = null;
+/** Without an account, the calls about a person's work are answered in the browser. Null: everything goes to the server. */
+export const setGuestApi = (impl: Partial<Api> | null) => { guest = impl; };
+export const isGuest = () => guest !== null;
+
+export const api = new Proxy(server, {
+  get: (target, key: keyof Api) => guest?.[key] ?? target[key],
+});
 
 export const errorMessage = (e: unknown) => (e instanceof Error && e.message ? e.message : 'Something went wrong.');

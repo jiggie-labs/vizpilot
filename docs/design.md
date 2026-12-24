@@ -7,7 +7,7 @@ VizPilot: upload a dataset, see which charts suit it, shape a chart by clicking 
 | Folder | What | Runs |
 |---|---|---|
 | `vizkit/` | The visualization library: chart types as data, actions, views, descriptions for agents. No DOM | server, browser, tests |
-| `shared/api.ts` | The HTTP contract | types only |
+| `shared/` | The HTTP contract (`api.ts`, types only) and the reading of uploaded files (`parse.ts`) | server, browser |
 | `server/` | Express 5 API: sign-in, datasets, visualizations, history, chat, agent tools | Cloud Run `vizpilot` |
 | `web/` | React 19 + Vite. Charts drawn with D3 and Observable Plot from vizkit views | served by `server` |
 | `agents/` | This app's copy of the MultiPaaS agent service: its image plus `agents.json` | Cloud Run `vizpilot-agents` |
@@ -74,12 +74,38 @@ Tables (all ids are UUID text, times `timestamptz`):
 | `steps` | viz_id, idx, state jsonb, summary, by, actions jsonb, created_at; primary key (viz_id, idx) |
 | `chat_messages` | id, viz_id, role, content, steps jsonb (int[]), steps_discarded bool, created_at |
 | `agent_turns` | user_id primary key, viz_id, started_at. The chat a user has in flight, so a tool call knows its visualization |
+| `imports` | user_id, client_id, target_id. What was brought over from a browser, so asking twice saves once |
 
 - Sign-in: email + password (scrypt), a random session id in an HttpOnly, Secure, SameSite=Lax cookie, 30 days. Google and GitHub OAuth (authorization code, `state` in a short cookie) when `GOOGLE_CLIENT_ID`/`_SECRET` or `GITHUB_CLIENT_ID`/`_SECRET` are set. An OAuth sign-in with a verified email joins the account with that email.
+- The account page is `/signup`; `/signin` is linked from it (`/login` redirects). Signing up with a taken address answers `409 email_taken`, and the page moves to sign-in with the address filled in. This tells the caller the address has an account, so sign-up is limited to 20 an address in 15 minutes.
 - Forgot password: a single-use token, 1 hour. Sent with Resend when `RESEND_API_KEY` and `MAIL_FROM` are set. Otherwise the link is only written to the server log (in development it is also returned as `devLink`).
 - Changes need `X-Requested-With: vizpilot` (stops cross-site forms) and are rate limited. Helmet, no `X-Powered-By`, `robots.txt` disallows all.
 - History: `POST .../actions` deletes steps with idx > head, appends one step, sets head to it. A chat message whose steps were deleted gets `steps_discarded = true`. `POST .../head` only moves the pointer.
 - Seeds: at startup, upsert the shared datasets from `data/datasets/*.csv` + `data/datasets/index.json`, and the examples from `data/examples/*.json`, by fixed ids.
+
+## Without an account
+
+The app works without signing in. `web/src/lib/api.ts` has one `api` object: for a guest, the calls about their work are answered by `web/src/lib/guest/store.ts`, in the browser, with the same vizkit and the same file parser as the server. So the pages don't know the difference.
+
+- **Stored in IndexedDB** (uploads can be 10 MB, too much for localStorage): uploaded datasets (the file and its typed rows), charts with their history and name, and copies of examples with their conversation. The same limits as an account (30 datasets, 200 charts). A full browser gets a message; one that gives no database keeps the work in memory and says so.
+- **Read from the server:** the sample datasets and examples, by `GET /api/samples/*`. These queries can only find rows with no owner. Guests write nothing to the server.
+- **Needs an account**, enforced by the server (`401`):
+
+| Feature | Why |
+|---|---|
+| Publish, update, unpublish | A public link lives on the server, and only an owner can change it or take it down |
+| The assistant (chat) | A paid model with daily caps counted per user |
+| Saving beyond this browser, opening on another device | There is nobody to give the data back to |
+| Opening an account's chart or dataset by its address | It is private |
+
+Nothing else does. Public pages (`/p/:slug`) never did.
+
+**Moving into an account** (`web/src/lib/guest/move.ts`), on sign-up, sign-in, or any later start with work still in the browser:
+
+- Each upload is sent to `POST /api/datasets` with its local id, and each chart to `POST /api/visualizations/import` as actions, which the server replays. Nothing in the account is changed.
+- A local copy is deleted only after the server answers. The `imports` table makes a repeat return what was saved the first time.
+- What can't be saved (a limit, a dropped connection) stays, is marked for that account so it never goes to another, and Home offers to try again or delete it.
+- Account work is never written to the guest database, and signing out clears the cached copies, so the next person on a shared computer doesn't see it. Guest work that was never signed in does belong to whoever signs in next on that browser; the sign-in page says it will be added.
 
 ## Publishing
 

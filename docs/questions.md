@@ -12,3 +12,9 @@ Choices made to keep building, 2026-12-23. Each has the default that was taken. 
 8. **The model.** DeepSeek V4.1 Flash through Hugging Face (as Sharkboard), about 7 seconds and well under a cent a question, capped at $0.75 a day. The built-in rule-based assistant answers if the service is down. Claude is a later comparison (issue filed).
 9. **History and filters by click.** A click on a bar offers "Keep only this / Exclude this", which becomes a step. Is that the right default, or should a click only highlight?
 10. **Sign-in.** Email and password work. Google and GitHub are built but need OAuth clients (5 minutes each, in your accounts). Which do you want on?
+
+## Using it without an account, 2026-12-24
+
+11. **Shared computers.** Work a guest leaves in a browser moves into whichever account signs in next there. The sign-in page says so. Should it ask first, with a choice to leave or delete it?
+12. **The account page** opens on Sign up, also from the old `/login` address; `/signin` is the sign-in form. A session that runs out goes straight to Sign in. OK?
+13. **Telling people an address has an account** was asked for, and it does reveal who is registered. Verifying addresses at sign-up (issue #3) would allow the same help by email without revealing it.

@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react';
 import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from './auth';
 import { errorMessage } from './lib/api';
+import { afterMove } from './lib/cache';
 import { useTitle } from './lib/hooks';
 import { ForgotPage, LoginPage, ResetPage, SignupPage } from './pages/AuthPages';
 import { Brand, LoadError, Spinner } from './ui/bits';
@@ -19,6 +20,7 @@ function Header() {
   const { user, signOut } = useAuth();
   const toast = useToast();
   const nav = useNavigate();
+  const { pathname, search } = useLocation();
   // From Home, so that the next person to sign in here isn't sent to this person's page.
   const leave = () => { nav('/'); signOut().catch((e) => toast.error(errorMessage(e))); };
   return (
@@ -28,24 +30,31 @@ function Header() {
         <NavLink to="/" end>Home</NavLink>
         <NavLink to="/charts">Chart types</NavLink>
       </nav>
-      <span className="user-name" title={user?.email}>{user?.name || user?.email}</span>
-      <button type="button" className="btn btn-quiet" onClick={leave}>Sign out</button>
+      {user ? (
+        <>
+          <span className="user-name" title={user.email}>{user.name || user.email}</span>
+          <button type="button" className="btn btn-quiet" onClick={leave}>Sign out</button>
+        </>
+      ) : (
+        <Link className="btn btn-primary" to={pathname === '/' ? '/signup' : `/signup?next=${encodeURIComponent(pathname + search)}`}>Sign up / Sign in</Link>
+      )}
     </header>
   );
 }
 
-function SignedIn() {
+/** The app, with or without an account. */
+function Shell() {
   const { user, loading, error, retry } = useAuth();
-  const { pathname, search } = useLocation();
+  const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]); // braces: newer browsers return a promise
   if (loading) return <div className="page"><Spinner /></div>;
   if (error) return <div className="page narrow"><LoadError message={error} retry={retry} /></div>;
-  if (!user) return <Navigate to={pathname === '/' ? '/login' : `/login?next=${encodeURIComponent(pathname + search)}`} replace />;
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
-      <main id="main" tabIndex={-1}>
+      {/* Keyed by who it is, so that nothing one person loaded stays on screen for the next. */}
+      <main id="main" tabIndex={-1} key={user?.id ?? 'guest'}>
         <ErrorBoundary resetKey={pathname}>
           <Suspense fallback={<div className="page"><Spinner /></div>}><Outlet /></Suspense>
         </ErrorBoundary>
@@ -67,8 +76,15 @@ function SignedOut() {
   const { user, loading } = useAuth();
   const [params] = useSearchParams();
   if (loading) return <div className="page"><Spinner /></div>;
-  if (user) return <Navigate to={safeNext(params.get('next'))} replace />;
+  if (user) return <Navigate to={afterMove(safeNext(params.get('next')))} replace />;
   return <Outlet />;
+}
+
+/** The old address of the account page. It opens on sign-up, except to say why a Google or GitHub sign-in failed. */
+function OldLogin() {
+  const { search } = useLocation();
+  const failed = new URLSearchParams(search).has('error');
+  return <Navigate to={`${failed ? '/signin' : '/signup'}${search}`} replace />;
 }
 
 function NotFound() {
@@ -80,13 +96,14 @@ export function App() {
   return (
     <Routes>
       <Route element={<SignedOut />}>
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signin" element={<LoginPage />} />
         <Route path="/signup" element={<SignupPage />} />
       </Route>
+      <Route path="/login" element={<OldLogin />} />
       <Route path="/forgot" element={<ForgotPage />} />
       <Route path="/reset" element={<ResetPage />} />
       <Route path="/p/:slug" element={<ErrorBoundary><Suspense fallback={<div className="page"><Spinner /></div>}><PublicPage /></Suspense></ErrorBoundary>} />
-      <Route element={<SignedIn />}>
+      <Route element={<Shell />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/datasets/:id" element={<DatasetPage />} />
         <Route path="/charts" element={<GalleryPage />} />

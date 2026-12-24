@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { computeView, getChartSpec, recommendCharts, type VizAction } from 'vizkit';
 import { Chart } from '../charts/Chart';
+import { useAuth } from '../auth';
 import { api, errorMessage } from '../lib/api';
-import { getRows } from '../lib/cache';
+import { getRows, movedTo } from '../lib/cache';
+import { isLocal } from '../lib/guest/store';
 import { useAsync, useStable, useTitle } from '../lib/hooks';
 import { useVizStore } from '../lib/vizStore';
 import { CommitInput, LoadError, Spinner } from '../ui/bits';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
+import { SignInPage, SignInPrompt } from '../ui/SignInPrompt';
 import { useToast } from '../ui/Toasts';
 import { ChatPanel } from './ChatPanel';
 import { ControlsPanel } from './ControlsPanel';
@@ -18,7 +21,10 @@ import { TypeSwitcher } from './TypeSwitcher';
 /** Remounts for another id, so no state leaks from one visualization to the next. */
 export default function EditorPage() {
   const { id = '' } = useParams();
-  return <Editor key={id} id={id} />;
+  const { user } = useAuth();
+  // An address from before this person's work moved into their account.
+  if (user && isLocal(id)) return <Navigate to={movedTo(id) ? `/v/${movedTo(id)}` : '/'} replace />;
+  return <Editor key={id} id={id} guest={!user} />;
 }
 
 function CantOpen({ id, status, message, retry }: { id: string; status: number; message: string; retry: () => void }) {
@@ -29,6 +35,7 @@ function CantOpen({ id, status, message, retry }: { id: string; status: number; 
     setBusy(true);
     try { nav(`/v/${(await api.copyViz(id)).id}`, { replace: true }); } catch (e) { toast.error(errorMessage(e)); setBusy(false); }
   };
+  if (status === 401) return <SignInPage next={`/v/${id}`} />;
   if (status === 403) {
     return (
       <div className="page narrow">
@@ -41,7 +48,7 @@ function CantOpen({ id, status, message, retry }: { id: string; status: number; 
   return <div className="page narrow"><LoadError message={status === 404 ? "This visualization doesn't exist, or it isn't yours." : message} retry={status === 404 ? undefined : retry} /><p><Link to="/">Go to Home</Link></p></div>;
 }
 
-function Editor({ id }: { id: string }) {
+function Editor({ id, guest }: { id: string; guest: boolean }) {
   const toast = useToast();
   const nav = useNavigate();
   const [store, snap] = useVizStore(id, toast.error);
@@ -51,6 +58,8 @@ function Editor({ id }: { id: string }) {
   const [controlsOpen, setControlsOpen] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [copying, setCopying] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const todo = params.get('do');
   useTitle(viz?.name ?? 'Visualization');
 
   const datasetId = viz?.datasetId ?? '';
@@ -72,6 +81,14 @@ function Editor({ id }: { id: string }) {
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
   }, [store]);
+
+  // Back from signing in, to what they were about to do.
+  useEffect(() => {
+    if (guest || !todo || !viz) return;
+    if (todo === 'publish') setPublishing(true);
+    if (todo === 'ask') setChatOpen(true);
+    setParams({}, { replace: true });
+  }, [guest, todo, viz, setParams]);
 
   if (!viz || !state || !profile) {
     return snap.loadError
@@ -111,7 +128,7 @@ function Editor({ id }: { id: string }) {
         <button type="button" className="btn" aria-expanded={panel === 'history'} onClick={() => setPanel(panel ? null : 'history')}>History</button>
         <button type="button" className="btn" disabled={copying} onClick={duplicate}>Duplicate</button>
         <button type="button" className="btn" aria-haspopup="dialog" onClick={() => setPublishing(true)}>{viz.publication ? 'Public' : 'Publish'}</button>
-        <span className="save-state" role="status">{snap.saving ? 'Saving…' : snap.loadError ? 'Offline' : 'Saved'}</span>
+        <span className="save-state" role="status" title={guest ? 'Saved only in this browser' : undefined}>{snap.saving ? 'Saving…' : snap.loadError ? 'Offline' : guest ? 'Saved in this browser' : 'Saved'}</span>
         <button type="button" className="btn btn-primary ask" onClick={() => setChatOpen(true)}>{snap.asking ? 'Assistant is working…' : 'Ask the assistant'}</button>
       </div>
 
@@ -125,8 +142,10 @@ function Editor({ id }: { id: string }) {
       <section className="canvas" aria-label="Chart">{chart('main')}</section>
 
       {panel === 'history' && <HistoryPanel viz={viz} onGo={store.goTo} onClose={() => setPanel(null)} />}
-      {publishing && <PublishDialog publication={viz.publication} view={view} profile={profile} saving={snap.saving} store={store} onClose={() => setPublishing(false)} />}
-      {chatOpen && <ChatPanel viz={viz} snap={snap} store={store} onClose={closeChat} chart={chart('chat')} />}
+      {publishing && (guest
+        ? <SignInPrompt title="Sign up or sign in to publish" next={`/v/${viz.id}?do=publish`} onClose={() => setPublishing(false)}>A public link belongs to an account, so that you can update it or take it down later.</SignInPrompt>
+        : <PublishDialog publication={viz.publication} view={view} profile={profile} saving={snap.saving} store={store} onClose={() => setPublishing(false)} />)}
+      {chatOpen && <ChatPanel viz={viz} snap={snap} store={store} onClose={closeChat} chart={chart('chat')} signInNext={guest ? `/v/${viz.id}?do=ask` : null} />}
     </div>
   );
 }

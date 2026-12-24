@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { VisualizationSummary } from '../../../shared/api';
 import { getChartSpec } from 'vizkit';
+import { useAuth } from '../auth';
 import { api, errorMessage } from '../lib/api';
+import { lasting } from '../lib/guest/db';
 import { dropMirror } from '../lib/cache';
 import { ago, count } from '../lib/format';
 import { useAsync, useTitle } from '../lib/hooks';
@@ -11,6 +13,41 @@ import { ChartGlyph } from '../ui/ChartGlyph';
 import { VizThumb } from '../ui/Thumb';
 import { useToast } from '../ui/Toasts';
 import { UploadBox } from '../ui/UploadBox';
+
+/** Where a guest's work is, and what a signed-in person still has to move. */
+function StorageNotice({ moved }: { moved: () => void }) {
+  const { user, leftover, retryMove, discardLeftover } = useAuth();
+  const kept = useAsync(lasting, 'lasting');
+  const [busy, setBusy] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  if (!user) {
+    if (kept.data === null) return null;
+    return (
+      <div className={`notice ${kept.data ? '' : 'notice-error'}`} role="note">
+        <span>
+          {kept.data
+            ? 'Your work is saved only in this browser. Sign up to keep it in an account and open it anywhere.'
+            : "This browser won't let VizPilot save, so your work is lost when you reload or close this tab. Sign up to keep it."}
+        </span>
+        <Link className="btn btn-small" to="/signup">Sign up</Link>
+      </div>
+    );
+  }
+  if (!leftover) return null;
+  const again = async () => { setBusy(true); await retryMove(); setBusy(false); moved(); };
+  return (
+    <div className="notice notice-error" role="alert">
+      <span>{count(leftover.count, 'item')} saved in this browser couldn't be added to your account. {leftover.problem}</span>
+      <button type="button" className="btn btn-small" disabled={busy} onClick={again}>Try again</button>
+      <button type="button" className="btn btn-small btn-quiet" disabled={busy} onClick={() => setConfirming(true)}>Delete from this browser</button>
+      {confirming && (
+        <ConfirmDialog title="Delete what's left in this browser?" action="Delete" onClose={() => setConfirming(false)} onConfirm={discardLeftover}>
+          <p>These charts and datasets are not in your account, so they will be gone for good.</p>
+        </ConfirmDialog>
+      )}
+    </div>
+  );
+}
 
 function chartName(id: string) {
   try { return getChartSpec(id).name; } catch { return id; }
@@ -38,6 +75,7 @@ export default function HomePage() {
 
   return (
     <div className="page">
+      <StorageNotice moved={() => { vizs.reload(); datasets.reload(); }} />
       <section aria-labelledby="h-new">
         <h1 id="h-new">Start something new</h1>
         <div className="start-grid">

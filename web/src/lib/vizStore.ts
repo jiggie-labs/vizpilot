@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import type { Step, Visualization, VizAction } from '../../../shared/api';
 import { applyActions } from 'vizkit';
-import { ApiError, api, errorMessage } from './api';
+import { ApiError, api, errorMessage, isGuest } from './api';
 import { dropMirror, readMirror, writeMirror } from './cache';
 
 type Op = { kind: 'actions'; actions: VizAction[] } | { kind: 'head'; head: number };
@@ -51,7 +51,8 @@ export class VizStore {
   private snap: VizSnapshot;
 
   constructor(readonly id: string, private toast: (message: string) => void) {
-    this.base = readMirror(id);
+    // The mirror holds only an account's charts. A guest's are in the browser's database already.
+    this.base = isGuest() ? null : readMirror(id);
     this.snap = { viz: this.base, loadError: null, saving: false, asking: null, chatError: null };
   }
 
@@ -75,13 +76,14 @@ export class VizStore {
   private adopt(v: Visualization, force = false) {
     if (!force && this.base && v.rev < this.base.rev) return;
     this.base = v;
-    writeMirror(v);
+    if (!isGuest()) writeMirror(v);
   }
 
   start() {
     this.loaded ??= this.load();
-    if (!this.events && typeof EventSource !== 'undefined') {
-      const es = new EventSource(api.eventsUrl(this.id));
+    const url = api.eventsUrl(this.id);
+    if (url && !this.events && typeof EventSource !== 'undefined') {
+      const es = new EventSource(url);
       let dropped = false;
       es.addEventListener('changed', (e) => {
         try { this.newestRev = Math.max(this.newestRev, Number(JSON.parse((e as MessageEvent).data).rev) || 0); } catch { return; }
