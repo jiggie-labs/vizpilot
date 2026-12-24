@@ -138,6 +138,5 @@ export const CASES: Case[] = [
   {
     id: 'no-match-range', kind: 'no_match', ...bubble, ask: 'filter population > 10000000000',
     expect: { emptyOrSame: true, says: ["\\b(no|none|nothing|empty|isn['’]t|aren['’]t)\\b"] },
-    builtinCannot: 'it says it filtered, not that nothing is left to draw',
   },
 ];

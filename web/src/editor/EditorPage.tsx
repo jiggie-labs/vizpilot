@@ -120,8 +120,8 @@ function Editor({ id, guest }: { id: string; guest: boolean }) {
   const chart = (key: string) => rows.error ? <LoadError message={rows.error} retry={rows.reload} />
     : !view ? <Spinner label="Loading the data" />
       : (
-        <ErrorBoundary resetKey={view} fallback={<div className="notice notice-error">This chart could not be drawn. Undo the last change, or pick another chart type.</div>}>
-          <Chart key={key} view={view} state={state} profile={profile} onAction={onAction} />
+        <ErrorBoundary resetKey={view} fallback={<div className="notice notice-error">This chart could not be drawn, which looks like a bug. Undo the last change, or pick another chart type.</div>}>
+          <Chart key={key} view={view} state={state} profile={profile} onAction={onAction} onUndo={viz.head > 0 ? store.undo : undefined} />
         </ErrorBoundary>
       );
 
