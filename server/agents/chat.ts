@@ -1,9 +1,38 @@
+import { computeView } from 'vizkit';
+import type { DatasetProfile, VizState } from 'vizkit';
 import type { ChatMessage, Visualization } from '../../shared/api';
+import { findDataset, loadRows } from '../datasets/store';
+import type { Db } from '../db';
 import { emitChanged } from '../events';
 import { badRequest, HttpError } from '../http/errors';
 import type { Services } from '../routes/shared';
-import { bumpRev, fullViz, insertMessage, listChat, listSteps } from '../viz/store';
+import { bumpRev, findOwnViz, fullViz, insertMessage, listChat, listSteps } from '../viz/store';
 import { builtinReply } from './builtin';
+import { REFUSAL } from './service';
+
+const MAX_REPLY = 8000;
+
+/**
+ * When the chart has nothing on it after a turn, the answer says why. This is worked out here from the data and the chart's
+ * settings, for either assistant, so that it does not depend on a model noticing.
+ */
+async function explainEmpty(db: Db, userId: string, vizId: string, reply: string): Promise<string> {
+  if (reply === REFUSAL) return reply;
+  try {
+    const viz = await findOwnViz(db, vizId, userId);
+    const dataset = await findDataset(db, viz.dataset_id, userId);
+    const [step] = await db.query('SELECT state FROM steps WHERE viz_id = $1 AND idx = $2', [vizId, viz.head]);
+    const view = computeView(step!.state as VizState, await loadRows(db, db, dataset.id), dataset.profile as DatasetProfile);
+    if (view.kind !== 'empty') return reply;
+    const back = viz.head > 0 ? ' To go back, press Undo, or say "undo".' : '';
+    const note = `The chart is empty. ${view.message}${back}`;
+    return `${reply.slice(0, MAX_REPLY - note.length - 2)}\n\n${note}`;
+  } catch (error) {
+    // The answer matters more than the note.
+    console.warn(`Could not check whether the chart is empty: ${error instanceof Error ? error.message : 'error'}`);
+    return reply;
+  }
+}
 
 /** Control characters are refused by the database and by the agent service. */
 export function cleanMessage(text: string): string {
@@ -47,9 +76,10 @@ export async function runChat(
       }
     }
 
+    content = await explainEmpty(db, userId, vizId, content);
     const steps = await listSteps(db, vizId);
     const made = [...new Set(await added())].filter((i) => steps[i]?.by === 'agent').sort((a, b) => a - b);
-    const reply = await insertMessage(db, vizId, 'assistant', content.slice(0, 8000).replace(/\u0000/g, ''), made);
+    const reply = await insertMessage(db, vizId, 'assistant', content.slice(0, MAX_REPLY).replace(/\u0000/g, ''), made);
     const rev = await bumpRev(db, vizId);
     emitChanged(vizId, rev);
     return { visualization: await fullViz(db, vizId, userId), reply };

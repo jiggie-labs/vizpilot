@@ -23,12 +23,11 @@ npm run eval
 
 It starts the app in this process with an empty database, so it needs no keys. `npm test` runs it too, and fails on a new failure.
 
-The built-in assistant passes 35 of 42. It has no model, so 7 are known gaps (`builtinCannot` in the cases), some of them worth fixing:
+The built-in assistant passes 36 of 42. It has no model, so 6 are known gaps (`builtinCannot` in the cases), some of them worth fixing:
 
 | Case | What happens |
 |---|---|
 | `missing-group` | "group by religion" groups by Region: it takes the word for a typo |
-| `no-match-range` | A filter that leaves nothing is reported only as "Filtered to ..." |
 | `treelike-explain` | The chart guide says nothing of the bar on each node (the real assistant reads the same guide) |
 | `treelike-move-level`, `stacked-percent`, `bubble-year`, `bubble-log` | Wording its rules don't cover |
 

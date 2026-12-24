@@ -1,5 +1,6 @@
 import { limitText, measureText, validateState } from './actions';
 import { getChartSpec } from './charts';
+import { blankReason, isBlank, NO_REASON } from './empty';
 import { filterRows, filterText } from './filters';
 import { findRole, isOrdered, isTrend } from './fit';
 import { aggregateRows, cellText, clean, evenSample, hasNaturalOrder, labelComparer, MISSING, niceStep, pearson, plural, quantile, summarize } from './stats';
@@ -370,7 +371,7 @@ function foldSmallest(root: TreeNode, byValue: boolean): number {
 
 // ---------- The public function ----------
 
-export function computeView(state: VizState, rows: Row[], profile: DatasetProfile): ChartView {
+function draw(state: VizState, rows: Row[], profile: DatasetProfile): ChartView {
   const spec = getChartSpec(state.chartType);
   const problem = validateState(state, profile);
   if (problem) return empty({ title: spec.name, subtitle: '' }, problem);
@@ -381,7 +382,7 @@ export function computeView(state: VizState, rows: Row[], profile: DatasetProfil
   }
   const kept = filterRows(rows, state.filters, profile);
   if (!kept.length) {
-    return empty(makeLabels(state, spec), rows.length ? `No rows match the filters (${state.filters.map(filterText).join('; ')}). Remove or loosen one.` : 'This dataset has no rows.');
+    return empty(makeLabels(state, spec), 'No rows are left to draw.');
   }
   switch (spec.view) {
     case 'bins': return binsView(state, spec, kept);
@@ -389,5 +390,17 @@ export function computeView(state: VizState, rows: Row[], profile: DatasetProfil
     case 'points': return pointsView(state, spec, kept, profile);
     case 'hierarchy': return hierarchyView(state, spec, kept, profile);
     default: return seriesView(state, spec, kept, profile);
+  }
+}
+
+export function computeView(state: VizState, rows: Row[], profile: DatasetProfile): ChartView {
+  const spec = getChartSpec(state.chartType);
+  let view: ChartView;
+  try {
+    view = draw(state, rows, profile);
+    if (!isBlank(state, view)) return view;
+    return empty(view.labels, blankReason(state, view, rows, profile));
+  } catch {
+    return empty({ title: spec.name, subtitle: '' }, NO_REASON);
   }
 }

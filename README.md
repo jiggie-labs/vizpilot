@@ -9,6 +9,7 @@ Shape charts of your own data by clicking, or by asking an assistant. Every chan
 - Upload a CSV, TSV or JSON file (up to 50,000 rows and 20 columns), or start from a sample dataset.
 - See which of 20 chart types fit it, and why.
 - Change a chart with its controls or in the chat panel. The assistant can explain a chart ("how would I use this to...?") and change it. Its changes are the same actions as your clicks.
+- A chart with nothing to draw says why (which filter leaves no rows, a column with no numbers, all zeros), and so does the assistant.
 - Step back and forward through the history. One chain: going back and changing something drops the later steps.
 - No account needed to try it: a guest's datasets, charts and history are saved in their browser. A guest gets two messages to the assistant for each IP address; more, and publishing, ask them to sign up or sign in, and their work moves into the account. See [what needs an account](docs/design.md#without-an-account).
 - Charts are private. Publish one to get a link that anyone can open without an account: a read-only copy of the chart, never the dataset. Unpublish to switch the link off.
@@ -32,6 +33,8 @@ npm run typecheck
 npm run build && npm start
 ```
 
+Browser tests: `npm run test:e2e` and `npm run test:assistant`. See [testing](docs/testing.md).
+
 ## Parts
 
 | Folder | What |
@@ -43,7 +46,7 @@ npm run build && npm start
 | `agents/` | This app's copy of the [MultiPaaS](https://github.com/joeflack4/MultiPaaS) agent service |
 | [`data/`](data/README.md) | Sample datasets and example visualizations, with sources and licences |
 
-More: [design](docs/design.md), [deploying](docs/deploy.md), [evals](docs/evals.md), [open questions](docs/questions.md), [issues](https://github.com/joeflack4/vizpilot/issues).
+More: [design](docs/design.md), [testing](docs/testing.md), [deploying](docs/deploy.md), [evals](docs/evals.md), [open questions](docs/questions.md), [issues](https://github.com/joeflack4/vizpilot/issues).
 
 ## Known gaps
 

@@ -52,6 +52,14 @@ Rules:
 - Views are capped: at most 200 x values, 20 groups (the rest become "Other"), 2,000 points (even sample, seeded so it is stable), 2,000 hierarchy nodes (smallest children folded into `hiddenChildren`).
 - `Labels` are always filled: title such as "Mean GNP by Continent", axis titles with the aggregate ("Mean of GNP"), subtitle with filters and limits ("Top 10 · Continent is Asia, Europe").
 
+## Empty charts
+
+`computeView` never gives back a chart with nothing to see. When no mark would have a size (no rows, a column with no numbers,
+all zeros, a treemap of negative numbers, ...) it returns an empty view whose message says why and what would help
+(`vizkit/src/empty.ts`). If nothing in the data or settings explains it, the message says it looks like a bug. The chart shows the
+message with "Undo" and "Remove the filter". After a chat turn the server adds it to the answer, so it does not depend on a model.
+The browser also counts what was really drawn, and calls a chart with no marks a bug.
+
 ## Treelike
 
 A modern rewrite (D3 v7) of Sigfried Gold's [TreeLike](https://sigfried.github.io/blog/treelike/) (2013, D3 v3). Nothing is copied from it: the original has no licence.
