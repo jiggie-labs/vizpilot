@@ -1,13 +1,16 @@
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import type { Dataset, Recommendation } from '../../../shared/api';
 import { getChartSpec, type ColumnProfile } from 'vizkit';
-import { api, errorMessage } from '../lib/api';
-import { getDataset, getRows } from '../lib/cache';
+import { useAuth } from '../auth';
+import { ApiError, api, errorMessage } from '../lib/api';
+import { getDataset, getRows, movedTo } from '../lib/cache';
+import { isLocal } from '../lib/guest/store';
 import { TYPE_LABEL, cell, count, num } from '../lib/format';
 import { useAsync, useTitle } from '../lib/hooks';
 import { ConfirmDialog, Empty, FitBadge, LoadError, Spinner } from '../ui/bits';
 import { ChartGlyph } from '../ui/ChartGlyph';
+import { SignInPage } from '../ui/SignInPrompt';
 import { StateThumb } from '../ui/Thumb';
 import { useToast } from '../ui/Toasts';
 
@@ -81,13 +84,22 @@ function Preview({ dataset }: { dataset: Dataset }) {
 
 export default function DatasetPage() {
   const { id = '' } = useParams();
+  const { user } = useAuth();
+  // An address from before this person's work moved into their account.
+  if (user && isLocal(id)) return <Navigate to={movedTo(id) ? `/datasets/${movedTo(id)}` : '/'} replace />;
+  return <Detail key={id} id={id} guest={!user} />;
+}
+
+function Detail({ id, guest }: { id: string; guest: boolean }) {
   const nav = useNavigate();
   const toast = useToast();
-  const { data, error, reload } = useAsync(() => getDataset(id), id);
+  const [locked, setLocked] = useState(false);
+  const { data, error, reload } = useAsync(() => getDataset(id).catch((e) => { if (guest && e instanceof ApiError && e.status === 401) setLocked(true); throw e; }), id);
   const [creating, setCreating] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   useTitle(data?.dataset.name ?? 'Dataset');
 
+  if (locked) return <SignInPage next={`/datasets/${id}`} />;
   if (error) return <div className="page narrow"><LoadError message={error} retry={reload} /><p><Link to="/">Go to Home</Link></p></div>;
   if (!data) return <div className="page"><Spinner /></div>;
   const { dataset, recommendations } = data;

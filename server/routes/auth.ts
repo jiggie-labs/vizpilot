@@ -63,7 +63,7 @@ export function authRoutes({ db, config }: Services) {
       'INSERT INTO users (id, email, name, password_hash) VALUES ($1,$2,$3,$4) ON CONFLICT (email) DO NOTHING RETURNING id',
       [user.id, user.email, user.name, hash],
     );
-    if (!rows.length) throw new HttpError(409, 'email_taken', 'There is already an account with that email. Sign in instead.');
+    if (!rows.length) throw new HttpError(409, 'email_taken', 'You already have an account with that email. Please sign in.');
     await startSession(db, config, res, user.id);
     res.json({ user });
   });

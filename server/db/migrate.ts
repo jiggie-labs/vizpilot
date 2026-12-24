@@ -90,6 +90,14 @@ CREATE TABLE IF NOT EXISTS tool_calls (
   answer text NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+-- What has been brought over from a browser, so that asking twice doesn't save twice.
+CREATE TABLE IF NOT EXISTS imports (
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  client_id text NOT NULL,
+  target_id text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, client_id)
+);
 CREATE INDEX IF NOT EXISTS datasets_owner ON datasets (owner_id);
 CREATE INDEX IF NOT EXISTS visualizations_owner ON visualizations (owner_id);
 CREATE INDEX IF NOT EXISTS chat_viz ON chat_messages (viz_id, seq);

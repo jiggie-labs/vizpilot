@@ -12,6 +12,7 @@ import { agentToolRoutes } from './routes/agent-tools';
 import { authRoutes } from './routes/auth';
 import { datasetRoutes } from './routes/datasets';
 import { publicRoutes } from './routes/public';
+import { sampleRoutes } from './routes/samples';
 import type { Services } from './routes/shared';
 import { visualizationRoutes } from './routes/visualizations';
 
@@ -39,6 +40,8 @@ export function createApp({ db, config = loadConfig(), agents, webDir }: AppOpti
   app.use(agentToolRoutes(services));
 
   const writes = limiter(600, 60_000);
+  const json = express.json({ limit: '100kb' });
+  const bigJson = express.json({ limit: '2mb' });
   app.use(
     '/api',
     (req, res, next) => {
@@ -47,7 +50,8 @@ export function createApp({ db, config = loadConfig(), agents, webDir }: AppOpti
       return writes(req, res, next);
     },
     requireAppHeader,
-    express.json({ limit: '100kb' }),
+    // A chart brought over from a browser comes with its whole history.
+    (req, res, next) => (req.path === '/visualizations/import' ? bigJson : json)(req, res, next),
   );
 
   app.get('/api/health', async (_req, res) => {
@@ -63,6 +67,7 @@ export function createApp({ db, config = loadConfig(), agents, webDir }: AppOpti
   app.use(datasetRoutes(services));
   app.use(visualizationRoutes(services));
   app.use(publicRoutes(services));
+  app.use(sampleRoutes(services));
 
   app.use('/api', () => {
     throw notFound();

@@ -35,6 +35,8 @@ export interface UploadLimits {
  * POST /api/auth/reset    { token, password }              -> { ok: true }
  * GET  /api/auth/oauth/:provider/start                     -> 302 to the provider   (provider: google | github)
  * GET  /api/auth/oauth/:provider/callback                  -> 302 to / (signed in) or /login?error=...
+ *
+ * Signup with a taken address: 409 `email_taken`.
  */
 
 export interface DatasetSummary {
@@ -62,6 +64,7 @@ export interface Dataset extends DatasetSummary {
  * GET    /api/datasets/:id                   -> { dataset: Dataset, recommendations: Recommendation[] }
  * GET    /api/datasets/:id/rows              -> { rows: Row[] }   (all rows, typed; cache privately by id)
  * DELETE /api/datasets/:id                   -> { ok: true }      (own only; 409 if a visualization uses it)
+ * POST also takes `clientId`, for work brought over from a browser: the same id again returns the same dataset.
  */
 
 export interface VisualizationSummary {
@@ -144,6 +147,8 @@ export interface PublicChart {
  * GET    /api/visualizations                          -> { visualizations: VisualizationSummary[] }  (examples first, then own by updatedAt desc)
  * POST   /api/visualizations  { datasetId, chartType?, name? }  -> { visualization }
  *        Without chartType, the best recommendation is used.
+ * POST   /api/visualizations/import  { clientId, datasetId, name, chartType, head, steps: { by, actions }[], exampleId, keepChat, keptSteps } -> { visualization }
+ *        A guest's chart. The actions are replayed here. The same clientId again returns the same visualization.
  * GET    /api/visualizations/:id                      -> { visualization: Visualization }
  * PATCH  /api/visualizations/:id  { name }            -> { visualization }
  * DELETE /api/visualizations/:id                      -> { ok: true }
@@ -160,6 +165,12 @@ export interface PublicChart {
  * GET    /api/public/:slug                            -> { chart: PublicChart }   (no sign-in needed)
  * GET    /api/visualizations/:id/events               -> text/event-stream: `event: changed\ndata: {"rev": n}` whenever it changes,
  *        so a second tab (or a slow chat reply) picks changes up. The browser then refetches.
+ */
+
+/*
+ * Without an account: the shared samples and examples, read only. All other routes above need a session.
+ * GET /api/samples/datasets | /api/samples/datasets/:id | /api/samples/datasets/:id/rows
+ * GET /api/samples/visualizations | /api/samples/visualizations/:id
  */
 
 /*

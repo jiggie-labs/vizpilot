@@ -1,7 +1,9 @@
-import { useState, type ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth';
-import { api } from '../lib/api';
+import { ApiError, api } from '../lib/api';
+import { keepReturnPath } from '../lib/cache';
+import { guestWork } from '../lib/guest/move';
 import { useTitle } from '../lib/hooks';
 import { Brand, LoadError, useSubmit } from '../ui/bits';
 
@@ -29,11 +31,13 @@ function AuthCard({ title, children }: { title: string; children: ReactNode }) {
 
 function OAuthButtons() {
   const { providers } = useAuth();
+  const [params] = useSearchParams();
+  const keep = () => keepReturnPath(params.get('next') ?? '/');
   if (!providers.google && !providers.github) return null;
   return (
     <div className="oauth">
-      {providers.google && <a className="btn" href="/api/auth/oauth/google/start">Continue with Google</a>}
-      {providers.github && <a className="btn" href="/api/auth/oauth/github/start">Continue with GitHub</a>}
+      {providers.google && <a className="btn" href="/api/auth/oauth/google/start" onClick={keep}>Continue with Google</a>}
+      {providers.github && <a className="btn" href="/api/auth/oauth/github/start" onClick={keep}>Continue with GitHub</a>}
       <div className="or"><span>or with email</span></div>
     </div>
   );
@@ -60,16 +64,29 @@ function useNextQuery() {
   return next ? `?next=${encodeURIComponent(next)}` : '';
 }
 
+/** Says so when there is guest work here that signing in will take along. */
+function ComingAlong() {
+  const [waiting, setWaiting] = useState(false);
+  useEffect(() => { guestWork().then((n) => setWaiting(n > 0), () => {}); }, []);
+  return waiting ? <p className="muted">The charts and datasets saved in this browser will be added to your account.</p> : null;
+}
+
+/** Sent along by the sign-up page when the address already has an account. In the history entry, not in the address. */
+interface Taken { email: string; message: string }
+
 export function LoginPage() {
   const { signedIn } = useAuth();
   const [params] = useSearchParams();
   const next = useNextQuery();
-  const [email, setEmail] = useState('');
+  const taken = useLocation().state as Taken | null;
+  const [email, setEmail] = useState(taken?.email ?? '');
   const [password, setPassword] = useState('');
   const { busy, error, submit } = useSubmit(async () => signedIn((await api.login({ email, password })).user));
   return (
     <AuthCard title="Sign in">
+      {taken && !error && <div className="notice" role="status">{taken.message}</div>}
       {params.has('error') && !error && <LoadError message={OAUTH_ERRORS[params.get('error') ?? ''] ?? "That sign-in didn't work. Try again, or use your email and password."} />}
+      <ComingAlong />
       <OAuthButtons />
       <form onSubmit={submit}>
         <Email value={email} onChange={setEmail} />
@@ -84,13 +101,22 @@ export function LoginPage() {
 
 export function SignupPage() {
   const { signedIn } = useAuth();
+  const nav = useNavigate();
   const next = useNextQuery();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { busy, error, submit } = useSubmit(async () => signedIn((await api.signup({ email, password, name: name.trim() })).user));
+  const { busy, error, submit } = useSubmit(async () => {
+    try {
+      await signedIn((await api.signup({ email, password, name: name.trim() })).user);
+    } catch (e) {
+      if (!(e instanceof ApiError && e.code === 'email_taken')) throw e;
+      nav(`/signin${next}`, { state: { email: email.trim(), message: e.message } satisfies Taken });
+    }
+  });
   return (
-    <AuthCard title="Create an account">
+    <AuthCard title="Sign up">
+      <ComingAlong />
       <OAuthButtons />
       <form onSubmit={submit}>
         <label className="field"><span>Name</span><input required maxLength={80} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} /></label>
@@ -99,7 +125,7 @@ export function SignupPage() {
         {error && <LoadError message={error} />}
         <button className="btn btn-primary wide" disabled={busy}>{busy ? 'Creating…' : 'Create account'}</button>
       </form>
-      <p className="auth-links"><Link to={`/login${next}`}>I already have an account</Link></p>
+      <p className="auth-links end"><span>Already have an account? <Link to={`/signin${next}`}>Sign in</Link></span></p>
     </AuthCard>
   );
 }
@@ -130,7 +156,7 @@ export function ForgotPage() {
           <button className="btn btn-primary wide" disabled={busy}>{providers.email ? 'Email me a reset link' : 'Ask for a reset link'}</button>
         </form>
       )}
-      <p className="auth-links"><Link to="/login">Back to sign in</Link></p>
+      <p className="auth-links"><Link to="/signin">Back to sign in</Link></p>
     </AuthCard>
   );
 }
@@ -152,7 +178,7 @@ export function ResetPage() {
               <button className="btn btn-primary wide" disabled={busy}>Save password</button>
             </form>
           )}
-      <p className="auth-links"><Link to="/login">Go to sign in</Link><Link to="/forgot">Ask for a new link</Link></p>
+      <p className="auth-links"><Link to="/signin">Go to sign in</Link><Link to="/forgot">Ask for a new link</Link></p>
     </AuthCard>
   );
 }

@@ -5,6 +5,7 @@ import type { VizSnapshot, VizStore } from '../lib/vizStore';
 import { LoadError } from '../ui/bits';
 import { Markdown } from '../ui/Markdown';
 import { Modal } from '../ui/Modal';
+import { AccountButtons } from '../ui/SignInPrompt';
 
 const MAX_MESSAGE = 2000;
 
@@ -33,7 +34,10 @@ function StepChips({ message, viz, onGo }: { message: ChatMessage; viz: Visualiz
   );
 }
 
-export function ChatPanel({ viz, snap, store, chart, onClose }: { viz: Visualization; snap: VizSnapshot; store: VizStore; chart: ReactNode; onClose: () => void }) {
+interface Props { viz: Visualization; snap: VizSnapshot; store: VizStore; chart: ReactNode; onClose: () => void; signInNext: string | null }
+
+/** `signInNext` is set for a guest: they can read a conversation, and are asked to sign in instead of writing. */
+export function ChatPanel({ viz, snap, store, chart, onClose, signInNext }: Props) {
   const [draft, setDraft] = useState('');
   const input = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
@@ -67,7 +71,7 @@ export function ChatPanel({ viz, snap, store, chart, onClose }: { viz: Visualiza
     >
       {showChart && <div className="chat-chart">{chart}</div>}
       <div className="chat-log" role="log" aria-label="Conversation" tabIndex={0}>
-        {!viz.chat.length && !busy && (
+        {!viz.chat.length && !busy && !signInNext && (
           <div className="chat-empty">
             <p>Ask how to read this chart, which chart to use, or tell the assistant what to change. Its changes appear above and in the history, so you can undo them.</p>
             <div className="chips">{prompts.map((p) => <button key={p} type="button" className="chip" onClick={() => send(p)}>{p}</button>)}</div>
@@ -85,14 +89,22 @@ export function ChatPanel({ viz, snap, store, chart, onClose }: { viz: Visualiza
         {snap.chatError && <LoadError message={snap.chatError} />}
         <div ref={end} />
       </div>
-      <form className="chat-input" onSubmit={submit}>
-        <textarea
-          ref={input} rows={2} maxLength={MAX_MESSAGE} aria-label="Message to the assistant" placeholder={busy ? 'Waiting for the reply…' : 'Ask a question or say what to change'}
-          value={draft} disabled={busy} onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(draft); } }}
-        />
-        <button className="btn btn-primary" disabled={busy || !draft.trim()}>Send</button>
-      </form>
+      {signInNext ? (
+        <div className="chat-signin">
+          <p><strong>Sign up or sign in to talk to the assistant.</strong></p>
+          <p className="muted">It reads your chart, explains it and changes it for you. Your work comes with you.</p>
+          <AccountButtons next={signInNext} />
+        </div>
+      ) : (
+        <form className="chat-input" onSubmit={submit}>
+          <textarea
+            ref={input} rows={2} maxLength={MAX_MESSAGE} aria-label="Message to the assistant" placeholder={busy ? 'Waiting for the reply…' : 'Ask a question or say what to change'}
+            value={draft} disabled={busy} onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(draft); } }}
+          />
+          <button className="btn btn-primary" disabled={busy || !draft.trim()}>Send</button>
+        </form>
+      )}
     </Modal>
   );
 }
