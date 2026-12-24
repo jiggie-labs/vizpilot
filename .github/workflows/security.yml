@@ -37,6 +37,8 @@ jobs:
         with:
           image: vizpilot:scan
           severity-cutoff: high
-          # Only what an update can fix, so that a failure is something to act on.
+          # Only what an update can fix, so that a failure is something to act on. The log counts the rest as "matches ignored due
+          # to user-provided ignore rules": this setting is that rule, and there are no others. Nearly all are Debian packages
+          # in the base image that have no fixed version yet.
           only-fixed: true
           output-format: table
