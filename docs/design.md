@@ -86,7 +86,8 @@ Tables (all ids are UUID text, times `timestamptz`):
 | `guest_chats` | address (hashed), used. Assistant messages sent without an account |
 | `tool_calls` | key, answer, user_id. Changes already made for the agent service, kept a day |
 | `rate_limits` | key (limit's name and a keyed hash), hits, reset_at |
-| `assistant_use` | day (UTC), key (which count, and a keyed hash), used, held; primary key (day, key). The assistant's daily share |
+| `assistant_use` | day (UTC), key (which count, and a keyed hash), used; primary key (day, key). The assistant's daily share |
+| `assistant_holds` | id, day, key, units, started_at; primary key (id, key). Set aside for messages being answered; ignored after 3 minutes |
 | `audit_log` | at, user_id, action. No personal content, and no reference to `users`, so it outlives the account |
 
 `sessions` also has `created_at` and `device` ("Firefox on Windows"), both empty for sign-ins from before they were recorded. The schema only ever grows, so an older release can run against it.
@@ -181,9 +182,17 @@ message (the upper estimate):
 - **Costly messages count more.** The service reports what each run cost, and a message counts one for each $0.002 or part of
   it, so the numbers also hold for someone who writes expensive messages. While a message is being answered, the most it may
   cost (10, from $0.02 a run) is held against its counts, so that messages sent together can't get past them. The last message
-  under a number can take it over by at most 9. A run that failed and cost nothing counts none. Unknown cost counts one.
+  under a number can take it over by at most 9.
+- **What counts none:** a run that failed or was stopped having cost nothing, and a message for which certainly no run started
+  (no connection, a 4xx such as too many in a minute, or a 503). So an outage doesn't use up anyone's share. A run still going at
+  50 seconds counts at least one, and so does a request that may have started a run we heard nothing of (a timeout, a dropped
+  connection, a 500, 502 or 504).
+- **Holds** are rows of their own, ignored after 3 minutes, longer than any answer takes. So a server that stops while
+  answering, or a count that can't be written (tried three times), locks nobody out for longer. What that message cost is then
+  not counted.
 - Past a number, the service isn't asked. The built-in assistant answers, and a note says why and when it resets (00:00 UTC, as
-  the service's day does), or that the assistant is busy when what is left is only held.
+  the service's day does). It names what ran out (the account, the network connection, or new accounts) without numbers. It
+  says the assistant is busy when what is left is only held.
 - Guests are not counted: they keep their own limit, and at the service they are one company.
 - With no `AGENTS_URL` nothing is counted.
 - Each number can be set: `ASSISTANT_MESSAGES_ACCOUNT`, `_NEW_ACCOUNT`, `_NEW_AT_ADDRESS`, `_AT_ADDRESS`, `_ALL_NEW`,
@@ -199,4 +208,4 @@ Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`), text only. 
 
 A chart holds at most 50 filters, 500 values in one filter, 200 characters to look for with "contains", 5,000 characters of filters, 500 folded nodes (or 5,000 characters of them) and 500 steps, and the actions of one step are at most 8,000 characters (`MAX_*` in `vizkit/src/actions.ts` and `shared/parse.ts`): every filter tests every row, and every step keeps a copy of the settings. A chart already past a limit opens, and can be made smaller.
 
-30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, the day's share below, and the agent service's own daily dollar limits.
+30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, the day's share above, and the agent service's own daily dollar limits.

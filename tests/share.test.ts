@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AgentProvider } from '../server/agents/provider';
-import { shareLimits, type ShareLimits } from '../server/agents/share';
+import { AgentServiceProvider, START_SECONDS, STOP_SECONDS, WAIT_SECONDS } from '../server/agents/service';
+import { HOLD_SECONDS, shareLimits, takeShare, type ShareLimits, type Spent } from '../server/agents/share';
+import { createApp } from '../server/app';
 import { newViz, setup, signUp, type Client } from './helpers';
 
 const LIMITS: ShareLimits = { messageUsd: 0.002, hold: 1, newDays: 7, account: 6, newAccount: 2, newAtAddress: 3, atAddress: 8, allNew: 5 };
@@ -12,17 +14,18 @@ let t: Awaited<ReturnType<typeof setup>>;
 afterEach(async () => {
   vi.useRealTimers();
   await t?.db.close();
+  t = undefined!;
 });
 
 /** A paid assistant that isn't one. `asked` counts what would have cost money. */
-function fake(cost: { usd: number; failed: boolean } | null = { usd: 0.001, failed: false }, wait?: Promise<void>) {
+function fake(cost: Spent | null = { usd: 0.001, started: true }, wait?: Promise<void>) {
   const provider = {
     asked: 0,
     async reply(input: Parameters<AgentProvider['reply']>[0]) {
       provider.asked++;
       await wait;
       if (cost) input.cost?.(cost);
-      if (cost?.failed) throw new Error('down');
+      if (cost && !cost.started) throw new Error('down');
       return 'From the full assistant.';
     },
   };
@@ -82,7 +85,7 @@ describe('one account', () => {
     expect(await full(ann, 2)).toBe(2);
     const reply = await say(ann, 'group by product');
     expect(reply).toMatch(/^Grouped by product\./);
-    expect(reply).toContain('Today\'s share of the full assistant is used up, so the built-in assistant answered.');
+    expect(reply).toContain('Your account\'s share of the full assistant for today is used up, so the built-in assistant answered.');
     expect(reply).toContain('New accounts have a smaller share at first.');
     expect(reply).toMatch(/resets at 00:00 UTC, in (under an hour|about \d+ hours)\./);
     expect(agents.asked).toBe(2);
@@ -99,12 +102,12 @@ describe('one account', () => {
   });
 
   it('counts a costly message as several, and a run that cost nothing and failed as none', async () => {
-    await start({ account: 6 }, fake({ usd: 0.0059, failed: false }));
+    await start({ account: 6 }, fake({ usd: 0.0059, started: true }));
     expect(await full(await account({ established: true }), 4)).toBe(2);
     await t.db.close();
 
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const down = await start({}, fake({ usd: 0, failed: true }));
+    const down = await start({}, fake({ usd: 0, started: false }));
     const bob = await account();
     for (let i = 0; i < 4; i++) expect(await say(bob)).not.toContain('used up');
     expect(down.asked).toBe(4);
@@ -123,6 +126,9 @@ describe('many accounts', () => {
     const users = [await account(), await account(), await account()];
     expect([await full(users[0]!, 2), await full(users[1]!, 2), await full(users[2]!, 2)]).toEqual([2, 1, 0]);
     expect(agents.asked).toBe(3);
+    const reply = await say(users[2]!);
+    expect(reply).toContain('for new accounts on your network connection is used up');
+    expect(reply).not.toContain('smaller share');
     // Elsewhere, the last one has its own.
     expect(await full(users[2]!, 1, '198.51.100.9')).toBe(1);
   });
@@ -132,6 +138,9 @@ describe('many accounts', () => {
     const got = [];
     for (let i = 0; i < 4; i++) got.push(await full(await account(), 2, `198.51.100.${i}`));
     expect(got).toEqual([2, 2, 1, 0]);
+    const reply = await say(await account(), 'hello', '198.51.100.77');
+    expect(reply).toContain('share of the full assistant for new accounts is used up');
+    expect(reply).not.toContain('smaller share');
     expect(await full(await account({ established: true }), 3, '198.51.100.3')).toBe(3);
   });
 
@@ -139,13 +148,14 @@ describe('many accounts', () => {
     await start();
     const got = [await full(await account({ established: true }), 6), await full(await account({ established: true }), 6)];
     expect(got).toEqual([6, 2]);
+    expect(await say(await account({ established: true }))).toContain('for your network connection is used up');
   });
 
   it('asking at the same moment can’t pass the share, and the rest are told it is busy', async () => {
     let open!: () => void;
     const gate = new Promise<void>((resolve) => (open = resolve));
     // Each may cost up to 3 messages, so of 3 new messages at one address, one is held at a time.
-    const agents = await start({ hold: 3 }, fake({ usd: 0.001, failed: false }, gate));
+    const agents = await start({ hold: 3 }, fake({ usd: 0.001, started: true }, gate));
     const users: Person[] = [];
     for (let i = 0; i < 6; i++) users.push(await account());
     const answered: string[] = [];
@@ -159,8 +169,7 @@ describe('many accounts', () => {
     expect(await full(users[1]!, 1)).toBe(1);
     expect(await full(users[2]!, 1)).toBe(1);
     expect(await say(users[3]!)).toContain('used up');
-    const rows = await t.db.query('SELECT held FROM assistant_use');
-    expect(rows.every((r) => r.held === 0)).toBe(true);
+    expect(await t.db.query('SELECT * FROM assistant_holds')).toEqual([]);
   });
 });
 
@@ -193,5 +202,150 @@ describe('the counts', () => {
       .field('message', 'hello').field('chart', JSON.stringify(chart));
     expect(guest.status).toBe(200);
     expect(await t.db.query('SELECT * FROM assistant_use ORDER BY key')).toEqual(before);
+  });
+});
+
+/** As a server that stopped would have left it: the time has passed, and nothing was cleared. */
+const age = () => t.db.query(`UPDATE assistant_holds SET started_at = now() - interval '4 minutes'`)
+  .then(() => t.db.query(`UPDATE agent_turns SET started_at = now() - interval '4 minutes'`));
+
+describe('a hold', () => {
+  it('lasts longer than any answer can take', () => {
+    expect(HOLD_SECONDS).toBeGreaterThan(2 * (WAIT_SECONDS + START_SECONDS) + STOP_SECONDS + 10);
+  });
+
+  it('left by a server that stopped mid-answer stops counting, also after a restart', async () => {
+    let open!: () => void;
+    const agents = await start({ hold: 10 }, fake({ usd: 0.001, started: true }, new Promise<void>((resolve) => (open = resolve))));
+    const ann = await account();
+    const lost = say(ann);
+    await vi.waitFor(() => expect(agents.asked).toBe(1));
+    const holds = await t.db.query('SELECT * FROM assistant_holds');
+    expect(holds).toHaveLength(4);
+    expect(JSON.stringify(holds)).not.toContain('203.0.113.7');
+    expect(JSON.stringify(holds)).not.toContain(ann.id);
+
+    // The server as it starts again, over the same database.
+    const again = fake();
+    const app = createApp({ db: t.db, config: t.config, agents: again });
+    const before = t.app;
+    t.app = app;
+    const bob = await account();
+    expect(await say(bob)).toContain('busy with other messages');
+    await age();
+    expect(await full(bob, 1)).toBe(1);
+    expect(await full(ann, 3)).toBe(2);
+    expect(again.asked).toBe(3);
+    t.app = before;
+    open();
+    await lost;
+  });
+
+  it('is cleared out after an hour', async () => {
+    await start();
+    const ann = await account();
+    await takeShare(t.db, 'k', t.config.share, ann.id, 'here');
+    await t.db.query(`UPDATE assistant_holds SET started_at = now() - interval '2 hours'`);
+    await say(ann);
+    expect(await t.db.query('SELECT * FROM assistant_holds')).toEqual([]);
+  });
+
+  /** Makes writing a count down fail this many times. */
+  function failing(times: number) {
+    const transaction = t.db.transaction.bind(t.db);
+    const left = { times };
+    vi.spyOn(t.db, 'transaction').mockImplementation((fn) => transaction((tx) => fn({
+      ...tx,
+      query: (sql: string, params?: unknown[]) =>
+        sql.startsWith('DELETE FROM assistant_holds WHERE id') && left.times-- > 0 ? Promise.reject(new Error('lost')) : tx.query(sql, params),
+    })));
+    return left;
+  }
+  const counted = async () => (await t.db.query('SELECT DISTINCT used FROM assistant_use')).map((r) => r.used);
+
+  it('is written down on a later try, once', async () => {
+    await start();
+    const ann = await account();
+    failing(2);
+    expect(await say(ann)).toBe(FULL);
+    expect(await counted()).toEqual([1]);
+    expect(await t.db.query('SELECT * FROM assistant_holds')).toEqual([]);
+  });
+
+  it('whose count can never be written fails no message, and stops counting by itself', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await start({ hold: 10 });
+    const ann = await account();
+    const broken = failing(3);
+    expect(await say(ann)).toBe(FULL);
+    expect(broken.times).toBe(0);
+    expect(await say(ann)).toContain('busy');
+    await age();
+    expect(await say(ann)).toBe(FULL);
+    warn.mockRestore();
+  });
+});
+
+it('clearing out old counts never fails a message', async () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  await start();
+  const ann = await account();
+  const query = t.db.query.bind(t.db);
+  vi.spyOn(t.db, 'query').mockImplementation((sql, params) =>
+    sql.startsWith('DELETE FROM assistant_use') ? Promise.reject(new Error('deadlock detected')) : query(sql, params));
+  expect(await say(ann)).toBe(FULL);
+  expect(warn).toHaveBeenCalled();
+  warn.mockRestore();
+});
+
+it('settings too large for the database are clamped', async () => {
+  const huge = shareLimits({
+    AGENTS_USD_PER_DAY: '1e300', AGENTS_USD_PER_DAY_PER_COMPANY: 'Infinity', AGENTS_USD_PER_RUN: '1e300',
+    ASSISTANT_USD_PER_MESSAGE: '1e-300', ASSISTANT_MESSAGES_NEW_ACCOUNT: '1e30', ASSISTANT_NEW_ACCOUNT_DAYS: 'Infinity',
+  });
+  for (const value of Object.values(huge)) {
+    expect(value).toBeGreaterThan(0);
+    expect(value).toBeLessThanOrEqual(1_000_000);
+  }
+  await start(huge, fake({ usd: 1e300, started: true }));
+  const ann = await account();
+  expect(await full(ann, 2)).toBe(1);
+});
+
+describe('when the service fails', () => {
+  const AGENTS = { url: 'https://agents.test', client: 'vizpilot', appKey: 'a'.repeat(40), passKey: 'p'.repeat(40) };
+  const run = (over: object) => () => Response.json({ id: 'f'.repeat(32), reason: null, outcome: null, answer: null, ...over });
+  const failure = (code: string) => () => { throw new TypeError('fetch failed', { cause: { code } }); };
+  const status = (code: number) => () => new Response('no', { status: code });
+
+  it.each<[string, () => Response, number]>([
+    ['too many in a minute', status(429), 0],
+    ['a key it refuses', status(401), 0],
+    ['no database', status(503), 0],
+    ['no connection', failure('ECONNREFUSED'), 0],
+    ['an unknown host', failure('ENOTFOUND'), 0],
+    ['a run that failed for nothing', run({ status: 'failed', cost_usd: 0 }), 0],
+    ['a run that failed after costing', run({ status: 'failed', cost_usd: 0.005 }), 3],
+    ['a run still going that shows nothing yet', run({ status: 'running', cost_usd: 0 }), 1],
+    ['a server error', status(500), 1],
+    ['a gateway timeout', status(504), 1],
+    ['a dropped connection', failure('UND_ERR_SOCKET'), 1],
+    ['no answer in time', () => { throw new DOMException('late', 'TimeoutError'); }, 1],
+  ])('%s counts as it should', async (_name, answer, messages) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    t = await setup({ config: { share: LIMITS }, agents: new AgentServiceProvider(AGENTS, async () => answer()) });
+    const ann = await account();
+    await say(ann);
+    expect((await t.db.query('SELECT DISTINCT used FROM assistant_use')).map((r) => r.used)).toEqual([messages]);
+    warn.mockRestore();
+  });
+
+  it('counts a dropped first try even when the second is refused', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    let tries = 0;
+    t = await setup({ config: { share: LIMITS }, agents: new AgentServiceProvider(AGENTS, async () => (tries++ ? status(503) : failure('ECONNRESET'))()) });
+    await say(await account());
+    expect((await t.db.query('SELECT DISTINCT used FROM assistant_use')).map((r) => r.used)).toEqual([1]);
+    warn.mockRestore();
   });
 });

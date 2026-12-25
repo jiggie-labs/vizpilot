@@ -6,9 +6,12 @@ import type { AgentProvider, Turn } from './provider';
 export const REFUSAL = 'I can only help with charts, data visualization, your dataset and this app. Ask me about one of those.';
 
 /** The service holds the request open this long. */
-const WAIT_SECONDS = 50;
+export const WAIT_SECONDS = 50;
 /** On top of that, for a service that has to start first. */
-const START_SECONDS = 25;
+export const START_SECONDS = 25;
+export const STOP_SECONDS = 5;
+/** A connection that failed this way never carried the request, so no run started. */
+const NOT_SENT = new Set(['ECONNREFUSED', 'ENOTFOUND', 'EAI_AGAIN', 'ENETUNREACH', 'EHOSTUNREACH', 'UND_ERR_CONNECT_TIMEOUT']);
 const MAX_TURNS = 10;
 const MAX_HISTORY_CHARACTERS = 20_000;
 
@@ -45,10 +48,18 @@ export class AgentServiceProvider implements AgentProvider {
   constructor(private readonly config: AgentServiceConfig, private readonly fetcher: typeof fetch = fetch) {}
 
   async reply({ userId, orgId = userId, history, message, cost }: Parameters<AgentProvider['reply']>[0]): Promise<string> {
-    const run = await this.ask(orgId, {
-      request_id: randomUUID(), agent: 'viz', user_id: userId, message, history: earlierTurns(history),
-    });
-    if (typeof run.cost_usd === 'number') cost?.({ usd: run.cost_usd, failed: run.status !== 'done' });
+    // Whether any try may have started a run that we then heard nothing of.
+    const sent = { maybe: false };
+    let run: Run;
+    try {
+      run = await this.ask(orgId, { request_id: randomUUID(), agent: 'viz', user_id: userId, message, history: earlierTurns(history) }, sent);
+    } catch (error) {
+      cost?.({ usd: 0, started: sent.maybe });
+      throw error;
+    }
+    // One that is still running may be billed for the call it is in, whatever it shows so far.
+    const unknown = typeof run.cost_usd !== 'number';
+    cost?.({ usd: run.cost_usd ?? 0, started: unknown || run.status === 'done' || run.status === 'running' });
     if (run.status === 'done' && (run.outcome === 'refused' || run.outcome === 'not_here')) return REFUSAL;
     if (run.status === 'done' && run.answer?.trim()) return run.answer.trim();
     // A run that goes on could change the chart after we've answered.
@@ -63,17 +74,24 @@ export class AgentServiceProvider implements AgentProvider {
 
   private async stop(orgId: string, userId: string, runId: string): Promise<void> {
     await this.fetcher(`${this.config.url}/v1/runs/${runId}/stop`, {
-      method: 'POST', headers: this.headers(orgId), body: JSON.stringify({ by: userId }), redirect: 'error', signal: AbortSignal.timeout(5000),
+      method: 'POST', headers: this.headers(orgId), body: JSON.stringify({ by: userId }), redirect: 'error', signal: AbortSignal.timeout(STOP_SECONDS * 1000),
     }).catch(() => {});
   }
 
-  private async ask(orgId: string, body: Record<string, unknown>): Promise<Run> {
+  private async ask(orgId: string, body: Record<string, unknown>, sent: { maybe: boolean }): Promise<Run> {
     const request = () => this.fetcher(`${this.config.url}/v1/runs?wait=${WAIT_SECONDS}`, {
       method: 'POST',
       headers: this.headers(orgId),
       body: JSON.stringify(body),
       redirect: 'error',
       signal: AbortSignal.timeout((WAIT_SECONDS + START_SECONDS) * 1000),
+    }).then((r) => {
+      // The service says 4xx (too many, not allowed) and 503 (no database) before it starts anything.
+      if (r.ok || (r.status >= 500 && r.status !== 503)) sent.maybe = true;
+      return r;
+    }, (error) => {
+      if (!NOT_SENT.has(error?.cause?.code)) sent.maybe = true;
+      throw error;
     });
     // Once more after a dropped connection or a failed start. The same request_id never starts a second run.
     const response = await request().then((r) => (r.status >= 500 ? request() : r), (e) => {

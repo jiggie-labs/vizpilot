@@ -160,5 +160,5 @@ it('says what a run cost, also one that failed', async () => {
   const input = { userId: 'u', vizId: 'v', history: [], message: 'hi', cost: (c: unknown) => spent.push(c) };
   await answering({ status: 'done', cost_usd: 0.0012 }).reply(input);
   await expect(answering({ status: 'failed', answer: null, cost_usd: 0.004 }).reply(input)).rejects.toThrow();
-  expect(spent).toEqual([{ usd: 0.0012, failed: false }, { usd: 0.004, failed: true }]);
+  expect(spent).toEqual([{ usd: 0.0012, started: true }, { usd: 0.004, started: false }]);
 });

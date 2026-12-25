@@ -126,9 +126,18 @@ CREATE TABLE IF NOT EXISTS assistant_use (
   day text NOT NULL,
   key text NOT NULL,
   used int NOT NULL,
-  held int NOT NULL,
   PRIMARY KEY (day, key)
 );
+-- What is set aside in those counts for messages being answered. One that is old no longer counts. The keys are hashes.
+CREATE TABLE IF NOT EXISTS assistant_holds (
+  id text NOT NULL,
+  day text NOT NULL,
+  key text NOT NULL,
+  units int NOT NULL,
+  started_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (id, key)
+);
+CREATE INDEX IF NOT EXISTS assistant_holds_count ON assistant_holds (day, key);
 CREATE INDEX IF NOT EXISTS audit_user ON audit_log (user_id, at);
 CREATE INDEX IF NOT EXISTS datasets_owner ON datasets (owner_id);
 CREATE INDEX IF NOT EXISTS visualizations_owner ON visualizations (owner_id);

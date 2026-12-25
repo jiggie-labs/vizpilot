@@ -9,7 +9,7 @@ import { drawView } from '../viz/draw';
 import { bumpRev, findOwnViz, fullViz, insertMessage, listChat, listSteps } from '../viz/store';
 import { builtinReply } from './builtin';
 import { REFUSAL } from './service';
-import { shareNote, takeShare } from './share';
+import { shareNote, takeShare, type Spent } from './share';
 
 const MAX_REPLY = 8000;
 
@@ -80,7 +80,7 @@ export async function runChat(
       content = await builtinReply({ db, userId, vizId }, message);
       note = shareNote(share);
     } else {
-      let spent: { usd: number; failed: boolean } | undefined;
+      let spent: Spent | undefined;
       try {
         content = await agents.reply({ userId, orgId, vizId, history, message, cost: (c) => (spent = c) });
       } catch (error) {
@@ -92,7 +92,7 @@ export async function runChat(
           content = `I made this change, but couldn't finish my answer: ${steps.map((s) => s.summary).join('; ')}.`;
         } else content = await builtinReply({ db, userId, vizId }, message);
       } finally {
-        // The answer matters more than the count, which stays held until the day is over if this fails.
+        // The answer matters more than the count. If this fails, the hold stops counting by itself.
         await share?.settle(spent).catch((error) => console.warn(`The share could not be counted: ${error instanceof Error ? error.name : 'error'}`));
       }
     }

@@ -48,7 +48,7 @@ export default function PrivacyPage() {
           number. A count stops mattering within an hour and is then cleared out.</li>
         <li>So that everyone gets some of the assistant, we count the messages sent from an account in a day, against a scrambled
           form of that account number and of your network address. These counts start again at 00:00 UTC, and the old ones are
-          cleared out when the assistant is next used.</li>
+          cleared out when the assistant is next used. So a count can stay for a short time after you delete your account.</li>
         <li>VizPilot runs on Google Cloud, and its database is hosted by Neon. The database provider may keep deleted data for a short time
           in its own recovery history.</li>
         <li>The server's logs hold network addresses, the kind of browser and the pages asked for. They are kept for 30 days.</li>
