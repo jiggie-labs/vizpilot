@@ -1,13 +1,13 @@
 /** A person's own account: where they are signed in, a copy of everything kept about them, and deleting it all. */
 import { gunzipSync } from 'node:zlib';
-import { Router, type Request, type Response } from 'express';
+import { Router, type Response } from 'express';
 import { z } from 'zod';
 import type { AccountInfo, SessionInfo } from '../../shared/api';
 import { audit } from '../audit';
 import { clientFor, type Provider } from '../auth/oauth';
 import { passwordChecker } from '../auth/passwords';
-import { confirmedSeconds, startCheck, useCheck } from '../auth/recheck';
-import { clearSessionCookie, currentSession, requireUser, sessionHandle, sessionId } from '../auth/sessions';
+import { asking, clearCheckCookie, confirmedSeconds, startCheck, useCheck } from '../auth/recheck';
+import { clearSessionCookie, currentSession, requireUser, sessionHandle } from '../auth/sessions';
 import { HttpError, notFound } from '../http/errors';
 import { limiters } from '../http/security';
 import { lockUser } from '../db';
@@ -41,7 +41,6 @@ export function accountRoutes(services: Services) {
     (await db.query<{ provider: Provider }>('SELECT DISTINCT provider FROM oauth_accounts WHERE user_id = $1 ORDER BY provider DESC', [userId]))
       .map((row) => row.provider)
       .filter((provider) => clientFor(config, provider).client);
-  const asking = (req: Request) => ({ sessionId: sessionId(req)!, userId: req.user!.id });
 
   router.get(base, signedIn, async (req, res) => {
     const [row] = await db.query('SELECT created_at, password_hash IS NOT NULL AS has_password FROM users WHERE id = $1', [req.user!.id]);
@@ -50,7 +49,7 @@ export function accountRoutes(services: Services) {
       createdAt: iso(row!.created_at)!,
       hasPassword: row!.has_password,
       recheckWith: row!.has_password ? [] : await recheckWith(req.user!.id),
-      confirmedSeconds: row!.has_password ? null : await confirmedSeconds(db, asking(req)),
+      confirmedSeconds: row!.has_password ? null : await confirmedSeconds(db, asking(req, req.user!.id)),
     };
     res.json({ account });
   });
@@ -64,7 +63,7 @@ export function accountRoutes(services: Services) {
     if (!client || !(await recheckWith(req.user!.id)).includes(provider)) {
       throw new HttpError(400, 'no_recheck', 'This account can’t be confirmed that way.');
     }
-    res.json({ url: await startCheck(db, asking(req), provider, client, redirectUri) });
+    res.json({ url: await startCheck(db, config, res, asking(req, req.user!.id), provider, client, redirectUri) });
   });
 
   const sessions = (userId: string) =>
@@ -201,7 +200,7 @@ export function accountRoutes(services: Services) {
         await lockUser(tx, userId);
         // Without a password the typed address is all the request holds, and the session can read that. So it also takes
         // a fresh sign-in with the provider, used up here.
-        if (!user!.password_hash && !(await useCheck(tx, asking(req)))) {
+        if (!user!.password_hash && !(await useCheck(tx, asking(req, userId)))) {
           throw new HttpError(403, 'not_rechecked', 'Confirm with the provider you sign in with, then delete within 5 minutes.');
         }
         // The release before didn't say whose these were. After ten minutes their runs are long over, whoever's they are.
@@ -211,6 +210,7 @@ export function accountRoutes(services: Services) {
         await tx.query('DELETE FROM users WHERE id = $1', [userId]);
       });
       clearSessionCookie(config, res);
+      clearCheckCookie(config, res);
       // The browser's own cached copies of their rows.
       res.setHeader('Clear-Site-Data', '"cache"');
       await audit(db, userId, 'account_deleted');

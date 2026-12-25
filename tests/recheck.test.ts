@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { migrate } from '../server/db/migrate';
 import { PASSWORD, setup, signUp, visitor } from './helpers';
 
 /** Who the fake provider says came back. */
@@ -10,6 +11,9 @@ interface Answer {
   /** Seconds ago. Null: not said. */
   authAge?: number | null;
   claims?: Record<string, unknown>;
+  idToken?: string;
+  /** Runs while the provider is answering. */
+  during?: () => Promise<unknown>;
 }
 
 let t: Awaited<ReturnType<typeof setup>>;
@@ -32,7 +36,11 @@ beforeEach(async () => {
         iss: 'https://accounts.google.com', aud: 'gid', exp: now + 3600, sub: answer.sub ?? 'ann-google', nonce,
         ...(age !== null && { auth_time: now - age }), ...answer.claims,
       };
-      return Response.json({ access_token: 'at', id_token: `x.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.y` });
+      const idToken = answer.idToken ?? `x.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.y`;
+      const { during } = answer;
+      answer.during = undefined;
+      await during?.();
+      return Response.json({ access_token: 'at', id_token: idToken });
     }
     if (url.pathname === '/user') return Response.json({ id: answer.sub ?? 'ann-github' });
     throw new Error(`unexpected request to ${url}`);
@@ -64,9 +72,20 @@ async function secondSession(user: Person) {
   return { ...user, ...visitor(t.app, `vp_session=${token}`) };
 }
 
+/** The same person with a different `vp_recheck` cookie, or none: what someone holding only the session has. */
+function withCheck<P extends { cookie: string }>(user: P, value: string | null) {
+  const cookie = [user.cookie.split('; ')[0], value === null ? '' : `vp_recheck=${value}`].filter(Boolean).join('; ');
+  return { ...user, cookie };
+}
+
+/** Leaves the new cookie in `user`, as a browser would. */
 async function start(user: Person, provider = 'google') {
-  const res = await user.post('/api/account/recheck', { provider });
+  const res = await visitor(t.app, user.cookie).post('/api/account/recheck', { provider });
   expect(res.status, res.text).toBe(200);
+  const set = String(res.headers['set-cookie']);
+  expect(set).toMatch(/^vp_recheck=[\w-]{43}; Max-Age=600; Path=\/api; .*HttpOnly; SameSite=Lax$/);
+  user.cookie = withCheck(user, set.match(/vp_recheck=([^;]+)/)![1]!).cookie;
+  Object.assign(user, visitor(t.app, user.cookie));
   const url = new URL(res.body.url);
   nonce = url.searchParams.get('nonce') ?? '';
   return { url, state: url.searchParams.get('state')! };
@@ -112,8 +131,9 @@ describe('deleting an account without a password', () => {
     const sessions = await count('sessions');
     const res = await back(ann, state);
     expect(res.headers.location).toBe('/account?recheck=ok');
-    // Not a sign-in.
-    expect(res.headers['set-cookie']).toBeUndefined();
+    // Not a sign-in: only the check's own cookie, now for 5 minutes.
+    expect(res.headers['set-cookie']).toHaveLength(1);
+    expect(String(res.headers['set-cookie'])).toMatch(/^vp_recheck=.*Max-Age=300/);
     expect(await count('sessions')).toBe(sessions);
     expect(createHash('sha256').update(tokenRequests[0]!.get('code_verifier')!).digest('base64url')).toBe(url.searchParams.get('code_challenge'));
     const left = (await ann.get('/api/account')).body.account.confirmedSeconds;
@@ -121,7 +141,9 @@ describe('deleting an account without a password', () => {
     expect(left).toBeLessThanOrEqual(5 * 60);
     // The typed address is still asked for, and a mistake there doesn't use the confirmation up.
     expect((await remove(ann, 'bo@example.com')).body.error.code).toBe('not_confirmed');
-    expect((await remove(ann)).status).toBe(200);
+    const done = await remove(ann);
+    expect(done.status).toBe(200);
+    expect(String(done.headers['set-cookie'])).toMatch(/vp_recheck=;/);
     expect(await count('users')).toBe(0);
     expect(await count('deletion_checks')).toBe(0);
     expect((await remove(ann)).status).toBe(401);
@@ -205,7 +227,7 @@ describe('deleting an account without a password', () => {
       const { state } = await start(ann);
       const res = await back(ann, state);
       expect(res.headers.location).toBe('/account?recheck=wrong_account');
-      expect(res.headers['set-cookie']).toBeUndefined();
+      expect(String(res.headers['set-cookie'])).toMatch(/^vp_recheck=;/);
       await refused(ann);
     }
     // Linked, but to the other provider.
@@ -278,6 +300,84 @@ describe('deleting an account without a password', () => {
     expect((await visitor(t.app).post('/api/account/recheck', { provider: 'google' })).status).toBe(401);
     // Not from another site.
     expect((await request(t.app).post('/api/account/recheck').set('Cookie', ann.cookie).send({ provider: 'google' })).status).toBe(403);
+  });
+
+  it.each(['google', 'github'])('does not let a copied session use what the person confirms with %s', async (provider) => {
+    const ann = await person('ann');
+    // Someone with a copy of her session cookie starts a check, and sends her the address.
+    const thief = { ...ann };
+    const { state } = await start(thief, provider);
+    // She completes it in her own browser, signed in to the same session, but without the check's cookie.
+    const res = await back(ann, state, provider);
+    expect(res.headers.location).toBe('/account?recheck=failed');
+    expect(res.headers['set-cookie']).toBeUndefined();
+    await refused(thief);
+    await refused(ann);
+    // And it is used up.
+    expect((await back(thief, state, provider)).headers.location).toBe('/account?recheck=failed');
+    await refused(thief);
+    expect(tokenRequests).toHaveLength(0);
+  });
+
+  it.each([null, 'wrong'])('needs the browser that started it at the callback: cookie %s', async (value) => {
+    const ann = await person('ann');
+    const { state } = await start(ann);
+    expect((await back(withCheck(ann, value), state)).headers.location).toBe('/account?recheck=failed');
+    await refused(ann);
+    expect(tokenRequests).toHaveLength(0);
+  });
+
+  it.each([null, 'wrong'])('needs the browser that started it to delete: cookie %s', async (value) => {
+    const ann = await person('ann');
+    expect(await confirm(ann)).toBe('/account?recheck=ok');
+    const copy = withCheck(ann, value);
+    await refused(copy);
+    expect((await visitor(t.app, copy.cookie).get('/api/account')).body.account.confirmedSeconds).toBeNull();
+    // Still good where it was made.
+    expect((await remove(ann)).status).toBe(200);
+  });
+
+  it('does not confirm a check started while the last one was being answered', async () => {
+    const ann = await person('ann');
+    const { state } = await start(ann);
+    const waiting = { ...ann };
+    answer.during = () => start(waiting);
+    expect((await back(ann, state)).headers.location).toBe('/account?recheck=failed');
+    expect(await t.db.query('SELECT 1 FROM deletion_checks WHERE confirmed_at IS NOT NULL')).toHaveLength(0);
+    await refused(waiting);
+  });
+
+  it('writes to the audit log only for a check that was waiting, and limits the callback', async () => {
+    const ann = await person('ann');
+    const logged = async () => (await t.db.query(`SELECT action FROM audit_log WHERE action LIKE 'recheck%'`)).map((r) => r.action);
+    for (let i = 0; i < 30; i++) await back(ann, 'delete.x').expect(302);
+    expect(await logged()).toEqual([]);
+    await back(ann, 'delete.x').expect(429);
+    // Sign-in's callback is not counted with them.
+    await back(ann, 'x').expect(302);
+    await t.db.query('DELETE FROM rate_limits');
+    await confirm(ann);
+    expect(await logged()).toEqual(['recheck_confirmed']);
+  });
+
+  it('does not quote an ID token it can’t read in the log', async () => {
+    const ann = await person('ann');
+    answer = { idToken: `x.${Buffer.from('{"sub":secret-sub}').toString('base64url')}.y` };
+    expect(await confirm(ann)).toBe('/account?recheck=failed');
+    expect(vi.mocked(console.warn).mock.calls).toEqual([['Confirming with google failed: the ID token could not be read']]);
+  });
+
+  it('tries the migration again after a deadlock, and not after anything else', async () => {
+    const transaction = vi.spyOn(t.db, 'transaction');
+    transaction.mockRejectedValueOnce(Object.assign(new Error('deadlock detected'), { code: '40P01' }));
+    await migrate(t.db);
+    expect(transaction).toHaveBeenCalledTimes(2);
+    transaction.mockRejectedValue(Object.assign(new Error('deadlock detected'), { code: '40P01' }));
+    await expect(migrate(t.db, 2)).rejects.toThrow('deadlock');
+    expect(transaction).toHaveBeenCalledTimes(4);
+    transaction.mockRejectedValue(new Error('something else'));
+    await expect(migrate(t.db)).rejects.toThrow('something else');
+    expect(transaction).toHaveBeenCalledTimes(5);
   });
 
   it('leaves an account with a password as it was', async () => {

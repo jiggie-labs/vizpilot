@@ -128,6 +128,7 @@ CREATE TABLE IF NOT EXISTS deletion_checks (
   user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   provider text NOT NULL,
   state_hash text UNIQUE,
+  browser_hash text NOT NULL,
   nonce text NOT NULL,
   verifier text NOT NULL,
   expires_at timestamptz NOT NULL,
@@ -138,10 +139,22 @@ CREATE INDEX IF NOT EXISTS visualizations_owner ON visualizations (owner_id);
 CREATE INDEX IF NOT EXISTS chat_viz ON chat_messages (viz_id, seq);
 `;
 
-export async function migrate(db: Db): Promise<void> {
-  await db.transaction(async (tx) => {
-    // Two instances starting together must not create the same table at once.
-    await tx.query('SELECT pg_advisory_xact_lock(727274)');
-    await tx.exec(SCHEMA);
-  });
+/**
+ * Changing a table locks it, while the release before is still serving. A request there that takes the same locks the other
+ * way round (a password reset takes `users`, then `sessions`) deadlocks with this, and Postgres ends one of the two.
+ */
+export async function migrate(db: Db, attempts = 5): Promise<void> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await db.transaction(async (tx) => {
+        // Two instances starting together must not create the same table at once.
+        await tx.query('SELECT pg_advisory_xact_lock(727274)');
+        await tx.exec(SCHEMA);
+      });
+      return;
+    } catch (error) {
+      if ((error as { code?: string }).code !== '40P01' || attempt >= attempts) throw error;
+      await new Promise((resolve) => setTimeout(resolve, attempt * 200));
+    }
+  }
 }

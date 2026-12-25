@@ -86,6 +86,7 @@ interface DeleteProps {
 }
 
 function DeleteAccount({ account, result, refresh, onClose, gone }: DeleteProps) {
+  const { providers } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const confirmed = useConfirmed(account);
@@ -126,6 +127,7 @@ function DeleteAccount({ account, result, refresh, onClose, gone }: DeleteProps)
               </>
             ) : <p>Your account has no password, and signing in with Google or GitHub is switched off here, so VizPilot can't confirm it's you. Ask the person who runs VizPilot.</p>}
             {confirm.error && <LoadError message={confirm.error} />}
+            {providers.email && <p>Or set a password with <Link to="/forgot">Forgot password</Link>, then delete your account with it.</p>}
           </>
         )}
         {proven && (

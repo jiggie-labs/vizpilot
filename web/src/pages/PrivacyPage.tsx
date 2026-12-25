@@ -58,7 +58,7 @@ export default function PrivacyPage() {
 
       <h2>Cookies and browser storage</h2>
       <p>
-        One cookie keeps you signed in for up to 30 days{others && ', and a short-lived one is used while you sign in with Google or GitHub'}.
+        One cookie keeps you signed in for up to 30 days{others && ', and a short-lived one is used while you sign in or confirm it’s you with Google or GitHub'}.
         Your browser also keeps copies of charts so that they open faster; signing out clears them.
       </p>
 

@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
-import { Router } from 'express';
+import { Router, type RequestHandler } from 'express';
 import { z } from 'zod';
 import type { AuthProviders, User } from '../../shared/api';
 import { audit } from '../audit';
 import { sendResetLink } from '../auth/email';
 import { authorizeUrl, clientFor, fetchProfile, type OAuthProfile, type Provider } from '../auth/oauth';
 import { hashPassword, passwordChecker } from '../auth/passwords';
-import { finishCheck, RECHECK_STATE } from '../auth/recheck';
-import { cookieOptions, endSession, newToken, readCookie, sessionId, sessionUser, sha256, startSession } from '../auth/sessions';
+import { asking, finishCheck, RECHECK_STATE } from '../auth/recheck';
+import { cookieOptions, endSession, newToken, readCookie, sessionUser, sha256, startSession } from '../auth/sessions';
 import type { Db } from '../db';
 import { HttpError, notFound } from '../http/errors';
 import { addressKey, limiters } from '../http/security';
@@ -153,17 +153,23 @@ export function authRoutes(services: Services) {
     res.redirect(authorizeUrl(provider, client, redirectUri, state));
   });
 
-  router.get('/api/auth/oauth/:provider/callback', async (req, res) => {
+  // Confirming before a deletion comes back to the sign-in callback, marked by its state. Those are counted.
+  const isRecheck = (state: unknown): state is string => typeof state === 'string' && state.startsWith(RECHECK_STATE);
+  const byRecheck = limit('recheck-callback', 30, windowMs);
+  const countRechecks: RequestHandler = (req, res, next) => (isRecheck(req.query.state) ? byRecheck(req, res, next) : next());
+
+  router.get('/api/auth/oauth/:provider/callback', countRechecks, async (req, res) => {
     const { provider, client, redirectUri } = providerFor(req.params.provider);
     const { code, state } = req.query;
     // A signed-in person confirming it is them, not a sign-in: the same address, as each provider has only the one.
-    if (typeof state === 'string' && state.startsWith(RECHECK_STATE)) {
-      const [id, user] = [sessionId(req), await sessionUser(db, req)];
-      const result = client && id && user
-        ? await finishCheck(db, { sessionId: id, userId: user.id }, provider, client, redirectUri, { state, code, error: req.query.error })
-        : 'failed';
-      if (user) await audit(db, user.id, result === 'ok' ? 'recheck_confirmed' : 'recheck_refused');
-      return res.redirect(`/account?recheck=${result}`);
+    if (isRecheck(state)) {
+      const user = await sessionUser(db, req);
+      const result = client && user
+        ? await finishCheck(db, config, res, asking(req, user.id), provider, client, redirectUri, { state, code, error: req.query.error })
+        : null;
+      // Only for a check that was waiting, so that asking for this address over and over writes nothing.
+      if (result) await audit(db, user!.id, result === 'ok' ? 'recheck_confirmed' : 'recheck_refused');
+      return res.redirect(`/account?recheck=${result ?? 'failed'}`);
     }
     const expected = readCookie(req, STATE_COOKIE);
     res.clearCookie(STATE_COOKIE, stateCookie());

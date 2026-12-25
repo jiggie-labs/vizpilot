@@ -32,7 +32,10 @@ export function authorizeUrl(
 async function json(url: string, init: RequestInit): Promise<any> {
   const response = await fetch(url, { ...init, redirect: 'error', signal: AbortSignal.timeout(10_000) });
   if (!response.ok) throw new Error(`${new URL(url).host} answered ${response.status}`);
-  return response.json();
+  // A parser's message quotes what it was reading, which may be a token, and these messages are logged.
+  return response.json().catch(() => {
+    throw new Error(`${new URL(url).host} sent an answer that couldn't be read`);
+  });
 }
 
 /** Trades the code for tokens, over TLS straight from the provider. */
@@ -74,6 +77,15 @@ export interface Proof {
   authTime: number | null;
 }
 
+function idClaims(idToken: string): Record<string, unknown> {
+  try {
+    return Object(JSON.parse(Buffer.from(idToken.split('.')[1] ?? '', 'base64url').toString('utf8')));
+  } catch {
+    // Not the parser's message: it quotes the token, and this is logged.
+    throw new Error('the ID token could not be read');
+  }
+}
+
 /**
  * For Google this is read from the ID token. Its signature isn't checked, which Google says is safe for a token that came
  * directly from its token endpoint. Its issuer, audience, expiry and nonce are.
@@ -88,8 +100,8 @@ export async function fetchProof(
     return { providerUserId: String(me.id), authTime: null };
   }
   if (typeof token.id_token !== 'string') throw new Error('no ID token');
-  const claims = JSON.parse(Buffer.from(token.id_token.split('.')[1] ?? '', 'base64url').toString('utf8'));
-  if (!['https://accounts.google.com', 'accounts.google.com'].includes(claims.iss)) throw new Error('wrong issuer');
+  const claims = idClaims(token.id_token);
+  if (!['https://accounts.google.com', 'accounts.google.com'].includes(String(claims.iss))) throw new Error('wrong issuer');
   if (claims.aud !== client.clientId) throw new Error('wrong audience');
   if (!(Number(claims.exp) * 1000 > Date.now())) throw new Error('the ID token has expired');
   if (claims.nonce !== nonce) throw new Error('wrong nonce');
