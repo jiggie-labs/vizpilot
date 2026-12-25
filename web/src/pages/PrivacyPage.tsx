@@ -42,10 +42,10 @@ export default function PrivacyPage() {
       </p>
       <ul>
         <li>With an account, these records are kept until you delete the account. Deleting a chart or a dataset does not remove them.</li>
-        <li>Deleting your account removes them at once. If the assistant service can't be reached just then, VizPilot keeps asking while
-          it is in use, until they are gone.</li>
+        <li>Deleting your account removes them at once. If the assistant service can't be reached just then, VizPilot notes your account's
+          number and keeps asking while it is in use, until they are gone.</li>
         <li>Without an account, the record of your message is removed right after you get your answer, in the same way.</li>
-        <li>What stays: the day's cost, without your account's number, so that the daily limit still holds. And for about an hour the
+        <li>What stays: the day's cost, without your account's number, so that the daily limit still holds. And for an hour or more the
           service remembers which number it removed, so that a message still on its way is not saved.</li>
       </ul>
 
