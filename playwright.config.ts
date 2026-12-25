@@ -5,6 +5,8 @@ import { target } from './e2e/target';
 const APP = 'http://127.0.0.1:4173';
 const LAB = 'http://127.0.0.1:5199';
 const OAUTH = 'http://127.0.0.1:4174';
+// Its own server, with pretend providers. Everything else goes to a proxy that isn't there, so a test can't reach a real one.
+const pretend = { baseURL: OAUTH, proxy: { server: 'http://127.0.0.1:9', bypass: '127.0.0.1' } };
 const { remote } = target();
 
 export default defineConfig({
@@ -24,8 +26,10 @@ export default defineConfig({
   projects: [
     { name: 'app', testDir: 'e2e/app', use: { baseURL: APP } },
     { name: 'lab', testDir: 'e2e/lab', use: { baseURL: LAB } },
-    // Its own server, with pretend providers. No other host resolves, so a test can't reach a real one.
-    { name: 'oauth', testDir: 'e2e/oauth', use: { baseURL: OAUTH, launchOptions: { args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] } } },
+    { name: 'oauth', testDir: 'e2e/oauth', use: pretend },
+    // The same return from a provider in other engines. Not in CI: see docs/testing.md.
+    { name: 'oauth-firefox', testDir: 'e2e/oauth', use: { ...devices['Desktop Firefox'], ...pretend } },
+    { name: 'oauth-webkit', testDir: 'e2e/oauth', use: { ...devices['Desktop Safari'], ...pretend } },
     { name: 'assistant', testDir: 'e2e/assistant', use: { baseURL: remote ?? APP } },
   ],
   webServer: remote ? undefined : [

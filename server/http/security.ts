@@ -1,4 +1,4 @@
-import type { Request, RequestHandler } from 'express';
+import type { Request, RequestHandler, Response } from 'express';
 import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import type { Config } from '../config';
@@ -52,7 +52,13 @@ export const requireAppHeader: RequestHandler = (req, _res, next) => {
 
 export const addressKey = (req: Request) => ipKeyGenerator(req.ip ?? '');
 
-export type Limiter = (name: string, limit: number, windowMs: number, options?: { key?: (req: Request) => string; failuresOnly?: boolean; succeeded?: (status: number) => boolean }) => RequestHandler;
+export type Limiter = (name: string, limit: number, windowMs: number, options?: {
+  key?: (req: Request) => string;
+  failuresOnly?: boolean;
+  succeeded?: (status: number) => boolean;
+  /** Answers a request over the limit, in place of the usual 429. */
+  over?: (req: Request, res: Response) => void;
+}) => RequestHandler;
 
 /** Limits counted in the database. Each needs its own `name`: two limits with one name would share their counts. */
 export function limiters({ db, config }: { db: Db; config: Config }): Limiter {
@@ -65,7 +71,8 @@ export function limiters({ db, config }: { db: Db; config: Config }): Limiter {
     ...(options.succeeded && { requestWasSuccessful: (_req, res) => options.succeeded!(res.statusCode) }),
     standardHeaders: 'draft-8',
     legacyHeaders: false,
-    handler: () => {
+    handler: (req, res) => {
+      if (options.over) return options.over(req, res);
       throw new HttpError(429, 'too_many', 'Too many requests. Please wait a moment and try again.');
     },
   });

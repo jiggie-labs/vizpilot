@@ -203,7 +203,7 @@ export interface AccountInfo extends User {
 }
 
 /** How confirming with a provider ended, in `/account?recheck=`. */
-export type RecheckResult = 'ok' | 'cancelled' | 'wrong_account' | 'expired' | 'stale' | 'unavailable' | 'failed';
+export type RecheckResult = 'ok' | 'cancelled' | 'wrong_account' | 'expired' | 'stale' | 'unavailable' | 'too_many' | 'failed';
 
 /** One place an account is signed in. */
 export interface SessionInfo {

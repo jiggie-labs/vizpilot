@@ -4,11 +4,15 @@
 |---|---|---|
 | `npm test` | Unit and API tests | nothing |
 | `npm run test:e2e` | Browser tests of the main flows, and every chart type in light and dark | `npm run build`, and once `npx playwright install chromium` |
+| `npm run test:browsers` | Confirming an account deletion with a pretend provider, in Firefox and WebKit. Not run in CI | `npm run build`, and once `npx playwright install firefox webkit` |
 | `npm run test:assistant` | The assistant on six of the more complex charts | the same |
 
 The browser tests start their own copy of the app (in-memory database, port 4173), a second one with pretend Google and
 GitHub for confirming an account deletion (`e2e/oauth/`, port 4174) and the chart lab (port 5199). After a failure,
 `npx playwright show-report` shows what happened, with screenshots.
+
+Playwright's WebKit is Safari's engine, not Safari: it says nothing about Safari's tracking prevention, its private browsing, or an
+iPhone. Try a real Safari on staging before switching a provider on.
 
 "Has marks" means that the drawn chart holds bars, dots, tiles, lines or nodes with a size, inside the chart's box. No pixels are
 compared. The chart lab test also saves a picture of every chart type into the report.

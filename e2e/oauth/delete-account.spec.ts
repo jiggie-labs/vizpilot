@@ -10,6 +10,8 @@ async function signInWithGoogle(page: Page) {
   const start = await page.request.get('/api/auth/oauth/google/start', { maxRedirects: 0 });
   const state = new URL(start.headers().location!).searchParams.get('state')!;
   await page.goto(`/api/auth/oauth/google/callback?state=${state}&code=${who}~0~`);
+  // Loaded before the test moves on: WebKit reports a request cut off by leaving the page as an error.
+  await expect(page.getByRole('link', { name: /Your account/ })).toBeVisible();
   return who;
 }
 

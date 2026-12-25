@@ -155,7 +155,8 @@ export function authRoutes(services: Services) {
 
   // Confirming before a deletion comes back to the sign-in callback, marked by its state. Those are counted.
   const isRecheck = (state: unknown): state is string => typeof state === 'string' && state.startsWith(RECHECK_STATE);
-  const byRecheck = limit('recheck-callback', 30, windowMs);
+  // The browser is on its way back from the provider, so it gets the page, not an error as JSON.
+  const byRecheck = limit('recheck-callback', 30, windowMs, { over: (_req, res) => res.redirect('/account?recheck=too_many') });
   const countRechecks: RequestHandler = (req, res, next) => (isRecheck(req.query.state) ? byRecheck(req, res, next) : next());
 
   router.get('/api/auth/oauth/:provider/callback', countRechecks, async (req, res) => {
@@ -165,7 +166,7 @@ export function authRoutes(services: Services) {
     if (isRecheck(state)) {
       const user = await sessionUser(db, req);
       const result = client && user
-        ? await finishCheck(db, config, res, asking(req, user.id), provider, client, redirectUri, { state, code, error: req.query.error })
+        ? await finishCheck(db, config, res, asking(config, req, user.id), provider, client, redirectUri, { state, code, error: req.query.error })
         : null;
       // Only for a check that was waiting, so that asking for this address over and over writes nothing.
       if (result) await audit(db, user!.id, result === 'ok' ? 'recheck_confirmed' : 'recheck_refused');

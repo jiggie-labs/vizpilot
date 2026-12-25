@@ -17,6 +17,8 @@ const PENDING_MS = 10 * 60_000;
 const FRESH_MS = 5 * 60_000;
 /** Google's clock may run a little ahead of ours. */
 const SKEW_MS = 60_000;
+/** The browser keeps the cookie this much longer, so a late return is told it is late. The row's time still decides. */
+const COOKIE_GRACE_MS = 5 * 60_000;
 
 /** Tells the callback, which sign-in shares, what a `state` is for. */
 export const RECHECK_STATE = 'delete.';
@@ -31,11 +33,16 @@ export interface Session {
 /**
  * Without it, whoever copied a session could start a check, send its address to the person, and use what they confirm.
  */
-const COOKIE = 'vp_recheck';
-const cookie = (config: Config) => ({ ...cookieOptions(config), path: '/api' });
-export const asking = (req: Request, userId: string): Session => ({ sessionId: sessionId(req)!, userId, browser: readCookie(req, COOKIE) });
-export const clearCheckCookie = (config: Config, res: Response) => void res.clearCookie(COOKIE, cookie(config));
-const setCheckCookie = (config: Config, res: Response, value: string, maxAge: number) => void res.cookie(COOKIE, value, { ...cookie(config), maxAge });
+// `__Host-` makes browsers refuse the cookie unless this very host set it, Secure and for every path: another subdomain of a
+// custom domain can't plant one. Local http can't have the prefix, so each place knows only its own name.
+const cookieName = (config: Config) => (config.production ? '__Host-vp_recheck' : 'vp_recheck');
+export const asking = (config: Config, req: Request, userId: string): Session => ({
+  sessionId: sessionId(req)!, userId, browser: readCookie(req, cookieName(config)),
+});
+export const clearCheckCookie = (config: Config, res: Response) => void res.clearCookie(cookieName(config), cookieOptions(config));
+/** `lasts` is how long what it goes with is good for. */
+const setCheckCookie = (config: Config, res: Response, value: string, lasts: number) =>
+  void res.cookie(cookieName(config), value, { ...cookieOptions(config), maxAge: lasts + COOKIE_GRACE_MS });
 const hashOf = (browser: string | null) => (browser ? sha256(browser) : '');
 
 /** Returns where to send the person. One check a session: starting again ends the last one. */
