@@ -36,3 +36,6 @@ Setting only some of these fails without sending anything.
 One run sends 44 messages. Each may take several model calls, with a limit of $0.02 a message, and staging stops at $0.10 a day
 (see [deploying](deploy.md)). **Past that limit the built-in assistant answers, and the tests can still pass.** So a green run does not
 prove that the model answered: check the agent service's logs. The suite deletes the charts it made.
+
+The app also has its own [daily share](design.md#the-days-share-of-the-assistant). On staging an account may send 10 messages in
+its first 7 days and 50 after, so make the test account a week before you need the whole run, and run it at most once a day.

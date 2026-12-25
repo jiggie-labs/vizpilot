@@ -68,6 +68,10 @@ With `AGENTS_MODEL=mock` this costs nothing and tests only the wiring, so nearly
 
 A live run asks one question at a time, at least 4.5 seconds apart, so that the service's limit of 15 a minute for an account isn't passed.
 
+With `--app`, the app's [daily share](design.md#the-days-share-of-the-assistant) also applies. Past it the built-in assistant
+answers: on staging, after 10 questions for an account in its first 7 days, and after 50 for an older one. `--agents` asks the
+service itself, where no share applies.
+
 ## What a live run should cost
 
 An estimate, not yet measured. A question takes about three model calls with about 9,000 tokens in and 300 out. At the prices measured for this model in MultiPaaS's

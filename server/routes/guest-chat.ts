@@ -126,7 +126,7 @@ export function guestChatRoutes(services: Services) {
       );
       if (!counted) throw spent();
       try {
-        const { visualization } = await runChat(services, userId, vizId, message, GUEST_ORG);
+        const { visualization } = await runChat(services, userId, vizId, message, { orgId: GUEST_ORG });
         res.json({ visualization, remaining: await left(address), limit: GUEST_MESSAGES });
       } catch (error) {
         await db.query('UPDATE guest_chats SET used = used - 1 WHERE address = $1', [address]);

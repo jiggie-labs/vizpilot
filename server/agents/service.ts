@@ -18,6 +18,7 @@ interface Run {
   reason: string | null;
   outcome: string | null;
   answer: string | null;
+  cost_usd?: number;
 }
 
 /** Earlier questions with their answers, newest kept, ending with an answer. */
@@ -43,10 +44,11 @@ export function earlierTurns(history: Turn[]): Turn[] {
 export class AgentServiceProvider implements AgentProvider {
   constructor(private readonly config: AgentServiceConfig, private readonly fetcher: typeof fetch = fetch) {}
 
-  async reply({ userId, orgId = userId, history, message }: Parameters<AgentProvider['reply']>[0]): Promise<string> {
+  async reply({ userId, orgId = userId, history, message, cost }: Parameters<AgentProvider['reply']>[0]): Promise<string> {
     const run = await this.ask(orgId, {
       request_id: randomUUID(), agent: 'viz', user_id: userId, message, history: earlierTurns(history),
     });
+    if (typeof run.cost_usd === 'number') cost?.({ usd: run.cost_usd, failed: run.status !== 'done' });
     if (run.status === 'done' && (run.outcome === 'refused' || run.outcome === 'not_here')) return REFUSAL;
     if (run.status === 'done' && run.answer?.trim()) return run.answer.trim();
     // A run that goes on could change the chart after we've answered.

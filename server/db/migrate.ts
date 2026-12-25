@@ -121,6 +121,14 @@ CREATE TABLE IF NOT EXISTS audit_log (
   user_id text,
   action text NOT NULL
 );
+-- The assistant's messages of one day, by account, network address and new accounts together. The keys are hashes.
+CREATE TABLE IF NOT EXISTS assistant_use (
+  day text NOT NULL,
+  key text NOT NULL,
+  used int NOT NULL,
+  held int NOT NULL,
+  PRIMARY KEY (day, key)
+);
 CREATE INDEX IF NOT EXISTS audit_user ON audit_log (user_id, at);
 CREATE INDEX IF NOT EXISTS datasets_owner ON datasets (owner_id);
 CREATE INDEX IF NOT EXISTS visualizations_owner ON visualizations (owner_id);

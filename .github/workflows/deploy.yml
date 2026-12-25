@@ -122,8 +122,11 @@ jobs:
           set -euo pipefail
           URL="https://$SERVICE-$PROJECT_NUMBER.$REGION.run.app"
           ENV_FILE="$RUNNER_TEMP/env.json"
+          # The app is told the same dollar limits, and shares them out in messages (server/agents/share.ts).
           jq -n --arg url "$URL" --arg agents "https://$AGENTS_SERVICE-$PROJECT_NUMBER.$REGION.run.app" --arg from "$MAIL_FROM" \
-            '{NODE_ENV: "production", APP_URL: $url, AGENTS_URL: $agents, AGENTS_CLIENT: "vizpilot"}
+            --arg day "$USD_PER_DAY" --arg user "$USD_PER_DAY_PER_USER" \
+            '{NODE_ENV: "production", APP_URL: $url, AGENTS_URL: $agents, AGENTS_CLIENT: "vizpilot",
+              AGENTS_USD_PER_DAY: $day, AGENTS_USD_PER_DAY_PER_COMPANY: $user}
              + (if $from == "" then {} else {MAIL_FROM: $from} end)' > "$ENV_FILE"
           SECRETS="DATABASE_URL=$DATABASE_SECRET:latest,AGENTS_APP_KEY=$APP_KEY_SECRET:latest,AGENTS_PASS_KEY=$PASS_KEY_SECRET:latest"
           if [ -n "$APP_EXTRA_SECRETS" ]; then SECRETS="$SECRETS,$APP_EXTRA_SECRETS"; fi

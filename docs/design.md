@@ -86,6 +86,7 @@ Tables (all ids are UUID text, times `timestamptz`):
 | `guest_chats` | address (hashed), used. Assistant messages sent without an account |
 | `tool_calls` | key, answer, user_id. Changes already made for the agent service, kept a day |
 | `rate_limits` | key (limit's name and a keyed hash), hits, reset_at |
+| `assistant_use` | day (UTC), key (which count, and a keyed hash), used, held; primary key (day, key). The assistant's daily share |
 | `audit_log` | at, user_id, action. No personal content, and no reference to `users`, so it outlives the account |
 
 `sessions` also has `created_at` and `device` ("Firefox on Windows"), both empty for sign-ins from before they were recorded. The schema only ever grows, so an older release can run against it.
@@ -160,10 +161,42 @@ Tools (the same functions for both providers, in `server/agents/tools.ts`):
 | `change_chart` `{actions: VizAction[], note}` | yes | Applies them as one step by `agent`. Returns the new `describeState` + `describeView`, or the VizError message with status 422 |
 | `go_to_step` `{index}` | yes | Moves `head` (undo and redo) |
 
+## The day's share of the assistant
+
+The agent service limits dollars: a day in all, and a day for each company, which here is each account. That alone lets a few
+new accounts take the whole day. So before an account's message goes to the service, the app counts it (`server/agents/share.ts`,
+table `assistant_use`). The numbers come from the same two dollar limits, which `deploy.yml` tells both services, at $0.002 a
+message (the upper estimate):
+
+| Messages a UTC day | Prod ($0.75, $0.25) | Staging ($0.10, $0.10) | Rule |
+|---|---|---|---|
+| All of the service's day, for comparison | 375 | 50 | day / $0.002 |
+| One account | 125 | 50 | what the service gives one account |
+| One new account (under 7 days) | 25 | 10 | a fifth of that |
+| The new accounts of one network address together | 50 | 20 | two new accounts' worth |
+| All accounts of one network address together | 150 | 50 | two fifths of the day, or one account's share |
+| All new accounts together | 150 | 20 | two fifths of the day |
+
+- A message must fit every count that applies to it. It is taken in one transaction, each count by one statement.
+- **Costly messages count more.** The service reports what each run cost, and a message counts one for each $0.002 or part of
+  it, so the numbers also hold for someone who writes expensive messages. While a message is being answered, the most it may
+  cost (10, from $0.02 a run) is held against its counts, so that messages sent together can't get past them. The last message
+  under a number can take it over by at most 9. A run that failed and cost nothing counts none. Unknown cost counts one.
+- Past a number, the service isn't asked. The built-in assistant answers, and a note says why and when it resets (00:00 UTC, as
+  the service's day does), or that the assistant is busy when what is left is only held.
+- Guests are not counted: they keep their own limit, and at the service they are one company.
+- With no `AGENTS_URL` nothing is counted.
+- Each number can be set: `ASSISTANT_MESSAGES_ACCOUNT`, `_NEW_ACCOUNT`, `_NEW_AT_ADDRESS`, `_AT_ADDRESS`, `_ALL_NEW`,
+  `ASSISTANT_USD_PER_MESSAGE`, `ASSISTANT_NEW_ACCOUNT_DAYS`.
+- When addresses are checked ([issue #3](https://github.com/joeflack4/vizpilot/issues/3)), a verified account should stop
+  counting as new: `isNew` in `share.ts`.
+- What it can't stop: many accounts older than 7 days, from many addresses, can still use up the day. So can new accounts and
+  guests together leave less for the others: guests may spend as much as one account.
+
 ## Limits
 
 Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`), text only. Before Papa Parse or `JSON.parse` sees a file, a pass that keeps only counts refuses what would cost too much (`shared/csv-guard.ts` reads delimited text by Papa's own rules, and a test holds the two together: check it when Papa is upgraded). Also refused: a cell over 1 MB, a row over 10,000 cells, over 2 million cells or 100,000 blank lines. A cell over 100 characters is never tried as a number or date.
 
 A chart holds at most 50 filters, 500 values in one filter, 200 characters to look for with "contains", 5,000 characters of filters, 500 folded nodes (or 5,000 characters of them) and 500 steps, and the actions of one step are at most 8,000 characters (`MAX_*` in `vizkit/src/actions.ts` and `shared/parse.ts`): every filter tests every row, and every step keeps a copy of the settings. A chart already past a limit opens, and can be made smaller.
 
-30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, and the agent service's own daily dollar limit.
+30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, the day's share below, and the agent service's own daily dollar limits.
