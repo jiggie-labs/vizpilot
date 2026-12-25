@@ -196,7 +196,14 @@ export interface AccountInfo extends User {
   createdAt: string;
   /** False: signs in only with Google or GitHub. */
   hasPassword: boolean;
+  /** Without a password: the providers that can confirm it is you, before deleting. */
+  recheckWith: ('google' | 'github')[];
+  /** Without a password: for how many more seconds this session may delete the account. Null: confirm first. */
+  confirmedSeconds: number | null;
 }
+
+/** How confirming with a provider ended, in `/account?recheck=`. */
+export type RecheckResult = 'ok' | 'cancelled' | 'wrong_account' | 'expired' | 'stale' | 'unavailable' | 'failed';
 
 /** One place an account is signed in. */
 export interface SessionInfo {

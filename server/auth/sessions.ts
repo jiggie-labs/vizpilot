@@ -43,9 +43,15 @@ export function deviceLabel(userAgent: string | undefined): string {
 /** What a session is called outside the server. It can't be turned back into the cookie. */
 export const sessionHandle = (storedId: string) => storedId.slice(0, 16);
 
-export const currentSession = (req: Request): string | null => {
+/** What the sessions table knows the one asking by. */
+export const sessionId = (req: Request): string | null => {
   const token = readCookie(req, SESSION_COOKIE);
-  return token ? sessionHandle(sha256(token)) : null;
+  return token ? sha256(token) : null;
+};
+
+export const currentSession = (req: Request): string | null => {
+  const id = sessionId(req);
+  return id ? sessionHandle(id) : null;
 };
 
 export async function startSession(q: Queryable, config: Config, req: Request, res: Response, userId: string): Promise<void> {

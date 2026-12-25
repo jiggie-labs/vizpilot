@@ -25,7 +25,7 @@ async function fill(user: Client) {
   return { dataset, viz, slug: published.publication.slug as string };
 }
 
-const TABLES = ['users', 'sessions', 'password_resets', 'oauth_accounts', 'datasets', 'visualizations', 'steps', 'chat_messages', 'publications', 'agent_turns', 'imports', 'tool_calls'];
+const TABLES = ['users', 'sessions', 'password_resets', 'oauth_accounts', 'datasets', 'visualizations', 'steps', 'chat_messages', 'publications', 'agent_turns', 'imports', 'tool_calls', 'deletion_checks'];
 const everything = async () => Object.fromEntries(await Promise.all(TABLES.map(async (table) =>
   [table, (await t.db.query<{ row: string }>(`SELECT to_jsonb(x)::text AS row FROM ${table} x`)).map((r) => r.row).sort()])));
 
@@ -96,12 +96,6 @@ describe('deleting an account', () => {
     expect(await first(remove(ann, { email: 'ann@example.com', password: PASSWORD }))).toBe(lock);
   });
 
-  it('works for an account without a password, with the email typed', async () => {
-    t = await setup();
-    const ann = await signUp(t.app, 'ann@example.com');
-    await t.db.query('UPDATE users SET password_hash = NULL');
-    expect((await remove(ann, { email: 'ann@example.com' })).status).toBe(200);
-  });
 });
 
 describe('data export', () => {

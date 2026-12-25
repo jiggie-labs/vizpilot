@@ -13,7 +13,7 @@ Shape charts of your own data by clicking, or by asking an assistant. Every chan
 - Step back and forward through the history. One chain: going back and changing something drops the later steps.
 - No account needed to try it: a guest's datasets, charts and history are saved in their browser. A guest gets two messages to the assistant for each IP address; more, and publishing, ask them to sign up or sign in, and their work moves into the account. See [what needs an account](docs/design.md#without-an-account).
 - Charts are private. Publish one to get a link that anyone can open without an account: a read-only copy of the chart, never the dataset. Unpublish to switch the link off.
-- Your account page: where you're signed in, sign out everywhere, download your data, delete the account. `/privacy` says what is kept.
+- Your account page: where you're signed in, sign out everywhere, download your data, delete the account (an account without a password first confirms with Google or GitHub). `/privacy` says what is kept.
 - Includes Treelike, a rewrite of Sigfried Gold's [TreeLike](https://sigfried.github.io/blog/treelike/) with column headers, a legend and hover details.
 
 ## Run it

@@ -1,11 +1,12 @@
 import { randomUUID } from 'node:crypto';
-import { Router } from 'express';
+import { Router, type RequestHandler } from 'express';
 import { z } from 'zod';
 import type { AuthProviders, User } from '../../shared/api';
 import { audit } from '../audit';
 import { sendResetLink } from '../auth/email';
-import { authorizeUrl, fetchProfile, type OAuthProfile, type Provider } from '../auth/oauth';
+import { authorizeUrl, clientFor, fetchProfile, type OAuthProfile, type Provider } from '../auth/oauth';
 import { hashPassword, passwordChecker } from '../auth/passwords';
+import { asking, finishCheck, RECHECK_STATE } from '../auth/recheck';
 import { cookieOptions, endSession, newToken, readCookie, sessionUser, sha256, startSession } from '../auth/sessions';
 import type { Db } from '../db';
 import { HttpError, notFound } from '../http/errors';
@@ -137,29 +138,43 @@ export function authRoutes(services: Services) {
     res.json({ ok: true });
   });
 
-  const clientFor = (name: string) => {
+  const providerFor = (name: unknown) => {
     if (name !== 'google' && name !== 'github') throw notFound();
     const provider: Provider = name;
-    const client = config[provider];
-    return { provider, client: client && config.appUrl ? client : null, redirectUri: `${config.appUrl}/api/auth/oauth/${provider}/callback` };
+    return { provider, ...clientFor(config, provider) };
   };
   const stateCookie = () => ({ ...cookieOptions(config), path: '/api/auth/oauth' });
 
   router.get('/api/auth/oauth/:provider/start', (req, res) => {
-    const { provider, client, redirectUri } = clientFor(String(req.params.provider));
+    const { provider, client, redirectUri } = providerFor(req.params.provider);
     if (!client) return res.redirect('/login?error=oauth_unavailable');
     const state = newToken();
     res.cookie(STATE_COOKIE, `${provider}.${state}`, { ...stateCookie(), maxAge: 10 * 60_000 });
     res.redirect(authorizeUrl(provider, client, redirectUri, state));
   });
 
-  router.get('/api/auth/oauth/:provider/callback', async (req, res) => {
-    const { provider, client, redirectUri } = clientFor(String(req.params.provider));
+  // Confirming before a deletion comes back to the sign-in callback, marked by its state. Those are counted.
+  const isRecheck = (state: unknown): state is string => typeof state === 'string' && state.startsWith(RECHECK_STATE);
+  const byRecheck = limit('recheck-callback', 30, windowMs);
+  const countRechecks: RequestHandler = (req, res, next) => (isRecheck(req.query.state) ? byRecheck(req, res, next) : next());
+
+  router.get('/api/auth/oauth/:provider/callback', countRechecks, async (req, res) => {
+    const { provider, client, redirectUri } = providerFor(req.params.provider);
+    const { code, state } = req.query;
+    // A signed-in person confirming it is them, not a sign-in: the same address, as each provider has only the one.
+    if (isRecheck(state)) {
+      const user = await sessionUser(db, req);
+      const result = client && user
+        ? await finishCheck(db, config, res, asking(req, user.id), provider, client, redirectUri, { state, code, error: req.query.error })
+        : null;
+      // Only for a check that was waiting, so that asking for this address over and over writes nothing.
+      if (result) await audit(db, user!.id, result === 'ok' ? 'recheck_confirmed' : 'recheck_refused');
+      return res.redirect(`/account?recheck=${result ?? 'failed'}`);
+    }
     const expected = readCookie(req, STATE_COOKIE);
     res.clearCookie(STATE_COOKIE, stateCookie());
     const fail = (code: string) => res.redirect(`/login?error=${code}`);
     if (!client) return fail('oauth_unavailable');
-    const { code, state } = req.query;
     if (typeof state !== 'string' || !expected || expected !== `${provider}.${state}`) return fail('oauth_state');
     if (typeof code !== 'string' || !code) return fail('oauth_failed');
     let found: Awaited<ReturnType<typeof oauthUser>>;
