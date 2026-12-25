@@ -1,10 +1,9 @@
-import { gunzipSync, gzipSync } from 'node:zlib';
+import { promisify } from 'node:util';
+import { gunzip } from 'node:zlib';
 import type { Dataset, DatasetSummary } from '../../shared/api';
 import type { Row } from 'vizkit';
-import { prepareDataset } from 'vizkit';
 import type { DbRow, Queryable } from '../db';
 import { notFound } from '../http/errors';
-import type { Table } from './parse';
 
 export const SUMMARY_COLUMNS = 'id, owner_id, name, description, source, row_count, column_count, created_at';
 
@@ -31,11 +30,38 @@ export async function findDataset(q: Queryable, id: string, userId: string): Pro
   return row;
 }
 
-/** Types the cells and computes the profile. */
-export function prepare(table: Table) {
-  const { profile, rows } = prepareDataset(table.rows, table.columns);
-  // The quickest level: a large file is packed while its sender waits, and on one processor everyone else does too.
-  return { profile, rows, data: gzipSync(JSON.stringify(rows), { level: 1 }) };
+const unpack = promisify(gunzip);
+/** Rows read between two looks at what else is waiting: a few tens of milliseconds at most. */
+const SLICE = 2000;
+
+/** What prepare() packed. Rows saved by an earlier release are one line, and are read in one go. */
+async function unpackRows(data: Buffer): Promise<Row[]> {
+  const text = (await unpack(data)).toString('utf8');
+  if (!text.startsWith('[\n')) return JSON.parse(text) as Row[];
+  const rows: Row[] = [];
+  const end = text.length - 2;
+  for (let from = 2; from < end; ) {
+    let to = from;
+    for (let n = 0; n < SLICE && to < end; n++) {
+      const next = text.indexOf('\n', to + 1);
+      to = next === -1 ? end : next;
+    }
+    // Every line but the last ends in a comma.
+    const lines = text.slice(from, text[to - 1] === ',' ? to - 1 : to);
+    for (const row of JSON.parse(`[${lines}]`) as Row[]) rows.push(row);
+    from = to + 1;
+    await new Promise((resume) => setImmediate(resume));
+  }
+  return rows;
+}
+
+// One dataset is unpacked at a time, so that requests arriving together don't each hold a copy of the same rows. Only the
+// unpacking waits here, never a query: a caller may hold a transaction.
+let line: Promise<unknown> = Promise.resolve();
+function inTurn<T>(work: () => Promise<T>): Promise<T> {
+  const done = line.then(work);
+  line = done.catch(() => {});
+  return done;
 }
 
 // A dataset's rows never change for one user, so the last few are kept unpacked.
@@ -54,9 +80,6 @@ function keep(mine: Map<string, Row[]>, id: string, rows: Row[]) {
   if (mine.size > CACHED) mine.delete(mine.keys().next().value!);
 }
 
-/** For rows that are needed as soon as they are saved: they need not be unpacked again. */
-export const keepRows = (owner: object, id: string, rows: Row[]) => keep(forDatabase(owner), id, rows);
-
 /** For a dataset that is about to be deleted: its rows are no use to anyone, and take memory. */
 export const dropRows = (owner: object, id: string) => void forDatabase(owner).delete(id);
 
@@ -67,7 +90,12 @@ export async function loadRows(owner: object, q: Queryable, id: string): Promise
   if (!rows) {
     const [found] = await q.query('SELECT data FROM datasets WHERE id = $1', [id]);
     if (!found) throw notFound();
-    rows = JSON.parse(gunzipSync(Buffer.from(found.data)).toString('utf8')) as Row[];
+    rows = await inTurn(async () => {
+      // Unpacked for someone else while this waited.
+      const ready = mine.get(id) ?? (await unpackRows(Buffer.from(found.data)));
+      keep(mine, id, ready);
+      return ready;
+    });
   }
   keep(mine, id, rows);
   return rows;

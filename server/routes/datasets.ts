@@ -5,8 +5,7 @@ import { recommendCharts } from 'vizkit';
 import { MAX_DATASETS } from '../../shared/parse';
 import { audit } from '../audit';
 import { requireUser } from '../auth/sessions';
-import { parseUpload } from '../datasets/parse';
-import { findDataset, loadRows, prepare, SUMMARY_COLUMNS, toDataset, toSummary } from '../datasets/store';
+import { findDataset, loadRows, SUMMARY_COLUMNS, toDataset, toSummary } from '../datasets/store';
 import { lockUser, type Queryable } from '../db';
 import { badRequest, forbidden, HttpError } from '../http/errors';
 import { limiters } from '../http/security';
@@ -42,8 +41,7 @@ export function datasetRoutes(services: Services) {
     if (!clientId && (await count(db)) >= MAX_DATASETS) throw full();
     // Multer reads the name as latin1.
     const filename = Buffer.from(file.originalname, 'latin1').toString('utf8');
-    const table = parseUpload(filename, file.buffer, config);
-    const { profile, rows, data } = prepare(table);
+    const { profile, rowCount, columnCount, data } = await services.readFile(filename, file.buffer, config);
     const name = (typeof req.body?.name === 'string' && req.body.name.trim()) || filename.replace(/\.[a-z]+$/i, '') || 'Dataset';
     const insert = async (q: Queryable, id: string) => {
       // Again, with the account locked, so that uploads sent together can't get past the limit.
@@ -51,7 +49,7 @@ export function datasetRoutes(services: Services) {
       await q.query(
         `INSERT INTO datasets (id, owner_id, name, description, source, row_count, column_count, profile, data)
          VALUES ($1,$2,$3,'',NULL,$4,$5,$6,$7)`,
-        [id, userId, name.replace(/\u0000/g, '').slice(0, 120), rows.length, table.columns.length, JSON.stringify(profile), data],
+        [id, userId, name.replace(/\u0000/g, '').slice(0, 120), rowCount, columnCount, JSON.stringify(profile), data],
       );
     };
     let id: string = randomUUID();

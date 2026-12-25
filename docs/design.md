@@ -194,4 +194,12 @@ Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`), text only. 
 
 A chart holds at most 50 filters, 500 values in one filter, 200 characters to look for with "contains", 5,000 characters of filters, 500 folded nodes (or 5,000 characters of them) and 500 steps, and the actions of one step are at most 8,000 characters (`MAX_*` in `vizkit/src/actions.ts` and `shared/parse.ts`): every filter tests every row, and every step keeps a copy of the settings. A chart already past a limit opens, and can be made smaller.
 
+**Reading an upload** (`server/datasets/reader.ts`). Production has one processor and 512 MB, and reading a large file takes seconds.
+
+- A file over 256 KB is read, typed and packed in a process of its own (`parse-child.ts`), which sends back the profile and the gzipped rows and ends. The server goes on answering meanwhile. Smaller files are read by the server itself (at most about 200 ms).
+- One large file is read at a time and three may wait. Past that the upload is refused with `429 busy`.
+- A reading that runs out of memory (its heap is 256 MB, and the largest files allowed need under 128 MB), crashes or takes over 30 seconds fails only that upload. If the container runs out, the system ends the reading process, not the server.
+- Why not a worker thread: a thread that runs out of memory can end the whole process, and the server's `--max-old-space-size` overrides a thread's memory limit.
+- The rows are stored as a JSON array with a row on each line, and read back 2,000 rows at a time, one dataset at a time, so that opening a large dataset doesn't hold up others for long. Drawing a chart from 50,000 rows still runs in one piece.
+
 30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, and the agent service's own daily dollar limit.
