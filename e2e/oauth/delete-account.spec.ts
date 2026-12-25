@@ -1,5 +1,5 @@
 /** Deleting an account without a password, through the page, with a pretend Google. */
-import { randomUUID } from 'node:crypto';
+import { randomInt, randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import { watch } from '../helpers';
 
@@ -17,6 +17,8 @@ async function signInWithGoogle(page: Page) {
 
 test('confirm with Google, then delete', async ({ page, context }) => {
   const errors = watch(page);
+  // Returns from a provider are limited by address, so each run has its own: repeats would use up one between them.
+  await context.setExtraHTTPHeaders({ 'X-Forwarded-For': `10.${randomInt(256)}.${randomInt(256)}.${randomInt(1, 255)}` });
   let answer = { who: '', age: 0 };
   // The provider's page: it sends the person straight back with the answer chosen here.
   await context.route('https://accounts.google.com/**', async (route) => {
