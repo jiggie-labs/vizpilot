@@ -23,7 +23,7 @@ export interface Prepared {
 }
 
 export interface ReaderOptions {
-  /** Files up to this size are read by the server itself: about 200 ms at most on one processor. */
+  /** Files up to this size are read by the server itself, mostly in a few hundred milliseconds or less on one processor. */
   inlineBytes: number;
   /** A file that small is still read apart if its rows take more than this unpacked. */
   inlineUnpacked: number;

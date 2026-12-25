@@ -1,10 +1,10 @@
 /** Rows are far larger unpacked than the file they came from: that is bounded, and reading them never holds the whole text. */
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MAX_UNPACKED_MB, parseUpload, unpackedSize } from '../shared/parse';
 import { prepare } from '../server/datasets/prepare';
 import { parseRows, unpacked } from '../server/datasets/unpack';
-import { setup, signUp, visitor } from './helpers';
+import { newViz, setup, signUp, visitor } from './helpers';
 
 const LIMITS = { maxRows: 50_000, maxColumns: 20 };
 const letters = (n: number, c = 'n') => Array.from({ length: n }, (_, i) => `${c.repeat(97)}${i}`);
@@ -91,4 +91,73 @@ describe('rows that are sent', () => {
     expect((await visitor(t.app).get('/api/samples/datasets/ds-sales/rows')).body.rows).toHaveLength(8);
     expect((await visitor(t.app).get(`/api/samples/datasets/${made.id}/rows`)).status).toBe(404);
   });
+});
+
+describe('a failure', () => {
+  let t: Awaited<ReturnType<typeof setup>>;
+  afterEach(() => t.db.close());
+
+  it('to fetch rows is never to be kept by the browser, at either query', async () => {
+    t = await setup();
+    const ann = await signUp(t.app, 'ann@example.com');
+    const made = (await ann.upload('a.csv', 'a,b\n1,x\n')).body.dataset;
+    const query = t.db.query.bind(t.db);
+    let failing = '';
+    t.db.query = (async (sql: string, params?: unknown[]) => {
+      if (failing && sql.includes(failing)) throw new Error('the database is away');
+      return query(sql, params);
+    }) as typeof t.db.query;
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
+    for (const [url, kept] of [[`/api/datasets/${made.id}/rows`, 'private, max-age=86400'], ['/api/samples/datasets/ds-sales/rows', 'public, max-age=300']] as const) {
+      for (failing of ['md5(data)', 'substring(data']) {
+        const res = await ann.get(url);
+        expect(res.status, `${url} ${failing}`).toBe(500);
+        expect(res.headers['cache-control']).toBe('no-store');
+        // Not the data's tag, which is a quoted hash.
+        expect(res.headers.etag ?? '').not.toMatch(/^"/);
+      }
+      failing = '';
+      const good = await ann.get(url);
+      expect(good.headers['cache-control']).toBe(kept);
+      const again = await ann.get(url).set('If-None-Match', good.headers.etag!);
+      expect([again.status, again.headers['cache-control']]).toEqual([304, kept]);
+    }
+    quiet.mockRestore();
+  });
+});
+
+describe('publishing while the rows are waited for', () => {
+  let t: Awaited<ReturnType<typeof setup>>;
+  afterEach(() => t.db.close());
+
+  it('holds no database connection, and publishes nothing if the chart changed meanwhile', async () => {
+    t = await setup();
+    const ann = await signUp(t.app, 'ann@example.com');
+    const viz = await newViz(ann);
+    const query = t.db.query.bind(t.db);
+    let asked!: () => void;
+    let release!: () => void;
+    const reached = new Promise<void>((resolve) => (asked = resolve));
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    t.db.query = (async (sql: string, params?: unknown[]) => {
+      if (sql.startsWith('SELECT data FROM datasets')) {
+        asked();
+        await gate;
+      }
+      return query(sql, params);
+    }) as typeof t.db.query;
+
+    const published = ann.post(`/api/visualizations/${viz.id}/publish`, { rev: viz.rev }).then((r) => r);
+    await reached;
+    // The in-memory database has one connection for everything, so these answer only if publishing holds none.
+    expect((await visitor(t.app).get('/api/health')).status).toBe(200);
+    const changed = await ann.post(`/api/visualizations/${viz.id}/actions`, { rev: viz.rev, actions: [{ type: 'group_by', column: 'product' }] });
+    expect(changed.status).toBe(200);
+    release();
+    const refused = await published;
+    expect([refused.status, refused.body.error.code]).toEqual([409, 'stale']);
+    expect(await t.db.query('SELECT 1 FROM publications')).toHaveLength(0);
+    const now = changed.body.visualization;
+    expect((await ann.post(`/api/visualizations/${viz.id}/publish`, { rev: now.rev })).body.visualization.published).toBe(true);
+  }, 20_000);
 });

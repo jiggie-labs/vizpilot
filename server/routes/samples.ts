@@ -33,8 +33,7 @@ export function sampleRoutes(services: Services) {
   });
   router.get(`${base}/datasets/:id/rows`, limit, async (req, res) => {
     const found = await sample(String(req.params.id));
-    res.setHeader('Cache-Control', 'public, max-age=300');
-    await sendRows(req, res, db, found.id);
+    await sendRows(req, res, db, found.id, 'public, max-age=300');
   });
   router.get(`${base}/visualizations`, limit, async (_req, res) => {
     res.json({ visualizations: await listVisualizations(db, NOBODY) });

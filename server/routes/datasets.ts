@@ -72,9 +72,8 @@ export function datasetRoutes(services: Services) {
   router.get('/api/datasets/:id/rows', signedIn, async (req, res) => {
     const found = await findDataset(db, String(req.params.id), req.user!.id);
     // A shared sample can change with a new release; an upload never does.
-    res.setHeader('Cache-Control', found.owner_id === null ? 'private, max-age=300' : 'private, max-age=86400');
     res.setHeader('Vary', 'Cookie');
-    await sendRows(req, res, db, found.id);
+    await sendRows(req, res, db, found.id, found.owner_id === null ? 'private, max-age=300' : 'private, max-age=86400');
   });
 
   router.delete('/api/datasets/:id', signedIn, async (req, res) => {
