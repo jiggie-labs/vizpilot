@@ -27,7 +27,7 @@ export default function PrivacyPage() {
         <li>Where you are signed in: the kind of browser and computer, and when.</li>
         {providers.email && (
           <li>Whether and when your email address was confirmed, and a scrambled form of each confirmation link until it is used or
-            runs out after a day.</li>
+            runs out after a day. The date it was confirmed is in the copy of your data that you can download.</li>
         )}
         <li>A security log of actions on your account, such as signing in, publishing or deleting: your account's number, the action and
           the time. No names, addresses or content. Entries are kept for up to a year, also after you delete your account.</li>

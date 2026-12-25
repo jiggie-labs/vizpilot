@@ -6,11 +6,11 @@ import { defaultState, getChartSpec, parseActions, recommendCharts } from 'vizki
 import { MAX_VISUALIZATIONS } from '../../shared/parse';
 import { cleanMessage, runChat } from '../agents/chat';
 import { audit } from '../audit';
-import { requireUser } from '../auth/sessions';
+import { requireUser, sessionId } from '../auth/sessions';
 import { findDataset } from '../datasets/store';
 import { lockUser, type DbRow, type Queryable } from '../db';
 import { emitChanged, onChanged } from '../events';
-import { badRequest, HttpError } from '../http/errors';
+import { badRequest, HttpError, unauthorized } from '../http/errors';
 import { addressKey, limiters } from '../http/security';
 import { once } from '../imports';
 import { appendStep, bumpRev, findOwnViz, findViz, fullViz, insertStep, listVisualizations, setHead } from '../viz/store';
@@ -196,13 +196,17 @@ export function visualizationRoutes(services: Services) {
   });
 
   /** Publishing and unpublishing. `rev` makes sure that what goes public is what the owner is looking at. */
-  async function setPublic(vizId: string, userId: string, given: number | null) {
+  async function setPublic(vizId: string, userId: string, given: number | null, session: string) {
     const { visualization, newRev } = await db.transaction(async (tx) => {
       const viz = await findOwnViz(tx, vizId, userId, true);
       if (given === null) await unpublish(tx, viz.id);
       else {
         await checkRev(viz, given, userId, tx);
         await publish(db, services.config, tx, viz, userId);
+        // Looked at after `publish` has seen the address confirmed. A password reset confirms it and ends the sessions at
+        // once, so a request that came in just before must not publish on the strength of it.
+        const still = await tx.query('SELECT 1 AS ok FROM sessions WHERE id = $1', [session]);
+        if (!still.length) throw unauthorized();
       }
       const newRev = await bumpRev(tx, viz.id);
       return { visualization: await fullViz(tx, viz.id, userId), newRev };
@@ -214,12 +218,12 @@ export function visualizationRoutes(services: Services) {
 
   router.post(`${base}/:id/publish`, signedIn, limit('publish', 30, 60_000, { key: (req) => req.user!.id }), async (req, res) => {
     const body = z.object({ rev }).parse(req.body);
-    res.json({ visualization: await setPublic(id(req), req.user!.id, body.rev) });
+    res.json({ visualization: await setPublic(id(req), req.user!.id, body.rev, sessionId(req)!) });
   });
 
   // Needs no rev: making a chart private must never be refused.
   router.delete(`${base}/:id/publish`, signedIn, async (req, res) => {
-    res.json({ visualization: await setPublic(id(req), req.user!.id, null) });
+    res.json({ visualization: await setPublic(id(req), req.user!.id, null, sessionId(req)!) });
   });
 
   router.get(`${base}/:id/events`, signedIn, async (req, res) => {

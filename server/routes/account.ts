@@ -198,6 +198,10 @@ export function accountRoutes(services: Services) {
       await db.transaction(async (tx) => {
         // First, as everything that adds to an account does: taken later, the two could each wait for the other.
         await lockUser(tx, userId);
+        // Again, now that the account is held: a password reset since it was checked means this is no longer its owner.
+        if (user!.password_hash && !(await tx.query('SELECT 1 AS ok FROM users WHERE id = $1 AND password_hash = $2', [userId, user!.password_hash])).length) {
+          throw new HttpError(403, 'wrong_password', 'The password is not right.');
+        }
         // Without a password the typed address is all the request holds, and the session can read that. So it also takes
         // a fresh sign-in with the provider, used up here.
         if (!user!.password_hash && !(await useCheck(tx, asking(req, userId)))) {

@@ -25,8 +25,8 @@ async function send(config: Config, kind: string, to: string, subject: string, t
 }
 
 /** The reset link is as good as the password. */
-export async function sendResetLink(config: Config, to: string, link: string, fetcher: typeof fetch = fetch): Promise<void> {
-  await send(
+export function sendResetLink(config: Config, to: string, link: string, fetcher: typeof fetch = fetch): Promise<boolean> {
+  return send(
     config, 'reset', to, 'Reset your VizPilot password',
     `Someone asked to reset the password for this address on VizPilot.\n\nChoose a new password here (the link works once, for one hour):\n${link}\n\nIf it wasn't you, ignore this email.`,
     fetcher,
@@ -40,7 +40,7 @@ export async function sendResetLink(config: Config, to: string, link: string, fe
 export function sendConfirmLink(config: Config, to: string, link: string, fetcher: typeof fetch = fetch): Promise<boolean> {
   return send(
     config, 'confirmation', to, 'Confirm your email address for VizPilot',
-    `A VizPilot account uses this email address.\n\nIf you made that account, confirm the address here (the link works once, for 24 hours):\n${link}\n\nIf you didn't, don't confirm it. Ignore this email, or take the account over with "Forgot password" on VizPilot's sign-in page.`,
+    `A VizPilot account uses this email address.\n\nIf you made that account, confirm the address here (the link works once, for 24 hours):\n${link}\n\nIn a browser where you aren't signed in to it, you'll be asked for the account's password.\n\nIf you didn't make it, don't confirm it. Ignore this email, or take the account over with "Forgot password" on VizPilot's sign-in page.`,
     fetcher,
   );
 }

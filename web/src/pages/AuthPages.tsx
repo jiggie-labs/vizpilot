@@ -192,8 +192,16 @@ export function ConfirmPage() {
   // After the #, so that it is never sent to the server with the page.
   const token = new URLSearchParams(useLocation().hash.slice(1)).get('token') ?? '';
   const [done, setDone] = useState(false);
+  // This browser isn't signed in to the account the link is for.
+  const [ask, setAsk] = useState(false);
+  const [password, setPassword] = useState('');
   const { busy, error, submit } = useSubmit(async () => {
-    await api.confirmEmail(token);
+    try {
+      await api.confirmEmail(token, ask ? password : undefined);
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'password_needed') return setAsk(true);
+      throw e;
+    }
     await refresh();
     setDone(true);
   });
@@ -203,9 +211,19 @@ export function ConfirmPage() {
         : done ? <div className="notice" role="status">Your email address is confirmed. You can publish charts now.</div>
           : (
             <form onSubmit={submit}>
-              <p>Confirm only if you made the VizPilot account for the address this link was sent to. If you didn't, close this page.</p>
+              <p>Confirm only if you made the VizPilot account for the address this link was sent to.</p>
+              {ask && (
+                <>
+                  <p>You aren't signed in to it here, so enter its password too.</p>
+                  <Password value={password} onChange={setPassword} />
+                </>
+              )}
               {error && <LoadError message={error} />}
               <button className="btn btn-primary wide" disabled={busy}>Confirm my address</button>
+              <p>
+                <Link to="/forgot">I didn't make this account</Link>. Resetting the password makes it yours, and ends every
+                sign-in to it.
+              </p>
             </form>
           )}
       <p className="auth-links">{user ? <Link to="/">Go to Home</Link> : <Link to="/signin">Go to sign in</Link>}</p>

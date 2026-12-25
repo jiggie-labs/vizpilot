@@ -36,7 +36,7 @@ service needs is gone. This doesn't undo changes to the database.
 
 Without a mail service, "Forgot password" doesn't work and [confirming addresses](design.md#confirming-email-addresses) is off. Switching on turns on both. On **prod**:
 
-1. Make a [Resend](https://resend.com) account, verify a domain of yours there, and make an API key that can only send.
+1. Make a [Resend](https://resend.com) account, verify a domain of yours there, and make an API key that can only send. **Leave click tracking and open tracking off** for the domain: click tracking sends the reset and confirmation links through Resend's address, and open tracking puts an image in the mail.
 2. Put the key in Secret Manager as `vizpilot-resend-key`, and let `vizpilot-runtime@portfolio-demos-517703.iam.gserviceaccount.com` read that secret (`roles/secretmanager.secretAccessor`).
 3. In the GitHub repository's variables, set `MAIL_FROM` (such as `VizPilot <no-reply@your-domain>`) and add `RESEND_API_KEY=vizpilot-resend-key:latest` to `APP_EXTRA_SECRETS` (entries are separated by commas).
 4. Deploy to prod again: variables take effect only at a deploy.
@@ -44,7 +44,23 @@ Without a mail service, "Forgot password" doesn't work and [confirming addresses
 
 From that moment every account from before counts as unconfirmed, and sees the reminder. No mail goes to them by itself.
 
-**Staging** can't send email as `deploy.yml` stands: it passes `MAIL_FROM` and `APP_EXTRA_SECRETS` to prod only. To try it there first, that file has to pass staging its own.
+At most `MAIL_PER_DAY` emails go out in a day (90 by default, under the free plan's 100). On a bigger plan, raise it by adding `MAIL_PER_DAY` to the app's environment in `deploy.yml`, beside `MAIL_FROM`. The log says "daily limit on email is reached" when it is used up.
+
+### Staging
+
+Staging can't send email as `deploy.yml` stands: it passes `MAIL_FROM` and `APP_EXTRA_SECRETS` to prod only. To give it its own:
+
+1. Change those two lines in `deploy.yml`, under the `deploy` job's `env`, to:
+   ```yaml
+   APP_EXTRA_SECRETS: ${{ inputs.target == 'prod' && vars.APP_EXTRA_SECRETS || inputs.target != 'prod' && vars.STAGING_APP_EXTRA_SECRETS || '' }}
+   MAIL_FROM: ${{ inputs.target == 'prod' && vars.MAIL_FROM || inputs.target != 'prod' && vars.STAGING_MAIL_FROM || '' }}
+   ```
+2. Put a second send-only key in Secret Manager as `vizpilot-staging-resend-key`, readable by `vizpilot-staging-runtime@portfolio-demos-517703.iam.gserviceaccount.com`.
+3. Set the variables `STAGING_MAIL_FROM` and `STAGING_APP_EXTRA_SECRETS` (`RESEND_API_KEY=vizpilot-staging-resend-key:latest`), and deploy staging.
+
+### Switching it off
+
+Take `RESEND_API_KEY=...` out of `APP_EXTRA_SECRETS` (or delete `MAIL_FROM`) and deploy again: each deploy replaces the service's settings. The reminder and the publishing rule go, and "Forgot password" stops working. Nothing is deleted: who had confirmed is remembered for when it is switched on again.
 
 ## Unconfirmed accounts
 

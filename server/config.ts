@@ -26,6 +26,8 @@ export interface Config {
   google: OAuthClient | null;
   github: OAuthClient | null;
   email: { apiKey: string; from: string } | null;
+  /** The most emails sent in a day, to all addresses together. */
+  mailPerDay: number;
   /** Null: only the built-in rule-based assistant. */
   agents: AgentServiceConfig | null;
   /** How much of the assistant one account or address may have in a day. */
@@ -66,6 +68,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, overrides: Part
     google: oauth(env.GOOGLE_CLIENT_ID, env.GOOGLE_CLIENT_SECRET),
     github: oauth(env.GITHUB_CLIENT_ID, env.GITHUB_CLIENT_SECRET),
     email: env.RESEND_API_KEY && env.MAIL_FROM ? { apiKey: env.RESEND_API_KEY, from: env.MAIL_FROM } : null,
+    // Under the 100 a day of Resend's free plan.
+    mailPerDay: positive(env.MAIL_PER_DAY, 90),
     agents: agentService(env),
     share: shareLimits(env),
     maxRows: positive(env.MAX_ROWS, 50_000),

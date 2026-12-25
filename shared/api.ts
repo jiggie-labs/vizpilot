@@ -36,7 +36,8 @@ export interface UploadLimits {
  * POST /api/auth/forgot   { email }                        -> { ok: true }  (always, whether or not the address exists)
  * POST /api/auth/reset    { token, password }              -> { ok: true }
  * POST /api/auth/confirm/send                              -> { ok: true }  (signed in: mails a new confirmation link)
- * POST /api/auth/confirm  { token }                        -> { ok: true }  (no session needed, and signs nobody in)
+ * POST /api/auth/confirm  { token, password? }             -> { ok: true }  (signs nobody in)
+ *      Not signed in to that account, it needs the password too: 403 `password_needed`, or `wrong_password`.
  * GET  /api/auth/oauth/:provider/start                     -> 302 to the provider   (provider: google | github)
  * GET  /api/auth/oauth/:provider/callback                  -> 302 to / (signed in) or /login?error=...
  *

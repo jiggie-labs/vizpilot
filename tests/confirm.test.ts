@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { inbox } from '../server/auth/confirm';
 import { unconfirmedCommand } from '../server/auth/unconfirmed';
 import { createApp } from '../server/app';
 import type { Config } from '../server/config';
@@ -46,7 +47,29 @@ async function start(config: Partial<Config> = { email: EMAIL }) {
 
 const tokenIn = (mail: Mail) => new URL(mail.text.match(/https:\/\/\S+/)![0]).hash.replace('#token=', '');
 const lastToken = () => tokenIn(mails.at(-1)!);
-const confirm = (app: App, token: string) => visitor(app).post('/api/auth/confirm', { token });
+/** Signed out, with the password every account here is made with. */
+const confirm = (app: App, token: string, password: string | undefined = PASSWORD) => visitor(app).post('/api/auth/confirm', { token, password });
+const resetToken = async (app: App, email: string) => {
+  const before = mails.length;
+  await visitor(app).post('/api/auth/forgot', { email });
+  expect(mails.length).toBe(before + 1);
+  return lastToken();
+};
+const reset = (app: App, token: string, password = 'the-owners-password') => visitor(app).post('/api/auth/reset', { token, password });
+
+/** Runs `action` once, just after the request under way has read what `sql` asks for: a race, made to happen. */
+function meanwhile(db: Awaited<ReturnType<typeof setup>>['db'], sql: string, action: () => Promise<unknown>) {
+  const query = db.query.bind(db);
+  let done = false;
+  vi.spyOn(db, 'query').mockImplementation(async (text: string, params?: unknown[]) => {
+    const rows = await query(text, params);
+    if (!done && text.startsWith(sql)) {
+      done = true;
+      await action();
+    }
+    return rows as never;
+  });
+}
 const me = async (app: App, cookie: string) => (await visitor(app, cookie).get('/api/auth/me')).body.user;
 
 async function googleSignIn(app: App) {
@@ -276,6 +299,157 @@ describe('signing in with Google', () => {
   });
 });
 
+describe('confirming takes more than the inbox', () => {
+  it('is one press when signed in to the account, and needs its password otherwise', async () => {
+    const t = await start();
+    const squatter = await signUp(t.app, 'owner@example.com');
+    const token = lastToken();
+    const other = await signUp(t.app, 'other@example.com');
+    for (const cookie of ['', other.cookie]) {
+      const asked = await visitor(t.app, cookie).post('/api/auth/confirm', { token });
+      expect(asked.status).toBe(403);
+      expect(asked.body.error.code).toBe('password_needed');
+    }
+    const wrong = await confirm(t.app, token, 'not-their-password');
+    expect(wrong.body.error.code).toBe('wrong_password');
+    expect((await me(t.app, squatter.cookie)).unconfirmed).toBe(true);
+    expect((await confirm(t.app, 'no-such-token')).body.error.code).toBe('bad_token');
+    // Signed in to it: the link is all it takes.
+    const done = await squatter.post('/api/auth/confirm', { token });
+    expect(done.status).toBe(200);
+    expect(done.headers['set-cookie']).toBeUndefined();
+  });
+
+  it('counts password attempts with those at sign-in', async () => {
+    const t = await start({ email: EMAIL, loginLimits: { perAddress: 100, perLogin: 3, windowMs: 60_000 } });
+    await signUp(t.app, 'a@example.com');
+    const token = lastToken();
+    expect((await visitor(t.app).post('/api/auth/login', { email: 'a@example.com', password: 'guess-number-1' })).status).toBe(401);
+    expect((await confirm(t.app, token, 'guess-number-2')).status).toBe(403);
+    expect((await confirm(t.app, token, 'guess-number-3')).status).toBe(403);
+    expect((await confirm(t.app, token, PASSWORD)).status).toBe(429);
+    expect((await visitor(t.app).post('/api/auth/login', { email: 'a@example.com', password: PASSWORD })).status).toBe(429);
+  });
+});
+
+describe('a password reset while something else is under way', () => {
+  const HASH_READ = 'SELECT id, email, name, password_hash FROM users WHERE email';
+
+  it('is not followed by a session for the old password', async () => {
+    const t = await start();
+    await signUp(t.app, 'owner@example.com');
+    const token = await resetToken(t.app, 'owner@example.com');
+    meanwhile(t.db, HASH_READ, async () => expect((await reset(t.app, token)).status).toBe(200));
+    const login = await visitor(t.app).post('/api/auth/login', { email: 'owner@example.com', password: PASSWORD });
+    expect(login.status).toBe(401);
+    expect(login.headers['set-cookie']).toBeUndefined();
+    expect(await t.db.query('SELECT * FROM sessions')).toEqual([]);
+  });
+
+  it('stops a publication asked for with a session it ended', async () => {
+    const t = await start();
+    const squatter = await signUp(t.app, 'owner@example.com');
+    const viz = await newViz(squatter);
+    const token = await resetToken(t.app, 'owner@example.com');
+    // After the session was found good, and before anything is published. The reset also confirms the address.
+    meanwhile(t.db, 'SELECT u.id, u.email, u.name FROM sessions', async () => expect((await reset(t.app, token)).status).toBe(200));
+    expect((await squatter.post(`/api/visualizations/${viz.id}/publish`, { rev: viz.rev })).status).toBe(401);
+    expect(await t.db.query('SELECT * FROM publications')).toEqual([]);
+  });
+
+  it('stops a deletion confirmed with the old password', async () => {
+    const t = await start();
+    const squatter = await signUp(t.app, 'owner@example.com');
+    const token = await resetToken(t.app, 'owner@example.com');
+    meanwhile(t.db, 'SELECT email, password_hash FROM users WHERE id', async () => expect((await reset(t.app, token)).status).toBe(200));
+    const res = await squatter.delete('/api/account').send({ email: 'owner@example.com', password: PASSWORD });
+    expect(res.status).toBe(403);
+    expect(await t.db.query('SELECT 1 FROM users')).toHaveLength(1);
+  });
+
+  it('ends the account’s other reset links', async () => {
+    const t = await start();
+    await signUp(t.app, 'a@example.com');
+    const first = await resetToken(t.app, 'a@example.com');
+    refuse = true;
+    await visitor(t.app).post('/api/auth/forgot', { email: 'a@example.com' });
+    refuse = false;
+    expect((await reset(t.app, first)).status).toBe(200);
+    expect(await t.db.query('SELECT 1 FROM password_resets WHERE used_at IS NULL')).toEqual([]);
+  });
+});
+
+describe('the mail quota', () => {
+  const resend = (app: App, ip: string, cookie: string) =>
+    request(app).post('/api/auth/confirm/send').set('X-Requested-With', 'vizpilot').set('X-Forwarded-For', ip).set('Cookie', cookie).send({});
+  const signUpFrom = (app: App, ip: string, email: string) =>
+    request(app).post('/api/auth/signup').set('X-Requested-With', 'vizpilot').set('X-Forwarded-For', ip).send({ email, password: PASSWORD, name: 'T' });
+
+  it('counts the ways of writing one inbox as one, while they stay different accounts', async () => {
+    expect(inbox('a.b+news@gmail.com')).toBe('ab@gmail.com');
+    expect(inbox('A.b@googlemail.com'.toLowerCase())).toBe('ab@gmail.com');
+    expect(inbox('a.b+1@example.com')).toBe('a.b@example.com');
+    expect(inbox('+x@example.com')).toBe('+x@example.com');
+    const t = await start();
+    for (let i = 0; i < 14; i++) expect((await signUpFrom(t.app, `10.1.0.${i}`, `vi.ctim+${i}@gmail.com`)).status).toBe(200);
+    expect(mails).toHaveLength(6);
+    expect((await t.db.query('SELECT 1 FROM users')).length).toBe(14);
+  });
+
+  it('has a daily total, part of it kept for password resets, and says when it is reached', async () => {
+    const t = await start({ email: EMAIL, mailPerDay: 4 });
+    const cookies: string[] = [];
+    for (let i = 0; i < 5; i++) cookies.push(cookieFrom(await signUpFrom(t.app, `10.2.0.${i}`, `p${i}@example.com`)));
+    // Three quarters of four.
+    expect(mails).toHaveLength(3);
+    const refused = await resend(t.app, '10.2.1.1', cookies[4]!);
+    expect(refused.status).toBe(429);
+    expect(refused.body.error.message).toContain('today');
+    const logged = vi.mocked(console.warn).mock.calls.flat().join('\n');
+    expect(logged).toContain('daily limit on email is reached');
+    expect(logged).not.toContain('@');
+    for (const i of [0, 1]) await visitor(t.app).post('/api/auth/forgot', { email: `p${i}@example.com` });
+    expect(mails).toHaveLength(4);
+    expect(mails.at(-1)!.subject).toContain('Reset');
+  });
+});
+
+describe('a mail service that is slow or failing', () => {
+  it('keeps neither sign-up nor “forgot password” waiting', async () => {
+    const t = await start();
+    await signUp(t.app, 'a@example.com');
+    vi.mocked(globalThis.fetch).mockImplementation(() => new Promise<Response>(() => {}));
+    const time = async (url: string, body: object) => {
+      const from = Date.now();
+      expect((await visitor(t.app).post(url, body)).status).toBe(200);
+      return Date.now() - from;
+    };
+    expect(await time('/api/auth/forgot', { email: 'a@example.com' })).toBeLessThan(3000);
+    expect(await time('/api/auth/signup', { email: 'b@example.com', password: PASSWORD, name: 'B' })).toBeLessThan(3000);
+  });
+
+  it('logs a failure without the address, and keeps the reset link the person had', async () => {
+    const t = await start();
+    await signUp(t.app, 'a@example.com');
+    const first = await resetToken(t.app, 'a@example.com');
+    refuse = true;
+    await visitor(t.app).post('/api/auth/forgot', { email: 'a@example.com' });
+    const logged = vi.mocked(console.warn).mock.calls.flat().join('\n');
+    expect(logged).toContain('reset email failed with status 500');
+    expect(logged).not.toContain('a@example.com');
+    expect((await reset(t.app, first)).status).toBe(200);
+  });
+
+  it('drops the older reset link once a newer one has gone', async () => {
+    const t = await start();
+    await signUp(t.app, 'a@example.com');
+    const first = await resetToken(t.app, 'a@example.com');
+    const second = await resetToken(t.app, 'a@example.com');
+    expect((await reset(t.app, first)).status).toBe(400);
+    expect((await reset(t.app, second)).status).toBe(200);
+  });
+});
+
 describe('npm run unconfirmed', () => {
   async function run(db: Parameters<typeof unconfirmedCommand>[0], args: string[], answer = '') {
     const lines: string[] = [];
@@ -316,6 +490,27 @@ describe('npm run unconfirmed', () => {
     expect(await t.db.query('SELECT * FROM datasets WHERE owner_id = $1', [stale.id])).toEqual([]);
     expect(await t.db.query('SELECT * FROM visualizations WHERE owner_id = $1', [stale.id])).toEqual([]);
     expect(await t.db.query(`SELECT 1 FROM audit_log WHERE user_id = $1 AND action = 'account_deleted'`, [stale.id])).toHaveLength(1);
+  });
+
+  it('says when an account has a password as well as a provider', async () => {
+    const t = await start();
+    const user = await signUp(t.app, 'a@example.com');
+    await t.db.query(`INSERT INTO oauth_accounts (provider, provider_user_id, user_id) VALUES ('google','1',$1)`, [user.id]);
+    expect((await run(t.db, [])).out).toContain('password, google');
+  });
+
+  it('reports an account it could not delete, and goes on with the rest', async () => {
+    const t = await start();
+    await signUp(t.app, 'a@example.com');
+    await signUp(t.app, 'b@example.com');
+    const transaction = t.db.transaction.bind(t.db);
+    let calls = 0;
+    vi.spyOn(t.db, 'transaction').mockImplementation((fn) =>
+      calls++ === 0 ? Promise.reject(Object.assign(new Error('deadlock detected'), { code: '40P01' })) : transaction(fn));
+    const done = await run(t.db, ['--delete', 'a@example.com', 'b@example.com'], 'delete 2');
+    expect(done.code).toBe(1);
+    expect(done.out).toContain('Could not delete a@example.com (database error 40P01)');
+    expect(done.out).toContain('Deleted b@example.com');
   });
 
   it('leaves alone an account confirmed while the question was open', async () => {

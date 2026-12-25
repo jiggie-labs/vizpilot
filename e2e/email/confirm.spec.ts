@@ -32,14 +32,20 @@ test('sign up, confirm in another browser, then publish', async ({ page, browser
   // Another browser, signed out. Opening the link confirms nothing: the button does.
   const elsewhere = await browser.newContext();
   const other = await elsewhere.newPage();
-  const otherErrors = watch(other);
+  // Not `watch`: the browser logs the 403 that asks for the password.
+  const broken: string[] = [];
+  other.on('pageerror', (e) => broken.push(e.message));
   await other.goto(await mailedLink(page, person.email));
   await expect(other.getByRole('button', { name: 'Confirm my address' })).toBeVisible();
   expect((await (await page.request.get('/api/auth/me')).json()).user.unconfirmed).toBe(true);
+  await expect(other.getByRole('link', { name: 'I didn\'t make this account' })).toHaveAttribute('href', '/forgot');
+  await other.getByRole('button', { name: 'Confirm my address' }).click();
+  // Signed out here, so the password is asked for too.
+  await other.getByLabel('Password').fill(person.password);
   await other.getByRole('button', { name: 'Confirm my address' }).click();
   await expect(other.getByRole('status')).toContainText('confirmed');
   await expect(other.getByRole('link', { name: 'Go to sign in' })).toBeVisible();
-  otherErrors();
+  expect(broken, 'errors in the other browser').toEqual([]);
   await elsewhere.close();
 
   // Back in the first tab.

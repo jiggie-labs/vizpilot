@@ -10,7 +10,7 @@ export interface Unconfirmed {
   createdAt: Date;
   /** Null: none on record. Sessions go at sign-out, and the security log is kept a year. */
   lastSignIn: Date | null;
-  /** Providers linked to it. Each verified the address when it was linked. */
+  /** 'password' if it has one, and the providers linked to it, each of which verified the address when it was linked. */
   signsInWith: string[];
   datasets: number;
   bytes: number;
@@ -20,7 +20,7 @@ export interface Unconfirmed {
 
 export async function listUnconfirmed(db: Db): Promise<Unconfirmed[]> {
   const rows = await db.query(
-    `SELECT u.id, u.email, u.created_at,
+    `SELECT u.id, u.email, u.created_at, u.password_hash IS NOT NULL AS has_password,
        greatest(
          (SELECT max(s.created_at) FROM sessions s WHERE s.user_id = u.id),
          (SELECT max(a.at) FROM audit_log a WHERE a.user_id = u.id AND a.action IN ('signup', 'login', 'oauth_login'))
@@ -38,7 +38,7 @@ export async function listUnconfirmed(db: Db): Promise<Unconfirmed[]> {
     email: r.email,
     createdAt: new Date(r.created_at),
     lastSignIn: r.last_sign_in ? new Date(r.last_sign_in) : null,
-    signsInWith: r.providers ? String(r.providers).split(',') : [],
+    signsInWith: [...(r.has_password ? ['password'] : []), ...(r.providers ? String(r.providers).split(',') : [])],
     datasets: Number(r.datasets),
     bytes: Number(r.bytes),
     charts: Number(r.charts),
@@ -73,7 +73,7 @@ export function describeAccounts(accounts: Unconfirmed[], now = Date.now()): str
       (a.bytes / 1024 / 1024).toFixed(1),
       String(a.charts),
       String(a.published),
-      a.signsInWith.join(', ') || 'password',
+      a.signsInWith.join(', '),
     ]),
   ];
   const widths = rows[0]!.map((_, i) => Math.max(...rows.map((r) => r[i]!.length)));
@@ -112,8 +112,15 @@ export async function unconfirmedCommand(
     print('Nothing was deleted.');
     return 1;
   }
+  let failed = 0;
   for (const account of chosen) {
-    print((await deleteUnconfirmed(db, account.id)) ? `Deleted ${account.email}` : `Left alone, confirmed or gone meanwhile: ${account.email}`);
+    try {
+      print((await deleteUnconfirmed(db, account.id)) ? `Deleted ${account.email}` : `Left alone, confirmed or gone meanwhile: ${account.email}`);
+    } catch (error) {
+      failed++;
+      const code = (error as { code?: string }).code;
+      print(`Could not delete ${account.email}${code ? ` (database error ${code})` : ''}. Run the command again for it.`);
+    }
   }
-  return 0;
+  return failed ? 1 : 0;
 }
