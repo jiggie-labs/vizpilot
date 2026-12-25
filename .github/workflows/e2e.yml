@@ -1,5 +1,5 @@
 # Browser tests. See docs/testing.md.
-#   Pull requests:                  the main flows and the chart lab
+#   Pull requests:                  the main flows and the chart lab, and the provider return in Firefox and WebKit
 #   Fridays:                        the assistant suite
 #   Actions > Browser tests > Run:  both
 # The assistant suite runs a local copy of the app with the built-in assistant, which costs nothing. It asks staging's real model,
@@ -33,9 +33,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run build
       - run: npm run test:e2e
+      # Temporary: many runs, to see whether these are steady.
+      - run: npm run test:browsers -- --repeat-each=15
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
