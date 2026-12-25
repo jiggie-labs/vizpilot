@@ -51,5 +51,8 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
   // Only the message and stack: database errors can carry row values in other properties.
   if (!known) console.error(err instanceof Error ? err.stack : String(err));
   const { status, code, message, extra } = known ?? new HttpError(500, 'error', 'Something went wrong.');
+  // A browser is never to keep a failure, whatever the route meant for its answer.
+  res.setHeader('Cache-Control', 'no-store');
+  res.removeHeader('ETag');
   res.status(status).json({ error: { code, message }, ...extra });
 };

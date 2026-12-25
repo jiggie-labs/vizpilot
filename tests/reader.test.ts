@@ -45,6 +45,8 @@ beforeAll(async () => {
   await writeFile(path.join(dir, 'faulty.mjs'), `
     process.once('message', ({ filename }) => {
       if (filename.startsWith('crash')) process.exit(1);
+      if (filename.startsWith('full')) process.abort();
+      if (filename.startsWith('empty')) return process.send({ ok: true }, () => process.disconnect());
       if (filename.startsWith('killed')) process.kill(process.pid, 'SIGKILL');
       if (filename.startsWith('hang')) return setInterval(() => {}, 1000);
       process.send({ ok: true, profile: { rowCount: 1, columns: [] }, rowCount: 1, columnCount: 1, data: new Uint8Array([1]) }, () => process.disconnect());
@@ -96,7 +98,11 @@ describe('a file read apart', () => {
     const read = createReader({ ...apart, script: faulty, timeoutMs: 3000 });
     const file = Buffer.alloc(5_000_000, 'a');
     await expect(read('crash.csv', file, LIMITS)).rejects.toMatchObject({ status: 500, message: 'The file could not be read. Please try again.' });
-    await expect(read('killed.csv', file, LIMITS)).rejects.toMatchObject({ status: 413 });
+    // The container was full, which may be no fault of the file. A full heap of its own is.
+    await expect(read('killed.csv', file, LIMITS)).rejects.toMatchObject({ status: 429, code: 'busy' });
+    await expect(read('full.csv', file, LIMITS)).rejects.toMatchObject({ status: 413 });
+    // An answer that says all is well and brings no rows.
+    await expect(read('empty.csv', file, LIMITS)).rejects.toMatchObject({ status: 500 });
     await expect(read('hang.csv', file, LIMITS)).rejects.toMatchObject({ status: 408 });
     expect((await read('fine.csv', file, LIMITS)).rowCount).toBe(1);
     await expect(createReader({ ...apart, script: new URL('./no-such-file.mjs', faulty) })('a.csv', file, LIMITS)).rejects.toMatchObject({ status: 500 });
@@ -180,8 +186,9 @@ describe('uploads read apart', () => {
     // More failures than there are places, each from an address of its own.
     for (const [i, name] of ['crash.csv', 'killed.csv', 'hang.csv', 'crash.csv', 'crash.csv'].entries()) {
       const res = await guest(name, SALES, `198.51.100.${i}`);
-      expect(res.body.error.code, name).not.toBe('busy');
-      expect([408, 413, 500]).toContain(res.status);
+      // Never for want of a place.
+      expect(res.body.error.message, name).not.toContain('assistant is busy');
+      expect([408, 429, 500]).toContain(res.status);
     }
     const [row] = await t.db.query('SELECT count(*) AS n FROM users');
     expect(Number(row!.n)).toBe(0);

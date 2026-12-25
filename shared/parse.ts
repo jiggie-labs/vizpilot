@@ -27,6 +27,36 @@ export const MAX_VISUALIZATIONS = 200;
 /** Changes in one chart's history. Every answer about a chart carries all of it. */
 export const MAX_STEPS = 500;
 
+/**
+ * The most a dataset's rows may take once unpacked. They are kept as JSON objects, so every row repeats every column name:
+ * a 1 MB file with long names unpacks to 100 MB or more. Real files of the largest size allowed take 20 to 70 MB.
+ */
+export const MAX_UNPACKED_MB = 96;
+
+/** Text that JSON leaves as it is, one byte a character. */
+const PLAIN = /^[ !#-[\]-~]*$/;
+
+/** The bytes of a string written as JSON in UTF-8. */
+function jsonBytes(text: string): number {
+  if (PLAIN.test(text)) return text.length + 2;
+  const json = JSON.stringify(text);
+  let bytes = json.length;
+  for (let i = 0; i < json.length; i++) {
+    const c = json.charCodeAt(i);
+    // Each half of a surrogate pair is two of its four bytes.
+    if (c > 127) bytes += c < 2048 || (c >= 0xd800 && c <= 0xdfff) ? 1 : 2;
+  }
+  return bytes;
+}
+
+/** About what the rows take as they are stored. An empty cell is stored as null. */
+export function unpackedSize({ columns, rows }: Table): number {
+  const names = columns.reduce((sum, name) => sum + jsonBytes(name) + 2, 2);
+  let size = rows.length * names;
+  for (const row of rows) for (const name of columns) size += Math.max(4, jsonBytes(row[name] as string));
+  return size;
+}
+
 const tooBig = (message: string) => new ParseError(413, message);
 const badRequest = (message: string) => new ParseError(400, message);
 /** Characters that Postgres or JSON columns can't hold: NUL and lone surrogates. */
@@ -191,8 +221,15 @@ export function parseUpload(filename: string, data: Uint8Array, limits: Limits):
   // Every byte order mark at the start, here and only here. Papa would drop one itself, and then the check before it and Papa
   // would not be reading the same text.
   const text = decode(data).replace(/^\uFEFF+/, '');
-  if (extension === 'csv') return parseDelimited(text, '', limits);
-  if (extension === 'tsv') return parseDelimited(text, '\t', limits);
-  if (extension === 'json') return parseJson(text, limits);
-  throw badRequest('Upload a .csv, .tsv or .json file.');
+  const table =
+    extension === 'csv' ? parseDelimited(text, '', limits)
+    : extension === 'tsv' ? parseDelimited(text, '\t', limits)
+    : extension === 'json' ? parseJson(text, limits)
+    : undefined;
+  if (!table) throw badRequest('Upload a .csv, .tsv or .json file.');
+  const megabytes = Math.ceil(unpackedSize(table) / 1024 / 1024);
+  if (megabytes > MAX_UNPACKED_MB) {
+    throw tooBig(`Opened, this file would take ${megabytes} MB, because every row repeats the column names. The limit is ${MAX_UNPACKED_MB} MB. Shorten the names, or remove rows or columns.`);
+  }
+  return table;
 }

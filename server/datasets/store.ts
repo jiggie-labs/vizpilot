@@ -1,9 +1,8 @@
-import { promisify } from 'node:util';
-import { gunzip } from 'node:zlib';
 import type { Dataset, DatasetSummary } from '../../shared/api';
 import type { Row } from 'vizkit';
 import type { DbRow, Queryable } from '../db';
 import { notFound } from '../http/errors';
+import { parseRows } from './unpack';
 
 export const SUMMARY_COLUMNS = 'id, owner_id, name, description, source, row_count, column_count, created_at';
 
@@ -28,31 +27,6 @@ export async function findDataset(q: Queryable, id: string, userId: string): Pro
   );
   if (!row) throw notFound();
   return row;
-}
-
-const unpack = promisify(gunzip);
-/** Rows read between two looks at what else is waiting: a few tens of milliseconds at most. */
-const SLICE = 2000;
-
-/** What prepare() packed. Rows saved by an earlier release are one line, and are read in one go. */
-async function unpackRows(data: Buffer): Promise<Row[]> {
-  const text = (await unpack(data)).toString('utf8');
-  if (!text.startsWith('[\n')) return JSON.parse(text) as Row[];
-  const rows: Row[] = [];
-  const end = text.length - 2;
-  for (let from = 2; from < end; ) {
-    let to = from;
-    for (let n = 0; n < SLICE && to < end; n++) {
-      const next = text.indexOf('\n', to + 1);
-      to = next === -1 ? end : next;
-    }
-    // Every line but the last ends in a comma.
-    const lines = text.slice(from, text[to - 1] === ',' ? to - 1 : to);
-    for (const row of JSON.parse(`[${lines}]`) as Row[]) rows.push(row);
-    from = to + 1;
-    await new Promise((resume) => setImmediate(resume));
-  }
-  return rows;
 }
 
 // One dataset is unpacked at a time, so that requests arriving together don't each hold a copy of the same rows. Only the
@@ -92,7 +66,7 @@ export async function loadRows(owner: object, q: Queryable, id: string): Promise
     if (!found) throw notFound();
     rows = await inTurn(async () => {
       // Unpacked for someone else while this waited.
-      const ready = mine.get(id) ?? (await unpackRows(Buffer.from(found.data)));
+      const ready = mine.get(id) ?? (await parseRows(found.data));
       keep(mine, id, ready);
       return ready;
     });
