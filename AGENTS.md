@@ -17,3 +17,9 @@ For any agent or person changing this repo. What it is and how to run it: [READM
 
 - Never commit secrets. The code holds only the names of secrets.
 - Treelike is a rewrite of Sigfried Gold's TreeLike, which has no licence. Don't copy code from the original unless the original gets a licence that allows it.
+
+## Tickets
+
+- When you start work on a GitHub issue, set its Status on the [project board](https://jf4.dev/vizpilot-board) to "In Progress".
+- When it is merged or closed, set its Status to "Done".
+- Push your work, and merge your own pull requests once their checks pass, unless Joe asked otherwise. Changes to sign-in, account deletion, secrets or personal data get a separate review by another agent before merging.
