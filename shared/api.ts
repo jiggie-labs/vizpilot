@@ -8,6 +8,8 @@ export interface User {
   id: string;
   email: string;
   name: string;
+  /** Only where email can be sent, and only while the address has not been confirmed. Publishing needs it confirmed. */
+  unconfirmed?: true;
 }
 
 /** GET /api/auth/me -> { user: User | null, providers: AuthProviders, limits: UploadLimits } */
@@ -33,6 +35,8 @@ export interface UploadLimits {
  * POST /api/auth/logout                                    -> { ok: true }
  * POST /api/auth/forgot   { email }                        -> { ok: true }  (always, whether or not the address exists)
  * POST /api/auth/reset    { token, password }              -> { ok: true }
+ * POST /api/auth/confirm/send                              -> { ok: true }  (signed in: mails a new confirmation link)
+ * POST /api/auth/confirm  { token }                        -> { ok: true }  (no session needed, and signs nobody in)
  * GET  /api/auth/oauth/:provider/start                     -> 302 to the provider   (provider: google | github)
  * GET  /api/auth/oauth/:provider/callback                  -> 302 to / (signed in) or /login?error=...
  *
@@ -167,6 +171,7 @@ export interface PublicChart {
  *        Runs the assistant. It may add steps; the returned visualization has them. Up to ~75 s.
  * DELETE /api/visualizations/:id/chat                 -> { visualization }   (clears the conversation, keeps the history)
  * POST   /api/visualizations/:id/publish  { rev }     -> { visualization }   (makes the chart public as it is now, or updates the public version)
+ *        403 `unconfirmed` while the account's email address is not confirmed, where email can be sent.
  * DELETE /api/visualizations/:id/publish              -> { visualization }   (the link stops working at once)
  * GET    /api/public/:slug                            -> { chart: PublicChart }   (no sign-in needed)
  * GET    /api/visualizations/:id/events               -> text/event-stream: `event: changed\ndata: {"rev": n}` whenever it changes,

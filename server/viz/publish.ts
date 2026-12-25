@@ -3,9 +3,11 @@ import { isDeepStrictEqual } from 'node:util';
 import type { Publication, PublicChart } from '../../shared/api';
 import { computeView } from 'vizkit';
 import type { ChartView, DatasetProfile, TreeNode, VizState } from 'vizkit';
+import { isUnconfirmed } from '../auth/confirm';
+import type { Config } from '../config';
 import { findDataset, loadRows } from '../datasets/store';
 import type { Db, DbRow, Queryable } from '../db';
-import { badRequest, notFound } from '../http/errors';
+import { badRequest, HttpError, notFound } from '../http/errors';
 
 /** Every value of a column that the chart shows. */
 function shown(view: ChartView): Set<string> {
@@ -43,7 +45,11 @@ export function publicChart(name: string, state: VizState, view: ChartView, prof
 }
 
 /** Publishes what the chart shows now, or updates what is public under the same address. `viz` is the user's own, locked. */
-export async function publish(db: Db, tx: Queryable, viz: DbRow, userId: string): Promise<void> {
+export async function publish(db: Db, config: Config, tx: Queryable, viz: DbRow, userId: string): Promise<void> {
+  // Here, so that nothing can make a chart public without it. What is public already stays, and can be taken down.
+  if (await isUnconfirmed(tx, config, userId)) {
+    throw new HttpError(403, 'unconfirmed', 'Confirm your email address before publishing.');
+  }
   const dataset = await findDataset(tx, viz.dataset_id, userId);
   const [step] = await tx.query('SELECT state FROM steps WHERE viz_id = $1 AND idx = $2', [viz.id, viz.head]);
   const state: VizState = step!.state;

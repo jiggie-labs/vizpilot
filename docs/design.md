@@ -73,10 +73,11 @@ Tables (all ids are UUID text, times `timestamptz`):
 
 | Table | Columns |
 |---|---|
-| `users` | id, email (unique, lower case), name, password_hash (null for OAuth-only), created_at |
+| `users` | id, email (unique, lower case), name, password_hash (null for OAuth-only), created_at, email_verified_at (null: not confirmed) |
 | `oauth_accounts` | provider, provider_user_id, user_id; primary key (provider, provider_user_id) |
 | `sessions` | id (random 32 bytes, stored hashed), user_id, expires_at |
 | `password_resets` | token_hash, user_id, expires_at, used_at |
+| `email_confirmations` | token_hash, user_id, email, expires_at. Links mailed to confirm an address |
 | `deletion_checks` | session_id primary key, user_id, provider, state_hash, nonce, verifier, expires_at, confirmed_at. Confirming with a provider before deleting an account without a password |
 | `datasets` | id, owner_id (null = shared sample), name, description, source, row_count, column_count, profile jsonb, data bytea (gzipped JSON rows), created_at |
 | `visualizations` | id, owner_id (null = example), dataset_id, name, description, chart_type, head int, rev int, created_at, updated_at |
@@ -93,7 +94,7 @@ Tables (all ids are UUID text, times `timestamptz`):
 
 `sessions` also has `created_at` and `device` ("Firefox on Windows"), both empty for sign-ins from before they were recorded. The schema only ever grows, so an older release can run against it.
 
-- Sign-in: email + password (scrypt), a random session id in an HttpOnly, Secure, SameSite=Lax cookie, 30 days. Google and GitHub OAuth (authorization code, `state` in a short cookie) when `GOOGLE_CLIENT_ID`/`_SECRET` or `GITHUB_CLIENT_ID`/`_SECRET` are set. An OAuth sign-in with a verified email joins the account with that email only if that account has no password: sign-up doesn't check addresses, so whoever set a password may not own it ([issue #3](https://github.com/joeflack4/vizpilot/issues/3)).
+- Sign-in: email + password (scrypt), a random session id in an HttpOnly, Secure, SameSite=Lax cookie, 30 days. Google and GitHub OAuth (authorization code, `state` in a short cookie) when `GOOGLE_CLIENT_ID`/`_SECRET` or `GITHUB_CLIENT_ID`/`_SECRET` are set. An OAuth sign-in with a verified email joins the account with that email only if that account has no password: whoever set a password may not own the address. This holds also once the address is confirmed. See [confirming email addresses](#confirming-email-addresses).
 - The account page is `/signup`; `/signin` is linked from it (`/login` redirects). Signing up with a taken address answers `409 email_taken`, and the page moves to sign-in with the address filled in. This tells the caller the address has an account, so sign-up is limited to 20 an address in 15 minutes.
 - Forgot password: a single-use token, 1 hour. Sent with Resend when `RESEND_API_KEY` and `MAIL_FROM` are set. Without them no link is made, and reset doesn't work (in development the link is returned as `devLink`). A link is never logged, and its token is after the `#`, so it isn't in request logs either.
 - Changes need `X-Requested-With: vizpilot` (stops cross-site forms) and are rate limited. Helmet, no `X-Powered-By`, `robots.txt` disallows all.
@@ -103,6 +104,22 @@ Tables (all ids are UUID text, times `timestamptz`):
 - `/privacy` says what is kept and where it goes. Change it with the code.
 - History: `POST .../actions` deletes steps with idx > head, appends one step, sets head to it. A chat message whose steps were deleted gets `steps_discarded = true`. `POST .../head` only moves the pointer.
 - Seeds: at startup, upsert the shared datasets from `data/datasets/*.csv` + `data/datasets/index.json`, and the examples from `data/examples/*.json`, by fixed ids.
+
+### Confirming email addresses
+
+`server/auth/confirm.ts`. **Off until email can be sent** (`RESEND_API_KEY`, `MAIL_FROM` and `APP_URL`): nothing is asked, shown, sent or refused. Where it is on:
+
+- **The account works at once.** Until the address is confirmed, a reminder under the header offers to send a new link. `User.unconfirmed` is how the browser knows.
+- **Publishing needs it**, checked in `publish()` (`server/viz/publish.ts`), the one thing that writes `publications`. Nothing else needs it. Nothing is locked or deleted for lack of it.
+- **Accounts from before count as unconfirmed.** What they published stays up and can be unpublished. Updating a public version is publishing, so it waits for confirmation; meanwhile visitors keep the old version.
+- **The link** is `/confirm#token=...`: 32 random bytes, only the hash stored, bound to the account and address, good once, for 24 hours. The page has a button, because mail scanners open links. It works signed out and in any browser, and signs nobody in. The mail holds nothing the person typed.
+- **Also confirms:** a completed password reset, and a Google or GitHub sign-in whose verified address is the account's.
+- **Limits:** confirmation mail: 10 an hour for a network, 3 an hour for an account, 6 a day for an address (so deleting an account and signing up again doesn't start over). Reset mail, besides the limit on asking: 3 an hour for an address.
+- **The assistant's daily share** ignores it: a throwaway address can be confirmed too.
+
+**Someone who signs up with another person's address** can use that account, but can't publish from it or be joined by a Google or GitHub sign-in. The owner takes it over with "Forgot password", which confirms it and ends every session. What the other put in it stays: datasets and charts, which the owner now sees and can delete, and charts published before confirming was switched on, which stay public until the owner unpublishes them. If the owner presses "Confirm" for an account they didn't make, that account can publish under their address; the mail and the page say not to.
+
+The person who runs VizPilot lists and removes unconfirmed accounts by hand with [`npm run unconfirmed`](deploy.md#unconfirmed-accounts).
 
 ### Deleting an account without a password
 
@@ -227,8 +244,8 @@ message (the upper estimate):
 - With no `AGENTS_URL` nothing is counted.
 - Each number can be set: `ASSISTANT_MESSAGES_ACCOUNT`, `_NEW_ACCOUNT`, `_NEW_AT_ADDRESS`, `_AT_ADDRESS`, `_ALL_NEW`,
   `ASSISTANT_USD_PER_MESSAGE`, `ASSISTANT_NEW_ACCOUNT_DAYS`.
-- When addresses are checked ([issue #3](https://github.com/joeflack4/vizpilot/issues/3)), a verified account should stop
-  counting as new: `isNew` in `share.ts`.
+- A [confirmed address](#confirming-email-addresses) doesn't end an account's time as new: throwaway addresses can be confirmed, so
+  it would let them take the day.
 - What it can't stop: many accounts older than 7 days, from many addresses, can still use up the day. So can new accounts and
   guests together leave less for the others: guests may spend as much as one account.
 

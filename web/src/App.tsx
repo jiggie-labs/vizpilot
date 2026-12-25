@@ -4,8 +4,9 @@ import { useAuth } from './auth';
 import { errorMessage } from './lib/api';
 import { afterMove } from './lib/cache';
 import { useTitle } from './lib/hooks';
-import { ForgotPage, LoginPage, ResetPage, SignupPage } from './pages/AuthPages';
+import { ConfirmPage, ForgotPage, LoginPage, ResetPage, SignupPage } from './pages/AuthPages';
 import { Brand, LoadError, Spinner } from './ui/bits';
+import { ConfirmReminder } from './ui/ConfirmEmail';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { useToast } from './ui/Toasts';
 
@@ -57,6 +58,7 @@ function Shell() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
+      <ConfirmReminder />
       {/* Keyed by who it is, so that nothing one person loaded stays on screen for the next. */}
       <main id="main" tabIndex={-1} key={user?.id ?? 'guest'}>
         <ErrorBoundary resetKey={pathname}>
@@ -106,6 +108,7 @@ export function App() {
       <Route path="/login" element={<OldLogin />} />
       <Route path="/forgot" element={<ForgotPage />} />
       <Route path="/reset" element={<ResetPage />} />
+      <Route path="/confirm" element={<ConfirmPage />} />
       <Route path="/p/:slug" element={<ErrorBoundary><Suspense fallback={<div className="page"><Spinner /></div>}><PublicPage /></Suspense></ErrorBoundary>} />
       <Route element={<Shell />}>
         <Route path="/" element={<HomePage />} />

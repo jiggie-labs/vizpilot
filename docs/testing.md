@@ -7,7 +7,8 @@
 | `npm run test:assistant` | The assistant on six of the more complex charts | the same |
 
 The browser tests start their own copy of the app (in-memory database, port 4173), a second one with pretend Google and
-GitHub for confirming an account deletion (`e2e/oauth/`, port 4174) and the chart lab (port 5199). After a failure,
+GitHub for confirming an account deletion (`e2e/oauth/`, port 4174), a third with email set up and a pretend mail service
+(`e2e/email/`, port 4175) and the chart lab (port 5199). After a failure,
 `npx playwright show-report` shows what happened, with screenshots.
 
 "Has marks" means that the drawn chart holds bars, dots, tiles, lines or nodes with a size, inside the chart's box. No pixels are

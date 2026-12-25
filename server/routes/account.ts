@@ -6,6 +6,7 @@ import type { AccountInfo, SessionInfo } from '../../shared/api';
 import { audit } from '../audit';
 import { clientFor, type Provider } from '../auth/oauth';
 import { passwordChecker } from '../auth/passwords';
+import { deleteRows } from '../auth/delete-rows';
 import { asking, clearCheckCookie, confirmedSeconds, startCheck, useCheck } from '../auth/recheck';
 import { clearSessionCookie, currentSession, requireUser, sessionHandle } from '../auth/sessions';
 import { HttpError, notFound } from '../http/errors';
@@ -126,13 +127,14 @@ export function accountRoutes(services: Services) {
       await write(']');
     };
 
-    const [user] = await db.query('SELECT id, email, name, created_at, password_hash IS NOT NULL AS has_password FROM users WHERE id = $1', [userId]);
+    const [user] = await db.query('SELECT id, email, name, created_at, email_verified_at, password_hash IS NOT NULL AS has_password FROM users WHERE id = $1', [userId]);
     const providers = await db.query('SELECT provider, provider_user_id FROM oauth_accounts WHERE user_id = $1', [userId]);
     await write(`{"exportedAt":${JSON.stringify(new Date().toISOString())},"account":${JSON.stringify({
       id: user!.id,
       email: user!.email,
       name: user!.name,
       createdAt: iso(user!.created_at),
+      ...(user!.email_verified_at && { emailConfirmedAt: iso(user!.email_verified_at) }),
       hasPassword: user!.has_password,
       signInWith: providers.map((p) => ({ provider: p.provider, id: p.provider_user_id })),
     })}`);
@@ -193,8 +195,6 @@ export function accountRoutes(services: Services) {
         // Not 401: that means the session is over.
         throw new HttpError(403, 'wrong_password', 'The password is not right.');
       }
-      // Only rows that are this person's. Everything that hangs off them goes with them: steps, chats, published links,
-      // sessions, reset links, sign-in links and import records.
       await db.transaction(async (tx) => {
         // First, as everything that adds to an account does: taken later, the two could each wait for the other.
         await lockUser(tx, userId);
@@ -203,11 +203,7 @@ export function accountRoutes(services: Services) {
         if (!user!.password_hash && !(await useCheck(tx, asking(req, userId)))) {
           throw new HttpError(403, 'not_rechecked', 'Confirm with the provider you sign in with, then delete within 5 minutes.');
         }
-        // The release before didn't say whose these were. After ten minutes their runs are long over, whoever's they are.
-        await tx.query(`DELETE FROM tool_calls WHERE user_id = $1 OR (user_id IS NULL AND created_at < now() - interval '10 minutes')`, [userId]);
-        await tx.query('DELETE FROM visualizations WHERE owner_id = $1', [userId]);
-        await tx.query('DELETE FROM datasets WHERE owner_id = $1', [userId]);
-        await tx.query('DELETE FROM users WHERE id = $1', [userId]);
+        await deleteRows(tx, userId);
       });
       clearSessionCookie(config, res);
       clearCheckCookie(config, res);

@@ -67,6 +67,8 @@ export const server = {
   logout: () => post<{ ok: true }>('/auth/logout'),
   forgot: (email: string) => post<{ ok: true; devLink?: string }>('/auth/forgot', { email }),
   reset: (token: string, password: string) => post<{ ok: true }>('/auth/reset', { token, password }),
+  sendConfirmation: () => post<{ ok: true }>('/auth/confirm/send'),
+  confirmEmail: (token: string) => post<{ ok: true }>('/auth/confirm', { token }),
 
   account: () => get<{ account: AccountInfo }>('/account').then((r) => r.account),
   sessions: () => get<{ sessions: SessionInfo[] }>('/account/sessions').then((r) => r.sessions),

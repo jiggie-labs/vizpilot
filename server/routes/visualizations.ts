@@ -202,7 +202,7 @@ export function visualizationRoutes(services: Services) {
       if (given === null) await unpublish(tx, viz.id);
       else {
         await checkRev(viz, given, userId, tx);
-        await publish(db, tx, viz, userId);
+        await publish(db, services.config, tx, viz, userId);
       }
       const newRev = await bumpRev(tx, viz.id);
       return { visualization: await fullViz(tx, viz.id, userId), newRev };

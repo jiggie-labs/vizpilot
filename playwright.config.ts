@@ -5,6 +5,7 @@ import { target } from './e2e/target';
 const APP = 'http://127.0.0.1:4173';
 const LAB = 'http://127.0.0.1:5199';
 const OAUTH = 'http://127.0.0.1:4174';
+const EMAIL = 'http://127.0.0.1:4175';
 const { remote } = target();
 
 export default defineConfig({
@@ -26,6 +27,8 @@ export default defineConfig({
     { name: 'lab', testDir: 'e2e/lab', use: { baseURL: LAB } },
     // Its own server, with pretend providers. No other host resolves, so a test can't reach a real one.
     { name: 'oauth', testDir: 'e2e/oauth', use: { baseURL: OAUTH, launchOptions: { args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] } } },
+    // Its own server too, with email set up and a pretend mail service.
+    { name: 'email', testDir: 'e2e/email', use: { baseURL: EMAIL } },
     { name: 'assistant', testDir: 'e2e/assistant', use: { baseURL: remote ?? APP } },
   ],
   webServer: remote ? undefined : [
@@ -38,6 +41,7 @@ export default defineConfig({
     },
     // Needs `npm run build` too.
     { command: 'npx tsx e2e/oauth/server.ts', url: `${OAUTH}/api/health`, reuseExistingServer: false },
+    { command: 'npx tsx e2e/email/server.ts', url: `${EMAIL}/api/health`, reuseExistingServer: false },
     // The chart lab is only served by Vite.
     { command: 'npx vite --port 5199 --strictPort --host 127.0.0.1', url: `${LAB}/chart-lab.html`, reuseExistingServer: false },
   ],

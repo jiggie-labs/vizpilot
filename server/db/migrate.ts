@@ -151,6 +151,15 @@ CREATE TABLE IF NOT EXISTS deletion_checks (
   expires_at timestamptz NOT NULL,
   confirmed_at timestamptz
 );
+-- When the address was shown to be the account's (server/auth/confirm.ts). Empty: not yet, also for every account from before.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at timestamptz;
+-- Links mailed to confirm an address. Only a hash of each is kept, bound to the account and the address.
+CREATE TABLE IF NOT EXISTS email_confirmations (
+  token_hash text PRIMARY KEY,
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  email text NOT NULL,
+  expires_at timestamptz NOT NULL
+);
 CREATE INDEX IF NOT EXISTS datasets_owner ON datasets (owner_id);
 CREATE INDEX IF NOT EXISTS visualizations_owner ON visualizations (owner_id);
 CREATE INDEX IF NOT EXISTS chat_viz ON chat_messages (viz_id, seq);

@@ -50,7 +50,7 @@ More: [design](docs/design.md), [testing](docs/testing.md), [deploying](docs/dep
 
 ## Known gaps
 
-- "Forgot password" doesn't work until a mail service is set up ([issue #1](https://github.com/joeflack4/vizpilot/issues/1)).
+- "Forgot password" doesn't work until a mail service is set up ([issue #1](https://github.com/joeflack4/vizpilot/issues/1)). Email addresses aren't confirmed until then either; once they are, [publishing needs it](docs/design.md#confirming-email-addresses).
 - Deleting an account doesn't remove the assistant service's records of its messages.
 - Google and GitHub sign-in are built but switched off until their client ids are set.
 - Email addresses aren't verified at sign-up.

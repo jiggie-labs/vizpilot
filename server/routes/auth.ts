@@ -3,11 +3,12 @@ import { Router, type RequestHandler } from 'express';
 import { z } from 'zod';
 import type { AuthProviders, User } from '../../shared/api';
 import { audit } from '../audit';
+import { confirmEmail, confirming, isUnconfirmed, markConfirmed, presentUser, sendConfirmation, takeMail } from '../auth/confirm';
 import { sendResetLink } from '../auth/email';
 import { authorizeUrl, clientFor, fetchProfile, type OAuthProfile, type Provider } from '../auth/oauth';
 import { hashPassword, passwordChecker } from '../auth/passwords';
 import { asking, finishCheck, RECHECK_STATE } from '../auth/recheck';
-import { cookieOptions, endSession, newToken, readCookie, sessionUser, sha256, startSession } from '../auth/sessions';
+import { cookieOptions, endSession, newToken, readCookie, requireUser, sessionUser, sha256, startSession } from '../auth/sessions';
 import type { Db } from '../db';
 import { HttpError, notFound } from '../http/errors';
 import { addressKey, limiters } from '../http/security';
@@ -23,11 +24,16 @@ const login = z.object({ email: z.string().trim().toLowerCase().max(254), passwo
 
 /**
  * The account for an OAuth sign-in: the linked one, the one with the same verified email that has no password, or a new one.
+ * Only a provider makes an account without a password, from an address it verified, so no account with an unproven address is
+ * ever joined. In each case the provider's verified address, if it is the account's, confirms it.
  */
 async function oauthUser(db: Db, provider: Provider, profile: OAuthProfile): Promise<{ userId: string } | { refused: string }> {
   return db.transaction(async (tx) => {
     const [linked] = await tx.query('SELECT user_id FROM oauth_accounts WHERE provider = $1 AND provider_user_id = $2', [provider, profile.providerUserId]);
-    if (linked) return { userId: linked.user_id as string };
+    if (linked) {
+      if (profile.email) await markConfirmed(tx, linked.user_id, profile.email);
+      return { userId: linked.user_id as string };
+    }
     if (!profile.email) return { refused: 'oauth_unverified' };
     const [existing] = await tx.query('SELECT id, password_hash FROM users WHERE email = $1', [profile.email]);
     // Nobody has shown that whoever set this password owns the address: sign-up doesn't check it. Joining would let them
@@ -38,6 +44,7 @@ async function oauthUser(db: Db, provider: Provider, profile: OAuthProfile): Pro
       await tx.query('INSERT INTO users (id, email, name) VALUES ($1,$2,$3)', [userId, profile.email, profile.name.slice(0, 80)]);
     }
     await tx.query('INSERT INTO oauth_accounts (provider, provider_user_id, user_id) VALUES ($1,$2,$3)', [provider, profile.providerUserId, userId]);
+    await markConfirmed(tx, userId, profile.email);
     return { userId };
   });
 }
@@ -62,7 +69,8 @@ export function authRoutes(services: Services) {
 
   router.get('/api/auth/me', async (req, res) => {
     const { maxRows, maxColumns, maxBytes } = config;
-    res.json({ user: await sessionUser(db, req), providers, limits: { maxRows, maxColumns, maxBytes } });
+    const user = await sessionUser(db, req);
+    res.json({ user: user && (await presentUser(db, config, user)), providers, limits: { maxRows, maxColumns, maxBytes } });
   });
 
   router.post('/api/auth/signup', limit('signup', 20, windowMs), async (req, res) => {
@@ -76,7 +84,9 @@ export function authRoutes(services: Services) {
     if (!rows.length) throw new HttpError(409, 'email_taken', 'You already have an account with that email. Please sign in.');
     await startSession(db, config, req, res, user.id);
     await audit(db, user.id, 'signup');
-    res.json({ user });
+    // The account works whatever becomes of the mail: there is a button to send another.
+    if (confirming(config)) await sendConfirmation(db, config, user, addressKey(req));
+    res.json({ user: await presentUser(db, config, user) });
   });
 
   router.post('/api/auth/login', byAddress, byLogin, async (req, res) => {
@@ -88,7 +98,7 @@ export function authRoutes(services: Services) {
     }
     await startSession(db, config, req, res, row!.id);
     await audit(db, row!.id, 'login');
-    res.json({ user: { id: row!.id, email: row!.email, name: row!.name } });
+    res.json({ user: await presentUser(db, config, row as User) });
   });
 
   router.post('/api/auth/logout', async (req, res) => {
@@ -105,7 +115,9 @@ export function authRoutes(services: Services) {
     const [user] = await db.query('SELECT id FROM users WHERE email = $1', [body.email]);
     if (user) await audit(db, user.id, 'password_reset_requested');
     // With no way to deliver a link there is none to make. In development it is handed back instead.
-    if (user && config.appUrl && (config.email || !config.production)) {
+    // However many networks ask, one inbox gets only so many. Past that the last link stays good, and the answer is the same.
+    const mayMail = async () => !config.email || takeMail(db, config, [{ name: 'reset-address', key: body.email, limit: 3, windowMs: 60 * 60_000 }]);
+    if (user && config.appUrl && (config.email || !config.production) && (await mayMail())) {
       const token = newToken();
       await db.query('DELETE FROM password_resets WHERE user_id = $1 OR expires_at < now()', [user.id]);
       await db.query('INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES ($1,$2,$3)', [
@@ -131,10 +143,31 @@ export function authRoutes(services: Services) {
       if (!row) return false;
       await tx.query('UPDATE users SET password_hash = $1 WHERE id = $2', [hash, row.user_id]);
       await tx.query('DELETE FROM sessions WHERE user_id = $1', [row.user_id]);
+      // Using a mailed link shows the address is theirs. Without email no link is mailed.
+      if (config.email) await markConfirmed(tx, row.user_id);
+      await tx.query('DELETE FROM email_confirmations WHERE user_id = $1', [row.user_id]);
       return row.user_id as string;
     });
     if (!done) throw new HttpError(400, 'bad_token', 'This reset link has expired or was already used. Ask for a new one.');
     await audit(db, done, 'password_reset');
+    res.json({ ok: true });
+  });
+
+  router.post('/api/auth/confirm/send', requireUser(db), async (req, res) => {
+    if (!confirming(config)) throw notFound();
+    if (!(await isUnconfirmed(db, config, req.user!.id))) return res.json({ ok: true });
+    const result = await sendConfirmation(db, config, req.user!, addressKey(req));
+    if (result === 'limited') throw new HttpError(429, 'too_many', 'Several emails were sent already. Check your inbox and spam folder, or try again later.');
+    if (result === 'failed') throw new HttpError(502, 'not_sent', 'The email could not be sent. Please try again later.');
+    res.json({ ok: true });
+  });
+
+  // A change, not a link that acts when opened: mail scanners open links. It needs no session and starts none.
+  router.post('/api/auth/confirm', limit('confirm', perAddress, windowMs, { failuresOnly: true }), async (req, res) => {
+    const body = z.object({ token: z.string().min(1).max(200) }).parse(req.body);
+    const userId = await confirmEmail(db, body.token);
+    if (!userId) throw new HttpError(400, 'bad_token', 'This link has expired or was already used. Sign in to check, or to ask for a new one.');
+    await audit(db, userId, 'email_confirmed');
     res.json({ ok: true });
   });
 
