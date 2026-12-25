@@ -85,6 +85,8 @@ const RETRY_MS = [100, 500];
 export interface Spent {
   usd: number;
   started: boolean;
+  /** The cost can't be learned any more, so the most a message may cost is counted. */
+  lost?: boolean;
 }
 
 export interface Share {
@@ -154,7 +156,8 @@ export async function takeShare(db: Db, secret: string, limits: ShareLimits, use
   return {
     async settle(spent) {
       const cost = spent ?? { usd: 0, started: true };
-      const messages = cost.usd > 0 || cost.started ? Math.min(MOST, Math.max(1, Math.ceil(cost.usd / limits.messageUsd - 0.001))) : 0;
+      const measured = cost.usd > 0 || cost.started ? Math.min(MOST, Math.max(1, Math.ceil(cost.usd / limits.messageUsd - 0.001))) : 0;
+      const messages = cost.lost ? limits.hold : measured;
       const write = () => db.transaction(async (tx) => {
         // No hold left: an earlier try was written after all. So a message is never counted twice.
         const mine = await tx.query('DELETE FROM assistant_holds WHERE id = $1 RETURNING key', [id]);

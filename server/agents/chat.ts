@@ -42,6 +42,10 @@ export function cleanMessage(text: string): string {
   return message;
 }
 
+/** True also when that can't be told, so that it counts as usual. */
+const accountExists = (db: Db, userId: string): Promise<boolean> =>
+  db.query('SELECT 1 FROM users WHERE id = $1', [userId]).then((rows) => rows.length > 0, () => true);
+
 const withNote = (reply: string, note: string) => (note ? `${reply.slice(0, MAX_REPLY - note.length - 2)}\n\n${note}` : reply);
 
 /**
@@ -81,9 +85,11 @@ export async function runChat(
       note = shareNote(share);
     } else {
       let spent: Spent | undefined;
+      let failed = false;
       try {
         content = await agents.reply({ userId, orgId, vizId, history, message, cost: (c) => (spent = c) });
       } catch (error) {
+        failed = true;
         console.warn(`The agent service gave no answer: ${error instanceof Error ? error.message : 'error'}`);
         // If it already changed something, say what, and don't change it a second time.
         const made = await added();
@@ -92,6 +98,11 @@ export async function runChat(
           content = `I made this change, but couldn't finish my answer: ${steps.map((s) => s.summary).join('; ')}.`;
         } else content = await builtinReply({ db, userId, vizId }, message);
       } finally {
+        // Deleting an account takes the service's record of a message with it, also one being answered. What that cost
+        // can't be learned then, and counting little would let someone use up the day by deleting and signing up again.
+        if (share && failed && !spent?.usd && (spent?.started ?? true) && !(await accountExists(db, userId))) {
+          spent = { usd: 0, started: true, lost: true };
+        }
         // The answer matters more than the count. If this fails, the hold stops counting by itself.
         await share?.settle(spent).catch((error) => console.warn(`The share could not be counted: ${error instanceof Error ? error.name : 'error'}`));
       }

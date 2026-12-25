@@ -227,3 +227,22 @@ async def test_it_starts_again_on_its_own_tables_and_clears_yesterday(database):
     async with serving(database) as api:
         assert [r["org_id"] for r in await api.db.fetch("SELECT org_id FROM agent_spend")] == ["bo"]
         assert len((await api.holds())["agent_runs"]) == 1
+
+
+@scenario
+async def test_what_the_app_is_answered_when_a_run_is_removed_under_it(database):
+    """server/agents/service.ts counts these in the day's shares."""
+    async with serving(database) as api:
+        api.model.hold = True
+        request_id = uuid.uuid4().hex
+        waiting = asyncio.create_task(api.ask("ann", request_id=request_id, wait=10))
+        await asyncio.wait_for(api.model.holding.wait(), 10)
+        assert (await api.forget("ann")).status_code == 200
+        api.model.release.set()
+        response = await waiting
+        assert (response.status_code, response.json()) == (404, {"error": "No such run"})
+        # The same request again, as after a dropped connection
+        assert (await api.ask("ann", request_id=request_id)).status_code == 500
+        stop = await api.http.post(f"/v1/runs/{'a' * 32}/stop", json={"by": "ann"}, headers={"X-Org-Id": "ann"})
+        assert stop.status_code == 404
+        assert (await api.holds())["agent_runs"] == []

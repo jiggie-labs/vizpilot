@@ -42,7 +42,7 @@ export function createApp({ db, config = loadConfig(), agents, webDir }: AppOpti
   app.use(headers(config));
   app.use(permissions);
   // Cloud Run gives this server processor time only while requests are in hand, so what is left over is done during them.
-  app.use((_req, _res, next) => {
+  app.use('/api', (_req, _res, next) => {
     void services.removals.sweep();
     next();
   });

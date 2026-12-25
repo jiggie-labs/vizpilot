@@ -56,11 +56,17 @@ ON CONFLICT DO NOTHING;
 
 It is done when `SELECT count(*) FROM agent_removals` gives 0.
 
-**Guests.** Their ids are recorded nowhere else, but all of their records are of finished messages. On the **agents'** database (`vizpilot-staging-agents-database-url` or `vizpilot-agents-database-url`). Look first, then delete; `agent_spend` is left alone:
+**Guests.** Their ids are recorded nowhere else, but all of their records are of finished messages. On the **agents'** database (`vizpilot-staging-agents-database-url` or `vizpilot-agents-database-url`). Note the time when both services were deployed, and **wait at least 10 minutes** after it: the delete leaves out newer records and ones still running, so that it can't touch a message being answered. Look first, then delete; `agent_spend` is left alone:
 
 ```sql
 SELECT count(*) FROM agent_runs WHERE org_id = 'guests' AND status <> 'running' AND created_at < now() - interval '10 minutes';
 DELETE FROM agent_runs WHERE org_id = 'guests' AND status <> 'running' AND created_at < now() - interval '10 minutes';
+```
+
+Then count what is left from before the deploy, with its time in place of the one below. **Repeat the delete until this gives 0** (a run that was cut off shows as running until the agent service is next up, which marks it failed within a minute or two):
+
+```sql
+SELECT count(*) FROM agent_runs WHERE org_id = 'guests' AND created_at < '2027-01-01 12:00:00+00';
 ```
 
 ## Taking a newer MultiPaaS
