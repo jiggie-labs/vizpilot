@@ -25,5 +25,6 @@ COPY --from=build /app/dist ./dist
 USER node
 EXPOSE 8080
 # The in-memory database is WebAssembly. Without this flag, optimizing it takes over 1 GB for a moment, and the container is killed.
-# Node gives itself about half of a 512 MB container for objects, which a few large uploads at once can use up.
-CMD ["node", "--liftoff-only", "--max-old-space-size=384", "dist/server/index.js"]
+# Node gives itself about half of a 512 MB container for objects, which a few large uploads at once can use up. Much more than this,
+# and the container itself runs out: at 384 it was killed under the same load.
+CMD ["node", "--liftoff-only", "--max-old-space-size=320", "dist/server/index.js"]
