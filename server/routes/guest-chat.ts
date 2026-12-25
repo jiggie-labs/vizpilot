@@ -4,14 +4,14 @@
  * for an account, and deleted before the answer is sent.
  */
 import { createHmac, randomUUID } from 'node:crypto';
-import { Router, type Request } from 'express';
+import { Router, type Request, type Response } from 'express';
 import multer from 'multer';
 import type { GuestAllowance } from '../../shared/api';
 import { runChat } from '../agents/chat';
 import { parseUpload } from '../datasets/parse';
-import { prepare } from '../datasets/store';
+import { dropRows, keepRows, prepare } from '../datasets/store';
 import { badRequest, HttpError } from '../http/errors';
-import { addressKey, limiter } from '../http/security';
+import { addressKey, limiters } from '../http/security';
 import { browserChart, restoreChart, type BrowserChart } from '../viz/restore';
 import { cleanMessage } from '../agents/chat';
 import type { Services } from './shared';
@@ -26,6 +26,7 @@ const AT_ONCE = 3;
 export function guestChatRoutes(services: Services) {
   const { db, config } = services;
   const router = Router();
+  const limit = limiters(services);
   const upload = multer({
     storage: multer.memoryStorage(),
     limits: { fileSize: config.maxBytes, files: 1, fields: 3, fieldSize: 1024 * 1024, parts: 4 },
@@ -40,19 +41,48 @@ export function guestChatRoutes(services: Services) {
   };
   const spent = () => new HttpError(403, 'guest_limit', 'You have used your free messages. Sign up or sign in to keep talking to the assistant.');
 
-  router.get('/api/guest/chat', limiter(120, 60_000), async (req, res) => {
+  router.get('/api/guest/chat', limit('guest-allowance', 120, 60_000), async (req, res) => {
     const allowance: GuestAllowance = { remaining: await left(who(req)), limit: GUEST_MESSAGES };
     res.json(allowance);
   });
 
-  router.post('/api/guest/chat', limiter(10, 60_000), async (req, res, next) => {
+  const receive = (req: Request, res: Response) =>
+    new Promise<void>((resolve, reject) => {
+      const late = setTimeout(() => {
+        // Answer, then hang up: the rest of the body is not wanted.
+        res.setHeader('Connection', 'close');
+        res.once('finish', () => req.destroy());
+        reject(new HttpError(408, 'too_slow', 'The upload took too long. Try a smaller file or a faster connection.'));
+      }, config.guestUploadMs);
+      upload(req, res, (error?: unknown) => {
+        clearTimeout(late);
+        if (error) reject(error);
+        else resolve();
+      });
+    });
+
+  // Attempts that came to nothing, counted before the file is read and apart from the free messages, so that a refused file
+  // costs none of those. Being busy (429) is not the sender's doing, and having no free message left (403) reads no file:
+  // that answer has to go on saying "sign up".
+  const refused = limit('guest-refused', 10, 60 * 60_000, { failuresOnly: true, succeeded: (status) => status < 400 || status === 429 || status === 403 });
+
+  router.post('/api/guest/chat', limit('guest-chat', 10, 60_000), refused, async (req, res) => {
     // Before the upload is read.
     if (!(await left(who(req)))) throw spent();
+    // Gone already: there is nothing to read, and the reading would never end.
+    if (req.socket.destroyed) return;
     if (running >= AT_ONCE) throw new HttpError(429, 'busy', 'The assistant is busy. Please try again in a moment.');
     running++;
-    res.once('close', () => { running--; });
-    next();
-  }, upload, async (req, res) => {
+    // Held until the work is over, not until the connection closes: the work goes on without its caller.
+    try {
+      await receive(req, res);
+      await turn(req, res);
+    } finally {
+      running--;
+    }
+  });
+
+  async function turn(req: Request, res: Response) {
     let chart: BrowserChart;
     try {
       chart = browserChart.parse(JSON.parse(String(req.body?.chart)));
@@ -67,6 +97,8 @@ export function guestChatRoutes(services: Services) {
 
     // Left over from a crash.
     await db.query(`DELETE FROM users WHERE id LIKE $1 AND created_at < now() - interval '10 minutes'`, [`${GUEST_PREFIX}%`]);
+    /** The guest's own upload, if this message brought one. */
+    let uploaded: string | null = null;
     try {
       await db.transaction(async (tx) => {
         await tx.query('INSERT INTO users (id, email, name) VALUES ($1,$2,$3)', [userId, `${userId}@guest.invalid`, 'Guest']);
@@ -75,6 +107,8 @@ export function guestChatRoutes(services: Services) {
           const table = parseUpload(Buffer.from(req.file.originalname, 'latin1').toString('utf8'), req.file.buffer, config);
           const { profile, rows, data } = prepare(table);
           datasetId = randomUUID();
+          uploaded = datasetId;
+          keepRows(db, datasetId, rows);
           await tx.query(
             `INSERT INTO datasets (id, owner_id, name, description, source, row_count, column_count, profile, data)
              VALUES ($1,$2,'Your data','',NULL,$3,$4,$5,$6)`,
@@ -99,9 +133,11 @@ export function guestChatRoutes(services: Services) {
         throw error;
       }
     } finally {
+      if (uploaded) dropRows(db, uploaded);
+      await db.query('DELETE FROM tool_calls WHERE user_id = $1', [userId]);
       await db.query('DELETE FROM users WHERE id = $1', [userId]);
     }
-  });
+  }
 
   return router;
 }

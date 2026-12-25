@@ -46,7 +46,7 @@ describe('uploads', () => {
     expect(await upload('a.csv', 'a,b,c,d,e,f\n1,2,3,4,5,6\n')).toBe(413);
     expect(await upload('a.csv', Buffer.alloc(10 * 1024 * 1024 + 1, 'a'))).toBe(413);
     const res = await ann.upload('a.csv', `n\n${'1\n'.repeat(21)}`);
-    expect(res.body.error.message).toBe('The file has 21 rows. The limit is 20.');
+    expect(res.body.error.message).toBe('The file has more than 20 rows. The limit is 20.');
   });
 
   it('will not delete a dataset in use, or a sample', async () => {

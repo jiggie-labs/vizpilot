@@ -52,7 +52,10 @@ describe('sign in', () => {
     const user = await signUp(t.app, 'dee@example.com');
     expect((await visitor(t.app).post('/api/auth/forgot', { email: 'nobody@example.com' })).body).toEqual({ ok: true });
     const res = await visitor(t.app).post('/api/auth/forgot', { email: 'dee@example.com' });
-    const token = new URL(res.body.devLink).searchParams.get('token')!;
+    // In the part after the #, which no server sees.
+    const link = new URL(res.body.devLink);
+    expect(link.search).toBe('');
+    const token = new URLSearchParams(link.hash.slice(1)).get('token')!;
     const [row] = await t.db.query('SELECT token_hash FROM password_resets');
     expect(row!.token_hash).not.toBe(token);
     const reset = (password: string) => visitor(t.app).post('/api/auth/reset', { token, password });
@@ -74,9 +77,8 @@ describe('sign in', () => {
 });
 
 describe('OAuth', () => {
-  it('signs in with a verified Google address and joins the account with that email', async () => {
+  it('signs in with a verified Google address, and finds the same account again', async () => {
     const o = await setup({ config: { google: { clientId: 'id', clientSecret: 'secret' } } });
-    const user = await signUp(o.app, 'gina@example.com');
     const start = await request(o.app).get('/api/auth/oauth/google/start');
     expect(start.status).toBe(302);
     const to = new URL(start.headers.location!);
@@ -90,7 +92,13 @@ describe('OAuth', () => {
     const back = await request(o.app).get(`/api/auth/oauth/google/callback?code=c&state=${state}`).set('Cookie', cookieFrom(start));
     expect(back.headers.location).toBe('/');
     const session = String(back.headers['set-cookie']).match(/vp_session=[^;]+/)![0];
-    expect((await visitor(o.app, session).get('/api/auth/me')).body.user.id).toBe(user.id);
+    const me = (await visitor(o.app, session).get('/api/auth/me')).body.user;
+    expect(me.email).toBe('gina@example.com');
+    const again = await request(o.app).get('/api/auth/oauth/google/start');
+    const repeat = await request(o.app).get(`/api/auth/oauth/google/callback?code=c&state=${new URL(again.headers.location!).searchParams.get('state')}`)
+      .set('Cookie', cookieFrom(again));
+    const second = String(repeat.headers['set-cookie']).match(/vp_session=[^;]+/)![0];
+    expect((await visitor(o.app, second).get('/api/auth/me')).body.user.id).toBe(me.id);
     fake.mockRestore();
     await o.db.close();
   });

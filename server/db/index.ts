@@ -78,6 +78,11 @@ async function memory(): Promise<Db> {
   };
 }
 
+/** Makes one person's changes that count something happen one after another. `tx` must be a transaction. */
+export async function lockUser(tx: Queryable, userId: string): Promise<void> {
+  await tx.query('SELECT id FROM users WHERE id = $1 FOR NO KEY UPDATE', [userId]);
+}
+
 export async function createDb(databaseUrl?: string): Promise<Db> {
   return databaseUrl ? postgres(databaseUrl) : memory();
 }

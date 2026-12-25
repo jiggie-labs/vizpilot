@@ -13,6 +13,7 @@ Shape charts of your own data by clicking, or by asking an assistant. Every chan
 - Step back and forward through the history. One chain: going back and changing something drops the later steps.
 - No account needed to try it: a guest's datasets, charts and history are saved in their browser. A guest gets two messages to the assistant for each IP address; more, and publishing, ask them to sign up or sign in, and their work moves into the account. See [what needs an account](docs/design.md#without-an-account).
 - Charts are private. Publish one to get a link that anyone can open without an account: a read-only copy of the chart, never the dataset. Unpublish to switch the link off.
+- Your account page: where you're signed in, sign out everywhere, download your data, delete the account. `/privacy` says what is kept.
 - Includes Treelike, a rewrite of Sigfried Gold's [TreeLike](https://sigfried.github.io/blog/treelike/) with column headers, a legend and hover details.
 
 ## Run it
@@ -49,7 +50,8 @@ More: [design](docs/design.md), [testing](docs/testing.md), [deploying](docs/dep
 
 ## Known gaps
 
-- "Forgot password" can't send email yet: no mail service is set up.
+- "Forgot password" doesn't work until a mail service is set up ([issue #1](https://github.com/joeflack4/vizpilot/issues/1)).
+- Deleting an account doesn't remove the assistant service's records of its messages.
 - Google and GitHub sign-in are built but switched off until their client ids are set.
 - Email addresses aren't verified at sign-up.
 - A guest's work is only as safe as the browser keeps it: clearing site data deletes it, and Safari may after a week without a visit.

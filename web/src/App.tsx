@@ -14,6 +14,8 @@ const HomePage = lazy(() => import('./pages/HomePage'));
 const DatasetPage = lazy(() => import('./pages/DatasetPage'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const PublicPage = lazy(() => import('./pages/PublicPage'));
+const AccountPage = lazy(() => import('./pages/AccountPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const EditorPage = lazy(() => import('./editor/EditorPage'));
 
 function Header() {
@@ -32,7 +34,9 @@ function Header() {
       </nav>
       {user ? (
         <>
-          <span className="user-name" title={user.email}>{user.name || user.email}</span>
+          <Link className="account-link" to="/account" title={user.email} aria-label={`Your account: ${user.name || user.email}`}>
+            <span className="user-name">{user.name || user.email}</span><span className="account-word">Account</span>
+          </Link>
           <button type="button" className="btn btn-quiet" onClick={leave}>Sign out</button>
         </>
       ) : (
@@ -108,6 +112,8 @@ export function App() {
         <Route path="/datasets/:id" element={<DatasetPage />} />
         <Route path="/charts" element={<GalleryPage />} />
         <Route path="/v/:id" element={<EditorPage />} />
+        <Route path="/account" element={<AccountPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

@@ -5,7 +5,7 @@ import { ApiError, api } from '../lib/api';
 import { keepReturnPath } from '../lib/cache';
 import { guestWork } from '../lib/guest/move';
 import { useTitle } from '../lib/hooks';
-import { Brand, LoadError, useSubmit } from '../ui/bits';
+import { Brand, LoadError, Spinner, useSubmit } from '../ui/bits';
 
 const MIN_PASSWORD = 8;
 
@@ -14,6 +14,7 @@ const OAUTH_ERRORS: Record<string, string> = {
   oauth_unavailable: 'That way of signing in is not set up here yet. Use your email and password.',
   oauth_state: 'That sign-in took too long or was opened in another browser. Try again.',
   oauth_unverified: 'That account has no verified email address. Verify it there first, or use your email and password.',
+  oauth_use_password: 'An account with that email address already signs in with a password. Sign in with your email and password.',
 };
 
 function AuthCard({ title, children }: { title: string; children: ReactNode }) {
@@ -24,6 +25,7 @@ function AuthCard({ title, children }: { title: string; children: ReactNode }) {
         <Brand />
         <h1>{title}</h1>
         {children}
+        <p className="auth-links"><Link to="/privacy">Privacy</Link></p>
       </div>
     </main>
   );
@@ -135,17 +137,16 @@ export function ForgotPage() {
   const [email, setEmail] = useState('');
   const [done, setDone] = useState<{ devLink?: string } | null>(null);
   const { busy, error, submit } = useSubmit(async () => setDone(await api.forgot(email)));
+  // Without email there is no safe way to get a link to its owner. A development server hands it back instead.
+  const possible = providers.email || import.meta.env.DEV;
   return (
     <AuthCard title="Reset your password">
-      {!loading && !providers.email && (
-        <div className="notice">This preview can't send email yet, so the reset link won't reach your inbox. Ask for a reset below, then contact the owner, who can give you the link.</div>
-      )}
-      {done ? (
+      {loading ? <Spinner /> : !possible ? (
+        <div className="notice">Resetting a password doesn't work yet, because this app can't send email.</div>
+      ) : done ? (
         <div className="notice" role="status">
           <span>
-            {providers.email
-              ? 'If there is an account with that address, a reset link is on its way. It works for one hour.'
-              : 'Request saved. Contact the owner of this app for your reset link. It works for one hour.'}
+            If there is an account with that address, a reset link is on its way. It works for one hour.
             {done.devLink && <> <a href={done.devLink}>Open the reset link (development only)</a></>}
           </span>
         </div>
@@ -153,7 +154,7 @@ export function ForgotPage() {
         <form onSubmit={submit}>
           <Email value={email} onChange={setEmail} />
           {error && <LoadError message={error} />}
-          <button className="btn btn-primary wide" disabled={busy}>{providers.email ? 'Email me a reset link' : 'Ask for a reset link'}</button>
+          <button className="btn btn-primary wide" disabled={busy}>Email me a reset link</button>
         </form>
       )}
       <p className="auth-links"><Link to="/signin">Back to sign in</Link></p>
@@ -163,7 +164,9 @@ export function ForgotPage() {
 
 export function ResetPage() {
   const [params] = useSearchParams();
-  const token = params.get('token') ?? '';
+  // After the #, so that it is never sent to the server with the page. Older links have it after the ?.
+  const { hash } = useLocation();
+  const token = new URLSearchParams(hash.slice(1)).get('token') ?? params.get('token') ?? '';
   const [password, setPassword] = useState('');
   const [done, setDone] = useState(false);
   const { busy, error, submit } = useSubmit(async () => { await api.reset(token, password); setDone(true); });

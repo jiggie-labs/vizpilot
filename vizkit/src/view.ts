@@ -311,8 +311,8 @@ function hierarchyView(state: VizState, spec: ChartSpec, rows: Row[], profile: D
   const total = { value: aggregateRows(usable, state.aggregate, y) ?? 0, rows: usable.length };
   const ratio = (value: number, own: number, of: { value: number; rows: number }) => (byValue ? (of.value ? value / of.value : 0) : own / of.rows);
 
-  function build(own: Row[], name: string, path: string, depth: number, parent: { value: number; rows: number }): TreeNode {
-    const value = aggregateRows(own, state.aggregate, y) ?? 0;
+  // `value` is given where it is already known, so that each node's rows are combined once.
+  function build(own: Row[], name: string, path: string, depth: number, parent: { value: number; rows: number }, value = aggregateRows(own, state.aggregate, y) ?? 0): TreeNode {
     const node: TreeNode = {
       name, path, level: depth ? levels[depth - 1]! : null, depth, value, rows: own.length,
       share: ratio(value, own.length, total), shareOfParent: depth ? ratio(value, own.length, parent) : 1,
@@ -325,7 +325,7 @@ function hierarchyView(state: VizState, spec: ChartSpec, rows: Row[], profile: D
     const marks = sortMarks([...members].map(([child, childRows]) => ({ name: child, value: aggregateRows(childRows, state.aggregate, y) ?? 0, rows: childRows })), state.sort);
     const kept = marks.slice(0, state.limit ?? undefined);
     node.hiddenChildren = marks.length - kept.length;
-    node.children = kept.map((m) => build(m.rows, m.name, path ? `${path} / ${m.name}` : m.name, depth + 1, node));
+    node.children = kept.map((m) => build(m.rows, m.name, path ? `${path} / ${m.name}` : m.name, depth + 1, node, m.value));
     return node;
   }
 

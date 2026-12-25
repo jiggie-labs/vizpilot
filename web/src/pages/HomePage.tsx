@@ -144,6 +144,8 @@ export default function HomePage() {
         ) : <Empty>No datasets yet. Upload one above.</Empty>}
       </section>
 
+      <p className="muted"><Link to="/privacy">Privacy: what VizPilot keeps, and where it goes</Link></p>
+
       {renaming && (
         <RenameDialog name={renaming.name} onClose={() => setRenaming(null)} onRename={async (name) => { await api.renameViz(renaming.id, name); vizs.reload(); }} />
       )}

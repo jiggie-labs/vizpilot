@@ -5,12 +5,13 @@ import type { Visualization } from '../../shared/api';
 import { defaultState, getChartSpec, parseActions, recommendCharts } from 'vizkit';
 import { MAX_VISUALIZATIONS } from '../../shared/parse';
 import { cleanMessage, runChat } from '../agents/chat';
+import { audit } from '../audit';
 import { requireUser } from '../auth/sessions';
 import { findDataset } from '../datasets/store';
-import type { DbRow, Queryable } from '../db';
+import { lockUser, type DbRow, type Queryable } from '../db';
 import { emitChanged, onChanged } from '../events';
 import { badRequest, HttpError } from '../http/errors';
-import { limiter } from '../http/security';
+import { limiters } from '../http/security';
 import { once } from '../imports';
 import { appendStep, bumpRev, findOwnViz, findViz, fullViz, insertStep, listVisualizations, setHead } from '../viz/store';
 import { publish, unpublish } from '../viz/publish';
@@ -18,6 +19,8 @@ import { browserChart, restoreChart, vizName as name } from '../viz/restore';
 import type { Services } from './shared';
 
 const HEARTBEAT_MS = 25_000;
+/** Open live-update streams for one account. Each holds one of the server's few request slots. */
+const MAX_STREAMS = 8;
 
 const rev = z.number().int();
 const imported = browserChart.extend({ clientId: z.string().min(1).max(100) });
@@ -25,11 +28,15 @@ const imported = browserChart.extend({ clientId: z.string().min(1).max(100) });
 export function visualizationRoutes(services: Services) {
   const { db } = services;
   const router = Router();
+  const limit = limiters(services);
+  const streams = new Map<string, number>();
   const signedIn = requireUser(db);
   const base = '/api/visualizations';
   const id = (req: { params: Record<string, unknown> }) => String(req.params.id);
 
+  /** `q` must be a transaction, so that requests sent together can't get past the limit. */
   async function checkRoom(q: Queryable, userId: string) {
+    await lockUser(q, userId);
     const [row] = await q.query('SELECT count(*) AS n FROM visualizations WHERE owner_id = $1', [userId]);
     if (Number(row!.n) >= MAX_VISUALIZATIONS) {
       throw new HttpError(409, 'limit', `You can keep at most ${MAX_VISUALIZATIONS} visualizations. Delete one first.`);
@@ -52,13 +59,13 @@ export function visualizationRoutes(services: Services) {
   router.post(base, signedIn, async (req, res) => {
     const body = z.object({ datasetId: z.string().max(100), chartType: z.string().max(50).optional(), name: name.optional() }).parse(req.body);
     const userId = req.user!.id;
-    await checkRoom(db, userId);
     const dataset = await findDataset(db, body.datasetId, userId);
     const chartType = body.chartType ?? recommendCharts(dataset.profile)[0]?.chartType ?? 'bar';
     const spec = getChartSpec(chartType);
     const state = defaultState(chartType, dataset.profile);
     const vizId = randomUUID();
     const visualization = await db.transaction(async (tx) => {
+      await checkRoom(tx, userId);
       await tx.query(
         'INSERT INTO visualizations (id, owner_id, dataset_id, name, chart_type) VALUES ($1,$2,$3,$4,$5)',
         [vizId, userId, dataset.id, body.name ?? `${spec.name} of ${dataset.name}`.slice(0, 120), chartType],
@@ -69,13 +76,17 @@ export function visualizationRoutes(services: Services) {
     res.json({ visualization });
   });
 
-  router.post(`${base}/import`, signedIn, limiter(400, 10 * 60_000, { key: (req) => req.user!.id }), async (req, res) => {
+  router.post(`${base}/import`, signedIn, limit('import', 400, 10 * 60_000, { key: (req) => req.user!.id }), async (req, res) => {
     const body = imported.parse(req.body);
     const userId = req.user!.id;
-    const vizId = await db.transaction((tx) => once(tx, userId, body.clientId, 'visualizations', async (newId) => {
-      await checkRoom(tx, userId);
-      await restoreChart(tx, userId, newId, body);
-    }, randomUUID()));
+    const vizId = await db.transaction(async (tx) => {
+      // Before `once` writes anything that points at the account.
+      await lockUser(tx, userId);
+      return once(tx, userId, body.clientId, 'visualizations', async (newId) => {
+        await checkRoom(tx, userId);
+        await restoreChart(tx, userId, newId, body);
+      }, randomUUID());
+    });
     res.json({ visualization: await fullViz(db, vizId, userId) });
   });
 
@@ -99,6 +110,7 @@ export function visualizationRoutes(services: Services) {
     const viz = await findOwnViz(db, id(req), req.user!.id);
     await db.query('DELETE FROM visualizations WHERE id = $1 AND owner_id = $2', [viz.id, req.user!.id]);
     emitChanged(viz.id, viz.rev + 1);
+    await audit(db, req.user!.id, 'visualization_deleted');
     res.json({ ok: true });
   });
 
@@ -107,8 +119,9 @@ export function visualizationRoutes(services: Services) {
     const userId = req.user!.id;
     const copyId = randomUUID();
     const visualization = await db.transaction(async (tx): Promise<Visualization> => {
-      const source = await findViz(tx, id(req), userId, true);
+      // The account before the chart, which is the order that deleting the account takes them in.
       await checkRoom(tx, userId);
+      const source = await findViz(tx, id(req), userId, true);
       const copyName = body.name ?? (source.owner_id === null ? source.name : `Copy of ${source.name}`).slice(0, 120);
       await tx.query(
         `INSERT INTO visualizations (id, owner_id, dataset_id, name, description, chart_type, head)
@@ -132,7 +145,7 @@ export function visualizationRoutes(services: Services) {
     res.json({ visualization });
   });
 
-  router.post(`${base}/:id/actions`, signedIn, limiter(240, 60_000, { key: (req) => req.user!.id }), async (req, res) => {
+  router.post(`${base}/:id/actions`, signedIn, limit('actions', 240, 60_000, { key: (req) => req.user!.id }), async (req, res) => {
     const body = z.object({ rev, actions: z.array(z.unknown()).min(1).max(20) }).parse(req.body);
     const actions = parseActions(body.actions);
     const userId = req.user!.id;
@@ -161,7 +174,7 @@ export function visualizationRoutes(services: Services) {
     res.json({ visualization });
   });
 
-  router.post(`${base}/:id/chat`, signedIn, limiter(20, 60_000, { key: (req) => req.user!.id }), async (req, res) => {
+  router.post(`${base}/:id/chat`, signedIn, limit('chat', 20, 60_000, { key: (req) => req.user!.id }), async (req, res) => {
     const body = z.object({ rev, message: z.string().max(2000) }).parse(req.body);
     const message = cleanMessage(body.message);
     const userId = req.user!.id;
@@ -195,10 +208,11 @@ export function visualizationRoutes(services: Services) {
       return { visualization: await fullViz(tx, viz.id, userId), newRev };
     });
     emitChanged(vizId, newRev);
+    await audit(db, userId, given === null ? 'unpublished' : 'published');
     return visualization;
   }
 
-  router.post(`${base}/:id/publish`, signedIn, limiter(30, 60_000, { key: (req) => req.user!.id }), async (req, res) => {
+  router.post(`${base}/:id/publish`, signedIn, limit('publish', 30, 60_000, { key: (req) => req.user!.id }), async (req, res) => {
     const body = z.object({ rev }).parse(req.body);
     res.json({ visualization: await setPublic(id(req), req.user!.id, body.rev) });
   });
@@ -209,7 +223,13 @@ export function visualizationRoutes(services: Services) {
   });
 
   router.get(`${base}/:id/events`, signedIn, async (req, res) => {
-    const viz = await findViz(db, id(req), req.user!.id);
+    const userId = req.user!.id;
+    const viz = await findViz(db, id(req), userId);
+    const open = streams.get(userId) ?? 0;
+    if (open >= MAX_STREAMS) throw new HttpError(429, 'too_many', 'Too many open tabs. Close one and try again.');
+    // Closed while we looked: 'close' has already happened and would never give the place back.
+    if (req.socket.destroyed) return;
+    streams.set(userId, open + 1);
     res.writeHead(200, {
       'Content-Type': 'text/event-stream; charset=utf-8',
       'Cache-Control': 'no-store',
@@ -222,6 +242,9 @@ export function visualizationRoutes(services: Services) {
     res.on('close', () => {
       clearInterval(heartbeat);
       off();
+      const left = (streams.get(userId) ?? 1) - 1;
+      if (left) streams.set(userId, left);
+      else streams.delete(userId);
     });
   });
 

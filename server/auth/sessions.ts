@@ -30,17 +30,42 @@ export function readCookie(req: Request, name: string): string | null {
 
 export const cookieOptions = (config: Config): CookieOptions => ({ httpOnly: true, sameSite: 'lax', secure: config.production, path: '/' });
 
-export async function startSession(q: Queryable, config: Config, res: Response, userId: string): Promise<void> {
+/** "Firefox on Windows". Only this much of the browser's description of itself is kept. */
+export function deviceLabel(userAgent: string | undefined): string {
+  const ua = userAgent ?? '';
+  const browser = [['Edg', 'Edge'], ['OPR/', 'Opera'], ['Firefox/', 'Firefox'], ['FxiOS', 'Firefox'], ['CriOS', 'Chrome'], ['Chrome/', 'Chrome'], ['Safari/', 'Safari']]
+    .find(([mark]) => ua.includes(mark!))?.[1];
+  const system = [['iPhone', 'iPhone'], ['iPad', 'iPad'], ['Android', 'Android'], ['Windows', 'Windows'], ['Mac OS X', 'Mac'], ['CrOS', 'ChromeOS'], ['Linux', 'Linux']]
+    .find(([mark]) => ua.includes(mark!))?.[1];
+  return browser ? `${browser}${system ? ` on ${system}` : ''}` : 'Unknown browser';
+}
+
+/** What a session is called outside the server. It can't be turned back into the cookie. */
+export const sessionHandle = (storedId: string) => storedId.slice(0, 16);
+
+export const currentSession = (req: Request): string | null => {
+  const token = readCookie(req, SESSION_COOKIE);
+  return token ? sessionHandle(sha256(token)) : null;
+};
+
+export async function startSession(q: Queryable, config: Config, req: Request, res: Response, userId: string): Promise<void> {
   const token = newToken();
   await q.query('DELETE FROM sessions WHERE expires_at < now()');
-  await q.query('INSERT INTO sessions (id, user_id, expires_at) VALUES ($1,$2,$3)', [sha256(token), userId, new Date(Date.now() + TTL_MS)]);
+  await q.query('INSERT INTO sessions (id, user_id, expires_at, device) VALUES ($1,$2,$3,$4)', [
+    sha256(token), userId, new Date(Date.now() + TTL_MS), deviceLabel(req.headers['user-agent']),
+  ]);
   res.cookie(SESSION_COOKIE, token, { ...cookieOptions(config), maxAge: TTL_MS });
 }
 
-export async function endSession(q: Queryable, config: Config, req: Request, res: Response): Promise<void> {
+export const clearSessionCookie = (config: Config, res: Response) => void res.clearCookie(SESSION_COOKIE, cookieOptions(config));
+
+/** Returns whose session it was, if there was one. */
+export async function endSession(q: Queryable, config: Config, req: Request, res: Response): Promise<string | null> {
   const token = readCookie(req, SESSION_COOKIE);
-  res.clearCookie(SESSION_COOKIE, cookieOptions(config));
-  if (token) await q.query('DELETE FROM sessions WHERE id = $1', [sha256(token)]);
+  clearSessionCookie(config, res);
+  if (!token) return null;
+  const [ended] = await q.query('DELETE FROM sessions WHERE id = $1 RETURNING user_id', [sha256(token)]);
+  return ended?.user_id ?? null;
 }
 
 export async function sessionUser(q: Queryable, req: Request): Promise<User | null> {

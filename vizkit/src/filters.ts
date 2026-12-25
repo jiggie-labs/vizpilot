@@ -6,6 +6,11 @@ import { VizError, type Cell, type ColumnProfile, type DatasetProfile, type Filt
 
 export const FILTER_OPS: FilterOp[] = ['in', 'not_in', 'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'between', 'contains'];
 const RANGE_OPS: FilterOp[] = ['gt', 'gte', 'lt', 'lte', 'between'];
+/**
+ * "contains" searches inside every cell, and the time a search can take grows with the length of what is looked for. A chart
+ * saved with longer text still opens: it says this instead of searching, and the filter can be removed.
+ */
+export const MAX_CONTAINS = 200;
 
 /** Turns a filter value into the column's own type, so "1990" works on a number column and "yes" on a boolean one. */
 function toCell(value: unknown, column: ColumnProfile): Cell {
@@ -54,6 +59,9 @@ export function normalizeFilter(filter: Filter, profile: DatasetProfile): Filter
   if (op === 'contains') {
     const text = Array.isArray(filter.value) ? filter.value[0] : filter.value;
     if (text === null || text === undefined || String(text) === '') throw new VizError('"contains" needs some text to look for.');
+    if (String(text).length > MAX_CONTAINS) {
+      throw new VizError(`"contains" can look for at most ${MAX_CONTAINS} characters, and the filter on "${column.name}" has more. Use shorter text, or remove that filter.`);
+    }
     return { column: column.name, op, value: String(text) };
   }
   const values = (Array.isArray(filter.value) ? filter.value : [filter.value]).map((v) => knownSpelling(toCell(v, column), column));
@@ -117,7 +125,24 @@ function matcher(filter: Filter, column: ColumnProfile | undefined): (v: Cell) =
     case 'between': return (v) => v !== null && compare(v, values[0]!) >= 0 && compare(v, values[1]!) <= 0;
     default: {
       const keys = new Set(values.map(key));
-      const has = isDate ? (v: Cell) => (v === null ? keys.has(key(null)) : values.some((b) => b !== null && compare(v, b) === 0)) : (v: Cell) => keys.has(key(v));
+      let has = (v: Cell) => keys.has(key(v));
+      if (isDate) {
+        // A date matches as much of it as was given. Grouped by length, so that a long list costs no more for each row.
+        const byLength = new Map<number, Set<string>>();
+        for (const b of values) {
+          if (b === null) continue;
+          const bound = String(b);
+          const same = byLength.get(bound.length);
+          if (same) same.add(bound);
+          else byLength.set(bound.length, new Set([bound]));
+        }
+        has = (v) => {
+          if (v === null) return keys.has(key(null));
+          const date = String(v);
+          for (const [length, bounds] of byLength) if (bounds.has(date.slice(0, length))) return true;
+          return false;
+        };
+      }
       return op === 'in' || op === 'eq' ? has : (v) => !has(v);
     }
   }

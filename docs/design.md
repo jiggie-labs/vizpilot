@@ -84,11 +84,20 @@ Tables (all ids are UUID text, times `timestamptz`):
 | `agent_turns` | user_id primary key, viz_id, started_at. The chat a user has in flight, so a tool call knows its visualization |
 | `imports` | user_id, client_id, target_id. What was brought over from a browser, so asking twice saves once |
 | `guest_chats` | address (hashed), used. Assistant messages sent without an account |
+| `tool_calls` | key, answer, user_id. Changes already made for the agent service, kept a day |
+| `rate_limits` | key (limit's name and a keyed hash), hits, reset_at |
+| `audit_log` | at, user_id, action. No personal content, and no reference to `users`, so it outlives the account |
 
-- Sign-in: email + password (scrypt), a random session id in an HttpOnly, Secure, SameSite=Lax cookie, 30 days. Google and GitHub OAuth (authorization code, `state` in a short cookie) when `GOOGLE_CLIENT_ID`/`_SECRET` or `GITHUB_CLIENT_ID`/`_SECRET` are set. An OAuth sign-in with a verified email joins the account with that email.
+`sessions` also has `created_at` and `device` ("Firefox on Windows"), both empty for sign-ins from before they were recorded. The schema only ever grows, so an older release can run against it.
+
+- Sign-in: email + password (scrypt), a random session id in an HttpOnly, Secure, SameSite=Lax cookie, 30 days. Google and GitHub OAuth (authorization code, `state` in a short cookie) when `GOOGLE_CLIENT_ID`/`_SECRET` or `GITHUB_CLIENT_ID`/`_SECRET` are set. An OAuth sign-in with a verified email joins the account with that email only if that account has no password: sign-up doesn't check addresses, so whoever set a password may not own it ([issue #3](https://github.com/joeflack4/vizpilot/issues/3)).
 - The account page is `/signup`; `/signin` is linked from it (`/login` redirects). Signing up with a taken address answers `409 email_taken`, and the page moves to sign-in with the address filled in. This tells the caller the address has an account, so sign-up is limited to 20 an address in 15 minutes.
-- Forgot password: a single-use token, 1 hour. Sent with Resend when `RESEND_API_KEY` and `MAIL_FROM` are set. Otherwise the link is only written to the server log (in development it is also returned as `devLink`).
+- Forgot password: a single-use token, 1 hour. Sent with Resend when `RESEND_API_KEY` and `MAIL_FROM` are set. Without them no link is made, and reset doesn't work (in development the link is returned as `devLink`). A link is never logged, and its token is after the `#`, so it isn't in request logs either.
 - Changes need `X-Requested-With: vizpilot` (stops cross-site forms) and are rate limited. Helmet, no `X-Powered-By`, `robots.txt` disallows all.
+- Rate limits are counted in the database (`server/http/limit-store.ts`), so they hold across instances and restarts. The guest assistant's three places and the live-update streams (8 an account) are per instance, because they guard that instance's memory and request slots.
+- CSP: everything from the site itself. Inline `<style>` elements and style attributes are allowed because Observable Plot draws with both; `style-src` itself, scripts, frames and workers are not loosened.
+- Account (`server/routes/account.ts`, `/account`): sessions with sign-out one or everywhere; a JSON export, streamed; deletion, confirmed by typing the email and the password. Deletion and everything that adds to an account lock the `users` row first, so they can't deadlock. Deletion doesn't reach the agent service's own database.
+- `/privacy` says what is kept and where it goes. Change it with the code.
 - History: `POST .../actions` deletes steps with idx > head, appends one step, sets head to it. A chat message whose steps were deleted gets `steps_discarded = true`. `POST .../head` only moves the pointer.
 - Seeds: at startup, upsert the shared datasets from `data/datasets/*.csv` + `data/datasets/index.json`, and the examples from `data/examples/*.json`, by fixed ids.
 
@@ -113,7 +122,7 @@ Nothing else does. Public pages (`/p/:slug`) never did.
 
 - Each message carries the chart and, for an upload, the file. The server saves them under a throwaway `guest-…` user, runs the same chat turn and tools as for an account, and deletes it all before answering. The conversation lives in the browser, and moves into the account with the chart.
 - At the agent service all guests are one company, `guests`, so together they can spend at most one account's daily limit, and can't use up what accounts have. The built-in assistant answers after that.
-- At most three guest turns run at once.
+- At most three guest turns run at once. A message that takes over 30 seconds to arrive is refused, and an address gets 10 failed attempts an hour.
 
 **Moving into an account** (`web/src/lib/guest/move.ts`), on sign-up, sign-in, or any later start with work still in the browser:
 
@@ -153,4 +162,8 @@ Tools (the same functions for both providers, in `server/agents/tools.ts`):
 
 ## Limits
 
-Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`). 30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, and the agent service's own daily dollar limit.
+Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`), text only. Before Papa Parse or `JSON.parse` sees a file, a pass that keeps only counts refuses what would cost too much (`shared/csv-guard.ts` reads delimited text by Papa's own rules, and a test holds the two together: check it when Papa is upgraded). Also refused: a cell over 1 MB, a row over 10,000 cells, over 2 million cells or 100,000 blank lines. A cell over 100 characters is never tried as a number or date.
+
+A chart holds at most 50 filters, 500 values in one filter, 200 characters to look for with "contains", 5,000 characters of filters, 500 folded nodes (or 5,000 characters of them) and 500 steps, and the actions of one step are at most 8,000 characters (`MAX_*` in `vizkit/src/actions.ts` and `shared/parse.ts`): every filter tests every row, and every step keeps a copy of the settings. A chart already past a limit opens, and can be made smaller.
+
+30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, and the agent service's own daily dollar limit.

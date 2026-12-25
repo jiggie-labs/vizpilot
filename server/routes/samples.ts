@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { recommendCharts } from 'vizkit';
 import { loadRows, SUMMARY_COLUMNS, toDataset, toSummary } from '../datasets/store';
 import { notFound } from '../http/errors';
-import { limiter } from '../http/security';
+import { limiters } from '../http/security';
 import { fullViz, listVisualizations } from '../viz/store';
 import type { Services } from './shared';
 
@@ -10,9 +10,10 @@ import type { Services } from './shared';
 const NOBODY = '';
 
 /** What someone without an account may read. Nothing here writes, and nothing a user made can be reached. */
-export function sampleRoutes({ db }: Services) {
+export function sampleRoutes(services: Services) {
+  const { db } = services;
   const router = Router();
-  const limit = limiter(600, 60_000);
+  const limit = limiters(services)('samples', 600, 60_000);
   const base = '/api/samples';
 
   const sample = async (id: string) => {

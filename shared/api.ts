@@ -191,3 +191,20 @@ export interface PublicChart {
  */
 
 export type { ChartView, DatasetProfile, Recommendation, Row, VizAction, VizState };
+
+export interface AccountInfo extends User {
+  createdAt: string;
+  /** False: signs in only with Google or GitHub. */
+  hasPassword: boolean;
+}
+
+/** One place an account is signed in. */
+export interface SessionInfo {
+  id: string;
+  /** The one asking. */
+  current: boolean;
+  /** Null for a sign-in from before this was recorded. */
+  device: string | null;
+  signedInAt: string | null;
+  expiresAt: string;
+}

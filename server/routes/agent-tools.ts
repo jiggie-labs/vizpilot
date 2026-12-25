@@ -43,7 +43,7 @@ export function agentToolRoutes({ db, config }: Services) {
     }
     const callKey = CHANGING_TOOLS.has(name) ? pass.key : null;
     if (callKey) {
-      const [earlier] = await db.query('SELECT answer FROM tool_calls WHERE key = $1', [callKey]);
+      const [earlier] = await db.query('SELECT answer FROM tool_calls WHERE key = $1 AND (user_id = $2 OR user_id IS NULL)', [callKey, pass.userId]);
       if (earlier) {
         res.type('application/json').send(earlier.answer);
         return;
@@ -60,7 +60,9 @@ export function agentToolRoutes({ db, config }: Services) {
       let answer = JSON.stringify(await tool({ db, userId: pass.userId, vizId: turn.viz_id }, args));
       // Never an error after a change: the service would think nothing happened.
       if (Buffer.byteLength(answer) > MAX_ANSWER) answer = JSON.stringify({ note: 'Done, but the description is too long to send.' });
-      if (callKey) await db.query('INSERT INTO tool_calls (key, answer) VALUES ($1,$2) ON CONFLICT (key) DO NOTHING', [callKey, answer]);
+      if (callKey) await db.query('INSERT INTO tool_calls (key, answer, user_id) VALUES ($1,$2,$3) ON CONFLICT (key) DO NOTHING', [
+        callKey, answer, pass.userId,
+      ]);
       res.type('application/json').send(answer);
     } catch (error) {
       if (error instanceof VizError || (error instanceof HttpError && error.status < 500)) res.status(422).json({ error: error.message });

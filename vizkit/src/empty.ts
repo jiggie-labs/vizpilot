@@ -42,14 +42,21 @@ function range(column: string, profile: DatasetProfile): string {
 
 /** Which filter leaves nothing. */
 function filtersReason(state: VizState, rows: Row[], profile: DatasetProfile): string {
-  const at = state.filters.findIndex((_, i) => !filterRows(rows, state.filters.slice(0, i + 1), profile).length);
+  // One filter at a time on what the ones before it left, so that the rows are gone through once, not once for each filter.
+  let remaining = rows;
+  let at = 0;
+  for (; at < state.filters.length - 1; at++) {
+    const next = filterRows(remaining, [state.filters[at]!], profile);
+    if (!next.length) break;
+    remaining = next;
+  }
   const culprit = state.filters[at]!;
   const name = quoted(filterText(culprit));
   if (!filterRows(rows, [culprit], profile).length) {
     return `No rows match the filter ${name}: not one of the ${plural(rows.length, 'row')} in the dataset does.${range(culprit.column, profile)} Remove or change that filter.`;
   }
   const before = state.filters.slice(0, at);
-  const left = filterRows(rows, before, profile).length;
+  const left = remaining.length;
   return `No rows match the filters together. ${plural(left, 'row')} ${left === 1 ? 'matches' : 'match'} ${quoted(before.map(filterText).join('; '))}, and adding ${name} removes ${left === 1 ? 'it' : 'all of them'}. Remove or loosen one of these.`;
 }
 

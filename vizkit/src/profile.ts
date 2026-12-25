@@ -8,15 +8,26 @@ const BLANK_IN_TYPED = /^\s*(na|none|-|–|\.|\?|missing|unknown)\s*$/i;
 const YES = /^(true|yes)$/i;
 const NO = /^(false|no)$/i;
 
+/**
+ * No number, date or blank word is longer. Some of the patterns here take time that grows with the square of the text's
+ * length, so longer cells must never reach them.
+ */
+const LONGEST_TYPED = 100;
+const matches = (pattern: RegExp, v: string): boolean => {
+  const text = v.trim();
+  return text.length <= LONGEST_TYPED && pattern.test(text);
+};
+
 const isBlank = (v: unknown): boolean =>
-  v === null || v === undefined || (typeof v === 'number' && !Number.isFinite(v)) || (typeof v === 'string' && BLANK.test(v));
-const isTypedBlank = (v: unknown): boolean => isBlank(v) || (typeof v === 'string' && BLANK_IN_TYPED.test(v));
+  v === null || v === undefined || (typeof v === 'number' && !Number.isFinite(v)) || (typeof v === 'string' && matches(BLANK, v));
+const isTypedBlank = (v: unknown): boolean => isBlank(v) || (typeof v === 'string' && matches(BLANK_IN_TYPED, v));
 
 /** Reads "1,234.5", "$12", "45%", "(3)" and plain numbers. Codes with leading zeros, such as "02139", are not numbers. */
 export function parseNumber(v: unknown): number | null {
   if (typeof v === 'number') return Number.isFinite(v) ? v : null;
   if (typeof v !== 'string') return null;
   let s = v.trim();
+  if (s.length > LONGEST_TYPED) return null;
   if (/^[-+]?0\d/.test(s)) return null;
   let sign = 1;
   if (/^\(.+\)$/.test(s)) {
@@ -43,6 +54,7 @@ export function parseDate(v: unknown, dayFirst = false): string | null {
   if (v instanceof Date) return Number.isNaN(v.getTime()) ? null : v.toISOString();
   if (typeof v !== 'string') return null;
   const s = v.trim();
+  if (s.length > LONGEST_TYPED) return null;
   let m = /^(\d{4})[-/.](\d{1,2})(?:[-/.](\d{1,2}))?$/.exec(s);
   if (m) return isoDay(+m[1]!, +m[2]!, m[3] ? +m[3] : 1);
   if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(s)) {
@@ -99,34 +111,49 @@ function converter(type: ColumnType, values: unknown[]): (v: unknown) => Cell {
   return (v) => (isBlank(v) ? null : typeof v === 'object' ? JSON.stringify(v) : String(v).trim());
 }
 
-function profileColumn(name: string, raw: unknown[]): ColumnProfile {
+/** The column's summary, and its cells as that summary types them. */
+function typeColumn(name: string, raw: unknown[]): { profile: ColumnProfile; cells: Cell[] } {
   const type = inferType(raw, raw.length);
   const convert = converter(type, raw);
-  const values = raw.map(convert).filter((v) => v !== null);
+  const cells = raw.map(convert);
+  const values = cells.filter((v) => v !== null);
   const counts = new Map<string, number>();
   for (const v of values) counts.set(String(v), (counts.get(String(v)) ?? 0) + 1);
   const profile: ColumnProfile = {
     name, type, count: values.length, missing: raw.length - values.length, distinct: counts.size, sample: [...counts.keys()].slice(0, 5),
   };
-  if (!values.length) return profile;
+  if (!values.length) return { profile, cells };
   if (type === 'number') {
     const numbers = values as number[];
     const s = summarize(numbers);
     const variance = numbers.length > 1 ? numbers.reduce((a, v) => a + (v - s.mean) ** 2, 0) / (numbers.length - 1) : 0;
     profile.numeric = { ...s, sd: Math.sqrt(variance) };
-    return profile;
+    return { profile, cells };
   }
   if (type === 'date') {
     const sorted = (values as string[]).sort();
     profile.dateRange = { min: sorted[0]!, max: sorted[sorted.length - 1]! };
   }
   profile.top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([value, count]) => ({ value, count }));
-  return profile;
+  return { profile, cells };
 }
 
 export function profileDataset(rows: Record<string, unknown>[], columns?: string[]): DatasetProfile {
   const names = columns ?? Object.keys(rows[0] ?? {});
-  return { rowCount: rows.length, columns: names.map((name) => profileColumn(name, rows.map((r) => r[name]))) };
+  return { rowCount: rows.length, columns: names.map((name) => typeColumn(name, rows.map((r) => r[name])).profile) };
+}
+
+/** profileDataset and coerceRows in one go, which reads each cell once less. For a server with a large file to take in. */
+export function prepareDataset(rows: Record<string, unknown>[], columns: string[]): { profile: DatasetProfile; rows: Row[] } {
+  const typed = columns.map((name) => typeColumn(name, rows.map((r) => r[name])));
+  return {
+    profile: { rowCount: rows.length, columns: typed.map((t) => t.profile) },
+    rows: rows.map((_, i) => {
+      const out: Row = {};
+      for (let c = 0; c < columns.length; c++) out[columns[c]!] = typed[c]!.cells[i]!;
+      return out;
+    }),
+  };
 }
 
 export function coerceRows(rows: Record<string, unknown>[], profile: DatasetProfile): Row[] {

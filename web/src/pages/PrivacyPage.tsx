@@ -1,0 +1,74 @@
+import { Link } from 'react-router-dom';
+import { useAuth } from '../auth';
+import { useTitle } from '../lib/hooks';
+
+/** Says what the app does with people's data. Keep it true: change it with the code it describes. */
+export default function PrivacyPage() {
+  useTitle('Privacy');
+  const { user, providers } = useAuth();
+  const others = providers.google || providers.github;
+  return (
+    <div className="page narrow prose">
+      <h1>Privacy</h1>
+      <p className="muted">What VizPilot keeps, where it goes, and how to get it back or get rid of it.</p>
+
+      <h2>Without an account</h2>
+      <p>
+        Your datasets, charts and history are saved in your browser. Clearing this site's data deletes them. The server isn't sent them,
+        with one exception: when you message the assistant, the chart, and the file you uploaded for it, go with your message. They are
+        saved while the assistant answers and then deleted from VizPilot. To count your free messages we keep a scrambled form of your
+        network address (IP address).
+      </p>
+
+      <h2>With an account</h2>
+      <ul>
+        <li>Your email address, your name, and your password, stored only in a scrambled form that can't be read back.</li>
+        <li>The datasets you upload, your charts with their history, your conversations with the assistant, and the charts you publish.</li>
+        <li>Where you are signed in: the kind of browser and computer, and when.</li>
+        <li>A security log of actions on your account, such as signing in, publishing or deleting: your account's number, the action and
+          the time. No names, addresses or content. Entries are kept for up to a year, also after you delete your account.</li>
+        {others && <li>If you sign in with Google or GitHub: the number they give your account there, and your verified email address and name.</li>}
+      </ul>
+
+      <h2>The assistant</h2>
+      <p>
+        When you send it a message, your message, earlier messages about that chart, the chart's settings and parts of your data are sent
+        to our assistant service and on to an AI model. The parts of your data are column names, summaries, values and figures, and the
+        values the chart shows, which can include single rows. Don't send it data you may not share.
+      </p>
+      <p>
+        The model is DeepSeek, reached through Hugging Face and run by Fireworks AI or Cloudflare. Our assistant service keeps a record of
+        each message it handles, with its answer and what it read from your chart, also for people without an account. Nothing deletes
+        these records on its own, and <strong>deleting your account does not yet remove them</strong>: ask the person who runs VizPilot.
+      </p>
+
+      <h2>Where it is, and who sees it</h2>
+      <ul>
+        <li>To stop abuse we count requests, with or without an account, against a scrambled form of your network address or account
+          number. A count stops mattering within an hour and is then cleared out.</li>
+        <li>VizPilot runs on Google Cloud, and its database is hosted by Neon. The database provider may keep deleted data for a short time
+          in its own recovery history.</li>
+        <li>The server's logs hold network addresses, the kind of browser and the pages asked for. They are kept for 30 days.</li>
+        <li>The person who runs VizPilot can read what is in the database. Nobody else can see your charts unless you publish them.</li>
+        <li>A published chart can be seen by anyone who has its link: a copy of the chart and the values it shows, not the dataset.
+          Unpublishing removes it.</li>
+        <li>No ads and no tracking or analytics services.</li>
+        <li>{providers.email ? 'Email is only sent to reset a password, through Resend.' : 'VizPilot sends no email.'}</li>
+      </ul>
+
+      <h2>Cookies and browser storage</h2>
+      <p>
+        One cookie keeps you signed in for up to 30 days{others && ', and a short-lived one is used while you sign in with Google or GitHub'}.
+        Your browser also keeps copies of charts so that they open faster; signing out clears them.
+      </p>
+
+      <h2>Your choices</h2>
+      <p>
+        {user
+          ? <>On your <Link to="/account">account page</Link> you can download your data, see where you are signed in, and delete your account.</>
+          : <>With an account, its page lets you download your data, see where you are signed in, and delete the account.</>}
+        {' '}Deleting an account removes its datasets, charts, conversations and published links at once.
+      </p>
+    </div>
+  );
+}

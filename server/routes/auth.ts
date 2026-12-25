@@ -2,13 +2,14 @@ import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
 import type { AuthProviders, User } from '../../shared/api';
+import { audit } from '../audit';
 import { sendResetLink } from '../auth/email';
 import { authorizeUrl, fetchProfile, type OAuthProfile, type Provider } from '../auth/oauth';
 import { hashPassword, passwordChecker } from '../auth/passwords';
 import { cookieOptions, endSession, newToken, readCookie, sessionUser, sha256, startSession } from '../auth/sessions';
 import type { Db } from '../db';
 import { HttpError, notFound } from '../http/errors';
-import { addressKey, limiter } from '../http/security';
+import { addressKey, limiters } from '../http/security';
 import type { Services } from './shared';
 
 const STATE_COOKIE = 'vp_oauth';
@@ -19,28 +20,36 @@ const password = z.string().min(8, 'Use at least 8 characters.').max(200);
 const signup = z.object({ email, password, name: z.string().trim().min(1, 'Enter your name.').max(80) });
 const login = z.object({ email: z.string().trim().toLowerCase().max(254), password: z.string().max(200) });
 
-/** The account for an OAuth sign-in: the linked one, the one with the same verified email, or a new one. */
-async function oauthUser(db: Db, provider: Provider, profile: OAuthProfile): Promise<string | null> {
+/**
+ * The account for an OAuth sign-in: the linked one, the one with the same verified email that has no password, or a new one.
+ */
+async function oauthUser(db: Db, provider: Provider, profile: OAuthProfile): Promise<{ userId: string } | { refused: string }> {
   return db.transaction(async (tx) => {
     const [linked] = await tx.query('SELECT user_id FROM oauth_accounts WHERE provider = $1 AND provider_user_id = $2', [provider, profile.providerUserId]);
-    if (linked) return linked.user_id as string;
-    if (!profile.email) return null;
-    const [existing] = await tx.query('SELECT id FROM users WHERE email = $1', [profile.email]);
+    if (linked) return { userId: linked.user_id as string };
+    if (!profile.email) return { refused: 'oauth_unverified' };
+    const [existing] = await tx.query('SELECT id, password_hash FROM users WHERE email = $1', [profile.email]);
+    // Nobody has shown that whoever set this password owns the address: sign-up doesn't check it. Joining would let them
+    // share the account of the person who does.
+    if (existing?.password_hash) return { refused: 'oauth_use_password' };
     const userId: string = existing?.id ?? randomUUID();
     if (!existing) {
       await tx.query('INSERT INTO users (id, email, name) VALUES ($1,$2,$3)', [userId, profile.email, profile.name.slice(0, 80)]);
     }
     await tx.query('INSERT INTO oauth_accounts (provider, provider_user_id, user_id) VALUES ($1,$2,$3)', [provider, profile.providerUserId, userId]);
-    return userId;
+    return { userId };
   });
 }
 
-export function authRoutes({ db, config }: Services) {
+export function authRoutes(services: Services) {
+  const { db, config } = services;
+  const limit = limiters(services);
   const router = Router();
   const check = passwordChecker(config.scryptCost);
   const { perAddress, perLogin, windowMs } = config.loginLimits;
-  const byAddress = limiter(perAddress, windowMs, { failuresOnly: true });
-  const byLogin = limiter(perLogin, windowMs, {
+  const byAddress = limit('login-address', perAddress, windowMs, { failuresOnly: true });
+  const byReset = limit('reset', perAddress, windowMs, { failuresOnly: true });
+  const byLogin = limit('login', perLogin, windowMs, {
     failuresOnly: true,
     key: (req) => `${addressKey(req)} ${String(req.body?.email ?? '').trim().toLowerCase().slice(0, 254)}`,
   });
@@ -55,7 +64,7 @@ export function authRoutes({ db, config }: Services) {
     res.json({ user: await sessionUser(db, req), providers, limits: { maxRows, maxColumns, maxBytes } });
   });
 
-  router.post('/api/auth/signup', limiter(20, windowMs, { failuresOnly: false }), async (req, res) => {
+  router.post('/api/auth/signup', limit('signup', 20, windowMs), async (req, res) => {
     const body = signup.parse(req.body);
     const user: User = { id: randomUUID(), email: body.email, name: body.name };
     const hash = await hashPassword(body.password, config.scryptCost);
@@ -64,7 +73,8 @@ export function authRoutes({ db, config }: Services) {
       [user.id, user.email, user.name, hash],
     );
     if (!rows.length) throw new HttpError(409, 'email_taken', 'You already have an account with that email. Please sign in.');
-    await startSession(db, config, res, user.id);
+    await startSession(db, config, req, res, user.id);
+    await audit(db, user.id, 'signup');
     res.json({ user });
   });
 
@@ -72,30 +82,36 @@ export function authRoutes({ db, config }: Services) {
     const body = login.parse(req.body);
     const [row] = await db.query('SELECT id, email, name, password_hash FROM users WHERE email = $1', [body.email]);
     if (!(await check(body.password, row?.password_hash))) {
+      await audit(db, row?.id ?? null, 'login_failed');
       throw new HttpError(401, 'wrong_credentials', 'The email or password is not right.');
     }
-    await startSession(db, config, res, row!.id);
+    await startSession(db, config, req, res, row!.id);
+    await audit(db, row!.id, 'login');
     res.json({ user: { id: row!.id, email: row!.email, name: row!.name } });
   });
 
   router.post('/api/auth/logout', async (req, res) => {
-    await endSession(db, config, req, res);
+    const userId = await endSession(db, config, req, res);
+    if (userId) await audit(db, userId, 'logout');
     res.json({ ok: true });
   });
 
-  router.post('/api/auth/forgot', limiter(perLogin, windowMs), async (req, res) => {
+  router.post('/api/auth/forgot', limit('forgot', perLogin, windowMs), async (req, res) => {
     const body = z.object({ email }).parse(req.body);
     // With real email, every answer takes about as long, so the time doesn't say whether the address has an account.
     const atLeast = new Promise((resolve) => setTimeout(resolve, config.email ? 800 : 0));
     let devLink: string | undefined;
     const [user] = await db.query('SELECT id FROM users WHERE email = $1', [body.email]);
-    if (user && config.appUrl) {
+    if (user) await audit(db, user.id, 'password_reset_requested');
+    // With no way to deliver a link there is none to make. In development it is handed back instead.
+    if (user && config.appUrl && (config.email || !config.production)) {
       const token = newToken();
       await db.query('DELETE FROM password_resets WHERE user_id = $1 OR expires_at < now()', [user.id]);
       await db.query('INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES ($1,$2,$3)', [
         sha256(token), user.id, new Date(Date.now() + RESET_MS),
       ]);
-      const link = `${config.appUrl}/reset?token=${token}`;
+      // After the #, which browsers don't send to servers, so the token stays out of request logs.
+      const link = `${config.appUrl}/reset#token=${token}`;
       await sendResetLink(config, body.email, link);
       if (!config.email && !config.production) devLink = link;
     }
@@ -103,7 +119,7 @@ export function authRoutes({ db, config }: Services) {
     res.json({ ok: true, ...(devLink && { devLink }) });
   });
 
-  router.post('/api/auth/reset', byAddress, async (req, res) => {
+  router.post('/api/auth/reset', byReset, async (req, res) => {
     const body = z.object({ token: z.string().min(1).max(200), password }).parse(req.body);
     const hash = await hashPassword(body.password, config.scryptCost);
     const done = await db.transaction(async (tx) => {
@@ -114,9 +130,10 @@ export function authRoutes({ db, config }: Services) {
       if (!row) return false;
       await tx.query('UPDATE users SET password_hash = $1 WHERE id = $2', [hash, row.user_id]);
       await tx.query('DELETE FROM sessions WHERE user_id = $1', [row.user_id]);
-      return true;
+      return row.user_id as string;
     });
     if (!done) throw new HttpError(400, 'bad_token', 'This reset link has expired or was already used. Ask for a new one.');
+    await audit(db, done, 'password_reset');
     res.json({ ok: true });
   });
 
@@ -145,15 +162,19 @@ export function authRoutes({ db, config }: Services) {
     const { code, state } = req.query;
     if (typeof state !== 'string' || !expected || expected !== `${provider}.${state}`) return fail('oauth_state');
     if (typeof code !== 'string' || !code) return fail('oauth_failed');
-    let userId: string | null;
+    let found: Awaited<ReturnType<typeof oauthUser>>;
     try {
-      userId = await oauthUser(db, provider, await fetchProfile(provider, client, redirectUri, code));
+      found = await oauthUser(db, provider, await fetchProfile(provider, client, redirectUri, code));
     } catch (error) {
       console.warn(`OAuth sign-in with ${provider} failed: ${error instanceof Error ? error.message : 'error'}`);
       return fail('oauth_failed');
     }
-    if (!userId) return fail('oauth_unverified');
-    await startSession(db, config, res, userId);
+    if ('refused' in found) {
+      await audit(db, null, 'oauth_refused');
+      return fail(found.refused);
+    }
+    await startSession(db, config, req, res, found.userId);
+    await audit(db, found.userId, 'oauth_login');
     res.redirect('/');
   });
 

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { ChatMessage, Step, Visualization, VisualizationSummary } from '../../shared/api';
-import { applyActions } from 'vizkit';
+import { applyActions, VizError } from 'vizkit';
+import { MAX_STEPS } from '../../shared/parse';
 import type { VizAction, VizState } from 'vizkit';
 import { findDataset, toDataset } from '../datasets/store';
 import type { DbRow, Queryable } from '../db';
@@ -49,7 +50,9 @@ export async function findViz(q: Queryable, id: string, userId: string, lock = f
   const [locked] = await q.query(`SELECT id FROM visualizations ${where}${lock ? ' FOR UPDATE' : ''}`, [id, userId]);
   if (!locked) throw notFound();
   const [row] = await q.query(`${SUMMARY} WHERE v.id = $1`, [id]);
-  return row!;
+  // Deleted between the two, with its account or by itself.
+  if (!row) throw notFound();
+  return row;
 }
 
 /** The same, for a change: examples can't be changed. */
@@ -71,6 +74,7 @@ export async function fullViz(q: Queryable, id: string, userId: string): Promise
   const row = await findViz(q, id, userId);
   const dataset = toDataset(await findDataset(q, row.dataset_id, userId));
   const steps = await listSteps(q, id);
+  if (!steps[row.head]) throw notFound();
   return {
     ...toSummary(row),
     dataset,
@@ -118,6 +122,10 @@ export async function bumpRev(q: Queryable, vizId: string): Promise<number> {
 export async function appendStep(tx: Queryable, viz: DbRow, userId: string, actions: VizAction[], by: 'user' | 'agent') {
   const { profile } = await findDataset(tx, viz.dataset_id, userId);
   const [current] = await tx.query('SELECT state FROM steps WHERE viz_id = $1 AND idx = $2', [viz.id, viz.head]);
+  // The first step is number 0, so this allows MAX_STEPS changes after it.
+  if (viz.head >= MAX_STEPS) {
+    throw new VizError(`This chart has ${MAX_STEPS.toLocaleString('en-US')} steps, the most it can keep. Go back to an earlier step to carry on from there.`);
+  }
   const { state, summary } = applyActions(current!.state, actions, profile);
   const dropped = await tx.query('DELETE FROM steps WHERE viz_id = $1 AND idx > $2 RETURNING idx', [viz.id, viz.head]);
   if (dropped.length) {

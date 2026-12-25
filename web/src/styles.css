@@ -122,7 +122,15 @@ input[type='checkbox'] { width: 17px; height: 17px; flex: none; margin: 0; accen
 .app-header nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 8px; color: var(--app-muted); text-decoration: none; font-weight: 550; white-space: nowrap; }
 .app-header nav a:hover { background: var(--app-surface-2); }
 .app-header nav a.active { color: var(--app-text); background: var(--app-surface-2); }
+.account-link { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; }
+.account-word { display: none; }
 .user-name { color: var(--app-muted); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-link:hover .user-name { color: var(--app-text); text-decoration: underline; }
+.prose h2 { margin-top: 14px; }
+.prose ul { list-style: disc; padding-left: 20px; display: grid; gap: 6px; }
+.session-list { border: 1px solid var(--app-border); border-radius: var(--app-radius); background: var(--app-surface); }
+.session-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 10px 16px; }
+.session-list li + li { border-top: 1px solid var(--app-border); }
 .page { max-width: 1200px; margin: 0 auto; padding: 32px 24px 72px; display: grid; gap: 14px; }
 .page.narrow { max-width: 560px; }
 .page > section { display: grid; gap: 12px; margin-top: 30px; min-width: 0; }
@@ -306,6 +314,7 @@ button.chip:hover { background: var(--app-surface-2); }
 @media (max-width: 799px) {
   .app-header { padding: 0 12px; gap: 4px; }
   .app-header .user-name { display: none; }
+  .app-header .account-word { display: inline; }
   .app-header { font-size: 14px; }
   .app-header nav a { padding: 0 8px; }
   .app-header .btn { padding: 6px 8px; }

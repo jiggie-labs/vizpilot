@@ -1,11 +1,11 @@
-import { computeView } from 'vizkit';
 import type { DatasetProfile, VizState } from 'vizkit';
 import type { ChatMessage, Visualization } from '../../shared/api';
 import { findDataset, loadRows } from '../datasets/store';
-import type { Db } from '../db';
+import { lockUser, type Db } from '../db';
 import { emitChanged } from '../events';
 import { badRequest, HttpError } from '../http/errors';
 import type { Services } from '../routes/shared';
+import { drawView } from '../viz/draw';
 import { bumpRev, findOwnViz, fullViz, insertMessage, listChat, listSteps } from '../viz/store';
 import { builtinReply } from './builtin';
 import { REFUSAL } from './service';
@@ -22,7 +22,7 @@ async function explainEmpty(db: Db, userId: string, vizId: string, reply: string
     const viz = await findOwnViz(db, vizId, userId);
     const dataset = await findDataset(db, viz.dataset_id, userId);
     const [step] = await db.query('SELECT state FROM steps WHERE viz_id = $1 AND idx = $2', [vizId, viz.head]);
-    const view = computeView(step!.state as VizState, await loadRows(db, db, dataset.id), dataset.profile as DatasetProfile);
+    const view = drawView(step!.state as VizState, await loadRows(db, db, dataset.id), dataset.profile as DatasetProfile);
     if (view.kind !== 'empty') return reply;
     const back = viz.head > 0 ? ' To go back, press Undo, or say "undo".' : '';
     const note = `The chart is empty. ${view.message}${back}`;
@@ -46,13 +46,17 @@ export async function runChat(
   { db, agents }: Services, userId: string, vizId: string, message: string, orgId?: string,
 ): Promise<{ visualization: Visualization; reply: ChatMessage }> {
   // One at a time for each user, so that a tool call knows its visualization. An old row is left over from a crash.
-  const claimed = await db.query(
-    `INSERT INTO agent_turns (user_id, viz_id) VALUES ($1,$2)
-     ON CONFLICT (user_id) DO UPDATE SET viz_id = $2, steps = '[]', started_at = now()
-     WHERE agent_turns.started_at < now() - interval '3 minutes'
-     RETURNING user_id`,
-    [userId, vizId],
-  );
+  // The account first, as deleting it does: this row points at the account and at the chart.
+  const claimed = await db.transaction(async (tx) => {
+    await lockUser(tx, userId);
+    return tx.query(
+      `INSERT INTO agent_turns (user_id, viz_id) VALUES ($1,$2)
+       ON CONFLICT (user_id) DO UPDATE SET viz_id = $2, steps = '[]', started_at = now()
+       WHERE agent_turns.started_at < now() - interval '3 minutes'
+       RETURNING user_id`,
+      [userId, vizId],
+    );
+  });
   if (!claimed.length) throw new HttpError(429, 'busy', 'The assistant is still answering your last message.');
   try {
     await db.query(`DELETE FROM tool_calls WHERE created_at < now() - interval '1 day'`);

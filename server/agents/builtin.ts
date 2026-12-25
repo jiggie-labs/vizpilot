@@ -17,6 +17,8 @@ interface Situation {
   profile: DatasetProfile;
   state: VizState;
   rows: Row[];
+  /** Each column's values by their lower-case spelling, made when first looked in: a message can ask about hundreds. */
+  spellings?: Map<string, Map<string, Row[string]>>;
 }
 
 /** `rest` is what was left of the words after the part that was understood. */
@@ -81,12 +83,26 @@ function findValue(wanted: string, situation: Situation, only?: string): { colum
   const used = [situation.state.encoding.x, situation.state.encoding.color, ...(situation.state.encoding.levels ?? [])];
   const columns = only ? [only] : [...new Set([...used.filter((c): c is string => Boolean(c)), ...situation.profile.columns.map((c) => c.name)])];
   for (const column of columns) {
-    for (const row of situation.rows) {
-      const value = row[column];
-      if (value !== null && value !== undefined && String(value).toLowerCase() === key) return { column, value };
-    }
+    const value = spellingsOf(situation, column).get(key);
+    if (value !== undefined) return { column, value };
   }
   return null;
+}
+
+function spellingsOf(situation: Situation, column: string): Map<string, Row[string]> {
+  const all = (situation.spellings ??= new Map());
+  let found = all.get(column);
+  if (!found) {
+    found = new Map();
+    for (const row of situation.rows) {
+      const value = row[column];
+      if (value === null || value === undefined) continue;
+      const key = String(value).toLowerCase();
+      if (!found.has(key)) found.set(key, value);
+    }
+    all.set(column, found);
+  }
+  return found;
 }
 
 function filterPlan(text: string, exclude: boolean, situation: Situation): Plan {

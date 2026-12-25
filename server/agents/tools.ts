@@ -1,10 +1,11 @@
 import {
-  CHART_SPECS, describeChartType, describeProfile, describeState, describeView, computeView, parseActions, recommendCharts, getChartSpec, VizError,
+  CHART_SPECS, describeChartType, describeProfile, describeState, describeView, parseActions, recommendCharts, getChartSpec, VizError,
 } from 'vizkit';
 import type { DatasetProfile, VizState } from 'vizkit';
 import { findDataset, loadRows } from '../datasets/store';
 import type { Db, DbRow, Queryable } from '../db';
 import { emitChanged } from '../events';
+import { drawView } from '../viz/draw';
 import { appendStep, findOwnViz, listSteps, setHead } from '../viz/store';
 
 export interface ToolContext {
@@ -31,7 +32,7 @@ async function described(ctx: ToolContext, datasetId: string, state: VizState, p
   const rows = await loadRows(ctx.db, ctx.db, datasetId);
   return {
     chart: describeState(state, profile),
-    shows: describeView(state, computeView(state, rows, profile), profile),
+    shows: describeView(state, drawView(state, rows, profile), profile),
   };
 }
 
