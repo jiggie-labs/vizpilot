@@ -3,6 +3,7 @@ import path from 'node:path';
 import express from 'express';
 import { CHART_SPECS } from 'vizkit';
 import type { AgentProvider } from './agents/provider';
+import { Removals } from './agents/removals';
 import { AgentServiceProvider } from './agents/service';
 import { loadConfig, type Config } from './config';
 import { createReader } from './datasets/reader';
@@ -29,12 +30,22 @@ export interface AppOptions {
 }
 
 export function createApp({ db, config = loadConfig(), agents, webDir }: AppOptions) {
-  const services: Services = { db, config, readFile: createReader(config.reader), agents: agents !== undefined ? agents : config.agents ? new AgentServiceProvider(config.agents) : null };
+  const services: Services = {
+    db, config,
+    readFile: createReader(config.reader),
+    agents: agents !== undefined ? agents : config.agents ? new AgentServiceProvider(config.agents) : null,
+    removals: new Removals(db, config.agents, config.removalSweepMs),
+  };
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.use(headers(config));
   app.use(permissions);
+  // Cloud Run gives this server processor time only while requests are in hand, so what is left over is done during them.
+  app.use((_req, _res, next) => {
+    void services.removals.sweep();
+    next();
+  });
 
   app.get('/robots.txt', (_req, res) => {
     res.type('text/plain').send('User-agent: *\nDisallow: /\n');

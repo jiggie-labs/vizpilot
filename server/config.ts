@@ -39,6 +39,8 @@ export interface Config {
   /** How long a guest's message may take to arrive: it holds one of the assistant's few places meanwhile. */
   guestUploadMs: number;
   loginLimits: { perAddress: number; perLogin: number; windowMs: number };
+  /** How often, at most, a request looks for removals the agent service still owes. */
+  removalSweepMs: number;
 }
 
 function agentService(env: NodeJS.ProcessEnv): AgentServiceConfig | null {
@@ -73,6 +75,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, overrides: Part
     maxBytes: 10 * 1024 * 1024,
     guestUploadMs: 30_000,
     loginLimits: { perAddress: 30, perLogin: 8, windowMs: 15 * 60_000 },
+    removalSweepMs: 60_000,
     ...overrides,
   };
 }

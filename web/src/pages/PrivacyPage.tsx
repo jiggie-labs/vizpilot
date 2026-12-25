@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <p>
         Your datasets, charts and history are saved in your browser. Clearing this site's data deletes them. The server isn't sent them,
         with one exception: when you message the assistant, the chart, and the file you uploaded for it, go with your message. They are
-        saved while the assistant answers and then deleted from VizPilot. To count your free messages we keep a scrambled form of your
+        saved while the assistant answers and then deleted, from VizPilot and from our assistant service (below). To count your free messages we keep a scrambled form of your
         network address (IP address).
       </p>
 
@@ -38,9 +38,16 @@ export default function PrivacyPage() {
       </p>
       <p>
         The model is DeepSeek, reached through Hugging Face and run by Fireworks AI or Cloudflare. Our assistant service keeps a record of
-        each message it handles, with its answer and what it read from your chart, also for people without an account. Nothing deletes
-        these records on its own, and <strong>deleting your account does not yet remove them</strong>: ask the person who runs VizPilot.
+        each message it handles, with its answer, what it read from your chart, what it cost, and your account's number.
       </p>
+      <ul>
+        <li>With an account, these records are kept until you delete the account. Deleting a chart or a dataset does not remove them.</li>
+        <li>Deleting your account removes them at once. If the assistant service can't be reached just then, VizPilot keeps asking while
+          it is in use, until they are gone.</li>
+        <li>Without an account, the record of your message is removed right after you get your answer, in the same way.</li>
+        <li>What stays: the day's cost, without your account's number, so that the daily limit still holds. And for about an hour the
+          service remembers which number it removed, so that a message still on its way is not saved.</li>
+      </ul>
 
       <h2>Where it is, and who sees it</h2>
       <ul>
@@ -52,8 +59,8 @@ export default function PrivacyPage() {
           site can be days later. While a message is being answered, a place is also held for it under the same scrambled forms.
           It is removed when the message is counted. If that fails, it stays until someone with an account messages the assistant
           an hour or more later. Deleting your account does not remove any of these sooner.</li>
-        <li>VizPilot runs on Google Cloud, and its database is hosted by Neon. The database provider may keep deleted data for a short time
-          in its own recovery history.</li>
+        <li>VizPilot runs on Google Cloud. Its database and the assistant service's are hosted by Neon. The database provider may keep
+          deleted data for a short time in its own recovery history, from which it could be restored.</li>
         <li>The server's logs hold network addresses, the kind of browser and the pages asked for. They are kept for 30 days.</li>
         <li>The person who runs VizPilot can read what is in the database. Nobody else can see your charts unless you publish them.</li>
         <li>A published chart can be seen by anyone who has its link: a copy of the chart and the values it shows, not the dataset.
@@ -73,7 +80,8 @@ export default function PrivacyPage() {
         {user
           ? <>On your <Link to="/account">account page</Link> you can download your data, see where you are signed in, and delete your account{others && ' (without a password, after confirming with Google or GitHub)'}.</>
           : <>With an account, its page lets you download your data, see where you are signed in, and delete the account.</>}
-        {' '}Deleting an account removes its datasets, charts, conversations and published links at once.
+        {' '}Deleting an account removes its datasets, charts, conversations and published links at once, and the assistant service’s records of
+        it as described above.
       </p>
     </div>
   );

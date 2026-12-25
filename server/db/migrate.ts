@@ -151,6 +151,15 @@ CREATE TABLE IF NOT EXISTS deletion_checks (
   expires_at timestamptz NOT NULL,
   confirmed_at timestamptz
 );
+-- What the agent service still has to remove: ids only. A row goes once the service says it is done. No reference to users.
+CREATE TABLE IF NOT EXISTS agent_removals (
+  org_id text NOT NULL,
+  user_id text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  attempts int NOT NULL DEFAULT 0,
+  next_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (org_id, user_id)
+);
 CREATE INDEX IF NOT EXISTS datasets_owner ON datasets (owner_id);
 CREATE INDEX IF NOT EXISTS visualizations_owner ON visualizations (owner_id);
 CREATE INDEX IF NOT EXISTS chat_viz ON chat_messages (viz_id, seq);
