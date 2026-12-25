@@ -5,7 +5,8 @@ import { recommendCharts } from 'vizkit';
 import { MAX_DATASETS } from '../../shared/parse';
 import { audit } from '../audit';
 import { requireUser } from '../auth/sessions';
-import { findDataset, loadRows, SUMMARY_COLUMNS, toDataset, toSummary } from '../datasets/store';
+import { sendRows } from '../datasets/send';
+import { findDataset, SUMMARY_COLUMNS, toDataset, toSummary } from '../datasets/store';
 import { lockUser, type Queryable } from '../db';
 import { badRequest, forbidden, HttpError } from '../http/errors';
 import { limiters } from '../http/security';
@@ -70,11 +71,10 @@ export function datasetRoutes(services: Services) {
 
   router.get('/api/datasets/:id/rows', signedIn, async (req, res) => {
     const found = await findDataset(db, String(req.params.id), req.user!.id);
-    const rows = await loadRows(db, db, found.id);
     // A shared sample can change with a new release; an upload never does.
     res.setHeader('Cache-Control', found.owner_id === null ? 'private, max-age=300' : 'private, max-age=86400');
     res.setHeader('Vary', 'Cookie');
-    res.json({ rows });
+    await sendRows(req, res, db, found.id);
   });
 
   router.delete('/api/datasets/:id', signedIn, async (req, res) => {
