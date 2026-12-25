@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import type { AccountInfo, SessionInfo } from '../../../shared/api';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import type { AccountInfo, RecheckResult, SessionInfo } from '../../../shared/api';
 import { useAuth } from '../auth';
-import { server } from '../lib/api';
+import { ApiError, server } from '../lib/api';
 import { ago } from '../lib/format';
 import { useAsync, useTitle } from '../lib/hooks';
 import { LoadError, Spinner, useSubmit } from '../ui/bits';
@@ -52,22 +52,91 @@ function Sessions({ gone }: { gone: () => void }) {
   );
 }
 
-function DeleteAccount({ account, onClose, gone }: { account: AccountInfo; onClose: () => void; gone: () => void }) {
+const PROVIDERS = { google: 'Google', github: 'GitHub' };
+type Provider = keyof typeof PROVIDERS;
+
+/** Why confirming didn't work, after coming back from the provider. */
+const PROBLEMS: Record<Exclude<RecheckResult, 'ok'>, string> = {
+  cancelled: 'You cancelled. Your account was not changed.',
+  wrong_account: 'That is not the account you sign in to VizPilot with. Confirm again and choose that one.',
+  expired: 'That took too long. Please confirm again.',
+  stale: 'Google says you last signed in to it more than 5 minutes ago. Sign out of your Google account, sign in to it again, then confirm here.',
+  unavailable: "Google didn't say when you last signed in, so VizPilot can't confirm it's you. Ask the person who runs VizPilot.",
+  failed: "That didn't work. Please confirm again.",
+};
+
+/** True for the seconds the account, as last loaded, says are left. */
+function useConfirmed(account: AccountInfo): boolean {
+  const [over, setOver] = useState<AccountInfo | null>(null);
+  useEffect(() => {
+    if (account.confirmedSeconds === null) return;
+    const timer = setTimeout(() => setOver(account), account.confirmedSeconds * 1000);
+    return () => clearTimeout(timer);
+  }, [account]);
+  return account.confirmedSeconds !== null && over !== account;
+}
+
+interface DeleteProps {
+  account: AccountInfo;
+  /** How the last try at confirming ended, if there was one. */
+  result: RecheckResult | null;
+  refresh: () => void;
+  onClose: () => void;
+  gone: () => void;
+}
+
+function DeleteAccount({ account, result, refresh, onClose, gone }: DeleteProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const confirmed = useConfirmed(account);
   const { busy, error, submit } = useSubmit(async () => {
-    await server.deleteAccount({ email, ...(account.hasPassword && { password }) });
+    try {
+      await server.deleteAccount({ email, ...(account.hasPassword && { password }) });
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'not_rechecked') refresh();
+      throw e;
+    }
     gone();
   });
-  const ready = email.trim().toLowerCase() === account.email && (!account.hasPassword || password !== '');
+  const chosen = useRef<Provider>('google');
+  const confirm = useSubmit(async () => location.assign(await server.recheck(chosen.current)));
+  const proven = account.hasPassword || confirmed;
+  const ready = proven && email.trim().toLowerCase() === account.email && (!account.hasPassword || password !== '');
+  let problem = result && result !== 'ok' ? PROBLEMS[result] : null;
+  if (account.confirmedSeconds !== null && !confirmed) problem = 'The 5 minutes are over. Please confirm again.';
   return (
     <Modal title="Delete your account?" onClose={onClose} className="modal-small">
       <form className="modal-content" onSubmit={submit}>
         <p>Your datasets, charts, conversations and published links are deleted for good. This can't be undone.</p>
-        <label className="field">
-          <span>Type {account.email} to confirm</span>
-          <input data-autofocus type="email" required autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
+        {!proven && (
+          <>
+            {problem && <LoadError message={problem} />}
+            {account.recheckWith.length ? (
+              <>
+                <p>
+                  Your account has no password, so first confirm it's you with {account.recheckWith.map((p) => PROVIDERS[p]).join(' or ')}.
+                  You'll come back here, and then have 5 minutes to delete it.
+                  {account.recheckWith.includes('google') && ' Google must have signed you in within the last 5 minutes: if not, sign out of your Google account and sign in to it again first.'}
+                </p>
+                <div className="row">
+                  {account.recheckWith.map((p) => (
+                    <button key={p} type="button" className="btn" disabled={confirm.busy} onClick={() => { chosen.current = p; void confirm.submit(); }}>Confirm with {PROVIDERS[p]}</button>
+                  ))}
+                </div>
+              </>
+            ) : <p>Your account has no password, and signing in with Google or GitHub is switched off here, so VizPilot can't confirm it's you. Ask the person who runs VizPilot.</p>}
+            {confirm.error && <LoadError message={confirm.error} />}
+          </>
+        )}
+        {proven && (
+          <>
+            {!account.hasPassword && <p role="status">Confirmed. You have 5 minutes to delete your account.</p>}
+            <label className="field">
+              <span>Type {account.email} to confirm</span>
+              <input data-autofocus type="email" required autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
+            </label>
+          </>
+        )}
         {account.hasPassword && (
           <label className="field"><span>Password</span><input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
         )}
@@ -86,7 +155,17 @@ function Account() {
   const nav = useNavigate();
   const toast = useToast();
   const account = useAsync(() => server.account(), 'account');
-  const [deleting, setDeleting] = useState(false);
+  // Back from confirming with a provider: straight to the deletion form, and out of the address bar.
+  const [params, setParams] = useSearchParams();
+  const [result] = useState(() => {
+    const value = params.get('recheck');
+    if (value === null) return null;
+    return value === 'ok' || Object.hasOwn(PROBLEMS, value) ? (value as RecheckResult) : 'failed';
+  });
+  const [deleting, setDeleting] = useState(result !== null);
+  useEffect(() => {
+    if (params.has('recheck')) setParams({}, { replace: true });
+  }, [params, setParams]);
   // From Home, so that the next person to sign in here isn't sent to this page.
   const leave = (message: string, deleted = false) => {
     nav('/');
@@ -114,7 +193,13 @@ function Account() {
         <div className="row"><button type="button" className="btn btn-danger" disabled={!account.data} onClick={() => setDeleting(true)}>Delete account…</button></div>
       </section>
       {deleting && account.data && (
-        <DeleteAccount account={account.data} onClose={() => setDeleting(false)} gone={() => leave('Your account was deleted.', true)} />
+        <DeleteAccount
+          account={account.data}
+          result={account.data.hasPassword ? null : result}
+          refresh={account.reload}
+          onClose={() => setDeleting(false)}
+          gone={() => leave('Your account was deleted.', true)}
+        />
       )}
     </div>
   );

@@ -77,6 +77,7 @@ Tables (all ids are UUID text, times `timestamptz`):
 | `oauth_accounts` | provider, provider_user_id, user_id; primary key (provider, provider_user_id) |
 | `sessions` | id (random 32 bytes, stored hashed), user_id, expires_at |
 | `password_resets` | token_hash, user_id, expires_at, used_at |
+| `deletion_checks` | session_id primary key, user_id, provider, state_hash, nonce, verifier, expires_at, confirmed_at. Confirming with a provider before deleting an account without a password |
 | `datasets` | id, owner_id (null = shared sample), name, description, source, row_count, column_count, profile jsonb, data bytea (gzipped JSON rows), created_at |
 | `visualizations` | id, owner_id (null = example), dataset_id, name, description, chart_type, head int, rev int, created_at, updated_at |
 | `steps` | viz_id, idx, state jsonb, summary, by, actions jsonb, created_at; primary key (viz_id, idx) |
@@ -96,8 +97,24 @@ Tables (all ids are UUID text, times `timestamptz`):
 - Changes need `X-Requested-With: vizpilot` (stops cross-site forms) and are rate limited. Helmet, no `X-Powered-By`, `robots.txt` disallows all.
 - Rate limits are counted in the database (`server/http/limit-store.ts`), so they hold across instances and restarts. The guest assistant's three places and the live-update streams (8 an account) are per instance, because they guard that instance's memory and request slots.
 - CSP: everything from the site itself. Inline `<style>` elements and style attributes are allowed because Observable Plot draws with both; `style-src` itself, scripts, frames and workers are not loosened.
-- Account (`server/routes/account.ts`, `/account`): sessions with sign-out one or everywhere; a JSON export, streamed; deletion, confirmed by typing the email and the password. Deletion and everything that adds to an account lock the `users` row first, so they can't deadlock. Deletion doesn't reach the agent service's own database.
+- Account (`server/routes/account.ts`, `/account`): sessions with sign-out one or everywhere; a JSON export, streamed; deletion, confirmed by typing the email and the password, or without a password by a fresh sign-in with the provider (below). Deletion and everything that adds to an account lock the `users` row first, so they can't deadlock. Deletion doesn't reach the agent service's own database.
 - `/privacy` says what is kept and where it goes. Change it with the code.
+
+### Deleting an account without a password
+
+An account that signs in only with Google or GitHub has no password, and its own session can read the email address it is asked to type. So deletion also takes a fresh sign-in (`server/auth/recheck.ts`):
+
+1. `POST /api/account/recheck {provider}` returns the provider's address, with a `state` beginning `delete.`, PKCE, and for Google a `nonce`. A row in `deletion_checks` holds them for 10 minutes, bound to this session and account. A session has one row: starting again ends the last.
+2. The provider sends the person to the usual `/api/auth/oauth/:provider/callback` (no new redirect address to register). A `delete.` state goes to the check and never to sign-in: nothing is signed in, created or linked. The state works once, and only in the session that asked.
+3. The provider's account must already be linked to this one. The browser goes to `/account?recheck=<result>`, a fixed address.
+4. `DELETE /api/account` uses the confirmation up, in the transaction that deletes. It is good for 5 minutes.
+
+What each provider proves, as their documents stood in December 2026:
+
+- **Google** can't be asked to sign someone in again. Its [documents](https://developers.google.com/identity/siwg/security-bundle) say it doesn't support reauthentication requests, and [`prompt`](https://developers.google.com/identity/openid-connect/openid-connect) takes only `none`, `consent` and `select_account`, so we don't send `prompt=login` or `max_age`. It can say when the person last signed in (`auth_time`), so we ask for that and require it to be under 5 minutes old. Someone signed in to Google for longer has to sign out of Google and in again. **`auth_time` is only sent if "Session age claims" is on for the OAuth client** (Google Auth Platform > Settings > Advanced; the app must be published and verified). Without it every check is refused, so turn it on when Google sign-in is switched on.
+- **GitHub** has [nothing](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps) that asks for the password again, and doesn't say when the person signed in. `prompt=select_account` shows its account picker, so it takes a click. That proves the browser is signed in to the linked GitHub account, not who is at it: it stops a stolen VizPilot session, and not someone at a computer where GitHub is signed in too. An account linked to both can use either.
+
+If a provider is switched off, its accounts can't confirm with it, and so can't delete themselves.
 - History: `POST .../actions` deletes steps with idx > head, appends one step, sets head to it. A chat message whose steps were deleted gets `steps_discarded = true`. `POST .../head` only moves the pointer.
 - Seeds: at startup, upsert the shared datasets from `data/datasets/*.csv` + `data/datasets/index.json`, and the examples from `data/examples/*.json`, by fixed ids.
 

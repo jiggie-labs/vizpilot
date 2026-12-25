@@ -65,7 +65,7 @@ export default function PrivacyPage() {
       <h2>Your choices</h2>
       <p>
         {user
-          ? <>On your <Link to="/account">account page</Link> you can download your data, see where you are signed in, and delete your account.</>
+          ? <>On your <Link to="/account">account page</Link> you can download your data, see where you are signed in, and delete your account{others && ' (without a password, after confirming with Google or GitHub)'}.</>
           : <>With an account, its page lets you download your data, see where you are signed in, and delete the account.</>}
         {' '}Deleting an account removes its datasets, charts, conversations and published links at once.
       </p>

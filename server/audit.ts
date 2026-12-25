@@ -1,7 +1,7 @@
 import type { Queryable } from './db';
 
 export type AuditAction =
-  | 'signup' | 'login' | 'login_failed' | 'logout' | 'password_reset_requested' | 'password_reset' | 'oauth_login' | 'oauth_refused'
+  | 'signup' | 'login' | 'login_failed' | 'logout' | 'password_reset_requested' | 'password_reset' | 'oauth_login' | 'oauth_refused' | 'recheck_confirmed' | 'recheck_refused'
   | 'session_revoked' | 'signed_out_everywhere' | 'export' | 'account_deleted' | 'dataset_uploaded' | 'dataset_deleted'
   | 'visualization_deleted' | 'published' | 'unpublished';
 

@@ -122,6 +122,17 @@ CREATE TABLE IF NOT EXISTS audit_log (
   action text NOT NULL
 );
 CREATE INDEX IF NOT EXISTS audit_user ON audit_log (user_id, at);
+-- A fresh sign-in with a provider, before deleting an account without a password. One a session, gone with it.
+CREATE TABLE IF NOT EXISTS deletion_checks (
+  session_id text PRIMARY KEY REFERENCES sessions(id) ON DELETE CASCADE,
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  provider text NOT NULL,
+  state_hash text UNIQUE,
+  nonce text NOT NULL,
+  verifier text NOT NULL,
+  expires_at timestamptz NOT NULL,
+  confirmed_at timestamptz
+);
 CREATE INDEX IF NOT EXISTS datasets_owner ON datasets (owner_id);
 CREATE INDEX IF NOT EXISTS visualizations_owner ON visualizations (owner_id);
 CREATE INDEX IF NOT EXISTS chat_viz ON chat_messages (viz_id, seq);
