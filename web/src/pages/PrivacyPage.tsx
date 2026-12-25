@@ -46,6 +46,12 @@ export default function PrivacyPage() {
       <ul>
         <li>To stop abuse we count requests, with or without an account, against a scrambled form of your network address or account
           number. A count stops mattering within an hour and is then cleared out.</li>
+        <li>So that everyone gets some of the assistant, we count the messages sent from an account in a day, against a scrambled
+          form of that account number and of your network address. These counts start again at 00:00 UTC, but the old ones are not
+          deleted at that moment. They are deleted the next time anyone with an account messages the assistant, which on a quiet
+          site can be days later. While a message is being answered, a place is also held for it under the same scrambled forms.
+          It is removed when the message is counted. If that fails, it stays until someone with an account messages the assistant
+          an hour or more later. Deleting your account does not remove any of these sooner.</li>
         <li>VizPilot runs on Google Cloud, and its database is hosted by Neon. The database provider may keep deleted data for a short time
           in its own recovery history.</li>
         <li>The server's logs hold network addresses, the kind of browser and the pages asked for. They are kept for 30 days.</li>

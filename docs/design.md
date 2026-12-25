@@ -87,6 +87,8 @@ Tables (all ids are UUID text, times `timestamptz`):
 | `guest_chats` | address (hashed), used. Assistant messages sent without an account |
 | `tool_calls` | key, answer, user_id. Changes already made for the agent service, kept a day |
 | `rate_limits` | key (limit's name and a keyed hash), hits, reset_at |
+| `assistant_use` | day (UTC), key (which count, and a keyed hash), used; primary key (day, key). The assistant's daily share |
+| `assistant_holds` | id, day, key, units, started_at; primary key (id, key). Set aside for messages being answered; ignored after 3 minutes |
 | `audit_log` | at, user_id, action. No personal content, and no reference to `users`, so it outlives the account |
 
 `sessions` also has `created_at` and `device` ("Firefox on Windows"), both empty for sign-ins from before they were recorded. The schema only ever grows, so an older release can run against it.
@@ -188,6 +190,48 @@ Tools (the same functions for both providers, in `server/agents/tools.ts`):
 | `change_chart` `{actions: VizAction[], note}` | yes | Applies them as one step by `agent`. Returns the new `describeState` + `describeView`, or the VizError message with status 422 |
 | `go_to_step` `{index}` | yes | Moves `head` (undo and redo) |
 
+## The day's share of the assistant
+
+The agent service limits dollars: a day in all, and a day for each company, which here is each account. That alone lets a few
+new accounts take the whole day. So before an account's message goes to the service, the app counts it (`server/agents/share.ts`,
+table `assistant_use`). The numbers come from the same two dollar limits, which `deploy.yml` tells both services, at $0.002 a
+message (the upper estimate):
+
+| Messages a UTC day | Prod ($0.75, $0.25) | Staging ($0.10, $0.10) | Rule |
+|---|---|---|---|
+| All of the service's day, for comparison | 375 | 50 | day / $0.002 |
+| One account | 125 | 50 | what the service gives one account |
+| One new account (under 7 days) | 25 | 10 | a fifth of that |
+| The new accounts of one network address together | 50 | 20 | two new accounts' worth |
+| All accounts of one network address together | 150 | 50 | two fifths of the day, or one account's share |
+| All new accounts together | 150 | 20 | two fifths of the day |
+
+- A message must fit every count that applies to it. It is taken in one transaction, each count by one statement.
+- **Costly messages count more.** The service reports what each run cost, and a message counts one for each $0.002 or part of
+  it, so the numbers also hold for someone who writes expensive messages. While a message is being answered, the most it may
+  cost (10, from $0.02 a run) is held against its counts, so that messages sent together can't get past them. The last message
+  under a number can take it over by at most 9.
+- **What counts none:** a run that failed or was stopped having cost nothing, and a message for which certainly no run started
+  (no connection, a 4xx such as too many in a minute, or a 503).
+- **What counts at least one:** a run still going at 50 seconds, and a request that may have started a run we heard nothing of (a
+  timeout, a dropped connection, or a 500, 502 or 504). So an outage can still use up shares, depending on how it fails. One
+  where the service can't be reached counts nothing. One where it can't reach its database counts one a message, because it
+  then answers `/v1/runs` with 500 (only `/api/health` says 503).
+- **Holds** are rows of their own, ignored after 3 minutes, longer than any answer takes. So a server that stops while
+  answering, or a count that can't be written (tried three times), locks nobody out for longer. What that message cost is then
+  not counted.
+- Past a number, the service isn't asked. The built-in assistant answers, and a note says why and when it resets (00:00 UTC, as
+  the service's day does). It names what ran out (the account, the network connection, or new accounts) without numbers. It
+  says the assistant is busy when what is left is only held.
+- Guests are not counted: they keep their own limit, and at the service they are one company.
+- With no `AGENTS_URL` nothing is counted.
+- Each number can be set: `ASSISTANT_MESSAGES_ACCOUNT`, `_NEW_ACCOUNT`, `_NEW_AT_ADDRESS`, `_AT_ADDRESS`, `_ALL_NEW`,
+  `ASSISTANT_USD_PER_MESSAGE`, `ASSISTANT_NEW_ACCOUNT_DAYS`.
+- When addresses are checked ([issue #3](https://github.com/joeflack4/vizpilot/issues/3)), a verified account should stop
+  counting as new: `isNew` in `share.ts`.
+- What it can't stop: many accounts older than 7 days, from many addresses, can still use up the day. So can new accounts and
+  guests together leave less for the others: guests may spend as much as one account.
+
 ## Limits
 
 Uploads: 10 MB, 50,000 rows, 20 columns (`MAX_ROWS`, `MAX_COLUMNS`), text only. Before Papa Parse or `JSON.parse` sees a file, a pass that keeps only counts refuses what would cost too much (`shared/csv-guard.ts` reads delimited text by Papa's own rules, and a test holds the two together: check it when Papa is upgraded). Also refused: a cell over 1 MB, a row over 10,000 cells, over 2 million cells or 100,000 blank lines. A cell over 100 characters is never tried as a number or date.
@@ -202,4 +246,4 @@ A chart holds at most 50 filters, 500 values in one filter, 200 characters to lo
 - Why not a worker thread: a thread that runs out of memory can end the whole process, and the server's `--max-old-space-size` overrides a thread's memory limit.
 - The rows are stored as a JSON array with a row on each line, and read back 2,000 rows at a time, one dataset at a time, so that opening a large dataset doesn't hold up others for long. Drawing a chart from 50,000 rows still runs in one piece.
 
-30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, and the agent service's own daily dollar limit.
+30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, the day's share above, and the agent service's own daily dollar limits.

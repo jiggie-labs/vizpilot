@@ -61,7 +61,8 @@ export interface Options {
 }
 
 /** Replies only the built-in assistant gives. The app falls back to it without saying so when the service fails. */
-const fromBuiltin = (reply: string) => reply === HELP || /^(Charts that fit this dataset:|I made this change, but couldn't finish)/.test(reply);
+const fromBuiltin = (reply: string) =>
+  reply === HELP || /^(Charts that fit this dataset:|I made this change, but couldn't finish)|so the built-in assistant answered\./.test(reply);
 
 const ok = (answer: { status: number; body: any }, what: string) => {
   if (answer.status !== 200) throw new Error(`${what} answered ${answer.status}: ${answer.body?.error?.message ?? ''}`);

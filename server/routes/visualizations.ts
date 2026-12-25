@@ -11,7 +11,7 @@ import { findDataset } from '../datasets/store';
 import { lockUser, type DbRow, type Queryable } from '../db';
 import { emitChanged, onChanged } from '../events';
 import { badRequest, HttpError } from '../http/errors';
-import { limiters } from '../http/security';
+import { addressKey, limiters } from '../http/security';
 import { once } from '../imports';
 import { appendStep, bumpRev, findOwnViz, findViz, fullViz, insertStep, listVisualizations, setHead } from '../viz/store';
 import { publish, unpublish } from '../viz/publish';
@@ -180,7 +180,7 @@ export function visualizationRoutes(services: Services) {
     const userId = req.user!.id;
     const viz = await findOwnViz(db, id(req), userId);
     await checkRev(viz, body.rev, userId, db);
-    res.json(await runChat(services, userId, viz.id, message));
+    res.json(await runChat(services, userId, viz.id, message, { address: addressKey(req) }));
   });
 
   router.delete(`${base}/:id/chat`, signedIn, async (req, res) => {

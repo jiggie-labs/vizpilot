@@ -9,6 +9,7 @@ import { drawView } from '../viz/draw';
 import { bumpRev, findOwnViz, fullViz, insertMessage, listChat, listSteps } from '../viz/store';
 import { builtinReply } from './builtin';
 import { REFUSAL } from './service';
+import { shareNote, takeShare, type Spent } from './share';
 
 const MAX_REPLY = 8000;
 
@@ -26,7 +27,7 @@ async function explainEmpty(db: Db, userId: string, vizId: string, reply: string
     if (view.kind !== 'empty') return reply;
     const back = viz.head > 0 ? ' To go back, press Undo, or say "undo".' : '';
     const note = `The chart is empty. ${view.message}${back}`;
-    return `${reply.slice(0, MAX_REPLY - note.length - 2)}\n\n${note}`;
+    return withNote(reply, note);
   } catch (error) {
     // The answer matters more than the note.
     console.warn(`Could not check whether the chart is empty: ${error instanceof Error ? error.message : 'error'}`);
@@ -41,9 +42,14 @@ export function cleanMessage(text: string): string {
   return message;
 }
 
-/** One chat turn: saves the question, asks the assistant, saves the answer with the steps it added. */
+const withNote = (reply: string, note: string) => (note ? `${reply.slice(0, MAX_REPLY - note.length - 2)}\n\n${note}` : reply);
+
+/**
+ * One chat turn: saves the question, asks the assistant, saves the answer with the steps it added. With `address` (an
+ * account's message) it comes out of the day's share for that account and address.
+ */
 export async function runChat(
-  { db, agents }: Services, userId: string, vizId: string, message: string, orgId?: string,
+  { db, config, agents }: Services, userId: string, vizId: string, message: string, { orgId, address }: { orgId?: string; address?: string } = {},
 ): Promise<{ visualization: Visualization; reply: ChatMessage }> {
   // One at a time for each user, so that a tool call knows its visualization. An old row is left over from a crash.
   // The account first, as deleting it does: this row points at the account and at the chart.
@@ -64,11 +70,19 @@ export async function runChat(
     await insertMessage(db, vizId, 'user', message);
     const added = async () => ((await db.query('SELECT steps FROM agent_turns WHERE user_id = $1', [userId]))[0]?.steps ?? []) as number[];
 
+    const share = agents && address !== undefined
+      ? await takeShare(db, config.agents?.passKey ?? 'vizpilot', config.share, userId, address) : null;
     let content: string;
+    let note = '';
     if (!agents) content = await builtinReply({ db, userId, vizId }, message);
-    else {
+    else if (share && 'why' in share) {
+      // Past the share: the paid service isn't asked.
+      content = await builtinReply({ db, userId, vizId }, message);
+      note = shareNote(share);
+    } else {
+      let spent: Spent | undefined;
       try {
-        content = await agents.reply({ userId, orgId, vizId, history, message });
+        content = await agents.reply({ userId, orgId, vizId, history, message, cost: (c) => (spent = c) });
       } catch (error) {
         console.warn(`The agent service gave no answer: ${error instanceof Error ? error.message : 'error'}`);
         // If it already changed something, say what, and don't change it a second time.
@@ -77,10 +91,13 @@ export async function runChat(
           const steps = (await listSteps(db, vizId)).filter((s) => made.includes(s.index));
           content = `I made this change, but couldn't finish my answer: ${steps.map((s) => s.summary).join('; ')}.`;
         } else content = await builtinReply({ db, userId, vizId }, message);
+      } finally {
+        // The answer matters more than the count. If this fails, the hold stops counting by itself.
+        await share?.settle(spent).catch((error) => console.warn(`The share could not be counted: ${error instanceof Error ? error.name : 'error'}`));
       }
     }
 
-    content = await explainEmpty(db, userId, vizId, content);
+    content = withNote(await explainEmpty(db, userId, vizId, content), note);
     const steps = await listSteps(db, vizId);
     const made = [...new Set(await added())].filter((i) => steps[i]?.by === 'agent').sort((a, b) => a - b);
     const reply = await insertMessage(db, vizId, 'assistant', content.slice(0, MAX_REPLY).replace(/\u0000/g, ''), made);

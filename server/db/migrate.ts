@@ -121,6 +121,23 @@ CREATE TABLE IF NOT EXISTS audit_log (
   user_id text,
   action text NOT NULL
 );
+-- The assistant's messages of one day, by account, network address and new accounts together. The keys are hashes.
+CREATE TABLE IF NOT EXISTS assistant_use (
+  day text NOT NULL,
+  key text NOT NULL,
+  used int NOT NULL,
+  PRIMARY KEY (day, key)
+);
+-- What is set aside in those counts for messages being answered. One that is old no longer counts. The keys are hashes.
+CREATE TABLE IF NOT EXISTS assistant_holds (
+  id text NOT NULL,
+  day text NOT NULL,
+  key text NOT NULL,
+  units int NOT NULL,
+  started_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (id, key)
+);
+CREATE INDEX IF NOT EXISTS assistant_holds_count ON assistant_holds (day, key);
 CREATE INDEX IF NOT EXISTS audit_user ON audit_log (user_id, at);
 -- A fresh sign-in with a provider, before deleting an account without a password. One a session, gone with it.
 CREATE TABLE IF NOT EXISTS deletion_checks (

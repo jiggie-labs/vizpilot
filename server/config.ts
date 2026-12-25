@@ -1,4 +1,6 @@
+import { shareLimits, type ShareLimits } from './agents/share';
 import type { ReaderOptions } from './datasets/reader';
+
 export interface OAuthClient {
   clientId: string;
   clientSecret: string;
@@ -26,6 +28,8 @@ export interface Config {
   email: { apiKey: string; from: string } | null;
   /** Null: only the built-in rule-based assistant. */
   agents: AgentServiceConfig | null;
+  /** How much of the assistant one account or address may have in a day. */
+  share: ShareLimits;
   maxRows: number;
   maxColumns: number;
   /** How uploads are read, where it differs from the defaults in datasets/reader.ts. */
@@ -63,6 +67,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, overrides: Part
     github: oauth(env.GITHUB_CLIENT_ID, env.GITHUB_CLIENT_SECRET),
     email: env.RESEND_API_KEY && env.MAIL_FROM ? { apiKey: env.RESEND_API_KEY, from: env.MAIL_FROM } : null,
     agents: agentService(env),
+    share: shareLimits(env),
     maxRows: positive(env.MAX_ROWS, 50_000),
     maxColumns: positive(env.MAX_COLUMNS, 20),
     maxBytes: 10 * 1024 * 1024,

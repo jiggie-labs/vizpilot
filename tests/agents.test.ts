@@ -156,3 +156,12 @@ it('agents.json is what `npm run agents` would write', () => {
   const committed = readFileSync(new URL('../agents/agents.json', import.meta.url), 'utf8');
   expect(committed, 'agents.json is stale: run `npm run agents`').toBe(agentsJson());
 });
+
+it('says what a run cost, also one that failed', async () => {
+  const spent: unknown[] = [];
+  const answering = (run: object) => new AgentServiceProvider(AGENTS, async () => Response.json({ reason: null, outcome: 'answered', answer: 'Hi.', ...run }));
+  const input = { userId: 'u', vizId: 'v', history: [], message: 'hi', cost: (c: unknown) => spent.push(c) };
+  await answering({ status: 'done', cost_usd: 0.0012 }).reply(input);
+  await expect(answering({ status: 'failed', answer: null, cost_usd: 0.004 }).reply(input)).rejects.toThrow();
+  expect(spent).toEqual([{ usd: 0.0012, started: true }, { usd: 0.004, started: false }]);
+});
