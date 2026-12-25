@@ -86,7 +86,9 @@ export class AgentServiceProvider implements AgentProvider {
       redirect: 'error',
       signal: AbortSignal.timeout((WAIT_SECONDS + START_SECONDS) * 1000),
     }).then((r) => {
-      // The service says 4xx (too many, not allowed) and 503 (no database) before it starts anything.
+      // A 4xx (too many, not allowed) refuses the run, and a 503 means nothing was there to take it: neither counts. The
+      // service's own answer to a database failure here is 500 (only /api/health says 503), and that counts, like other
+      // 5xx, because the run may have started.
       if (r.ok || (r.status >= 500 && r.status !== 503)) sent.maybe = true;
       return r;
     }, (error) => {

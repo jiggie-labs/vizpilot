@@ -184,9 +184,11 @@ message (the upper estimate):
   cost (10, from $0.02 a run) is held against its counts, so that messages sent together can't get past them. The last message
   under a number can take it over by at most 9.
 - **What counts none:** a run that failed or was stopped having cost nothing, and a message for which certainly no run started
-  (no connection, a 4xx such as too many in a minute, or a 503). So an outage doesn't use up anyone's share. A run still going at
-  50 seconds counts at least one, and so does a request that may have started a run we heard nothing of (a timeout, a dropped
-  connection, a 500, 502 or 504).
+  (no connection, a 4xx such as too many in a minute, or a 503).
+- **What counts at least one:** a run still going at 50 seconds, and a request that may have started a run we heard nothing of (a
+  timeout, a dropped connection, or a 500, 502 or 504). So an outage can still use up shares, depending on how it fails. One
+  where the service can't be reached counts nothing. One where it can't reach its database counts one a message, because it
+  then answers `/v1/runs` with 500 (only `/api/health` says 503).
 - **Holds** are rows of their own, ignored after 3 minutes, longer than any answer takes. So a server that stops while
   answering, or a count that can't be written (tried three times), locks nobody out for longer. What that message cost is then
   not counted.
