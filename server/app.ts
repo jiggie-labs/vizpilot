@@ -5,6 +5,7 @@ import { CHART_SPECS } from 'vizkit';
 import type { AgentProvider } from './agents/provider';
 import { AgentServiceProvider } from './agents/service';
 import { loadConfig, type Config } from './config';
+import { createReader } from './datasets/reader';
 import type { Db } from './db';
 import { errorHandler, notFound } from './http/errors';
 import { headers, limiters, permissions, requireAppHeader } from './http/security';
@@ -28,7 +29,7 @@ export interface AppOptions {
 }
 
 export function createApp({ db, config = loadConfig(), agents, webDir }: AppOptions) {
-  const services: Services = { db, config, agents: agents !== undefined ? agents : config.agents ? new AgentServiceProvider(config.agents) : null };
+  const services: Services = { db, config, readFile: createReader(config.reader), agents: agents !== undefined ? agents : config.agents ? new AgentServiceProvider(config.agents) : null };
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { applyActions, defaultState, getChartSpec, parseActions } from 'vizkit';
 import { parseUpload } from './datasets/parse';
-import { prepare } from './datasets/store';
+import { prepare } from './datasets/prepare';
 import type { Db } from './db';
 import { insertMessage, insertStep } from './viz/store';
 
