@@ -4,7 +4,7 @@
 |---|---|---|
 | `npm test` | Unit and API tests | nothing |
 | `npm run test:e2e` | Browser tests of the main flows, and every chart type in light and dark | `npm run build`, and once `npx playwright install chromium` |
-| `npm run test:browsers` | Confirming an account deletion with a pretend provider, in Firefox and WebKit. Not run in CI | `npm run build`, and once `npx playwright install firefox webkit` |
+| `npm run test:browsers` | Confirming an account deletion with a pretend provider, in Firefox and WebKit | `npm run build`, and once `npx playwright install firefox webkit` |
 | `npm run test:assistant` | The assistant on six of the more complex charts | the same |
 
 The browser tests start their own copy of the app (in-memory database, port 4173), a second one with pretend Google and
@@ -19,7 +19,7 @@ compared. The chart lab test also saves a picture of every chart type into the r
 
 ## When they run
 
-[`.github/workflows/e2e.yml`](../.github/workflows/e2e.yml): the main flows on every pull request, and the assistant suite every Friday
+[`.github/workflows/e2e.yml`](../.github/workflows/e2e.yml): the main flows on every pull request (with `test:browsers`), and the assistant suite every Friday
 at 13:23 UTC. "Actions > Browser tests > Run workflow" runs both. When a run fails, its report and screenshots are kept for 30 days as an
 artifact of the run.
 

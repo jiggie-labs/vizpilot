@@ -27,7 +27,7 @@ export default defineConfig({
     { name: 'app', testDir: 'e2e/app', use: { baseURL: APP } },
     { name: 'lab', testDir: 'e2e/lab', use: { baseURL: LAB } },
     { name: 'oauth', testDir: 'e2e/oauth', use: pretend },
-    // The same return from a provider in other engines. Not in CI: see docs/testing.md.
+    // The same return from a provider in other engines. See docs/testing.md.
     { name: 'oauth-firefox', testDir: 'e2e/oauth', use: { ...devices['Desktop Firefox'], ...pretend } },
     { name: 'oauth-webkit', testDir: 'e2e/oauth', use: { ...devices['Desktop Safari'], ...pretend } },
     { name: 'assistant', testDir: 'e2e/assistant', use: { baseURL: remote ?? APP } },
