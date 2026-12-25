@@ -146,6 +146,9 @@ describe('the agents file', () => {
       expect(tool.parameters).toMatchObject({ type: 'object', additionalProperties: false });
       expect(JSON.stringify(tool.parameters)).not.toContain('$ref');
     }
+    // Longer, and the service doesn't start.
+    expect(agent.scope.about.length).toBeLessThanOrEqual(2000);
+    expect(agent.scope.not_about.length).toBeLessThanOrEqual(1000);
   });
 });
 

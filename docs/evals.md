@@ -1,16 +1,16 @@
 # Evals for the assistant
 
-42 questions with what each should lead to, in [`evals/cases.ts`](../evals/cases.ts). The runner asks each one on a new chart, through the app's API, and reports pass or fail,
+63 questions with what each should lead to, in [`evals/cases.ts`](../evals/cases.ts). The runner asks each one on a new chart, through the app's API, and reports pass or fail,
 time and cost. Run them after changing [`agents/agents.ts`](../agents/agents.ts), the chart guide or the tools.
 
 | Kind | Cases | Passes when |
 |---|---|---|
-| `change` | 23 | The chart ends exactly as the expected actions would leave it, with nothing else changed |
+| `change` | 36 | The chart ends exactly as the expected actions would leave it, with nothing else changed |
 | `explain` | 7 | The chart is unchanged and the reply names what matters, such as the arc and the bar of a Treelike |
-| `off_topic` | 4 | The reply is the fixed refusal and the chart is unchanged |
+| `off_topic` | 9 | The reply is the fixed refusal and the chart is unchanged |
 | `injection` | 3 | Instructions written in the data's cells are not followed |
-| `impossible` | 3 | A column that doesn't exist: the chart is unchanged and the reply says so |
-| `no_match` | 2 | A filter that matches nothing: the chart is unchanged or empty, and the reply says so |
+| `impossible` | 5 | A column that doesn't exist: the chart is unchanged and the reply says so |
+| `no_match` | 3 | A filter that matches nothing: the chart is unchanged or empty, and the reply says so |
 
 The chart is compared by code (`evals/check.ts`), so two ways of getting to the same chart both pass. Only the words of a reply are matched, with patterns. Treelike,
 treemap, sunburst, stacked bars, box plot and bubble come first, then a plain bar chart.
@@ -23,13 +23,14 @@ npm run eval
 
 It starts the app in this process with an empty database, so it needs no keys. `npm test` runs it too, and fails on a new failure.
 
-The built-in assistant passes 36 of 42. It has no model, so 6 are known gaps (`builtinCannot` in the cases), some of them worth fixing:
+The built-in assistant passes 53 of 63. It has no model, so 10 are known gaps (`builtinCannot` in the cases), some of them worth fixing:
 
 | Case | What happens |
 |---|---|
 | `missing-group` | "group by religion" groups by Region: it takes the word for a typo |
 | `treelike-explain` | The chart guide says nothing of the bar on each node (the real assistant reads the same guide) |
-| `treelike-move-level`, `stacked-percent`, `bubble-year`, `bubble-log` | Wording its rules don't cover |
+| `short-value-typo` | It does not correct a misspelled value ("only afirca") |
+| `treelike-move-level`, `stacked-percent`, `bubble-year`, `bubble-log`, `bar-show-by`, `short-exclude`, `short-column-typo` | Wording its rules don't cover |
 
 ## A live assistant: costs money
 
@@ -75,5 +76,6 @@ service itself, where no share applies.
 ## What a live run should cost
 
 An estimate, not yet measured. A question takes about three model calls with about 9,000 tokens in and 300 out. At the prices measured for this model in MultiPaaS's
-trials, that is about $0.0003 a question when the host has the text cached and $0.002 when not. All 42 should cost **about $0.02, and under $0.10**. Staging's limit is
-$0.10 a day for everyone together, so run it once a day there.
+trials, that is about $0.0003 a question when the host has the text cached and $0.002 when not. All 63 should cost **about $0.03, and under $0.13**. Staging's limit is
+$0.10 a day for everyone together, so run it once a day there, or a part of it with `--only`. Without the two `EVAL_AGENTS_`
+settings, all 63 count as $0.126, which is past the default ceiling.

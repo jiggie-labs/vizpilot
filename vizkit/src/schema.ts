@@ -33,7 +33,10 @@ export const ACTION_SCHEMA: object = {
   type: 'object',
   description: `One change to the chart. Set "type", then only the fields that type needs. ${TYPES.map((t) => `${t}: ${USAGE[t]}`).join('. ')}.`,
   properties: {
-    type: { type: 'string', enum: TYPES, description: 'What to change.' },
+    type: {
+      type: 'string', enum: TYPES,
+      description: 'What to change. group_by ("group by", "split by" or "colour by" a column) adds that column as coloured groups and keeps x and y; on box, strip, pie and donut charts it sets x, and on treelike, treemap and sunburst it adds a last level. set_encoding replaces the column a role has.',
+    },
     chartType: { type: 'string', enum: CHART_SPECS.map((s) => s.id), description: 'For set_chart_type.' },
     role: { type: 'string', enum: [...ROLES], description: 'For set_encoding. x: horizontal axis or categories. y: the measure. color: groups. size: bubble size.' },
     column: { type: ['string', 'null'], description: 'A column name from the dataset. null clears it, in set_encoding and group_by.' },

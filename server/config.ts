@@ -1,4 +1,5 @@
 import { shareLimits, type ShareLimits } from './agents/share';
+import type { ReaderOptions } from './datasets/reader';
 
 export interface OAuthClient {
   clientId: string;
@@ -31,6 +32,8 @@ export interface Config {
   share: ShareLimits;
   maxRows: number;
   maxColumns: number;
+  /** How uploads are read, where it differs from the defaults in datasets/reader.ts. */
+  reader?: Partial<ReaderOptions>;
   /** Largest upload, in bytes. */
   maxBytes: number;
   /** How long a guest's message may take to arrive: it holds one of the assistant's few places meanwhile. */

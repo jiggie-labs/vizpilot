@@ -11,7 +11,7 @@ Choices made to keep building, 2026-12-23. Each has the default that was taken. 
 7. **Examples are read-only and opened as a copy.** Every user gets their own copy with the history and conversation. Should people also be able to share their own visualizations with each other?
 8. **The model.** DeepSeek V4.1 Flash through Hugging Face (as Sharkboard), about 7 seconds and well under a cent a question, capped at $0.75 a day. The built-in rule-based assistant answers if the service is down. Claude is a later comparison (issue filed).
 9. **History and filters by click.** A click on a bar offers "Keep only this / Exclude this", which becomes a step. Is that the right default, or should a click only highlight?
-10. **Sign-in.** Email and password work. Google and GitHub are built but need OAuth clients (5 minutes each, in your accounts). Which do you want on?
+10. **Sign-in.** Email and password work. Google and GitHub are built but need OAuth clients (5 minutes each, in your accounts). Which do you want on? Before turning Google on, also enable "Session age claims" for its client, or accounts without a password can't delete themselves ([design](design.md#deleting-an-account-without-a-password)).
 
 ## Using it without an account, 2026-12-24
 

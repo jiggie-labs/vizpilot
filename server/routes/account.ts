@@ -4,7 +4,9 @@ import { Router, type Response } from 'express';
 import { z } from 'zod';
 import type { AccountInfo, SessionInfo } from '../../shared/api';
 import { audit } from '../audit';
+import { clientFor, type Provider } from '../auth/oauth';
 import { passwordChecker } from '../auth/passwords';
+import { asking, clearCheckCookie, confirmedSeconds, startCheck, useCheck } from '../auth/recheck';
 import { clearSessionCookie, currentSession, requireUser, sessionHandle } from '../auth/sessions';
 import { HttpError, notFound } from '../http/errors';
 import { limiters } from '../http/security';
@@ -34,10 +36,34 @@ export function accountRoutes(services: Services) {
   const check = passwordChecker(config.scryptCost);
   const base = '/api/account';
 
+  /** The providers this account can confirm with: linked to it, and switched on here. */
+  const recheckWith = async (userId: string): Promise<Provider[]> =>
+    (await db.query<{ provider: Provider }>('SELECT DISTINCT provider FROM oauth_accounts WHERE user_id = $1 ORDER BY provider DESC', [userId]))
+      .map((row) => row.provider)
+      .filter((provider) => clientFor(config, provider).client);
+
   router.get(base, signedIn, async (req, res) => {
     const [row] = await db.query('SELECT created_at, password_hash IS NOT NULL AS has_password FROM users WHERE id = $1', [req.user!.id]);
-    const account: AccountInfo = { ...req.user!, createdAt: iso(row!.created_at)!, hasPassword: row!.has_password };
+    const account: AccountInfo = {
+      ...req.user!,
+      createdAt: iso(row!.created_at)!,
+      hasPassword: row!.has_password,
+      recheckWith: row!.has_password ? [] : await recheckWith(req.user!.id),
+      confirmedSeconds: row!.has_password ? null : await confirmedSeconds(db, asking(req, req.user!.id)),
+    };
     res.json({ account });
+  });
+
+  // A change, so that another site can't send someone off to confirm. It returns the provider's address.
+  router.post(`${base}/recheck`, signedIn, limit('recheck', 20, 15 * 60_000, { key: (req) => req.user!.id }), async (req, res) => {
+    const { provider } = z.object({ provider: z.enum(['google', 'github']) }).parse(req.body);
+    const [row] = await db.query('SELECT password_hash IS NOT NULL AS has_password FROM users WHERE id = $1', [req.user!.id]);
+    if (row!.has_password) throw new HttpError(400, 'has_password', 'This account is confirmed with its password.');
+    const { client, redirectUri } = clientFor(config, provider);
+    if (!client || !(await recheckWith(req.user!.id)).includes(provider)) {
+      throw new HttpError(400, 'no_recheck', 'This account can’t be confirmed that way.');
+    }
+    res.json({ url: await startCheck(db, config, res, asking(req, req.user!.id), provider, client, redirectUri) });
   });
 
   const sessions = (userId: string) =>
@@ -172,6 +198,11 @@ export function accountRoutes(services: Services) {
       await db.transaction(async (tx) => {
         // First, as everything that adds to an account does: taken later, the two could each wait for the other.
         await lockUser(tx, userId);
+        // Without a password the typed address is all the request holds, and the session can read that. So it also takes
+        // a fresh sign-in with the provider, used up here.
+        if (!user!.password_hash && !(await useCheck(tx, asking(req, userId)))) {
+          throw new HttpError(403, 'not_rechecked', 'Confirm with the provider you sign in with, then delete within 5 minutes.');
+        }
         // The release before didn't say whose these were. After ten minutes their runs are long over, whoever's they are.
         await tx.query(`DELETE FROM tool_calls WHERE user_id = $1 OR (user_id IS NULL AND created_at < now() - interval '10 minutes')`, [userId]);
         await tx.query('DELETE FROM visualizations WHERE owner_id = $1', [userId]);
@@ -179,6 +210,7 @@ export function accountRoutes(services: Services) {
         await tx.query('DELETE FROM users WHERE id = $1', [userId]);
       });
       clearSessionCookie(config, res);
+      clearCheckCookie(config, res);
       // The browser's own cached copies of their rows.
       res.setHeader('Clear-Site-Data', '"cache"');
       await audit(db, userId, 'account_deleted');

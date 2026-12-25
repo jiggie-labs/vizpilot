@@ -73,6 +73,8 @@ export const server = {
   endSession: (id: string) => request<{ ok: true }>('DELETE', `/account/sessions/${encodeURIComponent(id)}`),
   endAllSessions: () => request<{ ok: true }>('DELETE', '/account/sessions'),
   deleteAccount: (b: { email: string; password?: string }) => request<{ ok: true }>('DELETE', '/account', b),
+  /** Where to go to confirm with a provider, before deleting an account without a password. */
+  recheck: (provider: 'google' | 'github') => post<{ url: string }>('/account/recheck', { provider }).then((r) => r.url),
 
   datasets: () => get<{ datasets: DatasetSummary[] }>('/datasets').then((r) => r.datasets),
   dataset: (id: string) => get<DatasetDetail>(ds(id)),
