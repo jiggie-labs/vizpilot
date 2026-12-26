@@ -2,6 +2,7 @@
 import { Router, type Response } from 'express';
 import { z } from 'zod';
 import type { AccountInfo, SessionInfo } from '../../shared/api';
+import { noteRemoval } from '../agents/removals';
 import { audit } from '../audit';
 import { clientFor, type Provider } from '../auth/oauth';
 import { passwordChecker } from '../auth/passwords';
@@ -194,7 +195,7 @@ export function accountRoutes(services: Services) {
         throw new HttpError(403, 'wrong_password', 'The password is not right.');
       }
       // Only rows that are this person's. Everything that hangs off them goes with them: steps, chats, published links,
-      // sessions, reset links, sign-in links and import records.
+      // sessions, reset links, sign-in links and import records. What the agent service keeps is noted here and removed there.
       await db.transaction(async (tx) => {
         // First, as everything that adds to an account does: taken later, the two could each wait for the other.
         await lockUser(tx, userId);
@@ -208,12 +209,16 @@ export function accountRoutes(services: Services) {
         await tx.query('DELETE FROM visualizations WHERE owner_id = $1', [userId]);
         await tx.query('DELETE FROM datasets WHERE owner_id = $1', [userId]);
         await tx.query('DELETE FROM users WHERE id = $1', [userId]);
+        // The agent service's own records of them. An account is its own company there.
+        await noteRemoval(tx, { orgId: userId });
       });
       clearSessionCookie(config, res);
       clearCheckCookie(config, res);
       // The browser's own cached copies of their rows.
       res.setHeader('Clear-Site-Data', '"cache"');
       await audit(db, userId, 'account_deleted');
+      // Deleted here whatever happens there.
+      await services.removals.now({ orgId: userId });
       res.json({ ok: true });
     },
   );

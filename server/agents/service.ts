@@ -88,8 +88,9 @@ export class AgentServiceProvider implements AgentProvider {
     }).then((r) => {
       // A 4xx (too many, not allowed) refuses the run, and a 503 means nothing was there to take it: neither counts. The
       // service's own answer to a database failure here is 500 (only /api/health says 503), and that counts, like other
-      // 5xx, because the run may have started.
-      if (r.ok || (r.status >= 500 && r.status !== 503)) sent.maybe = true;
+      // 5xx, because the run may have started. So does a 404: the service starts the run and then finds it gone when the
+      // account was deleted while it was waiting (removals.ts).
+      if (r.ok || r.status === 404 || (r.status >= 500 && r.status !== 503)) sent.maybe = true;
       return r;
     }, (error) => {
       if (!NOT_SENT.has(error?.cause?.code)) sent.maybe = true;

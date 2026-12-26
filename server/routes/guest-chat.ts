@@ -1,13 +1,14 @@
 /**
  * The assistant for someone without an account: a few messages for each address, ever. The chart and, for an upload, the file
  * come with each message. They are saved under a throwaway user while the assistant works, so that it runs exactly as it does
- * for an account, and deleted before the answer is sent.
+ * for an account, and deleted before the answer is sent. The agent service's record of the message is removed after it.
  */
 import { createHmac, randomUUID } from 'node:crypto';
 import { Router, type Request, type Response } from 'express';
 import multer from 'multer';
 import type { GuestAllowance } from '../../shared/api';
 import { runChat } from '../agents/chat';
+import { dropRemoval, noteRemoval, releaseRemoval, TURN_MINUTES } from '../agents/removals';
 import { dropRows } from '../datasets/store';
 import { badRequest, HttpError } from '../http/errors';
 import { addressKey, limiters } from '../http/security';
@@ -95,11 +96,20 @@ export function guestChatRoutes(services: Services) {
     const address = who(req);
 
     // Left over from a crash.
-    await db.query(`DELETE FROM users WHERE id LIKE $1 AND created_at < now() - interval '10 minutes'`, [`${GUEST_PREFIX}%`]);
+    await db.transaction(async (tx) => {
+      const old = await tx.query<{ id: string }>(
+        `DELETE FROM users WHERE id LIKE $1 AND created_at < now() - interval '10 minutes' RETURNING id`, [`${GUEST_PREFIX}%`]);
+      for (const { id } of old) await noteRemoval(tx, { orgId: GUEST_ORG, userId: id });
+    });
+    services.removals.noted();
     // The guest's own upload, if this message brought one. Read before the transaction, which would hold a database
     // connection for as long as a large file takes.
     const file = req.file && (await services.readFile(Buffer.from(req.file.originalname, 'latin1').toString('utf8'), req.file.buffer, config));
     const uploaded = file ? randomUUID() : null;
+    /** Whether the assistant was asked, so that the agent service may have a record. */
+    let asked = false;
+    const removal = { orgId: GUEST_ORG, userId };
+    let answer: object | undefined;
     try {
       await db.transaction(async (tx) => {
         await tx.query('INSERT INTO users (id, email, name) VALUES ($1,$2,$3)', [userId, `${userId}@guest.invalid`, 'Guest']);
@@ -111,7 +121,10 @@ export function guestChatRoutes(services: Services) {
           );
         }
         await restoreChart(tx, userId, vizId, { ...chart, datasetId: uploaded ?? chart.datasetId });
+        // Before the assistant is asked: if this server stops during the turn, its record is still removed.
+        await noteRemoval(tx, removal, TURN_MINUTES);
       });
+      services.removals.noted();
 
       // Counted only once the chart is good, and in one statement, so that messages sent together can't slip past.
       const [counted] = await db.query(
@@ -121,17 +134,27 @@ export function guestChatRoutes(services: Services) {
       );
       if (!counted) throw spent();
       try {
+        asked = true;
         const { visualization } = await runChat(services, userId, vizId, message, { orgId: GUEST_ORG });
-        res.json({ visualization, remaining: await left(address), limit: GUEST_MESSAGES });
+        answer = { visualization, remaining: await left(address), limit: GUEST_MESSAGES };
       } catch (error) {
         await db.query('UPDATE guest_chats SET used = used - 1 WHERE address = $1', [address]);
         throw error;
       }
     } finally {
       if (uploaded) dropRows(db, uploaded);
-      await db.query('DELETE FROM tool_calls WHERE user_id = $1', [userId]);
-      await db.query('DELETE FROM users WHERE id = $1', [userId]);
+      // The answer matters more. What can't be deleted now goes with a later message, and the note stays.
+      await db.transaction(async (tx) => {
+        await tx.query('DELETE FROM tool_calls WHERE user_id = $1', [userId]);
+        await tx.query('DELETE FROM users WHERE id = $1', [userId]);
+        await (asked ? releaseRemoval(tx, removal) : dropRemoval(tx, removal));
+      }).catch((error) => console.warn(`A guest's turn could not be cleared away: ${error instanceof Error ? error.name : 'error'}`));
+      // With no answer to send first.
+      if (asked && !answer) void services.removals.now(removal);
     }
+    res.json(answer);
+    // Not waited for: neither the guest nor the next one waits for the service. The daily limit all guests share stays.
+    if (asked) void services.removals.now(removal);
   }
 
   return router;
