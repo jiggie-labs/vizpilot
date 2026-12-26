@@ -3,7 +3,7 @@ import { Router, type RequestHandler } from 'express';
 import { z } from 'zod';
 import type { AuthProviders, User } from '../../shared/api';
 import { audit } from '../audit';
-import { confirmEmail, confirming, findLink, inbox, isUnconfirmed, markConfirmed, presentUser, sendConfirmation, takeMail } from '../auth/confirm';
+import { confirmEmail, confirming, findLink, isUnconfirmed, markConfirmed, presentUser, sendConfirmation, takeMail } from '../auth/confirm';
 import { sendResetLink } from '../auth/email';
 import { authorizeUrl, clientFor, fetchProfile, type OAuthProfile, type Provider } from '../auth/oauth';
 import { hashPassword, passwordChecker } from '../auth/passwords';
@@ -136,12 +136,14 @@ export function authRoutes(services: Services) {
   });
 
   /** Makes a reset link and mails it. In development without email, returns it instead. */
-  async function resetLink(userId: string, address: string): Promise<string | undefined> {
+  async function resetLink(
+    { id: userId, established }: { id: string; established: boolean }, address: string, network: string,
+  ): Promise<string | undefined> {
     await audit(db, userId, 'password_reset_requested');
     // With no way to deliver a link there is none to make.
     if (!config.appUrl || (!config.email && config.production)) return;
-    // However many networks ask, one inbox gets only so many. Past that the last link stays good, and the answer is the same.
-    if (config.email && (await takeMail(db, config, [{ name: 'reset-address', key: inbox(address), limit: 3, windowMs: 60 * 60_000 }])) !== 'ok') return;
+    // Past a limit on mail, the last link stays good, and the answer is the same.
+    if (config.email && (await takeMail(db, config, { kind: 'reset', email: address, network, established })) !== 'ok') return;
     const token = newToken();
     const expires = new Date(Date.now() + RESET_MS);
     await db.query('DELETE FROM password_resets WHERE expires_at < now()');
@@ -158,10 +160,12 @@ export function authRoutes(services: Services) {
     const body = z.object({ email }).parse(req.body);
     // With real email every answer takes this long, account or not, and never longer for a slow mail service.
     const atLeast = pause(config.email ? MAIL_GRACE_MS : 0);
-    const [user] = await db.query('SELECT id FROM users WHERE email = $1', [body.email]);
+    const [user] = await db.query<{ id: string; established: boolean }>(
+      `SELECT id, created_at < now() - interval '1 day' AS established FROM users WHERE email = $1`, [body.email],
+    );
     let devLink: string | undefined;
-    if (user && config.email) void sending('reset', resetLink(user.id, body.email));
-    else if (user) devLink = await resetLink(user.id, body.email);
+    if (user && config.email) void sending('reset', resetLink(user, body.email, addressKey(req)));
+    else if (user) devLink = await resetLink(user, body.email, addressKey(req));
     await atLeast;
     res.json({ ok: true, ...(devLink && { devLink }) });
   });

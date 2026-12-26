@@ -56,7 +56,7 @@ export default function PrivacyPage() {
       <h2>Where it is, and who sees it</h2>
       <ul>
         <li>To stop abuse we count requests, with or without an account, against a scrambled form of your network address or account
-          number. A count stops mattering within an hour and is then cleared out.{providers.email && ' So that nobody can fill someone’s inbox through VizPilot, emails are also counted against a scrambled form of the address they go to, for up to a day.'}</li>
+          number. A count stops mattering within an hour and is then cleared out.{providers.email && ' So that nobody can fill someone’s inbox through VizPilot, emails are also counted against a scrambled form of the address they go to and of the network address that asked, for up to a day.'}</li>
         <li>So that everyone gets some of the assistant, we count the messages sent from an account in a day, against a scrambled
           form of that account number and of your network address. These counts start again at 00:00 UTC, but the old ones are not
           deleted at that moment. They are deleted the next time anyone with an account messages the assistant, which on a quiet

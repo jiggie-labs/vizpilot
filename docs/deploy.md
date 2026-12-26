@@ -44,7 +44,17 @@ Without a mail service, "Forgot password" doesn't work and [confirming addresses
 
 From that moment every account from before counts as unconfirmed, and sees the reminder. No mail goes to them by itself.
 
-At most `MAIL_PER_DAY` emails go out in a day (90 by default, under the free plan's 100). On a bigger plan, raise it by adding `MAIL_PER_DAY` to the app's environment in `deploy.yml`, beside `MAIL_FROM`. The log says "daily limit on email is reached" when it is used up.
+At most `MAIL_PER_DAY` emails go out in a day (90 by default, under the free plan's 100). On a bigger plan, raise it by adding `MAIL_PER_DAY` to the app's environment in `deploy.yml`, beside `MAIL_FROM`. The log says "daily limit on email is reached" when it is used up, or when the open two thirds of it are (see [the limits](design.md#confirming-email-addresses)).
+
+To be told when that happens, make a log-based alert. In the Cloud Console, open Logging > Logs Explorer for the project, run this query, and choose "Create alert" from the Actions menu (or "Create log-based alert"). Pick an email notification channel, and a long time between notifications, such as a day:
+
+```
+resource.type="cloud_run_revision"
+resource.labels.service_name="vizpilot"
+"daily limit on email is reached"
+```
+
+The line holds no address. For staging the service is `vizpilot-staging`.
 
 ### Staging
 
@@ -79,6 +89,7 @@ DATABASE_URL="$(gcloud secrets versions access latest --secret=vizpilot-database
 ```
 
 For staging the secret is `vizpilot-staging-database-url`. Don't `export` it, or it stays in that shell. The app must have been deployed there since this was added: the script doesn't change tables.
+
 ## The agent service's one extra route
 
 `agents/forget.py` adds `POST /v1/forget` to our copy of the service, for [removing its records](design.md#the-agent-services-records). It adds a table and two triggers to the agents' database when it starts. Nothing needs setting up, and the two services can be deployed in either order: until the route is there, the app keeps the removals it owes.

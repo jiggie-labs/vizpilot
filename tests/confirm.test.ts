@@ -240,7 +240,7 @@ describe('how much can be sent', () => {
       await resend(t.app, `10.0.2.${i}`, cookie);
       await t.db.query(`DELETE FROM users WHERE email = 'victim@example.com'`);
     }
-    expect(mails).toHaveLength(6);
+    expect(mails).toHaveLength(3);
   });
 
   it('is limited for one network, without using up anyone’s own share', async () => {
@@ -395,32 +395,94 @@ describe('the mail quota', () => {
   const signUpFrom = (app: App, ip: string, email: string) =>
     request(app).post('/api/auth/signup').set('X-Requested-With', 'vizpilot').set('X-Forwarded-For', ip).send({ email, password: PASSWORD, name: 'T' });
 
-  it('counts the ways of writing one inbox as one, while they stay different accounts', async () => {
+  const older = (db: Awaited<ReturnType<typeof setup>>['db'], email: string) =>
+    db.query(`UPDATE users SET created_at = now() - interval '2 days' WHERE email = $1`, [email]);
+  const forgot = (app: App, ip: string, email: string) =>
+    request(app).post('/api/auth/forgot').set('X-Requested-With', 'vizpilot').set('X-Forwarded-For', ip).send({ email });
+  const to = (address: string) => mails.filter((m) => m.to === address);
+  const soon = () => new Promise((resolve) => setTimeout(resolve, 100));
+
+  it('knows the ways of writing one inbox', () => {
     expect(inbox('a.b+news@gmail.com')).toBe('ab@gmail.com');
-    expect(inbox('A.b@googlemail.com'.toLowerCase())).toBe('ab@gmail.com');
+    expect(inbox('a.b@googlemail.com')).toBe('ab@gmail.com');
     expect(inbox('a.b+1@example.com')).toBe('a.b@example.com');
     expect(inbox('+x@example.com')).toBe('+x@example.com');
-    const t = await start();
-    for (let i = 0; i < 14; i++) expect((await signUpFrom(t.app, `10.1.0.${i}`, `vi.ctim+${i}@gmail.com`)).status).toBe(200);
-    expect(mails).toHaveLength(6);
-    expect((await t.db.query('SELECT 1 FROM users')).length).toBe(14);
   });
 
-  it('has a daily total, part of it kept for password resets, and says when it is reached', async () => {
-    const t = await start({ email: EMAIL, mailPerDay: 4 });
-    const cookies: string[] = [];
-    for (let i = 0; i < 5; i++) cookies.push(cookieFrom(await signUpFrom(t.app, `10.2.0.${i}`, `p${i}@example.com`)));
-    // Three quarters of four.
+  it('lets another spelling use up neither an owner’s resets nor their confirmations', async () => {
+    const t = await start();
+    // The stranger has an account under another spelling, and asks for all it can get.
+    const stranger = cookieFrom(await signUpFrom(t.app, '10.1.1.1', 'janedoe+x@gmail.com'));
+    for (const n of [2, 3, 4]) await resend(t.app, `10.1.1.${n}`, stranger);
+    for (const n of [5, 6, 7, 8]) await forgot(t.app, `10.1.1.${n}`, 'janedoe+x@gmail.com');
+    for (let i = 0; i < 6; i++) await signUpFrom(t.app, `10.1.2.${i}`, `janedoe+${i}@gmail.com`);
+    mails = [];
+    const owner = cookieFrom(await signUpFrom(t.app, '10.1.3.1', 'jane.doe@gmail.com'));
+    expect((await resend(t.app, '10.1.3.1', owner)).status).toBe(200);
+    for (const n of [1, 2]) await forgot(t.app, `10.1.3.${n}`, 'jane.doe@gmail.com');
+    expect(to('jane.doe@gmail.com').map((m) => m.subject.split(' ')[0])).toEqual(['Confirm', 'Confirm', 'Reset', 'Reset']);
+    // The inbox's own limit still holds back the third.
+    expect((await resend(t.app, '10.1.3.3', owner)).status).toBe(429);
+    await forgot(t.app, '10.1.3.3', 'jane.doe@gmail.com');
+    expect(to('jane.doe@gmail.com')).toHaveLength(4);
+  });
+
+  it('gives a third an hour to an address whose inbox has had no more', async () => {
+    const t = await start();
+    await signUpFrom(t.app, '10.1.4.1', 'a@example.com');
+    mails = [];
+    for (let i = 0; i < 5; i++) await forgot(t.app, `10.1.5.${i}`, 'a@example.com');
     expect(mails).toHaveLength(3);
-    const refused = await resend(t.app, '10.2.1.1', cookies[4]!);
+  });
+
+  it('limits one network’s resets for a day', async () => {
+    const t = await start();
+    for (let i = 0; i < 12; i++) await signUpFrom(t.app, `10.3.0.${i}`, `p${i}@example.com`);
+    mails = [];
+    for (let i = 0; i < 12; i++) {
+      // As if from later quarter hours, so that the limit on asking is not what stops it.
+      await t.db.query(`DELETE FROM rate_limits WHERE key LIKE 'forgot:%'`);
+      await forgot(t.app, '10.3.9.9', `p${i}@example.com`);
+    }
+    await soon();
+    expect(mails).toHaveLength(10);
+  });
+
+  it('limits one network’s confirmations for a day, not only for an hour', async () => {
+    const t = await start();
+    for (let hour = 0; hour < 3; hour++) {
+      for (let i = 0; i < 10; i++) await signUpFrom(t.app, '10.4.0.1', `h${hour}-${i}@example.com`);
+      await t.db.query(`UPDATE rate_limits SET reset_at = now() - interval '1 second' WHERE key LIKE 'confirm-network-3600000:%'`);
+    }
+    expect(mails).toHaveLength(20);
+  });
+
+  it('holds part of the day’s total for the reset an established account hasn’t had', async () => {
+    const t = await start({ email: EMAIL, mailPerDay: 6 });
+    const cookies: string[] = [];
+    for (let i = 0; i < 6; i++) cookies.push(cookieFrom(await signUpFrom(t.app, `10.2.0.${i}`, `p${i}@example.com`)));
+    // Two thirds of six.
+    expect(mails).toHaveLength(4);
+    const refused = await resend(t.app, '10.2.1.1', cookies[5]!);
     expect(refused.status).toBe(429);
     expect(refused.body.error.message).toContain('today');
     const logged = vi.mocked(console.warn).mock.calls.flat().join('\n');
     expect(logged).toContain('daily limit on email is reached');
     expect(logged).not.toContain('@');
-    for (const i of [0, 1]) await visitor(t.app).post('/api/auth/forgot', { email: `p${i}@example.com` });
+    // An account made today has no part of what is held.
+    await forgot(t.app, '10.2.2.1', 'p0@example.com');
     expect(mails).toHaveLength(4);
-    expect(mails.at(-1)!.subject).toContain('Reset');
+    await older(t.db, 'p1@example.com');
+    await older(t.db, 'p2@example.com');
+    await older(t.db, 'p3@example.com');
+    await forgot(t.app, '10.2.2.2', 'p1@example.com');
+    // Its second today is not held for.
+    await forgot(t.app, '10.2.2.3', 'p1@example.com');
+    expect(mails).toHaveLength(5);
+    await forgot(t.app, '10.2.2.4', 'p2@example.com');
+    await forgot(t.app, '10.2.2.5', 'p3@example.com');
+    // Never more than the total.
+    expect(mails.slice(4).map((m) => m.to)).toEqual(['p1@example.com', 'p2@example.com']);
   });
 });
 

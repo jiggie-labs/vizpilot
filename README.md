@@ -51,7 +51,6 @@ More: [design](docs/design.md), [testing](docs/testing.md), [deploying](docs/dep
 ## Known gaps
 
 - "Forgot password" doesn't work until a mail service is set up ([issue #1](https://github.com/joeflack4/vizpilot/issues/1)). Email addresses aren't confirmed until then either; once they are, [publishing needs it](docs/design.md#confirming-email-addresses).
-- Deleting an account doesn't remove the assistant service's records of its messages.
 - Google and GitHub sign-in are built but switched off until their client ids are set.
 - A guest's work is only as safe as the browser keeps it: clearing site data deletes it, and Safari may after a week without a visit.
 - Signing up with a taken address says so, which tells anyone who tries that the address has an account. The attempts are rate limited.
