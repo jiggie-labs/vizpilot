@@ -50,7 +50,7 @@ export function accountRoutes(services: Services) {
       createdAt: iso(row!.created_at)!,
       hasPassword: row!.has_password,
       recheckWith: row!.has_password ? [] : await recheckWith(req.user!.id),
-      confirmedSeconds: row!.has_password ? null : await confirmedSeconds(db, asking(req, req.user!.id)),
+      confirmedSeconds: row!.has_password ? null : await confirmedSeconds(db, asking(config, req, req.user!.id)),
     };
     res.json({ account });
   });
@@ -64,7 +64,7 @@ export function accountRoutes(services: Services) {
     if (!client || !(await recheckWith(req.user!.id)).includes(provider)) {
       throw new HttpError(400, 'no_recheck', 'This account can’t be confirmed that way.');
     }
-    res.json({ url: await startCheck(db, config, res, asking(req, req.user!.id), provider, client, redirectUri) });
+    res.json({ url: await startCheck(db, config, res, asking(config, req, req.user!.id), provider, client, redirectUri) });
   });
 
   const sessions = (userId: string) =>
@@ -204,7 +204,7 @@ export function accountRoutes(services: Services) {
         }
         // Without a password the typed address is all the request holds, and the session can read that. So it also takes
         // a fresh sign-in with the provider, used up here.
-        if (!user!.password_hash && !(await useCheck(tx, asking(req, userId)))) {
+        if (!user!.password_hash && !(await useCheck(tx, asking(config, req, userId)))) {
           throw new HttpError(403, 'not_rechecked', 'Confirm with the provider you sign in with, then delete within 5 minutes.');
         }
         await deleteRows(tx, userId);

@@ -62,6 +62,7 @@ const PROBLEMS: Record<Exclude<RecheckResult, 'ok'>, string> = {
   expired: 'That took too long. Please confirm again.',
   stale: 'Google says you last signed in to it more than 5 minutes ago. Sign out of your Google account, sign in to it again, then confirm here.',
   unavailable: "Google didn't say when you last signed in, so VizPilot can't confirm it's you. Ask the person who runs VizPilot.",
+  too_many: 'Too many tries. Wait 15 minutes, then confirm again.',
   failed: "That didn't work. Please confirm again.",
 };
 

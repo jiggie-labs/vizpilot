@@ -1,5 +1,5 @@
 /** Deleting an account without a password, through the page, with a pretend Google. */
-import { randomUUID } from 'node:crypto';
+import { randomInt, randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import { watch } from '../helpers';
 
@@ -10,11 +10,15 @@ async function signInWithGoogle(page: Page) {
   const start = await page.request.get('/api/auth/oauth/google/start', { maxRedirects: 0 });
   const state = new URL(start.headers().location!).searchParams.get('state')!;
   await page.goto(`/api/auth/oauth/google/callback?state=${state}&code=${who}~0~`);
+  // Loaded before the test moves on: WebKit reports a request cut off by leaving the page as an error.
+  await expect(page.getByRole('link', { name: /Your account/ })).toBeVisible();
   return who;
 }
 
 test('confirm with Google, then delete', async ({ page, context }) => {
   const errors = watch(page);
+  // Returns from a provider are limited by address, so each run has its own: repeats would use up one between them.
+  await context.setExtraHTTPHeaders({ 'X-Forwarded-For': `10.${randomInt(256)}.${randomInt(256)}.${randomInt(1, 255)}` });
   let answer = { who: '', age: 0 };
   // The provider's page: it sends the person straight back with the answer chosen here.
   await context.route('https://accounts.google.com/**', async (route) => {

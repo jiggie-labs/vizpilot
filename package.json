@@ -20,6 +20,7 @@
     "agents": "tsx scripts/write-agents.ts",
     "unconfirmed": "tsx scripts/unconfirmed.ts",
     "test:e2e": "playwright test --project=app --project=lab --project=oauth --project=email",
+    "test:browsers": "playwright test --project=oauth-firefox --project=oauth-webkit",
     "test:assistant": "playwright test --project=assistant",
     "eval": "tsx evals/run.ts"
   },
