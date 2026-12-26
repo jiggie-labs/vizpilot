@@ -499,6 +499,8 @@ describe('npm run unconfirmed', () => {
     expect(await count()).toBe(2);
     expect(await t.db.query('SELECT * FROM datasets WHERE owner_id = $1', [stale.id])).toEqual([]);
     expect(await t.db.query('SELECT * FROM visualizations WHERE owner_id = $1', [stale.id])).toEqual([]);
+    // The assistant's records are in another database: what is owed there is noted, for the app to ask for.
+    expect(await t.db.query('SELECT org_id, user_id FROM agent_removals')).toEqual([{ org_id: stale.id, user_id: '' }]);
     expect(await t.db.query(`SELECT 1 FROM audit_log WHERE user_id = $1 AND action = 'account_deleted'`, [stale.id])).toHaveLength(1);
   });
 

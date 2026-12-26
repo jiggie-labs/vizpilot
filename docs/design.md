@@ -10,7 +10,7 @@ VizPilot: upload a dataset, see which charts suit it, shape a chart by clicking 
 | `shared/` | The HTTP contract (`api.ts`, types only) and the reading of uploaded files (`parse.ts`) | server, browser |
 | `server/` | Express 5 API: sign-in, datasets, visualizations, history, chat, agent tools | Cloud Run `vizpilot` |
 | `web/` | React 19 + Vite. Charts drawn with D3 and Observable Plot from vizkit views | served by `server` |
-| `agents/` | This app's copy of the MultiPaaS agent service: its image plus `agents.json` | Cloud Run `vizpilot-agents` |
+| `agents/` | This app's copy of the MultiPaaS agent service: its image plus `agents.json`, and one route of ours (`forget.py`) | Cloud Run `vizpilot-agents` |
 | `data/` | Sample datasets and the example visualizations | loaded at startup |
 
 Postgres on Neon in production, PGlite (in memory) in development and tests. `vizkit` is an npm workspace package (TypeScript source, no build step), imported by name; the server build bundles it. Other imports between folders are relative.
@@ -90,6 +90,7 @@ Tables (all ids are UUID text, times `timestamptz`):
 | `rate_limits` | key (limit's name and a keyed hash), hits, reset_at |
 | `assistant_use` | day (UTC), key (which count, and a keyed hash), used; primary key (day, key). The assistant's daily share |
 | `assistant_holds` | id, day, key, units, started_at; primary key (id, key). Set aside for messages being answered; ignored after 3 minutes |
+| `agent_removals` | org_id, user_id, created_at, attempts, next_at; primary key (org_id, user_id). Records the agent service still has to remove. Ids only, no reference to `users`; a row goes once the service says it is done |
 | `audit_log` | at, user_id, action. No personal content, and no reference to `users`, so it outlives the account |
 
 `sessions` also has `created_at` and `device` ("Firefox on Windows"), both empty for sign-ins from before they were recorded. The schema only ever grows, so an older release can run against it.
@@ -100,7 +101,7 @@ Tables (all ids are UUID text, times `timestamptz`):
 - Changes need `X-Requested-With: vizpilot` (stops cross-site forms) and are rate limited. Helmet, no `X-Powered-By`, `robots.txt` disallows all.
 - Rate limits are counted in the database (`server/http/limit-store.ts`), so they hold across instances and restarts. The guest assistant's three places and the live-update streams (8 an account) are per instance, because they guard that instance's memory and request slots.
 - CSP: everything from the site itself. Inline `<style>` elements and style attributes are allowed because Observable Plot draws with both; `style-src` itself, scripts, frames and workers are not loosened.
-- Account (`server/routes/account.ts`, `/account`): sessions with sign-out one or everywhere; a JSON export, streamed; deletion, confirmed by typing the email and the password, or without a password by a fresh sign-in with the provider (below). Deletion and everything that adds to an account lock the `users` row first, so they can't deadlock. Deletion doesn't reach the agent service's own database.
+- Account (`server/routes/account.ts`, `/account`): sessions with sign-out one or everywhere; a JSON export, streamed; deletion, confirmed by typing the email and the password, or without a password by a fresh sign-in with the provider (below). Deletion and everything that adds to an account lock the `users` row first, so they can't deadlock. The agent service has its own database: see [its records](#the-agent-services-records).
 - `/privacy` says what is kept and where it goes. Change it with the code.
 - History: `POST .../actions` deletes steps with idx > head, appends one step, sets head to it. A chat message whose steps were deleted gets `steps_discarded = true`. `POST .../head` only moves the pointer.
 - Seeds: at startup, upsert the shared datasets from `data/datasets/*.csv` + `data/datasets/index.json`, and the examples from `data/examples/*.json`, by fixed ids.
@@ -167,7 +168,7 @@ Nothing else does. Public pages (`/p/:slug`) never did.
 
 **The assistant's free messages** (`server/routes/guest-chat.ts`): two for each IP address (IPv6: each /56), over any chart, never reset. The count is in `guest_chats`, under a hash of the address, so it survives restarts and clearing the browser. People behind one address share them.
 
-- Each message carries the chart and, for an upload, the file. The server saves them under a throwaway `guest-…` user, runs the same chat turn and tools as for an account, and deletes it all before answering. The conversation lives in the browser, and moves into the account with the chart.
+- Each message carries the chart and, for an upload, the file. The server saves them under a throwaway `guest-…` user, runs the same chat turn and tools as for an account, deletes it all before answering, and then has the agent service remove its record of the message. The conversation lives in the browser, and moves into the account with the chart.
 - At the agent service all guests are one company, `guests`, so together they can spend at most one account's daily limit, and can't use up what accounts have. The built-in assistant answers after that.
 - At most three guest turns run at once. A message that takes over 30 seconds to arrive is refused, and an address gets 10 failed attempts an hour.
 
@@ -252,6 +253,31 @@ message (the upper estimate):
   it would let them take the day.
 - What it can't stop: many accounts older than 7 days, from many addresses, can still use up the day. So can new accounts and
   guests together leave less for the others: guests may spend as much as one account.
+
+## The agent service's records
+
+The service keeps its runs in its own Postgres database, which the app has no address for. These are all its tables:
+
+| Table | What it holds | When an account is deleted (or a guest's turn ends) |
+|---|---|---|
+| `agent_runs` | A row a message: `org_id`, `request_id`, and `doc` with the user's id, the message, the answer, each step (the model's words, each tool's arguments and what it read from the chart), tokens and cost. Earlier messages sent as history are not kept. `doc.conversation` would hold the exchange while a change waits for approval, but none of our tools asks for it | The rows are deleted |
+| `agent_actions` | A row a change to a chart: its arguments' hash and its result | Deleted with the run (`ON DELETE CASCADE`) |
+| `agent_spend` | A day and a company: dollars | Today's amount moves to the company `~deleted`, so that the limit for everyone still counts it, and earlier days are deleted. The row under `~deleted` is cleared once its day is over, when the service next starts or removes something. Guests' shared row (`guests`) is not touched |
+| `vizpilot_forgotten` (ours) | Who was removed, and when | Kept an hour, cleared when the service next starts or removes something |
+
+While an account lives, its `agent_runs` and `agent_spend` rows are never cleared, also when a chart or dataset is deleted.
+
+Besides these, the service's logs hold run ids and no ids of people or content. Cloud Run's request logs hold paths, and the ids are sent in a header and a body. Neon keeps a recovery history of both databases, for as long as each Neon project is set to; a restore would bring deleted rows back.
+
+**How they are removed.** `POST /v1/forget` (`agents/forget.py`) with the app key, `X-Org-Id`, and `{}` for a whole company or `{"user_id": ...}` for one person in it. All guests are the company `guests`, which can only be removed one person at a time, so their shared daily limit stays. The service's limit of runs a minute counts rows, so removing a guest's run also frees its place in the guests' minute; the app's own limits on guests still apply, and the dollar limits are unchanged.
+
+**The day's share.** A message whose account is deleted while it is answered gets no run back from the service (404, or 500 for a try that arrives late), so its cost can't be learned. It counts as the most a message may cost (`share.ts`), or deleting and signing up again would use up the day uncounted.
+
+A run that is still going stops at its next step, since its row is gone, and can't write the row back. A request still on its way is refused by a trigger on `agent_runs`, and the cost of a model call in progress is added to `~deleted` by a trigger on `agent_spend`.
+
+**The app's side** (`server/agents/removals.ts`). What is owed is written to `agent_removals`, and that row is what guarantees it. For an account, the transaction that deletes writes it, and the app then asks the service, waiting at most 8 seconds, so a deletion succeeds whether the service is up or not. For a guest, it is written before the assistant is asked, due in 10 minutes, so that a crash during the turn leaves nothing behind and a turn in progress is never removed; after the answer is sent, the app asks without anyone waiting. What is left is asked for again during later API requests: at most one round a minute, waiting longer after each failure, up to an hour. With nothing noted, the table is looked at when the app starts and then at most once an hour, for what another instance noted. There is no scheduler, and both services sleep when unused, so **on a quiet site a removal waits until the next request to the API**, such as a visit or the health check of a deploy. A service without the route answers 404 and is asked again the same way.
+
+**What belongs in MultiPaaS**, so that `forget.py` can go: a store method `forget(org, user=None)` on both stores that deletes the company's runs (or one user's) and their actions, moves today's `agent_spend` to a reserved company and deletes the rest; a marker checked in `add` (under the company's lock) and in `spend`; and a route for it behind the app key, with the same method on `Engine` and the client packages.
 
 ## Limits
 

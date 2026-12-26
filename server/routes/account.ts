@@ -214,6 +214,8 @@ export function accountRoutes(services: Services) {
       // The browser's own cached copies of their rows.
       res.setHeader('Clear-Site-Data', '"cache"');
       await audit(db, userId, 'account_deleted');
+      // Deleted here whatever happens there.
+      await services.removals.now({ orgId: userId });
       res.json({ ok: true });
     },
   );

@@ -70,7 +70,7 @@ Take `RESEND_API_KEY=...` out of `APP_EXTRA_SECRETS` (or delete `MAIL_FROM`) and
 npm run unconfirmed -- --delete someone@example.com another@example.com
 ```
 
-It deletes as the account page does. Before email is switched on, every account is in the list.
+It deletes as the account page does. The [assistant service's records](design.md#the-agent-services-records) of a deleted account are noted, and the running app asks for their removal while it is in use. Before email is switched on, every account is in the list.
 
 It reads the database address from `DATABASE_URL` only. For prod, let the shell fetch it, so that it is neither an argument nor in your history (which keeps the line as typed, with the secret's name and not its value):
 
@@ -79,6 +79,42 @@ DATABASE_URL="$(gcloud secrets versions access latest --secret=vizpilot-database
 ```
 
 For staging the secret is `vizpilot-staging-database-url`. Don't `export` it, or it stays in that shell. The app must have been deployed there since this was added: the script doesn't change tables.
+## The agent service's one extra route
+
+`agents/forget.py` adds `POST /v1/forget` to our copy of the service, for [removing its records](design.md#the-agent-services-records). It adds a table and two triggers to the agents' database when it starts. Nothing needs setting up, and the two services can be deployed in either order: until the route is there, the app keeps the removals it owes.
+
+CI can't try it, since MultiPaaS is private. After changing it or taking a newer MultiPaaS, run this with a throwaway Postgres:
+
+```bash
+TEST_DATABASE_URL=postgresql://USER:PASSWORD@127.0.0.1:5432/postgres agents/test.sh PATH/TO/MultiPaaS
+```
+
+### Records from before the route
+
+Once, for each of staging and prod, after both services are deployed there. This needs access to the databases, so it is for whoever runs VizPilot.
+
+**Deleted accounts.** On the **app's** database (`vizpilot-staging-database-url` or `vizpilot-database-url`). It notes what is owed, from the security log's list of deleted accounts, and the app then asks the service itself, 20 a minute while it is in use. **It can take up to an hour to start**: with nothing noted of its own, the app looks for rows added by hand only once an hour, or when it next starts (after a deploy, or after sitting unused).
+
+```sql
+INSERT INTO agent_removals (org_id)
+SELECT DISTINCT user_id FROM audit_log WHERE action = 'account_deleted' AND user_id IS NOT NULL
+ON CONFLICT DO NOTHING;
+```
+
+It is done when `SELECT count(*) FROM agent_removals` gives 0.
+
+**Guests.** Their ids are recorded nowhere else, but all of their records are of finished messages. On the **agents'** database (`vizpilot-staging-agents-database-url` or `vizpilot-agents-database-url`). Note the time when both services were deployed, and **wait at least 10 minutes** after it: the delete leaves out newer records and ones still running, so that it can't touch a message being answered. Look first, then delete; `agent_spend` is left alone:
+
+```sql
+SELECT count(*) FROM agent_runs WHERE org_id = 'guests' AND status <> 'running' AND created_at < now() - interval '10 minutes';
+DELETE FROM agent_runs WHERE org_id = 'guests' AND status <> 'running' AND created_at < now() - interval '10 minutes';
+```
+
+Then count what is left from before the deploy, with its time in place of the one below. **Repeat the delete until this gives 0** (a run that was cut off shows as running until the agent service is next up, which marks it failed within a minute or two):
+
+```sql
+SELECT count(*) FROM agent_runs WHERE org_id = 'guests' AND created_at < '2027-01-01 12:00:00+00';
+```
 
 ## Taking a newer MultiPaaS
 
@@ -90,3 +126,5 @@ docker buildx imagetools create --prefer-index=false -t REGISTRY/vizpilot-agents
 ```
 
 `REGISTRY` is `us-central1-docker.pkg.dev/portfolio-demos-517703/cloud-run-source-deploy`. Docker needs `gcloud auth configure-docker us-central1-docker.pkg.dev` once.
+
+Then check that `agents/forget.py` still fits its tables, with `agents/test.sh` (above).
