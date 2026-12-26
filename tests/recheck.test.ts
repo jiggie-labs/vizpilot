@@ -2,6 +2,8 @@
 import { createHash } from 'node:crypto';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Request } from 'express';
+import { readCookie } from '../server/auth/sessions';
 import { migrate } from '../server/db/migrate';
 import { PASSWORD, setup, signUp, visitor } from './helpers';
 
@@ -203,6 +205,23 @@ describe('deleting an account without a password', () => {
     answer.sub = 'bo-google';
     expect(await confirm(bo)).toBe('/account?recheck=ok');
     await refused({ ...bo, cookie: bo.cookie.replace('vp_recheck=', '__Host-vp_recheck=') });
+  });
+
+  it('does not read a look-alike cookie as the real one', async () => {
+    // Browsers protect `__Host-` by the first characters of the name, so another subdomain can set these.
+    const read = (cookie: string) => readCookie({ headers: { cookie } } as Request, '__Host-vp_recheck');
+    for (const space of ['\u00a0', '\u000b', '\u000c']) {
+      expect(read(`${space}__Host-vp_recheck=planted`)).toBeNull();
+      expect(read(`__Host-vp_recheck${space}=planted`)).toBeNull();
+      expect(read(`${space}__Host-vp_recheck=planted; __Host-vp_recheck=real`)).toBe('real');
+      expect(read(`__Host-vp_recheck=real${space}`)).toBe(`real${space}`);
+    }
+    expect(read('a=1;  \t__Host-vp_recheck \t= real\t ; b=2')).toBe('real');
+    // And over HTTP, where the byte arrives as itself.
+    const ann = await person('ann');
+    expect(await confirm(ann)).toBe('/account?recheck=ok');
+    await refused({ ...ann, cookie: ann.cookie.replace('vp_recheck=', '\u00a0vp_recheck=') });
+    expect((await remove(ann)).status).toBe(200);
   });
 
   it('takes each state once', async () => {

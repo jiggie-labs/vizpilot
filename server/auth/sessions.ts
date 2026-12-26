@@ -20,10 +20,16 @@ declare global {
 export const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
 export const newToken = () => randomBytes(32).toString('base64url');
 
+/**
+ * Only the space and tab that HTTP allows around a cookie. `trim()` takes a non-breaking space too, so a cookie that another
+ * subdomain named with one before `__Host-`, which browsers then don't protect, would be read as the real one.
+ */
+const unpadded = (text: string) => text.replace(/^[ \t]+|[ \t]+$/g, '');
+
 export function readCookie(req: Request, name: string): string | null {
   for (const part of (req.headers.cookie ?? '').split(';')) {
     const eq = part.indexOf('=');
-    if (eq > 0 && part.slice(0, eq).trim() === name) return part.slice(eq + 1).trim();
+    if (eq > 0 && unpadded(part.slice(0, eq)) === name) return unpadded(part.slice(eq + 1));
   }
   return null;
 }

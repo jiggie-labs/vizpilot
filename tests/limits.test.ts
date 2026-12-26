@@ -18,15 +18,20 @@ const notSize = (i: number): Filter => ({ column: 'size', op: 'neq', value: -1 -
 const add = (filter: Filter): VizAction => ({ type: 'add_filter', filter });
 
 describe('filters', () => {
-  it('that leave nothing are explained in a moment, however many there are', () => {
+  // Counted, not timed: how long it takes depends on what else the machine is doing.
+  it('that leave nothing are explained without going through the rows once for each filter', () => {
     // As a chart saved before there was a limit can be.
     const state: VizState = { ...start, filters: [...Array.from({ length: 200 }, (_, i) => notSize(i)), { column: 'size', op: 'gt', value: 1e9 }] };
-    const started = Date.now();
-    const view = computeView(state, rows, profile);
+    let reads = 0;
+    const counted = rows.slice(0, 1000).map((row) => Object.defineProperty({ ...row }, 'size', { get: () => (reads++, row.size) }));
+    const view = computeView(state, counted, profile);
     expect(view).toMatchObject({ kind: 'empty', message: expect.stringContaining('No rows match the filter "size above 1000000000"') });
-    // Over a minute, before the fix.
-    expect(Date.now() - started).toBeLessThan(8000);
-  }, 120_000);
+    // Each row is tried against each filter to find that none is left, and again to find which one did it. Before the fix it
+    // was about a hundred times each filter.
+    const once = counted.length * state.filters.length;
+    expect(reads).toBeGreaterThanOrEqual(once);
+    expect(reads).toBeLessThanOrEqual(3 * once);
+  });
 
   it('are limited in number, and a chart already past the limit can still be made smaller', () => {
     let state = start;
