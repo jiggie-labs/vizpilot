@@ -46,7 +46,7 @@ TEST_DATABASE_URL=postgresql://USER:PASSWORD@127.0.0.1:5432/postgres agents/test
 
 Once, for each of staging and prod, after both services are deployed there. This needs access to the databases, so it is for whoever runs VizPilot.
 
-**Deleted accounts.** On the **app's** database (`vizpilot-staging-database-url` or `vizpilot-database-url`). It notes what is owed, from the security log's list of deleted accounts, and the app then asks the service itself, 20 a minute while it is in use:
+**Deleted accounts.** On the **app's** database (`vizpilot-staging-database-url` or `vizpilot-database-url`). It notes what is owed, from the security log's list of deleted accounts, and the app then asks the service itself, 20 a minute while it is in use. **It can take up to an hour to start**: with nothing noted of its own, the app looks for rows added by hand only once an hour, or when it next starts (after a deploy, or after sitting unused).
 
 ```sql
 INSERT INTO agent_removals (org_id)
