@@ -8,6 +8,7 @@ import { fork } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { DatasetProfile } from 'vizkit';
+import { unpackedSize } from '../../shared/parse';
 import { HttpError } from '../http/errors';
 import { parseError, parseUpload, type Limits } from './parse';
 import type { Answer, Job } from './parse-child';
@@ -22,8 +23,10 @@ export interface Prepared {
 }
 
 export interface ReaderOptions {
-  /** Files up to this size are read by the server itself: about 200 ms at most on one processor. */
+  /** Files up to this size are read by the server itself, mostly in a few hundred milliseconds or less on one processor. */
   inlineBytes: number;
+  /** A file that small is still read apart if its rows take more than this unpacked. */
+  inlineUnpacked: number;
   /** How many large files may wait while one is read. */
   waiting: number;
   /** One reading. The largest files allowed take a few seconds. */
@@ -39,6 +42,7 @@ const fromSource = import.meta.url.endsWith('.ts');
 
 const DEFAULTS: ReaderOptions = {
   inlineBytes: 256 * 1024,
+  inlineUnpacked: 4 * 1024 * 1024,
   waiting: 3,
   timeoutMs: 30_000,
   heapMb: 256,
@@ -82,18 +86,29 @@ function inProcess(options: ReaderOptions, job: Job, bytes: Buffer): Promise<Pre
     });
     // After the last message has arrived.
     child.on('close', (code, signal) => {
+      // Nothing may be thrown from here: there is no request to catch it, and the server would end.
+      try {
+        settle(code, signal);
+      } catch (error) {
+        console.error('file reader:', error instanceof Error ? error.message : String(error));
+        end(failed());
+      }
+    });
+    const settle = (code: number | null, signal: NodeJS.Signals | null) => {
       if (answer?.ok) {
         const { ok: _, data, ...rest } = answer;
+        // Without the rows it is no answer: this throws, and is caught above.
         end({ ...rest, data: Buffer.from(data.buffer, data.byteOffset, data.byteLength) });
       } else if (answer) {
         end(answer.status ? parseError(answer.status, answer.message) : new Error(answer.message));
       } else if (late) end(tooSlow());
       else {
         console.error(`file reader ended early (${signal ?? code})`);
-        // Node aborts when its heap is full, and the system kills when the container is.
-        end(signal === 'SIGABRT' || signal === 'SIGKILL' || code === 134 ? tooMuch() : failed());
+        // Node aborts when its own heap is full: the file asks too much. The system kills when the whole container is full,
+        // which may be no fault of this file, so it is worth sending again.
+        end(signal === 'SIGABRT' || code === 134 ? tooMuch() : signal === 'SIGKILL' ? busy() : failed());
       }
-    });
+    };
     // It can end before it has taken the whole file.
     child.stdin!.on('error', () => {});
     child.send(job, () => {});
@@ -109,8 +124,11 @@ export function createReader(overrides: Partial<ReaderOptions> = {}) {
     const limits = { maxRows, maxColumns };
     if (bytes.length <= options.inlineBytes) {
       const table = parseUpload(filename, bytes, limits);
-      const { profile, rows, data } = prepare(table);
-      return { profile, data, rowCount: rows.length, columnCount: table.columns.length };
+      // A small file with long column names unpacks to a large one, and packing that takes as long as a large file does.
+      if (unpackedSize(table) <= options.inlineUnpacked) {
+        const { profile, rows, data } = prepare(table);
+        return { profile, data, rowCount: rows.length, columnCount: table.columns.length };
+      }
     }
     if (!running) running = true;
     else if (queue.length < options.waiting) await new Promise<void>((turn) => queue.push(turn));

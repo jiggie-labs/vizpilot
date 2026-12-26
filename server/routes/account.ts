@@ -1,5 +1,4 @@
 /** A person's own account: where they are signed in, a copy of everything kept about them, and deleting it all. */
-import { gunzipSync } from 'node:zlib';
 import { Router, type Response } from 'express';
 import { z } from 'zod';
 import type { AccountInfo, SessionInfo } from '../../shared/api';
@@ -9,6 +8,7 @@ import { clientFor, type Provider } from '../auth/oauth';
 import { passwordChecker } from '../auth/passwords';
 import { asking, clearCheckCookie, confirmedSeconds, startCheck, useCheck } from '../auth/recheck';
 import { clearSessionCookie, currentSession, requireUser, sessionHandle } from '../auth/sessions';
+import { unpacked } from '../datasets/unpack';
 import { HttpError, notFound } from '../http/errors';
 import { limiters } from '../http/security';
 import { lockUser } from '../db';
@@ -114,7 +114,7 @@ export function accountRoutes(services: Services) {
 
   /** Written piece by piece: all of one account's rows together may not fit in memory. */
   async function writeExport(res: Response, userId: string) {
-    const write = async (text: string) => {
+    const write = async (text: string | Buffer) => {
       if (res.destroyed) throw new Error('the download was cut off');
       if (!res.write(text)) await drained(res);
     };
@@ -149,7 +149,7 @@ export function accountRoutes(services: Services) {
       const head = JSON.stringify({ id: d.id, name: d.name, createdAt: iso(d.created_at), columns: d.profile.columns.map((c: { name: string }) => c.name) });
       // The rows are kept as this very JSON, packed.
       await write(`${head.slice(0, -1)},"rows":`);
-      await write(gunzipSync(Buffer.from(d.data)).toString('utf8'));
+      for await (const piece of unpacked(d.data)) await write(piece);
       await write('}');
     });
 

@@ -14,7 +14,7 @@ import { badRequest, HttpError } from '../http/errors';
 import { addressKey, limiters } from '../http/security';
 import { once } from '../imports';
 import { appendStep, bumpRev, findOwnViz, findViz, fullViz, insertStep, listVisualizations, setHead } from '../viz/store';
-import { publish, unpublish } from '../viz/publish';
+import { drawForPublic, publish, unpublish } from '../viz/publish';
 import { browserChart, restoreChart, vizName as name } from '../viz/restore';
 import type { Services } from './shared';
 
@@ -197,12 +197,19 @@ export function visualizationRoutes(services: Services) {
 
   /** Publishing and unpublishing. `rev` makes sure that what goes public is what the owner is looking at. */
   async function setPublic(vizId: string, userId: string, given: number | null) {
+    let drawn: Awaited<ReturnType<typeof drawForPublic>> | undefined;
+    if (given !== null) {
+      const viz = await findOwnViz(db, vizId, userId);
+      await checkRev(viz, given, userId, db);
+      drawn = await drawForPublic(db, viz, userId);
+    }
     const { visualization, newRev } = await db.transaction(async (tx) => {
       const viz = await findOwnViz(tx, vizId, userId, true);
       if (given === null) await unpublish(tx, viz.id);
       else {
+        // Again, with the chart locked: every change to it, the dataset included, moves `rev` on.
         await checkRev(viz, given, userId, tx);
-        await publish(db, tx, viz, userId);
+        await publish(drawn!, tx, viz, userId);
       }
       const newRev = await bumpRev(tx, viz.id);
       return { visualization: await fullViz(tx, viz.id, userId), newRev };
