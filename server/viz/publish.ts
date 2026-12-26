@@ -44,16 +44,34 @@ export function publicChart(name: string, state: VizState, view: ChartView, prof
   };
 }
 
-/** Publishes what the chart shows now, or updates what is public under the same address. `viz` is the user's own, locked. */
-export async function publish(db: Db, config: Config, tx: Queryable, viz: DbRow, userId: string): Promise<void> {
-  // Here, so that nothing can make a chart public without it. What is public already stays, and can be taken down.
-  if (await isUnconfirmed(tx, config, userId)) {
-    throw new HttpError(403, 'unconfirmed', 'Confirm your email address before publishing.');
-  }
-  const dataset = await findDataset(tx, viz.dataset_id, userId);
-  const [step] = await tx.query('SELECT state FROM steps WHERE viz_id = $1 AND idx = $2', [viz.id, viz.head]);
+/**
+ * Refuses an account that may not publish. What is public already stays, and can be taken down. Asked before a chart is
+ * drawn, so that no work is done for a refusal, and again by `publish`, so that nothing can make a chart public without it.
+ */
+export async function checkMayPublish(q: Queryable, config: Config, userId: string): Promise<void> {
+  if (await isUnconfirmed(q, config, userId)) throw new HttpError(403, 'unconfirmed', 'Confirm your email address before publishing.');
+}
+
+/**
+ * What the chart shows now. Drawn before the transaction that publishes it: the rows of a large dataset are waited for in
+ * turn, and doing that with a database connection in hand left none for anyone else.
+ */
+export async function drawForPublic(db: Db, viz: DbRow, userId: string) {
+  const dataset = await findDataset(db, viz.dataset_id, userId);
+  const [step] = await db.query('SELECT state FROM steps WHERE viz_id = $1 AND idx = $2', [viz.id, viz.head]);
   const state: VizState = step!.state;
-  const view = computeView(state, await loadRows(db, tx, dataset.id), dataset.profile);
+  return { dataset, state, view: computeView(state, await loadRows(db, db, dataset.id), dataset.profile) };
+}
+
+/**
+ * Publishes what was drawn, or updates what is public under the same address. `viz` is the user's own, locked, and the
+ * caller has checked that it is still as it was drawn.
+ */
+export async function publish(
+  drawn: Awaited<ReturnType<typeof drawForPublic>>, config: Config, tx: Queryable, viz: DbRow, userId: string,
+): Promise<void> {
+  await checkMayPublish(tx, config, userId);
+  const { dataset, state, view } = drawn;
   if (view.kind === 'empty') throw badRequest('This chart is empty, so there is nothing to publish yet.');
   // The samples' licences ask for credit. An upload's file name is nobody else's business.
   const source = dataset.owner_id === null ? { name: dataset.name, credit: dataset.source } : null;

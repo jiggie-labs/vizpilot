@@ -261,10 +261,15 @@ A chart holds at most 50 filters, 500 values in one filter, 200 characters to lo
 
 **Reading an upload** (`server/datasets/reader.ts`). Production has one processor and 512 MB, and reading a large file takes seconds.
 
-- A file over 256 KB is read, typed and packed in a process of its own (`parse-child.ts`), which sends back the profile and the gzipped rows and ends. The server goes on answering meanwhile. Smaller files are read by the server itself (at most about 200 ms).
+- A file over 256 KB, or one whose rows take over 4 MB unpacked, is read, typed and packed in a process of its own (`parse-child.ts`), which sends back the profile and the gzipped rows and ends. The server goes on answering meanwhile. Other files are read by the server itself, which mostly takes a few hundred milliseconds or less on one processor, more on a busy machine.
 - One large file is read at a time and three may wait. Past that the upload is refused with `429 busy`.
-- A reading that runs out of memory (its heap is 256 MB, and the largest files allowed need under 128 MB), crashes or takes over 30 seconds fails only that upload. If the container runs out, the system ends the reading process, not the server.
+- A reading that fills its own heap (256 MB) is refused as too large (`413`), and one that takes over 30 seconds with `408`. One that the system kills gets `429 busy`: the container was full, which may be no fault of the file. A crash is a `500`. The server carries on, and the next upload is read.
+- If the container runs out of memory, the reading process asks to be ended first (`oom_score_adj`). Under Docker on Linux that works. **On Cloud Run it is not established**: Google's [container contract](https://docs.cloud.google.com/run/docs/container-contract) says an instance that exceeds its memory limit is terminated, with its requests ending in `500`. So the protection is staying under the limit.
 - Why not a worker thread: a thread that runs out of memory can end the whole process, and the server's `--max-old-space-size` overrides a thread's memory limit.
-- The rows are stored as a JSON array with a row on each line, and read back 2,000 rows at a time, one dataset at a time, so that opening a large dataset doesn't hold up others for long. Drawing a chart from 50,000 rows still runs in one piece.
+
+**Unpacked size.** Rows are stored as a gzipped JSON array of objects, so every row repeats every column name, and a 1 MB file can unpack to 100 MB or more. A file whose rows would take over 96 MB is refused (`MAX_UNPACKED_MB` in `shared/parse.ts`, in the browser too). The shipped samples take under 1 MB, and files of 50,000 rows and 20 columns up to the 10 MB limit take about 20 to 70 MB. Datasets saved before the limit still work, because nothing on the server holds the whole text:
+
+- `GET .../rows` and the account export unpack the stored bytes on the way out without reading them. The bytes are fetched from the database 512 KB at a time.
+- Where the server needs the rows themselves (the assistant, publishing), it reads them a batch at a time, one dataset at a time, and keeps the last two. Drawing a chart from 50,000 rows still runs in one piece.
 
 30 datasets and 200 visualizations a user. Chat: 20 messages a minute a user, the day's share above, and the agent service's own daily dollar limits.

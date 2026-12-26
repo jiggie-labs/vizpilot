@@ -164,6 +164,16 @@ describe('confirming', () => {
     expect(mails).toHaveLength(1);
   });
 
+  it('refuses to publish before the chart is drawn', async () => {
+    const t = await start();
+    const user = await signUp(t.app, 'a@example.com');
+    const viz = await newViz(user);
+    const query = vi.spyOn(t.db, 'query');
+    expect((await user.post(`/api/visualizations/${viz.id}/publish`, { rev: viz.rev })).status).toBe(403);
+    // Drawing starts by reading the step.
+    expect(query.mock.calls.map((c) => String(c[0])).filter((sql) => sql.startsWith('SELECT state FROM steps'))).toEqual([]);
+  });
+
   it('does nothing for a link that is only opened', async () => {
     const t = await start();
     const user = await signUp(t.app, 'a@example.com');

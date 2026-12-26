@@ -3,15 +3,25 @@ import { gzipSync } from 'node:zlib';
 import { prepareDataset } from 'vizkit';
 import type { Table } from '../../shared/parse';
 
-/**
- * A JSON array with each row on a line of its own, so that it can be read a few rows at a time (store.ts). JSON escapes the
- * line breaks inside cells, so there are no others.
- */
-const pack = (rows: object[]) => `[\n${rows.map((row) => JSON.stringify(row)).join(',\n')}\n]`;
+/** Rows packed at a time, so that the whole JSON is never one string: it can be many times the size of the file. */
+const PIECE = 2000;
+
+/** The rows as gzipped JSON. Each piece is a gzip member of its own, and unpacking joins them. */
+function pack(rows: object[]): Buffer {
+  const members: Buffer[] = [];
+  let from = 0;
+  do {
+    const text = JSON.stringify(rows.slice(from, from + PIECE)).slice(1, -1);
+    const start = from === 0 ? '[' : ',';
+    from += PIECE;
+    // The quickest level: a large file is packed while its sender waits.
+    members.push(gzipSync(`${start}${text}${from >= rows.length ? ']' : ''}`, { level: 1 }));
+  } while (from < rows.length);
+  return Buffer.concat(members);
+}
 
 /** Types the cells and computes the profile. */
 export function prepare(table: Table) {
   const { profile, rows } = prepareDataset(table.rows, table.columns);
-  // The quickest level: a large file is packed while its sender waits.
-  return { profile, rows, data: gzipSync(pack(rows), { level: 1 }) };
+  return { profile, rows, data: pack(rows) };
 }

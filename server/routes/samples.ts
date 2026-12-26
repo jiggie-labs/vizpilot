@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { recommendCharts } from 'vizkit';
-import { loadRows, SUMMARY_COLUMNS, toDataset, toSummary } from '../datasets/store';
+import { sendRows } from '../datasets/send';
+import { SUMMARY_COLUMNS, toDataset, toSummary } from '../datasets/store';
 import { notFound } from '../http/errors';
 import { limiters } from '../http/security';
 import { fullViz, listVisualizations } from '../viz/store';
@@ -32,8 +33,7 @@ export function sampleRoutes(services: Services) {
   });
   router.get(`${base}/datasets/:id/rows`, limit, async (req, res) => {
     const found = await sample(String(req.params.id));
-    res.setHeader('Cache-Control', 'public, max-age=300');
-    res.json({ rows: await loadRows(db, db, found.id) });
+    await sendRows(req, res, db, found.id, 'public, max-age=300');
   });
   router.get(`${base}/visualizations`, limit, async (_req, res) => {
     res.json({ visualizations: await listVisualizations(db, NOBODY) });
