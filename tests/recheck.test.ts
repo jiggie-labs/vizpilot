@@ -2,6 +2,8 @@
 import { createHash } from 'node:crypto';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Request } from 'express';
+import { readCookie } from '../server/auth/sessions';
 import { migrate } from '../server/db/migrate';
 import { PASSWORD, setup, signUp, visitor } from './helpers';
 
@@ -83,7 +85,7 @@ async function start(user: Person, provider = 'google') {
   const res = await visitor(t.app, user.cookie).post('/api/account/recheck', { provider });
   expect(res.status, res.text).toBe(200);
   const set = String(res.headers['set-cookie']);
-  expect(set).toMatch(/^vp_recheck=[\w-]{43}; Max-Age=600; Path=\/api; .*HttpOnly; SameSite=Lax$/);
+  expect(set).toMatch(/^vp_recheck=[\w-]{43}; Max-Age=900; Path=\/; .*HttpOnly; SameSite=Lax$/);
   user.cookie = withCheck(user, set.match(/vp_recheck=([^;]+)/)![1]!).cookie;
   Object.assign(user, visitor(t.app, user.cookie));
   const url = new URL(res.body.url);
@@ -133,7 +135,7 @@ describe('deleting an account without a password', () => {
     expect(res.headers.location).toBe('/account?recheck=ok');
     // Not a sign-in: only the check's own cookie, now for 5 minutes.
     expect(res.headers['set-cookie']).toHaveLength(1);
-    expect(String(res.headers['set-cookie'])).toMatch(/^vp_recheck=.*Max-Age=300/);
+    expect(String(res.headers['set-cookie'])).toMatch(/^vp_recheck=.*Max-Age=600/);
     expect(await count('sessions')).toBe(sessions);
     expect(createHash('sha256').update(tokenRequests[0]!.get('code_verifier')!).digest('base64url')).toBe(url.searchParams.get('code_challenge'));
     const left = (await ann.get('/api/account')).body.account.confirmedSeconds;
@@ -172,6 +174,54 @@ describe('deleting an account without a password', () => {
     await t.db.query(`UPDATE deletion_checks SET expires_at = now() - interval '1 second'`);
     expect((await back(ann, state)).headers.location).toBe('/account?recheck=expired');
     await refused(ann);
+  });
+
+  it('names the cookie __Host- in production, and takes only the name that belongs', async () => {
+    const live = await setup({ config: { production: true, google: { clientId: 'gid', clientSecret: 's' } } });
+    const local = t;
+    t = live;
+    try {
+      const ann = await person('ann');
+      const res = await ann.post('/api/account/recheck', { provider: 'google' });
+      const set = String(res.headers['set-cookie']);
+      expect(set).toMatch(/^__Host-vp_recheck=[\w-]{43}; Max-Age=900; Path=\/; .*HttpOnly; Secure; SameSite=Lax$/);
+      expect(set).not.toContain('Domain');
+      const value = set.match(/=([^;]+)/)![1];
+      const url = new URL(res.body.url);
+      nonce = url.searchParams.get('nonce')!;
+      const state = url.searchParams.get('state')!;
+      const held = (name: string) => ({ cookie: `${ann.cookie}; ${name}=${value}` });
+      expect((await back(held('__Host-vp_recheck'), state)).headers.location).toBe('/account?recheck=ok');
+      await refused({ ...ann, ...held('vp_recheck') });
+      const done = await remove({ ...ann, ...held('__Host-vp_recheck') });
+      expect(done.status).toBe(200);
+      expect(String(done.headers['set-cookie'])).toMatch(/__Host-vp_recheck=; Path=\/; Expires=.*1970.*Secure/);
+    } finally {
+      t = local;
+      await live.db.close();
+    }
+    // And the other way round.
+    const bo = await person('bo');
+    answer.sub = 'bo-google';
+    expect(await confirm(bo)).toBe('/account?recheck=ok');
+    await refused({ ...bo, cookie: bo.cookie.replace('vp_recheck=', '__Host-vp_recheck=') });
+  });
+
+  it('does not read a look-alike cookie as the real one', async () => {
+    // Browsers protect `__Host-` by the first characters of the name, so another subdomain can set these.
+    const read = (cookie: string) => readCookie({ headers: { cookie } } as Request, '__Host-vp_recheck');
+    for (const space of ['\u00a0', '\u000b', '\u000c']) {
+      expect(read(`${space}__Host-vp_recheck=planted`)).toBeNull();
+      expect(read(`__Host-vp_recheck${space}=planted`)).toBeNull();
+      expect(read(`${space}__Host-vp_recheck=planted; __Host-vp_recheck=real`)).toBe('real');
+      expect(read(`__Host-vp_recheck=real${space}`)).toBe(`real${space}`);
+    }
+    expect(read('a=1;  \t__Host-vp_recheck \t= real\t ; b=2')).toBe('real');
+    // And over HTTP, where the byte arrives as itself.
+    const ann = await person('ann');
+    expect(await confirm(ann)).toBe('/account?recheck=ok');
+    await refused({ ...ann, cookie: ann.cookie.replace('vp_recheck=', '\u00a0vp_recheck=') });
+    expect((await remove(ann)).status).toBe(200);
   });
 
   it('takes each state once', async () => {
@@ -352,7 +402,10 @@ describe('deleting an account without a password', () => {
     const logged = async () => (await t.db.query(`SELECT action FROM audit_log WHERE action LIKE 'recheck%'`)).map((r) => r.action);
     for (let i = 0; i < 30; i++) await back(ann, 'delete.x').expect(302);
     expect(await logged()).toEqual([]);
-    await back(ann, 'delete.x').expect(429);
+    // The page, not JSON, and always the same address whatever was asked for.
+    const over = await back(ann, 'delete.x', 'google', 'code=c&next=https://evil.test&redirect_uri=https://evil.test');
+    expect([over.status, over.headers.location]).toEqual([302, '/account?recheck=too_many']);
+    expect((await back(ann, 'delete.x', 'github')).headers.location).toBe('/account?recheck=too_many');
     // Sign-in's callback is not counted with them.
     await back(ann, 'x').expect(302);
     await t.db.query('DELETE FROM rate_limits');
