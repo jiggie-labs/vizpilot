@@ -19,6 +19,8 @@ interface Auth {
   /** The server could not be reached at startup. */
   error: string | null;
   retry: () => void;
+  /** Asks the server about the signed-in account again, quietly: for what can change elsewhere. */
+  refresh: () => Promise<void>;
   /** Also brings the guest's work into the account, before the app shows it. */
   signedIn: (user: User) => Promise<void>;
   signOut: () => Promise<void>;
@@ -94,6 +96,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return r.user;
   }, [signedIn, asGuest]);
 
+  const refresh = useCallback(async () => {
+    const was = userRef.current;
+    if (!was) return;
+    const r = await api.me().catch(() => null);
+    // Only the same account: signing in or out is for `load`.
+    if (r?.user && userRef.current?.id === was.id && r.user.id === was.id) setUser(r.user);
+  }, []);
+
   const retry = useCallback(() => {
     setLoading(true);
     setError(null);
@@ -133,8 +143,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const discardLeftover = useCallback(async () => { await discardGuestWork(); setLeftover(null); }, []);
 
   const value = useMemo(
-    () => ({ user, providers, limits, loading, error, retry, signedIn, signOut, forget, leftover, retryMove, discardLeftover }),
-    [user, providers, limits, loading, error, retry, signedIn, signOut, forget, leftover, retryMove, discardLeftover],
+    () => ({ user, providers, limits, loading, error, retry, refresh, signedIn, signOut, forget, leftover, retryMove, discardLeftover }),
+    [user, providers, limits, loading, error, retry, refresh, signedIn, signOut, forget, leftover, retryMove, discardLeftover],
   );
   return (
     <Ctx.Provider value={value}>

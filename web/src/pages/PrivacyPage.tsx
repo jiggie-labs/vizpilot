@@ -25,6 +25,10 @@ export default function PrivacyPage() {
         <li>Your email address, your name, and your password, stored only in a scrambled form that can't be read back.</li>
         <li>The datasets you upload, your charts with their history, your conversations with the assistant, and the charts you publish.</li>
         <li>Where you are signed in: the kind of browser and computer, and when.</li>
+        {providers.email && (
+          <li>Whether and when your email address was confirmed, and a scrambled form of each confirmation link until it is used or
+            runs out after a day. The date it was confirmed is in the copy of your data that you can download.</li>
+        )}
         <li>A security log of actions on your account, such as signing in, publishing or deleting: your account's number, the action and
           the time. No names, addresses or content. Entries are kept for up to a year, also after you delete your account.</li>
         {others && <li>If you sign in with Google or GitHub: the number they give your account there, and your verified email address and name.</li>}
@@ -52,7 +56,7 @@ export default function PrivacyPage() {
       <h2>Where it is, and who sees it</h2>
       <ul>
         <li>To stop abuse we count requests, with or without an account, against a scrambled form of your network address or account
-          number. A count stops mattering within an hour and is then cleared out.</li>
+          number. A count stops mattering within an hour and is then cleared out.{providers.email && ' So that nobody can fill someone’s inbox through VizPilot, emails are also counted against a scrambled form of the address they go to and of the network address that asked, for up to a day.'}</li>
         <li>So that everyone gets some of the assistant, we count the messages sent from an account in a day, against a scrambled
           form of that account number and of your network address. These counts start again at 00:00 UTC, but the old ones are not
           deleted at that moment. They are deleted the next time anyone with an account messages the assistant, which on a quiet
@@ -66,7 +70,7 @@ export default function PrivacyPage() {
         <li>A published chart can be seen by anyone who has its link: a copy of the chart and the values it shows, not the dataset.
           Unpublishing removes it.</li>
         <li>No ads and no tracking or analytics services.</li>
-        <li>{providers.email ? 'Email is only sent to reset a password, through Resend.' : 'VizPilot sends no email.'}</li>
+        <li>{providers.email ? 'Email is only sent to confirm your address and to reset a password, through Resend.' : 'VizPilot sends no email.'}</li>
       </ul>
 
       <h2>Cookies and browser storage</h2>

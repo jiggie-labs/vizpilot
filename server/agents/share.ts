@@ -63,8 +63,8 @@ export function shareLimits(env: NodeJS.ProcessEnv): ShareLimits {
 }
 
 /**
- * Whether an account still has the smaller share. Addresses are not checked yet (issue #3): when they are, a verified
- * account should not count as new here.
+ * Whether an account still has the smaller share. A confirmed address doesn't end it sooner: a throwaway one can be
+ * confirmed too, so it would let new accounts take the day's budget.
  */
 const isNew = (createdAt: Date, limits: ShareLimits) => Date.now() - createdAt.getTime() < limits.newDays * 24 * 60 * 60_000;
 

@@ -3,9 +3,11 @@ import { isDeepStrictEqual } from 'node:util';
 import type { Publication, PublicChart } from '../../shared/api';
 import { computeView } from 'vizkit';
 import type { ChartView, DatasetProfile, TreeNode, VizState } from 'vizkit';
+import { isUnconfirmed } from '../auth/confirm';
+import type { Config } from '../config';
 import { findDataset, loadRows } from '../datasets/store';
 import type { Db, DbRow, Queryable } from '../db';
-import { badRequest, notFound } from '../http/errors';
+import { badRequest, HttpError, notFound } from '../http/errors';
 
 /** Every value of a column that the chart shows. */
 function shown(view: ChartView): Set<string> {
@@ -43,6 +45,14 @@ export function publicChart(name: string, state: VizState, view: ChartView, prof
 }
 
 /**
+ * Refuses an account that may not publish. What is public already stays, and can be taken down. Asked before a chart is
+ * drawn, so that no work is done for a refusal, and again by `publish`, so that nothing can make a chart public without it.
+ */
+export async function checkMayPublish(q: Queryable, config: Config, userId: string): Promise<void> {
+  if (await isUnconfirmed(q, config, userId)) throw new HttpError(403, 'unconfirmed', 'Confirm your email address before publishing.');
+}
+
+/**
  * What the chart shows now. Drawn before the transaction that publishes it: the rows of a large dataset are waited for in
  * turn, and doing that with a database connection in hand left none for anyone else.
  */
@@ -57,7 +67,10 @@ export async function drawForPublic(db: Db, viz: DbRow, userId: string) {
  * Publishes what was drawn, or updates what is public under the same address. `viz` is the user's own, locked, and the
  * caller has checked that it is still as it was drawn.
  */
-export async function publish(drawn: Awaited<ReturnType<typeof drawForPublic>>, tx: Queryable, viz: DbRow, userId: string): Promise<void> {
+export async function publish(
+  drawn: Awaited<ReturnType<typeof drawForPublic>>, config: Config, tx: Queryable, viz: DbRow, userId: string,
+): Promise<void> {
+  await checkMayPublish(tx, config, userId);
   const { dataset, state, view } = drawn;
   if (view.kind === 'empty') throw badRequest('This chart is empty, so there is nothing to publish yet.');
   // The samples' licences ask for credit. An upload's file name is nobody else's business.

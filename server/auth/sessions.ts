@@ -60,9 +60,11 @@ export const currentSession = (req: Request): string | null => {
   return id ? sessionHandle(id) : null;
 };
 
+/** Apart from `startSession`, which may be inside a transaction: there, rows of other accounts could deadlock it. */
+export const clearExpiredSessions = (db: Db) => db.query('DELETE FROM sessions WHERE expires_at < now()');
+
 export async function startSession(q: Queryable, config: Config, req: Request, res: Response, userId: string): Promise<void> {
   const token = newToken();
-  await q.query('DELETE FROM sessions WHERE expires_at < now()');
   await q.query('INSERT INTO sessions (id, user_id, expires_at, device) VALUES ($1,$2,$3,$4)', [
     sha256(token), userId, new Date(Date.now() + TTL_MS), deviceLabel(req.headers['user-agent']),
   ]);

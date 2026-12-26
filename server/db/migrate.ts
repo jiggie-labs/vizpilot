@@ -151,6 +151,15 @@ CREATE TABLE IF NOT EXISTS deletion_checks (
   expires_at timestamptz NOT NULL,
   confirmed_at timestamptz
 );
+-- When the address was shown to be the account's (server/auth/confirm.ts). Empty: not yet, also for every account from before.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at timestamptz;
+-- Links mailed to confirm an address. Only a hash of each is kept, bound to the account and the address.
+CREATE TABLE IF NOT EXISTS email_confirmations (
+  token_hash text PRIMARY KEY,
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  email text NOT NULL,
+  expires_at timestamptz NOT NULL
+);
 -- What the agent service still has to remove: ids only. A row goes once the service says it is done. No reference to users.
 CREATE TABLE IF NOT EXISTS agent_removals (
   org_id text NOT NULL,
