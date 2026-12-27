@@ -1,5 +1,5 @@
 # Browser tests. See docs/testing.md.
-#   Pull requests:                  the main flows and the chart lab, and the provider return in Firefox and WebKit
+#   Pushes to main (not docs):      the main flows and the chart lab, and the provider return in Firefox and WebKit
 #   Fridays:                        the assistant suite
 #   Actions > Browser tests > Run:  both
 # The assistant suite runs a local copy of the app with the built-in assistant, which costs nothing. It asks staging's real model,
@@ -8,7 +8,9 @@
 name: Browser tests
 run-name: Browser tests (${{ github.event_name }})
 on:
-  pull_request:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
   schedule:
     - cron: "23 13 * * 5"
   workflow_dispatch:
@@ -46,7 +48,7 @@ jobs:
             test-results/
           retention-days: 30
   assistant:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:

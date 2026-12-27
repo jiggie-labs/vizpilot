@@ -1,5 +1,5 @@
 # Deploys both services (the app and its agent service) to Google Cloud Run. See docs/deploy.md.
-#   Push to main:              staging
+#   Push to main (not docs):   staging
 #   Push to the prod branch:   prod, by way of deploy-prod.yml, which starts this workflow
 #   Actions > Deploy > "Run workflow": either one, by hand
 # No Google key is stored: GitHub's short-lived token is exchanged for one. Google accepts it only from workflows on main,
@@ -9,6 +9,7 @@ run-name: Deploy ${{ inputs.commit || github.sha }} to ${{ inputs.target || 'sta
 on:
   push:
     branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
   workflow_dispatch:
     inputs:
       target:

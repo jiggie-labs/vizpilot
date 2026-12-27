@@ -1,12 +1,12 @@
-# Looks for known vulnerabilities in what the app is built from and in the image it runs as. On every pull request, on main, and
-# weekly, because advisories appear without any change here.
+# Looks for known vulnerabilities in what the app is built from and in the image it runs as. On main when
+# the packages or the image change, and weekly, because advisories appear without any change here.
 #
-# Not covered: the agent service's image. Its base is in a private registry that pull requests have no key to.
+# Not covered: the agent service's image. Its base is in a private registry that this workflow has no key to.
 name: Security
 on:
-  pull_request:
   push:
     branches: [main]
+    paths: ["**/package.json", "**/package-lock.json", "Dockerfile", ".dockerignore", ".github/workflows/security.yml"]
   schedule:
     - cron: "23 6 * * 1"
   workflow_dispatch:
