@@ -1,6 +1,7 @@
 name: CI
+# Not on pull requests: run the tests on your own computer (AGENTS.md, Tests). deploy.yml runs this for main.
 on:
-  pull_request:
+  workflow_dispatch:
   workflow_call:
     inputs:
       ref:

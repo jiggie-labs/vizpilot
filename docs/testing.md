@@ -20,7 +20,7 @@ compared. The chart lab test also saves a picture of every chart type into the r
 
 ## When they run
 
-[`.github/workflows/e2e.yml`](../.github/workflows/e2e.yml): the main flows on every pull request (with `test:browsers`), and the assistant suite every Friday
+[`.github/workflows/e2e.yml`](../.github/workflows/e2e.yml): the main flows on every push to `main` that changes more than docs (with `test:browsers`), and the assistant suite every Friday
 at 13:23 UTC. "Actions > Browser tests > Run workflow" runs both. When a run fails, its report and screenshots are kept for 30 days as an
 artifact of the run.
 
