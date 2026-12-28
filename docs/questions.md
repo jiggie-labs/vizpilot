@@ -3,7 +3,7 @@
 Choices made to keep building, 2026-12-23. Each has the default that was taken. Change any of them.
 
 1. **Name.** "VizPilot" is a placeholder (services `vizpilot` and `vizpilot-agents`, short link jf4.dev/vizpilot). The repo is `vizpilot`. Keep it?
-2. **Treelike is a rewrite, not a port.** The original is now GPL-3.0, as this repo is, so its `enlightened-data` grouping and the compare and merge features can be ported directly. See [issue #15](https://github.com/joeflack4/vizpilot/issues/15).
+2. **Treelike is a rewrite, not a port,** and stays one: the original's code can't be used ([design](design.md#treelike)). For its compare and merge features ([issue #15](https://github.com/joeflack4/vizpilot/issues/15)), should we write our own or use Sigfried's [supergroup](https://github.com/Sigfried/supergroup) 2.0 (MIT), which has a compare? vizkit imports nothing from outside itself today.
 3. **The world dataset.** The MySQL "world" sample that TreeLike's demo uses has no clear licence, so the samples use the CIA World Factbook and GeoNames instead. Is the MySQL file fine to ship for you?
 4. **Charts are drawn with two libraries.** Observable Plot for the 14 axis charts, D3 for pie, donut, radar, treemap, sunburst and Treelike. vizkit itself has no drawing code. All D3 would mean more code for the same result. OK?
 5. **Upload limits.** 50,000 rows, 20 columns, 10 MB, from your notes. Is 20 columns too tight for real files?
