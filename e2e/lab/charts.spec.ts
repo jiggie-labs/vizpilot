@@ -29,6 +29,14 @@ test('no chart type is taken for a blank one', async ({ page }) => {
   await expect(page.locator('.viz-empty')).toHaveCount(0);
 });
 
+test('Treelike, and no other chart, links to its author', async ({ page }) => {
+  await page.goto('/chart-lab.html?real');
+  await expect(page.locator('section')).toHaveCount(CHART_SPECS.length);
+  const credit = page.getByRole('link', { name: 'Treelike by Sigfried Gold' });
+  await expect(credit).toHaveCount(1);
+  await expect(credit).toHaveAttribute('href', 'https://sigfried.github.io/blog/treelike/');
+});
+
 test('a chart that draws nothing, with no reason to, says it looks like a bug', async ({ page }) => {
   await page.goto('/chart-lab.html?real&only=bar');
   // Stands in for a fault in a renderer.

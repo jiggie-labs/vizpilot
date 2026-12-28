@@ -17,7 +17,7 @@ For any agent or person changing this repo. What it is and how to run it: [READM
 ## Rules
 
 - Never commit secrets. The code holds only the names of secrets.
-- Treelike is a rewrite of Sigfried Gold's TreeLike, which has no licence. Don't copy code from the original unless the original gets a licence that allows it.
+- Treelike is a rewrite of Sigfried Gold's [TreeLike](https://github.com/Sigfried/treelike). Both are GPL-3.0, so code can be ported from the original. Keep the credit to Sigfried that shows on the chart.
 
 ## Tickets
 

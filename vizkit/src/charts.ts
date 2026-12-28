@@ -383,6 +383,7 @@ export const CHART_SPECS: ChartSpec[] = [
   {
     id: 'treelike', name: 'Treelike', family: 'hierarchy', view: 'hierarchy',
     summary: 'Nests any columns into a left-to-right tree, so you can see how their values combine.',
+    credit: { name: 'Sigfried Gold', url: 'https://sigfried.github.io/blog/treelike/' },
     roles: [levels('Tree levels'), measure('each node’s share')],
     options: [{
       key: 'share_of', label: 'Pie arcs show', kind: 'select', default: 'total',

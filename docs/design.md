@@ -62,7 +62,7 @@ The browser also counts what was really drawn, and calls a chart with no marks a
 
 ## Treelike
 
-A modern rewrite (D3 v7) of Sigfried Gold's [TreeLike](https://sigfried.github.io/blog/treelike/) (2013, D3 v3). Nothing is copied from it: the original has no licence.
+A modern rewrite (D3 v7) of Sigfried Gold's [TreeLike](https://sigfried.github.io/blog/treelike/) (2013, D3 v3). No code is copied from it so far. Both are GPL-3.0, so it can be. The chart credits Sigfried under its title, with a link (`credit` in its `ChartSpec`).
 
 Kept: columns nested into a left-to-right tree, one tree column per data column; each node a value with its record count and a pie arc for its share; click to fold; a sidebar of columns with a small bar chart of each column's values; move columns in and out of the tree and reorder them.
 Added: a header row naming each tree column (the "axis labels") with its number of distinct values; a legend that explains the pie arc, link width and bar; link width by share; colour by first-level value, carried down the branch; hover highlights the path to the root and shows "x of y rows, z% of parent, w% of all"; "+N more" nodes instead of an unreadable column of hundreds; zoom and pan; a measure other than row count (sum or mean of a number column).

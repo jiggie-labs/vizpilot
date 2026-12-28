@@ -133,6 +133,8 @@ export interface ChartSpec {
   family: ChartFamily;
   /** One sentence: what it shows. */
   summary: string;
+  /** Whose design the chart is, and a page about it. Shown under the chart's title. */
+  credit?: { name: string; url: string };
   roles: RoleSpec[];
   options: OptionSpec[];
   /** Which generic controls make sense here. */

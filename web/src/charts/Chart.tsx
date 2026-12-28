@@ -1,6 +1,6 @@
 /** Draws any ChartView. See ChartProps. */
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type JSX, type ReactNode, type RefObject } from 'react';
-import { NO_REASON, type ChartView, type DatasetProfile, type VizAction, type VizState } from 'vizkit';
+import { getChartSpec, NO_REASON, type ChartView, type DatasetProfile, type VizAction, type VizState } from 'vizkit';
 import { Boxes, Histogram, Points } from './distribution';
 import { Bars, Heatmap, Lines } from './cartesian';
 import { canFilter, filterAction, sortable, type Ctx, type OverlayApi, type Sized } from './context';
@@ -166,6 +166,7 @@ export function Chart({ view, state, profile, onAction, onUndo, thumbnail = fals
   }
 
   const { labels } = view;
+  const { name, credit } = getChartSpec(state.chartType);
   const isTree = view.kind === 'hierarchy' && state.chartType === 'treelike';
   const sort = interactive && sortable(view, state);
 
@@ -175,6 +176,7 @@ export function Chart({ view, state, profile, onAction, onUndo, thumbnail = fals
         <div className="viz-head-text">
           <h2 className="viz-title">{labels.title}</h2>
           {labels.subtitle && <p className="viz-subtitle">{labels.subtitle}</p>}
+          {credit && <p className="viz-subtitle"><a href={credit.url} target="_blank" rel="noreferrer">{name} by {credit.name}</a></p>}
         </div>
         {view.kind !== 'empty' && (
           <button type="button" className="viz-btn" aria-pressed={table} onClick={() => setTable(!table)}>{table ? 'Chart' : 'Table'}</button>

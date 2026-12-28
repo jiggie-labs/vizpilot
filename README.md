@@ -54,3 +54,7 @@ More: [design](docs/design.md), [testing](docs/testing.md), [deploying](docs/dep
 - Google and GitHub sign-in are built but switched off until their client ids are set.
 - A guest's work is only as safe as the browser keeps it: clearing site data deletes it, and Safari may after a week without a visit.
 - Signing up with a taken address says so, which tells anyone who tries that the address has an account. The attempts are rate limited.
+
+## Licence
+
+[GPL-3.0](LICENSE). The sample datasets have [their own licences](data/README.md).
