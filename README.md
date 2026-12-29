@@ -46,11 +46,11 @@ Browser tests: `npm run test:e2e` and `npm run test:assistant`. See [testing](do
 | `agents/` | This app's copy of the [MultiPaaS](https://github.com/joeflack4/MultiPaaS) agent service |
 | [`data/`](data/README.md) | Sample datasets and example visualizations, with sources and licences |
 
-More: [design](docs/design.md), [testing](docs/testing.md), [deploying](docs/deploy.md), [evals](docs/evals.md), [open questions](docs/questions.md), [issues](https://github.com/joeflack4/vizpilot/issues).
+More: [design](docs/design.md), [testing](docs/testing.md), [deploying](docs/deploy.md), [evals](docs/evals.md), [open questions](docs/questions.md), [issues](https://github.com/jiggie-labs/vizpilot/issues).
 
 ## Known gaps
 
-- "Forgot password" doesn't work until a mail service is set up ([issue #1](https://github.com/joeflack4/vizpilot/issues/1)). Email addresses aren't confirmed until then either; once they are, [publishing needs it](docs/design.md#confirming-email-addresses).
+- "Forgot password" doesn't work until a mail service is set up ([issue #1](https://github.com/jiggie-labs/vizpilot/issues/1)). Email addresses aren't confirmed until then either; once they are, [publishing needs it](docs/design.md#confirming-email-addresses).
 - Google and GitHub sign-in are built but switched off until their client ids are set.
 - A guest's work is only as safe as the browser keeps it: clearing site data deletes it, and Safari may after a week without a visit.
 - Signing up with a taken address says so, which tells anyone who tries that the address has an account. The attempts are rate limited.

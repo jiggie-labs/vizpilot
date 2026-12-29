@@ -24,7 +24,7 @@ Merge to `main`. GitHub runs the tests and then deploys.
 Do one of these:
 
 - **Push:** `git fetch && git push origin origin/main:prod` sends what is on `main` to prod.
-- **Button:** [Actions > Deploy](https://github.com/joeflack4/vizpilot/actions/workflows/deploy.yml) > "Run workflow". Leave the branch on `main`, and choose `prod`. The `prod` branch
+- **Button:** [Actions > Deploy](https://github.com/jiggie-labs/vizpilot/actions/workflows/deploy.yml) > "Run workflow". Leave the branch on `main`, and choose `prod`. The `prod` branch
   is then moved to match.
 
 Only commits that are on `main` can be deployed.
