@@ -21,6 +21,10 @@ Postgres on Neon in production, PGlite (in memory) in development and tests. `vi
 
 The server always holds the current state (it is the source of truth). The browser applies an action optimistically with the same vizkit code, then takes the server's answer.
 
+## Chart types
+
+Each chart type is one file in `vizkit/src/charts/`, holding a `ChartDef`: its public `ChartSpec`, its recommendation rule, and fields for where it behaves unlike other charts with the same view. Shared code reads those fields and never tests a chart's id. `charts/shared.ts` has the definition and what several charts share; `charts.ts` lists them in gallery order. How to add one: [vizkit/README.md](../vizkit/README.md#adding-a-chart-type).
+
 ## vizkit functions (`vizkit/src/index.ts`)
 
 ```ts

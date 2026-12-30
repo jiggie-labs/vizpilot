@@ -1,5 +1,5 @@
 import { limitText, measureText, validateState } from './actions';
-import { getChartSpec } from './charts';
+import { getChartDef, getChartSpec } from './charts';
 import { blankReason, isBlank, NO_REASON } from './empty';
 import { filterRows, filterText } from './filters';
 import { findRole, isOrdered, isTrend } from './fit';
@@ -45,11 +45,11 @@ function makeLabels(state: VizState, spec: ChartSpec, notes: string[] = []): Lab
     case 'bins': return labels(`Distribution of ${x ?? 'a number'}${by(color)}`, { x, y: 'Number of rows', color });
     case 'boxes': return labels(`Spread of ${y ?? 'a number'}${by(x)}`, { x, y });
     case 'points':
-      if (spec.id === 'strip') return labels(`${y ?? 'Values'}${by(x)}, one dot per row`, { x, y, color: x });
+      if (getChartDef(spec.id).lanes) return labels(`${y ?? 'Values'}${by(x)}, one dot per row`, { x, y, color: x });
       return labels(`${y ?? 'One number'} against ${x ?? 'another'}${by(color)}`, { x, y, color, size });
     case 'hierarchy': return labels(levels?.length ? `${short} by ${levels.join(', then ')}` : short, { y: measure });
     default:
-      if (spec.id === 'pie' || spec.id === 'donut') return labels(short + by(x), { x, y: measure, color: x });
+      if (getChartDef(spec.id).slices) return labels(short + by(x), { x, y: measure, color: x });
       return labels(short + by(x, color), { x, y: isShares(state) ? `Share of ${measureText(state)}` : measure, color });
   }
 }
@@ -140,8 +140,8 @@ function seriesView(state: VizState, spec: ChartSpec, rows: Row[], profile: Data
     const value = measure(own);
     return value === null ? [] : [{ name, value }];
   });
-  const isRound = spec.id === 'pie' || spec.id === 'donut';
-  if (isRound) {
+  const def = getChartDef(spec.id);
+  if (def.slices) {
     const drawable = marks.filter((m) => m.value > 0);
     if (drawable.length < marks.length) notes.push(`${plural(marks.length - drawable.length, 'value')} of zero or less left out`);
     marks = drawable;
@@ -154,7 +154,7 @@ function seriesView(state: VizState, spec: ChartSpec, rows: Row[], profile: Data
   if (marks.length > limit) {
     const rest = marks.slice(limit);
     marks = marks.slice(0, limit);
-    if (isRound) {
+    if (def.slices) {
       // Dropping slices would inflate the shares of the others, so the rest become one slice.
       const others = rest.flatMap((m) => members.get(m.name)!);
       const existing = marks.some((m) => m.name === OTHER);
@@ -173,7 +173,7 @@ function seriesView(state: VizState, spec: ChartSpec, rows: Row[], profile: Data
   const shown = marks.flatMap((m) => members.get(m.name)!);
   const usesColor = !!color && !!findRole(spec, 'color');
   const { groups, of } = makeGroups(shown, usesColor ? color : undefined, (own) => (addsUp(state) ? measure(own) ?? 0 : own.length));
-  if (spec.id === 'heatmap' && sort.by !== 'none') {
+  if (def.grid && sort.by !== 'none') {
     const other = groups.includes(OTHER);
     const ranked = groups.filter((g) => g !== OTHER);
     if (sort.by === 'label') ranked.sort((a, b) => (sort.order === 'asc' ? 1 : -1) * labelComparer(ranked)(a, b));
@@ -190,7 +190,7 @@ function seriesView(state: VizState, spec: ChartSpec, rows: Row[], profile: Data
   }
   if (isShares(state)) {
     // Each stack becomes 1. On a radar it is each shape, since that is what its viewers compare.
-    const whole = (p: SeriesView['points'][number]) => (spec.id === 'radar' ? p.group : p.x);
+    const whole = (p: SeriesView['points'][number]) => (def.sharesByGroup ? p.group : p.x);
     const totals = new Map<string, number>();
     for (const p of points) totals.set(whole(p), (totals.get(whole(p)) ?? 0) + Math.abs(p.value));
     for (const p of points) p.value = totals.get(whole(p)) ? clean(p.value / totals.get(whole(p))!) : 0;
@@ -208,15 +208,15 @@ function pointsView(state: VizState, spec: ChartSpec, rows: Row[], profile: Data
   const { x, y, color, size } = state.encoding;
   const name = nameColumn(profile);
   const number = (r: Row, column: string | undefined) => (column && typeof r[column] === 'number' ? (r[column] as number) : null);
-  const isStrip = spec.id === 'strip';
-  let usable = rows.filter((r) => number(r, y) !== null && (isStrip || (number(r, x) !== null && (!size || number(r, size) !== null))));
+  const lanes = !!getChartDef(spec.id).lanes;
+  let usable = rows.filter((r) => number(r, y) !== null && (lanes || (number(r, x) !== null && (!size || number(r, size) !== null))));
   const notes: string[] = [];
   const left = rows.length - usable.length;
   if (left > 0) notes.push(`${plural(left, 'row')} without a value left out`);
 
   let groups: string[];
   let of: (r: Row) => string;
-  if (isStrip) {
+  if (lanes) {
     const picked = medianGroups(usable, state);
     groups = picked.groups.map((g) => g.name);
     if (picked.capped) notes.push(`showing ${groups.length} of ${groups.length + picked.hidden} groups`);
@@ -230,14 +230,14 @@ function pointsView(state: VizState, spec: ChartSpec, rows: Row[], profile: Data
   const drawn = evenSample(usable, MAX_POINTS);
   if (drawn.length < total) notes.push(`an even sample of ${plural(drawn.length, 'row')} out of ${total.toLocaleString('en-US')}`);
   const labels = makeLabels(state, spec, notes);
-  if (!total) return empty(labels, `No rows have a value for ${isStrip ? y : `both ${x} and ${y}`}. Pick another column or remove a filter.`);
+  if (!total) return empty(labels, `No rows have a value for ${lanes ? y : `both ${x} and ${y}`}. Pick another column or remove a filter.`);
   const index = new Map(groups.map((g, i) => [g, i]));
   const view: PointsView = {
     kind: 'points', labels, groups, total,
     points: drawn.map((r) => ({
-      x: isStrip ? index.get(of(r))! : number(r, x)!, y: number(r, y)!, group: of(r), size: number(r, size), label: name ? cellText(r[name]) : '',
+      x: lanes ? index.get(of(r))! : number(r, x)!, y: number(r, y)!, group: of(r), size: number(r, size), label: name ? cellText(r[name]) : '',
     })),
-    correlation: isStrip ? null : pearson(usable.map((r) => number(r, x)!), usable.map((r) => number(r, y)!)),
+    correlation: lanes ? null : pearson(usable.map((r) => number(r, x)!), usable.map((r) => number(r, y)!)),
   };
   return view;
 }
@@ -303,8 +303,8 @@ function hierarchyView(state: VizState, spec: ChartSpec, rows: Row[], profile: D
   const { y } = state.encoding;
   const collapsed = new Set(state.collapsed);
   const byValue = addsUp(state);
-  // Treemaps and sunbursts turn values into areas and angles, which can't be negative.
-  const usable = spec.id !== 'treelike' && y && state.aggregate !== 'count' ? rows.filter((r) => typeof r[y] !== 'number' || (r[y] as number) >= 0) : rows;
+  // Areas and angles can't be negative.
+  const usable = getChartDef(spec.id).areas && y && state.aggregate !== 'count' ? rows.filter((r) => typeof r[y] !== 'number' || (r[y] as number) >= 0) : rows;
   const notes = usable.length < rows.length ? [`${plural(rows.length - usable.length, 'row')} with a negative ${y} left out`] : [];
   if (y && !byValue) notes.push('shares are of rows');
 
