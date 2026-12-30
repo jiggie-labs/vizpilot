@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { startTransition, useOptimistic, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { CHART_SPECS, type ChartSpec } from 'vizkit';
 import { FAMILY_LABEL, ORIGIN_GROUP, originText, typesText } from '../lib/format';
@@ -24,6 +24,9 @@ export default function GalleryPage() {
   const [params, setParams] = useSearchParams();
   const { search } = useLocation();
   const by: Grouping = GROUPINGS.find(([id]) => id === params.get('group'))?.[0] ?? 'family';
+  // The router changes the address in a transition, and until it lands the clicked radio would be unchecked again.
+  const [checked, setChecked] = useOptimistic(by);
+  const groupBy = (id: Grouping) => startTransition(() => { setChecked(id); setParams(id === 'family' ? {} : { group: id }, { replace: true }); });
   const card = (s: ChartSpec) => (
     <li key={s.id}>
       {/* The name's link covers the card, and the button sits above it. */}
@@ -47,14 +50,16 @@ export default function GalleryPage() {
     <div className="page">
       <h1>Chart types</h1>
       <p className="muted">Open one to read about it, or choose a dataset for it.</p>
-      <fieldset className="group-by">
+      <fieldset className="field group-by">
         <legend>Group by</legend>
-        {GROUPINGS.map(([id, label]) => (
-          <label key={id}>
-            <input type="radio" name="group" checked={by === id} onChange={() => setParams(id === 'family' ? {} : { group: id }, { replace: true })} />
-            {label}
-          </label>
-        ))}
+        <div>
+          {GROUPINGS.map(([id, label]) => (
+            <label key={id}>
+              <input type="radio" name="group" checked={checked === id} onChange={() => groupBy(id)} />
+              {label}
+            </label>
+          ))}
+        </div>
       </fieldset>
       {grouped(by).map(({ key, title, specs }) => (
         <section key={key} aria-labelledby={title ? `g-${key}` : undefined} aria-label={title ? undefined : 'All chart types'}>

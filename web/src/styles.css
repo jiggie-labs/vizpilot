@@ -167,9 +167,9 @@ button.card:disabled { opacity: 0.7; }
 .type-card .needs b { color: var(--app-text); font-weight: 600; }
 .type-origin { font-size: 13px; font-weight: 600; }
 .type-card .card-foot { margin-top: 0; }
-.group-by { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 0; padding: 0; border: 0; }
-.group-by legend { float: left; margin-right: 18px; padding: 0; font-weight: 600; font-size: 14px; line-height: 36px; }
-.group-by label { display: flex; align-items: center; gap: 6px; min-height: 36px; }
+.group-by div { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.group-by label { display: flex; align-items: center; gap: 6px; min-height: 36px; white-space: nowrap; }
+.group-by input[type='radio'] { width: 17px; height: 17px; min-height: 0; flex: none; margin: 0; padding: 0; accent-color: var(--app-accent); }
 .chart-type { max-width: 800px; }
 .chart-type p, .chart-type li, .chart-type dd { overflow-wrap: anywhere; }
 .chart-type-head { display: flex; align-items: center; gap: 16px; }
