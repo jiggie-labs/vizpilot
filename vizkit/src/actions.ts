@@ -41,10 +41,7 @@ const columnOf = (profile: DatasetProfile, name: string | undefined) => (name ==
 /** Drops unset roles and makes the aggregate agree with the measure. */
 function tidy(state: VizState, profile: DatasetProfile): VizState {
   const encoding: Encoding = {};
-  if (state.encoding.x) encoding.x = state.encoding.x;
-  if (state.encoding.y) encoding.y = state.encoding.y;
-  if (state.encoding.color) encoding.color = state.encoding.color;
-  if (state.encoding.size) encoding.size = state.encoding.size;
+  for (const role of ['x', 'y', 'color', 'size', 'case', 'event', 'time'] as const) if (state.encoding[role]) encoding[role] = state.encoding[role];
   if (state.encoding.levels?.length) encoding.levels = state.encoding.levels;
   const y = columnOf(profile, encoding.y);
   const aggregate = !y ? 'count' : y.type !== 'number' && state.aggregate !== 'count' ? 'distinct' : state.aggregate;
@@ -70,7 +67,7 @@ function withType(state: VizState, spec: ChartSpec): VizState {
 function carryEncoding(state: VizState, from: ChartSpec, to: ChartSpec, profile: DatasetProfile): Encoding {
   const old = state.encoding;
   const isPair = (s: ChartSpec) => !!getChartDef(s.id).pair;
-  const names = from.view === 'hierarchy' ? old.levels ?? [] : isPair(from) || from.view === 'bins' ? [old.color] : [old.x, old.color];
+  const names = from.view === 'hierarchy' ? old.levels ?? [] : from.view === 'sequences' ? [old.event] : isPair(from) || from.view === 'bins' ? [old.color] : [old.x, old.color];
   const measure = from.view === 'bins' ? old.x : old.y;
   const initial = defaultState(to.id, profile).encoding;
   const next: Encoding = {};
@@ -95,6 +92,9 @@ function carryEncoding(state: VizState, from: ChartSpec, to: ChartSpec, profile:
     return [initial[role], ...(role === 'color' ? [initial.x] : []), ...rest.map((c) => c.name)].filter((c) => c !== undefined);
   };
 
+  const { encode } = getChartDef(to.id);
+  if (encode) return encode(profile, [...names, old.x, old.event, old.time].filter((n) => n !== undefined));
+
   if (to.view === 'hierarchy') {
     const kept = names.filter((n, i): n is string => usable('levels', n) && names.indexOf(n) === i);
     next.levels = kept.length ? kept : initial.levels;
@@ -109,7 +109,7 @@ function carryEncoding(state: VizState, from: ChartSpec, to: ChartSpec, profile:
     place('size', old.size, ...fallback('size'));
     place('color', old.color, ...names);
   } else {
-    place('x', ...(isPair(from) && isTrend(to) ? [old.x] : []), ...(to.view === 'series' ? names.slice(0, 1) : names));
+    place('x', ...(isPair(from) && isTrend(to) ? [old.x] : []), ...(isTrend(to) ? [old.time] : []), ...(to.view === 'series' ? names.slice(0, 1) : names));
     if (findRole(to, 'color')) place('color', names[1], ...(isPair(from) && isTrend(to) ? [old.color] : []));
     place('y', measure, ...fallback('y'));
     if (!next.x) place('x', ...fallback('x'));
@@ -319,6 +319,7 @@ export function applyAction(state: VizState, action: VizAction, profile: Dataset
         if (levels.length < 2) throw new VizError('Only one level is left, and the chart needs it. Use set_levels to replace it.');
         return { state: withLevels(state, spec, levels.slice(0, -1), profile), summary: `Removed the last level, ${levels[levels.length - 1]}` };
       }
+      if (!spec.supports.groupBy && !findRole(spec, 'x')) throw new VizError(`${sentence(chartPhrase(spec))} can't be split into groups. Use a filter to look at one group at a time.`);
       // Charts with no colour split are grouped by their categories: slices, boxes, strips.
       const role: Role = getChartDef(spec.id).split || findRole(spec, 'color') ? 'color' : 'x';
       const next = setRole(state, spec, role, action.column, profile);

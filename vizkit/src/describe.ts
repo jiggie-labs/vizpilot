@@ -4,6 +4,7 @@ import { isAdditive } from './charts/shared';
 import { isYear } from './columns';
 import { filterText } from './filters';
 import { isOrdered, isTrend } from './fit';
+import { sequenceLines } from './sequences';
 import { clip, fmt, percent, plural, quantile } from './stats';
 import type { BinsView, BoxesView, ChartView, DatasetProfile, HierarchyView, PointsView, SeriesView, TreeNode, VizState } from './types';
 import { addsUp, isShares } from './view';
@@ -197,7 +198,8 @@ export function describeView(state: VizState, view: ChartView, profile: DatasetP
     : view.kind === 'points' ? pointsLines(state, view, profile)
       : view.kind === 'bins' ? binsLines(state, view, profile)
         : view.kind === 'boxes' ? boxesLines(state, view, profile)
-          : hierarchyLines(state, view);
+          : view.kind === 'sequences' ? sequenceLines(view, clip, percent)
+            : hierarchyLines(state, view);
   if (isAdditive(spec) && !def.rowShares && !addsUp(state)) {
     head.push(`Caution: this chart shows parts of a whole, but a ${state.aggregate} doesn't add up to one. Sum or count would be meaningful.`);
   }

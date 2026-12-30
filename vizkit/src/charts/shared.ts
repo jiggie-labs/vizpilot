@@ -1,6 +1,6 @@
 /** What a chart's definition is, and what several definitions share: roles, options, guide lines and recommendation rules. Private. */
 import { isSummable, isTime, isTimeline, trendTimes } from '../columns';
-import type { ChartSpec, ColumnProfile, ColumnType, DatasetProfile, OptionSpec, RoleSpec } from '../types';
+import type { ChartSpec, ColumnProfile, ColumnType, DatasetProfile, OptionSpec, RoleSpec, VizState } from '../types';
 
 // ---------- A chart's definition ----------
 
@@ -52,6 +52,11 @@ export interface ChartDef {
   startLevels?: number;
   /** Starts with no measure, counting rows. */
   startByCounting?: boolean;
+  /**
+   * Picks the starting columns itself, for roles the shared code doesn't know. `preferred`, the columns of the chart
+   * before, are tried first. It may leave a role empty.
+   */
+  encode?: (profile: DatasetProfile, preferred?: string[]) => VizState['encoding'];
 }
 
 /** Charts that add values up to a whole. */
@@ -129,7 +134,7 @@ export function facts(def: ChartDef, profile: DatasetProfile, p: Picks) {
   const t = def.trend ? trendTimes(p.times)[0] : p.times[0];
   const values = (c: ColumnProfile) => `${c.name}, ${c.distinct} values`;
   return {
-    p, usable, g, g2, amount, t, values,
+    profile, p, usable, g, g2, amount, t, values,
     rows: profile.rowCount,
     names: p.groups[0],
     n: p.amounts[0] ?? p.numbers[0],

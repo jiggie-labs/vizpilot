@@ -52,13 +52,14 @@ export interface Filter {
  * - color: splits marks into groups or series ("group by")
  * - size: bubble size
  * - levels: an ordered list of columns for hierarchies (treelike, treemap, sunburst), outermost first
+ * - case, event, time: for event sequences (lifeflow): whose sequence a row belongs to, what happened and when
  */
-export type Role = 'x' | 'y' | 'color' | 'size' | 'levels';
+export type Role = 'x' | 'y' | 'color' | 'size' | 'levels' | 'case' | 'event' | 'time';
 
 export interface VizState {
   chartType: string;
   /** Role -> column name. `levels` holds a list, the others one name. A missing role is unset. */
-  encoding: { x?: string; y?: string; color?: string; size?: string; levels?: string[] };
+  encoding: { x?: string; y?: string; color?: string; size?: string; levels?: string[]; case?: string; event?: string; time?: string };
   /** How rows are combined into the measure. With no `y`, this is always `count`. */
   aggregate: Aggregate;
   sort: { by: 'value' | 'label' | 'none'; order: 'asc' | 'desc' };
@@ -253,6 +254,34 @@ export interface HierarchyView {
   measure: string;
 }
 
+/** The cases that had the same events up to here. `cases` is `ends` plus the children's `cases` plus `more`. */
+export interface SequenceNode {
+  /** The latest of those events. Empty for the root, which is every case before its first. */
+  event: string;
+  cases: number;
+  /** Cases with no event after this one. */
+  ends: number;
+  /** The typical time since the event before: milliseconds for dates, else the time column's units. Null for first events. */
+  gap: number | null;
+  /** The next events, most cases first. */
+  children: SequenceNode[];
+  /** Cases that go on, but whose next event isn't drawn. */
+  more: number;
+}
+
+/** Event sequences merged into a prefix tree. It holds counts and gaps only, never a case's id. */
+export interface SequencesView {
+  kind: 'sequences';
+  labels: Labels;
+  /** The events that are drawn, most frequent first. */
+  events: string[];
+  root: SequenceNode;
+  /** True when gaps are milliseconds. */
+  clock: boolean;
+  /** How `gap` sums up the cases. */
+  typical: 'median' | 'mean';
+}
+
 /** A state that can't be drawn yet, with what the user should do. */
 export interface EmptyView {
   kind: 'empty';
@@ -260,4 +289,4 @@ export interface EmptyView {
   message: string;
 }
 
-export type ChartView = SeriesView | PointsView | BinsView | BoxesView | HierarchyView | EmptyView;
+export type ChartView = SeriesView | PointsView | BinsView | BoxesView | HierarchyView | SequencesView | EmptyView;

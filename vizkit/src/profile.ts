@@ -49,6 +49,20 @@ function isoDay(y: number, m: number, d: number): string | null {
   return date.getUTCMonth() === m - 1 && date.getUTCDate() === d ? `${String(y).padStart(4, '0')}-${pad(m)}-${pad(d)}` : null;
 }
 
+/**
+ * The day with its time of day, such as "2:05 PM" or "14:05:09", as UTC. Just the day at midnight, and when what follows
+ * the date is anything else.
+ */
+function withTime(day: string, time: string | undefined): string {
+  const m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([ap])?(?:\.?m\.?)?$/i.exec(time ?? '');
+  if (!m) return day;
+  const half = m[4]?.toLowerCase();
+  const hour = half ? (+m[1]! % 12) + (half === 'p' ? 12 : 0) : +m[1]!;
+  const [minute, second] = [+m[2]!, +(m[3] ?? 0)];
+  if (hour > 23 || minute > 59 || second > 59 || !(hour || minute || second)) return day;
+  return `${day}T${pad(hour)}:${pad(minute)}:${pad(second)}.000Z`;
+}
+
 /** To "2020-01-31", or a full UTC timestamp when there is a time of day. Null if it isn't a date. */
 export function parseDate(v: unknown, dayFirst = false): string | null {
   if (v instanceof Date) return Number.isNaN(v.getTime()) ? null : v.toISOString();
@@ -65,10 +79,11 @@ export function parseDate(v: unknown, dayFirst = false): string | null {
     const iso = t.toISOString();
     return iso.endsWith('T00:00:00.000Z') ? iso.slice(0, 10) : iso;
   }
-  m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})(?:\s+\d{1,2}:\d{2}.*)?$/.exec(s);
+  m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})(?:\s+(\d{1,2}:\d{2}.*))?$/.exec(s);
   if (m) {
     const year = m[3]!.length === 2 ? (+m[3]! < 50 ? 2000 : 1900) + +m[3]! : +m[3]!;
-    return dayFirst ? isoDay(year, +m[2]!, +m[1]!) : isoDay(year, +m[1]!, +m[2]!);
+    const day = dayFirst ? isoDay(year, +m[2]!, +m[1]!) : isoDay(year, +m[1]!, +m[2]!);
+    return day && withTime(day, m[4]);
   }
   const month = (name: string) => MONTHS.indexOf(name.slice(0, 3).toLowerCase()) + 1;
   m = /^([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$/i.exec(s);

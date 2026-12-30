@@ -57,6 +57,7 @@ export function defaultLimit(spec: ChartSpec, encoding: VizState['encoding'], pr
 function defaultEncoding(spec: ChartSpec, profile: DatasetProfile): VizState['encoding'] {
   const { groups, numbers, amounts, times } = pick(profile);
   const def = getChartDef(spec.id);
+  if (def.encode) return def.encode(profile);
   const used = new Set<string>();
   const choose = (role: RoleSpec | undefined, ...candidates: (ColumnProfile | undefined)[]): string | undefined => {
     const found = role && candidates.find((c) => c && !used.has(c.name) && fits(spec, role, c));
