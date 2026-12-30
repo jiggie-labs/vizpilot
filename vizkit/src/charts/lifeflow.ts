@@ -37,7 +37,10 @@ export const lifeflow: ChartDef = {
   spec: {
     id: 'lifeflow', name: 'LifeFlow', family: 'trend', view: 'sequences',
     summary: 'Sums up many event sequences as a tree: which events follow which, for how many cases, and after how long.',
-    credit: { name: 'Wongsuphasawat et al., University of Maryland HCIL', url: 'https://www.cs.umd.edu/projects/hcil/lifeflow' },
+    origin: {
+      kind: 'adapted', text: 'Designed as LifeFlow by Wongsuphasawat and colleagues at the University of Maryland’s Human-Computer Interaction Lab, published at CHI 2011. The code here is our own.',
+      credits: [{ name: 'Wongsuphasawat et al., University of Maryland HCIL', url: 'https://www.cs.umd.edu/projects/hcil/lifeflow' }],
+    },
     roles: [
       { role: 'case', label: 'Cases', accepts: ['category', 'text', 'number', 'boolean'], required: true, description: 'What each sequence belongs to, such as a patient, a ticket or a visitor. Rows with the same value are one case.' },
       { role: 'event', label: 'Events', accepts: ['category', 'text', 'boolean', 'number'], required: true, description: 'What happened in each row. Reads best with about 2 to 10 different events.' },

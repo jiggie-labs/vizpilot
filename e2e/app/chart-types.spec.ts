@@ -13,8 +13,9 @@ test('a guest groups the chart types, reads about one and picks a dataset', asyn
 
   await page.getByRole('radio', { name: 'Origin' }).check();
   await expect(page).toHaveURL(/\?group=origin$/);
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Original designs', 'Standard charts']);
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Original designs', 'Adapted designs', 'Standard charts']);
   await expect(page.getByRole('region', { name: 'Original designs' })).toContainText('Original, by Sigfried Gold');
+  await expect(page.getByRole('region', { name: 'Adapted designs' })).toContainText('Adapted, by Wongsuphasawat et al., University of Maryland HCIL');
 
   // By keyboard: the arrows move between the radios.
   await page.getByRole('radio', { name: 'Origin' }).press('ArrowRight');
