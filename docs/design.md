@@ -45,9 +45,9 @@ ACTION_SCHEMA: object            // JSON Schema of one VizAction (a oneOf on `ty
 parseActions(value: unknown): VizAction[]
 ```
 
-Chart ids (20): `bar`, `grouped_bar`, `stacked_bar`, `lollipop`, `line`, `multi_line`, `area`, `stacked_area`, `pie`, `donut`, `histogram`, `box`, `strip`, `scatter`, `bubble`, `heatmap`, `treemap`, `sunburst`, `radar`, `treelike`.
+Chart ids (21): `bar`, `grouped_bar`, `stacked_bar`, `lollipop`, `line`, `multi_line`, `area`, `stacked_area`, `pie`, `donut`, `histogram`, `box`, `strip`, `scatter`, `bubble`, `heatmap`, `treemap`, `sunburst`, `radar`, `treelike`, `lifeflow`.
 
-Views: `series` for bar, grouped_bar, stacked_bar, lollipop, line, multi_line, area, stacked_area, pie, donut, heatmap, radar. `bins` for histogram. `boxes` for box. `points` for strip (x is the group index, y the value), scatter, bubble. `hierarchy` for treemap, sunburst, treelike.
+Views: `series` for bar, grouped_bar, stacked_bar, lollipop, line, multi_line, area, stacked_area, pie, donut, heatmap, radar. `bins` for histogram. `boxes` for box. `points` for strip (x is the group index, y the value), scatter, bubble. `hierarchy` for treemap, sunburst, treelike. `sequences` for lifeflow.
 
 Rules:
 - Type inference: a column is `number` if at least 95% of its values parse as numbers; `date` if they parse as ISO dates or common date formats (a 4-digit year column stays `number`, but charts accept it on a time axis); `boolean` for true/false/yes/no; `category` if distinct values <= max(20, 5% of rows) or <= 50; otherwise `text`.
@@ -63,6 +63,16 @@ all zeros, a treemap of negative numbers, ...) it returns an empty view whose me
 (`vizkit/src/empty.ts`). If nothing in the data or settings explains it, the message says it looks like a bug. The chart shows the
 message with "Undo" and "Remove the filter". After a chat turn the server adds it to the answer, so it does not depend on a model.
 The browser also counts what was really drawn, and calls a chart with no marks a bug.
+
+## LifeFlow
+
+Event sequences, after the design of Wongsuphasawat et al. (CHI 2011, University of Maryland HCIL), in our own code. The `case`, `event` and `time` roles say whose sequence a row belongs to, what happened and when. `vizkit/src/sequences.ts` merges cases with the same events so far into a prefix tree, and `web/src/charts/sequences.tsx` draws it: bar heights are cases, horizontal distances the median (or mean) time between two events.
+
+- Every case is aligned at its first event. Events at the same time go in the order of their names. Rows missing a case, event or time are left out and counted.
+- Dates keep their time of day; with no time zone it is read as UTC. A number column works as the time too.
+- Bounded by the `events` (up to 30) and `branches` (up to 20) options and 500 nodes. What isn't drawn is counted in "+N more" (`more`), so at every node the cases add up.
+- The view holds no case ids or rows, and a public chart leaves out the case column's common values. A path that only one case follows still shows that case's events and gaps, which the Publish dialog says.
+- At 50,000 rows the view takes under 0.2 s to compute and is under 50 KB.
 
 ## Treelike
 

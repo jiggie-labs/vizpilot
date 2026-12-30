@@ -47,6 +47,7 @@ A change that can't be made throws a `VizError`. Its message names the valid cho
 | `recommend.ts` | Starting states and recommendations |
 | `filters.ts`, `actions.ts` | Changing a state, and checking one |
 | `view.ts` | Computing what to draw, and the size caps |
+| `sequences.ts` | LifeFlow's event sequences: the prefix tree, its caps and its text |
 | `describe.ts` | Text for agents |
 | `schema.ts` | The JSON Schema for tools, and `parseActions` |
 | `stats.ts` | Number and label helpers |
@@ -59,16 +60,18 @@ A change that can't be made throws a `VizError`. Its message names the valid cho
 - Hierarchy shares are of the value for counts and sums, and of the rows for other aggregates, which don't add up.
 - Date or number axes with more than 200 values are combined into weeks, months, years or round steps. The subtitle says so.
 - Missing values appear as `(missing)` in categories, and can be filtered by that name.
+- LifeFlow takes three roles: `case`, `event` and `time`. A row missing any of them is left out, and counted in the subtitle. Events of one case at the same time go in the order of their names.
+- A sequences view holds counts and typical gaps, never case ids. At every node, `cases` is `ends` plus the children's `cases` plus `more`, and at most 500 nodes are drawn, the biggest first.
 
 ## Adding a chart type
 
-1. Copy the file in `charts/` of the most similar chart. It exports a `ChartDef`: the `spec` and a `recommend` rule. The spec's `view` is one of the existing kinds: `series`, `points`, `bins`, `boxes` or `hierarchy`. Write the guide with care, because agents answer questions from it. `origin` says where the design came from (`standard`, `adapted` from someone's published design, or `original` to VizPilot), with history and links only from pages you have read; `adds` lists what this version does beyond the usual, and is left out if there is nothing.
+1. Copy the file in `charts/` of the most similar chart. It exports a `ChartDef`: the `spec` and a `recommend` rule. The spec's `view` is one of the existing kinds: `series`, `points`, `bins`, `boxes`, `hierarchy` or `sequences`. Write the guide with care, because agents answer questions from it. `origin` says where the design came from (`standard`, `adapted` from someone's published design, or `original` to VizPilot), with history and links only from pages you have read; `adds` lists what this version does beyond the usual, and is left out if there is nothing.
 2. `recommend` returns a score from 0 to 1 and a reason in plain words. Use a rule from `charts/shared.ts` if one fits.
 3. Where it behaves unlike others with its view, set the fields of `ChartDef` (`trend`, `pair`, `slices`, `split` and so on; `charts/shared.ts` says what each does). Shared code never tests a chart's id: for a new exception, add a field.
 4. Add it to `CHART_DEFS` in `charts.ts`.
 5. If its roles mean something new, check `defaultEncoding` in `recommend.ts` and `carryEncoding` in `actions.ts`.
 6. Draw it in `web/src/charts`.
-7. Run `npm run agents`, then `npx vitest run`. The tests go through every type, and switch between every pair. Update the count of 20 in `agent.test.ts`.
+7. Run `npm run agents`, then `npx vitest run`. The tests go through every type, and switch between every pair. Update the count of 21 in `agent.test.ts`, `tests/agents.test.ts` and `tests/auth.test.ts`.
 
 ## Chart types
 
@@ -96,3 +99,4 @@ Required roles are in bold.
 | `sunburst` | Rings that split outward, each ring one more column. | **levels**, y | none | hierarchy |
 | `radar` | Values on spokes around a centre, joined into a shape. | **x**, y, color | `normalize` | series |
 | `treelike` | Nests any columns into a left-to-right tree, so you can see how their values combine. | **levels**, y | `share_of` | hierarchy |
+| `lifeflow` | Sums up many event sequences as a tree: which events follow which, for how many cases, and after how long. | **case**, **event**, **time** | `gap`, `events`, `branches` | sequences |
