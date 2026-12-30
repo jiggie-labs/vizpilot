@@ -73,7 +73,8 @@ describe('lifeflow', () => {
     const { view } = draw(log(['a', 'Open', day(1)], ['', 'Open', day(1)], ['b', '', day(1)], ['b', 'Open', ''], ['c', 'Open', day(2)]));
     expect(view.root.cases).toBe(2);
     expect(view.labels.subtitle).toContain('3 rows without a case, event or time left out');
-    expect((draw(log(['a', 'Open', ''], ['', 'x', day(1)])).view as unknown as EmptyView).message).toMatch(/No rows have a value in Time|filled in together/);
+    const none = draw(log(['a', 'Open', ''], ['a', '', day(1)], ['', 'Shut', day(2)])).view as unknown as EmptyView;
+    expect(none.message).toMatch(/^No rows have Case ID and Event and Time filled in together/);
   });
 
   it('draws cases of one event', () => {
