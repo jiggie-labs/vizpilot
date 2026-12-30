@@ -10,7 +10,7 @@ export const treelike: ChartDef = {
     },
     adds: [
       'A header naming each tree column, with its number of distinct values, and a legend.',
-      'Link width and first-level colour, carried down each branch.',
+      'Links as wide as their share, and colour by first-level value, carried down each branch.',
       'Hovering highlights the path to the root and gives its rows and shares.',
       '"+N more" nodes instead of a column of hundreds, and zoom and pan.',
       'Sizes by a number column, such as its sum or mean, not only by rows.',
