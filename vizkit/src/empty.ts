@@ -1,32 +1,31 @@
 /** Why a chart has nothing on it, worked out from the data and the settings. Private: computeView puts the answer in its EmptyView. */
 import { measureText, validateState } from './actions';
-import { getChartSpec } from './charts';
+import { getChartDef } from './charts';
+import type { ChartDef } from './charts/shared';
 import { filterRows, filterText } from './filters';
 import { cellText, fmt, plural } from './stats';
-import type { Cell, ChartSpec, ChartView, DatasetProfile, Row, TreeNode, VizState } from './types';
+import type { Cell, ChartView, DatasetProfile, Row, TreeNode, VizState } from './types';
 
 export const NO_REASON = 'Nothing is drawn, and no reason for that was found in your data or your settings, so it looks like a bug. Undo the last change, and please report it.';
-
-const BARS = new Set(['bar', 'grouped_bar', 'stacked_bar']);
-const TILES = new Set(['treemap', 'sunburst']);
 
 const anyArea = (node: TreeNode): boolean => (node.children.length ? node.children.some(anyArea) : node.value > 0) || (node.hiddenChildren > 0 && node.value > 0);
 
 /** True when a renderer would leave the plot without a single mark that can be seen. */
 export function isBlank(state: VizState, view: ChartView): boolean {
+  if (view.kind === 'empty') return true;
+  const def = getChartDef(state.chartType);
   switch (view.kind) {
-    case 'empty': return true;
     case 'series': {
       if (!view.points.length) return true;
       const zeros = view.points.every((p) => p.value === 0);
-      if (BARS.has(state.chartType)) return zeros;
+      if (def.bars) return zeros;
       // Stacked bands have no dots, so one place along the axis has no width.
-      return state.chartType === 'stacked_area' && view.groups.length > 1 && (zeros || view.x.length < 2);
+      return !!def.bands && view.groups.length > 1 && (zeros || view.x.length < 2);
     }
-    case 'points': return !view.points.some((p) => state.chartType === 'strip' || ((state.options.logX !== true || p.x > 0) && (state.options.logY !== true || p.y > 0)));
+    case 'points': return !view.points.some((p) => def.lanes || ((state.options.logX !== true || p.x > 0) && (state.options.logY !== true || p.y > 0)));
     case 'bins': return !view.bins.some((b) => b.count > 0);
     case 'boxes': return !view.boxes.length;
-    case 'hierarchy': return TILES.has(state.chartType) && !anyArea(view.root);
+    case 'hierarchy': return !!def.areas && !anyArea(view.root);
   }
 }
 
@@ -61,14 +60,14 @@ function filtersReason(state: VizState, rows: Row[], profile: DatasetProfile): s
 }
 
 /** The columns the chart reads, and whether it needs numbers from them. */
-function needed(state: VizState, spec: ChartSpec): { column: string; number: boolean }[] {
+function needed(state: VizState, { spec, lanes }: ChartDef): { column: string; number: boolean }[] {
   const { x, y, size } = state.encoding;
   const measured = y && state.aggregate !== 'count' ? [{ column: y, number: state.aggregate !== 'distinct' }] : [];
   const numbers = (...columns: (string | undefined)[]) => columns.flatMap((column) => (column ? [{ column, number: true }] : []));
   switch (spec.view) {
     case 'bins': return numbers(x);
     case 'boxes': return numbers(y);
-    case 'points': return numbers(y, spec.id === 'strip' ? undefined : x, spec.id === 'strip' ? undefined : size);
+    case 'points': return numbers(y, lanes ? undefined : x, lanes ? undefined : size);
     case 'hierarchy': return measured;
     default: return [...(x ? [{ column: x, number: false }] : []), ...measured];
   }
@@ -76,7 +75,8 @@ function needed(state: VizState, spec: ChartSpec): { column: string; number: boo
 
 /** Why a blank chart is blank. Every answer says what is wrong and what would put it right. */
 export function blankReason(state: VizState, view: ChartView, rows: Row[], profile: DatasetProfile): string {
-  const spec = getChartSpec(state.chartType);
+  const def = getChartDef(state.chartType);
+  const { spec } = def;
   const problem = validateState(state, profile);
   if (problem) return problem;
   const missing = spec.roles.filter((r) => r.required && !(r.role === 'levels' ? state.encoding.levels?.length : state.encoding[r.role]));
@@ -87,7 +87,7 @@ export function blankReason(state: VizState, view: ChartView, rows: Row[], profi
 
   const filtered = state.filters.length ? ` that pass the filters (${state.filters.map(filterText).join('; ')})` : '';
   const has = (row: Row, { column, number }: { column: string; number: boolean }) => (number ? typeof row[column] === 'number' : (row[column] ?? null) !== null);
-  const columns = needed(state, spec);
+  const columns = needed(state, def);
   for (const c of columns) {
     if (kept.some((r) => has(r, c))) continue;
     const what = c.number ? 'number' : 'value';
@@ -100,10 +100,10 @@ export function blankReason(state: VizState, view: ChartView, rows: Row[], profi
   }
 
   const measured = y && state.aggregate !== 'count' && state.aggregate !== 'distinct' ? kept.flatMap((r) => (typeof r[y] === 'number' ? [r[y] as number] : [])) : [];
-  if (TILES.has(spec.id) && measured.length && measured.every((v) => v < 0)) {
+  if (def.areas && measured.length && measured.every((v) => v < 0)) {
     return `Every ${y} here is below zero, and a ${spec.name.toLowerCase()} can't draw a negative area. Pick another column, or use a bar chart.`;
   }
-  if ((spec.id === 'pie' || spec.id === 'donut') && view.kind === 'empty' && measured.length) {
+  if (def.slices && view.kind === 'empty' && measured.length) {
     return `The ${measureText(state)} is zero or below for every ${x}, and a ${spec.name.toLowerCase()} can't draw that. Pick another column, or use a bar chart.`;
   }
   const allZero = (view.kind === 'series' && view.points.length > 0 && view.points.every((p) => p.value === 0))
@@ -111,7 +111,7 @@ export function blankReason(state: VizState, view: ChartView, rows: Row[], profi
   if (allZero) {
     return `The ${measureText(state)} is 0 everywhere${filtered ? ` in the rows${filtered}` : ''}, so there is nothing with any size to draw. Pick another column${state.filters.length ? ' or remove a filter' : ''}.`;
   }
-  if (spec.id === 'stacked_area' && view.kind === 'series' && view.x.length === 1) {
+  if (def.bands && view.kind === 'series' && view.x.length === 1) {
     return `Only one value of ${x} is left (${cellText(view.x[0] as Cell)})${filtered ? ` in the rows${filtered}` : ''}, and stacked areas need at least two to have any width. ${state.filters.length ? 'Remove a filter, or use' : 'Use'} a stacked bar chart.`;
   }
   if (view.kind === 'points') {

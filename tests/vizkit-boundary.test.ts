@@ -26,7 +26,7 @@ const violations = (files: string[], bad: (file: string, spec: string) => boolea
 it('vizkit source imports only its own files', () => {
   const files = sources(src).filter((f) => !/\.test\.[cm]?[jt]sx?$/.test(f));
   expect(files.length).toBeGreaterThan(5);
-  expect(violations(files, (file, spec) => !spec.startsWith('./') || !inside(src, resolve(dirname(file), spec)))).toEqual([]);
+  expect(violations(files, (file, spec) => !/^\.\.?\//.test(spec) || !inside(src, resolve(dirname(file), spec)))).toEqual([]);
 });
 
 it('nothing outside vizkit imports it by path', () => {

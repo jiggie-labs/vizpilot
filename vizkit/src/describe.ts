@@ -1,7 +1,9 @@
 import { measureText } from './actions';
-import { getChartSpec } from './charts';
+import { getChartDef, getChartSpec } from './charts';
+import { isAdditive } from './charts/shared';
+import { isYear } from './columns';
 import { filterText } from './filters';
-import { isAdditive, isOrdered, isTrend, isYear } from './fit';
+import { isOrdered, isTrend } from './fit';
 import { clip, fmt, percent, plural, quantile } from './stats';
 import type { BinsView, BoxesView, ChartView, DatasetProfile, HierarchyView, PointsView, SeriesView, TreeNode, VizState } from './types';
 import { addsUp, isShares } from './view';
@@ -89,10 +91,11 @@ function seriesLines(state: VizState, view: SeriesView, profile: DatasetProfile)
 function pointsLines(state: VizState, view: PointsView, profile: DatasetProfile): string[] {
   const { x, y, size } = state.encoding;
   const [fx, fy, fs] = [writer(profile, x), writer(profile, y), writer(profile, size)];
+  const { lanes } = getChartDef(state.chartType);
   const lines = [`${plural(view.total, 'row')}${view.points.length < view.total ? `, ${fmt(view.points.length)} of them drawn as an even sample` : ''}.`];
   const range = (values: number[], write: (n: number) => string) => `${write(values.reduce((a, b) => Math.min(a, b)))} to ${write(values.reduce((a, b) => Math.max(a, b)))}`;
-  const label = (p: PointsView['points'][number]) => `${clip(p.label || 'a row')} (${state.chartType === 'strip' ? '' : `${x} ${fx(p.x)}, `}${y} ${fy(p.y)}${p.size !== null ? `, ${size} ${fs(p.size)}` : ''})`;
-  if (state.chartType !== 'strip') {
+  const label = (p: PointsView['points'][number]) => `${clip(p.label || 'a row')} (${lanes ? '' : `${x} ${fx(p.x)}, `}${y} ${fy(p.y)}${p.size !== null ? `, ${size} ${fs(p.size)}` : ''})`;
+  if (!lanes) {
     lines.push(`${x} runs from ${range(view.points.map((p) => p.x), fx)}; ${y} from ${range(view.points.map((p) => p.y), fy)}.`);
     const r = view.correlation;
     if (r !== null) {
@@ -181,20 +184,21 @@ function hierarchyLines(state: VizState, view: HierarchyView): string[] {
 }
 
 export function describeView(state: VizState, view: ChartView, profile: DatasetProfile): string {
-  const spec = getChartSpec(state.chartType);
+  const def = getChartDef(state.chartType);
+  const { spec } = def;
   const head = [`${spec.name}: "${clip(view.labels.title, 160)}"${view.labels.subtitle ? ` (${clip(view.labels.subtitle, 240)})` : ''}`];
   if (view.kind === 'empty') return fit([...head, `Nothing is drawn. ${clip(view.message, 600)}`]);
   const { x, y, color, size } = view.labels;
-  // A heatmap's groups run down the side, and its colour is the measure.
-  const [vertical, ink] = state.chartType === 'heatmap' ? [color, y] : [y, color];
+  // A grid's groups run down the side, and its colour is the measure.
+  const [vertical, ink] = def.grid ? [color, y] : [y, color];
   const axes = [x && `horizontal: ${x}`, vertical && view.kind !== 'hierarchy' && `vertical: ${vertical}`, ink && `colour: ${ink}`, size && `size: ${size}`].filter(Boolean);
-  if (axes.length && state.chartType !== 'pie' && state.chartType !== 'donut' && state.chartType !== 'radar') head.push(`Axes: ${clip(axes.join('; '), 240)}.`);
+  if (axes.length && !def.noAxes) head.push(`Axes: ${clip(axes.join('; '), 240)}.`);
   const body = view.kind === 'series' ? seriesLines(state, view, profile)
     : view.kind === 'points' ? pointsLines(state, view, profile)
       : view.kind === 'bins' ? binsLines(state, view, profile)
         : view.kind === 'boxes' ? boxesLines(state, view, profile)
           : hierarchyLines(state, view);
-  if (isAdditive(spec) && spec.id !== 'treelike' && !addsUp(state)) {
+  if (isAdditive(spec) && !def.rowShares && !addsUp(state)) {
     head.push(`Caution: this chart shows parts of a whole, but a ${state.aggregate} doesn't add up to one. Sum or count would be meaningful.`);
   }
   return fit([...head, ...body]);

@@ -1,4 +1,4 @@
-import { findChartId, getChartSpec } from './charts';
+import { findChartId, getChartDef, getChartSpec } from './charts';
 import { filterText, normalizeFilter, replaces } from './filters';
 import { chartPhrase, columnProblem, defaultAggregate, findColumn, findRole, fits, isOrdered, isTrend, list, MAX_LEVELS } from './fit';
 import { defaultLimit, defaultOptions, defaultSort, defaultState } from './recommend';
@@ -24,10 +24,6 @@ function tooMuch(next: unknown[], now: unknown[], count: number, text: number): 
   const size = (list: unknown[]) => JSON.stringify(list).length;
   return (next.length > count && next.length > now.length) || (size(next) > text && size(next) > size(now));
 }
-
-/** What grouping turns a one-series chart into, and what clearing the group turns it back into. */
-const SPLIT: Record<string, string> = { bar: 'grouped_bar', lollipop: 'grouped_bar', line: 'multi_line', area: 'stacked_area' };
-const UNSPLIT: Record<string, string> = { grouped_bar: 'bar', stacked_bar: 'bar', multi_line: 'line', stacked_area: 'area' };
 
 type Encoding = VizState['encoding'];
 
@@ -73,7 +69,7 @@ function withType(state: VizState, spec: ChartSpec): VizState {
  */
 function carryEncoding(state: VizState, from: ChartSpec, to: ChartSpec, profile: DatasetProfile): Encoding {
   const old = state.encoding;
-  const isPair = (s: ChartSpec) => s.id === 'scatter' || s.id === 'bubble';
+  const isPair = (s: ChartSpec) => !!getChartDef(s.id).pair;
   const names = from.view === 'hierarchy' ? old.levels ?? [] : isPair(from) || from.view === 'bins' ? [old.color] : [old.x, old.color];
   const measure = from.view === 'bins' ? old.x : old.y;
   const initial = defaultState(to.id, profile).encoding;
@@ -105,7 +101,7 @@ function carryEncoding(state: VizState, from: ChartSpec, to: ChartSpec, profile:
     place('y', measure);
   } else if (to.view === 'bins') {
     place('x', isPair(from) ? old.x : undefined, measure, old.x, ...fallback('x'));
-    place('color', from.view === 'boxes' || from.id === 'strip' ? old.x : old.color);
+    place('color', from.view === 'boxes' || getChartDef(from.id).lanes ? old.x : old.color);
   } else if (isPair(to)) {
     place('y', measure);
     place('x', old.x, ...fallback('x'));
@@ -149,13 +145,14 @@ function setChartType(state: VizState, id: string, profile: DatasetProfile): Viz
 
 function setColor(state: VizState, spec: ChartSpec, name: string | null, profile: DatasetProfile): VizState {
   if (name === null) {
-    const single = UNSPLIT[spec.id];
+    const single = getChartDef(spec.id).unsplit;
     const { color: _, ...rest } = state.encoding;
     if (single) return tidy({ ...withType(state, getChartSpec(single)), encoding: rest }, profile);
     if (findRole(spec, 'color')?.required) throw new VizError(`${sentence(chartPhrase(spec))} needs ${findRole(spec, 'color')!.label}. Pick another column, or change the chart type.`);
     return tidy({ ...state, encoding: rest }, profile);
   }
-  const target = SPLIT[spec.id] ? getChartSpec(SPLIT[spec.id]!) : spec;
+  const { split } = getChartDef(spec.id);
+  const target = split ? getChartSpec(split) : spec;
   const role = findRole(target, 'color');
   if (!role) throw new VizError(`${sentence(chartPhrase(spec))} can't be split into groups. Its roles are: ${roleNames(spec)}.`);
   const column = findColumn(profile, name);
@@ -169,8 +166,9 @@ function setColor(state: VizState, spec: ChartSpec, name: string | null, profile
 
 function setRole(state: VizState, spec: ChartSpec, roleName: Role, name: string | null, profile: DatasetProfile): VizState {
   if (roleName === 'levels') throw new VizError('Use set_levels, add_level, move_level or remove_level to change the levels.');
-  if (roleName === 'color' && SPLIT[spec.id] && name === null) return state;
-  if (roleName === 'color' && (SPLIT[spec.id] || findRole(spec, 'color'))) return setColor(state, spec, name, profile);
+  const { split, unsplit } = getChartDef(spec.id);
+  if (roleName === 'color' && split && name === null) return state;
+  if (roleName === 'color' && (split || findRole(spec, 'color'))) return setColor(state, spec, name, profile);
   const role = findRole(spec, roleName);
   if (!role) {
     const hint = spec.view === 'hierarchy' ? ' Use add_level or set_levels to choose what it is split by.' : '';
@@ -194,7 +192,7 @@ function setRole(state: VizState, spec: ChartSpec, roleName: Role, name: string 
       // The same column can't do both jobs, so the two trade places when they can.
       const color = findRole(spec, 'color');
       if (before && color && fits(spec, color, before)) encoding.color = before.name;
-      else return setRole(setColor(state, spec, null, profile), getChartSpec(UNSPLIT[spec.id] ?? spec.id), 'x', name, profile);
+      else return setRole(setColor(state, spec, null, profile), getChartSpec(unsplit ?? spec.id), 'x', name, profile);
     }
     // Largest-first makes no sense along a time axis, nor time order for names.
     if (isOrdered(before) !== isOrdered(column)) next = { ...next, sort: defaultSort(spec, column) };
@@ -322,7 +320,7 @@ export function applyAction(state: VizState, action: VizAction, profile: Dataset
         return { state: withLevels(state, spec, levels.slice(0, -1), profile), summary: `Removed the last level, ${levels[levels.length - 1]}` };
       }
       // Charts with no colour split are grouped by their categories: slices, boxes, strips.
-      const role: Role = SPLIT[spec.id] || findRole(spec, 'color') ? 'color' : 'x';
+      const role: Role = getChartDef(spec.id).split || findRole(spec, 'color') ? 'color' : 'x';
       const next = setRole(state, spec, role, action.column, profile);
       return { state: next, summary: action.column === null ? 'Removed the grouping' : `Grouped by ${findColumn(profile, action.column).name}` };
     }

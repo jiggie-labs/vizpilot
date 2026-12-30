@@ -39,7 +39,10 @@ A change that can't be made throws a `VizError`. Its message names the valid cho
 |---|---|
 | `types.ts` | The contract: state, actions, specs, views |
 | `profile.ts` | Column types, statistics, cell conversion |
-| `charts.ts` | Every chart type and its guide |
+| `charts/` | One file for each chart type: its spec and guide, its recommendation rule and its exceptions |
+| `charts/shared.ts` | What a chart's definition is (`ChartDef`), and the roles, options and rules several charts share |
+| `charts.ts` | The list of chart types, in gallery order, and looking one up |
+| `columns.ts` | What a column's name and values say about it |
 | `fit.ts` | Which columns can play which roles |
 | `recommend.ts` | Starting states and recommendations |
 | `filters.ts`, `actions.ts` | Changing a state, and checking one |
@@ -59,11 +62,13 @@ A change that can't be made throws a `VizError`. Its message names the valid cho
 
 ## Adding a chart type
 
-1. Add a `ChartSpec` to `charts.ts`. Its `view` is one of the existing kinds: `series`, `points`, `bins`, `boxes` or `hierarchy`. Write the guide with care, because agents answer questions from it.
-2. Add a case to `judge` in `recommend.ts`, with a score from 0 to 1 and a reason in plain words.
-3. If its roles mean something new, check `defaultEncoding` in `recommend.ts` and `carryEncoding` in `actions.ts`.
-4. Draw it in `web/src/charts`.
-5. Run `npx vitest run vizkit`. The tests go through every type, and switch between every pair. Update the count of 20 in `agent.test.ts`.
+1. Copy the file in `charts/` of the most similar chart. It exports a `ChartDef`: the `spec` and a `recommend` rule. The spec's `view` is one of the existing kinds: `series`, `points`, `bins`, `boxes` or `hierarchy`. Write the guide with care, because agents answer questions from it.
+2. `recommend` returns a score from 0 to 1 and a reason in plain words. Use a rule from `charts/shared.ts` if one fits.
+3. Where it behaves unlike others with its view, set the fields of `ChartDef` (`trend`, `pair`, `slices`, `split` and so on; `charts/shared.ts` says what each does). Shared code never tests a chart's id: for a new exception, add a field.
+4. Add it to `CHART_DEFS` in `charts.ts`.
+5. If its roles mean something new, check `defaultEncoding` in `recommend.ts` and `carryEncoding` in `actions.ts`.
+6. Draw it in `web/src/charts`.
+7. Run `npm run agents`, then `npx vitest run`. The tests go through every type, and switch between every pair. Update the count of 20 in `agent.test.ts`.
 
 ## Chart types
 

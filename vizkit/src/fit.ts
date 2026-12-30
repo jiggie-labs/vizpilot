@@ -1,4 +1,7 @@
 /** Which columns can play which roles. Private. */
+import { getChartDef } from './charts';
+import { isAdditive } from './charts/shared';
+import { isSummable } from './columns';
 import { VizError, type Aggregate, type ChartSpec, type ColumnProfile, type DatasetProfile, type RoleSpec } from './types';
 
 /** A number column with more distinct values than this can't name groups. */
@@ -11,7 +14,7 @@ export const list = (items: string[], word = 'and'): string =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${word} ${items[items.length - 1]}`;
 /** "a bar chart", "an area chart". */
 export function chartPhrase(spec: ChartSpec): string {
-  const name = spec.id === 'treelike' ? 'treelike chart' : spec.name.toLowerCase();
+  const name = getChartDef(spec.id).phrase ?? spec.name.toLowerCase();
   return `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
 }
 
@@ -28,7 +31,7 @@ export const findRole = (spec: ChartSpec, role: string): RoleSpec | undefined =>
 /** Whether the role names groups, so a number column needs few values. */
 function needsFewValues(spec: ChartSpec, role: RoleSpec): boolean {
   if (role.role === 'color' || role.role === 'levels') return true;
-  return role.role === 'x' && !role.accepts.includes('date') && spec.view !== 'bins' && spec.id !== 'scatter' && spec.id !== 'bubble';
+  return role.role === 'x' && !role.accepts.includes('date') && spec.view !== 'bins' && !getChartDef(spec.id).pair;
 }
 
 export function fits(spec: ChartSpec, role: RoleSpec, column: ColumnProfile): boolean {
@@ -49,18 +52,7 @@ export function columnProblem(spec: ChartSpec, role: RoleSpec, column: ColumnPro
 
 /** Whether the axis has an order of its own, so it should run left to right rather than by size. */
 export const isOrdered = (column: ColumnProfile | undefined): boolean => column?.type === 'date' || column?.type === 'number';
-export const isTrend = (spec: ChartSpec): boolean => ['line', 'multi_line', 'area', 'stacked_area'].includes(spec.id);
-
-/** Charts that add values up to a whole. */
-export const isAdditive = (spec: ChartSpec): boolean => spec.family === 'part-to-whole' || spec.family === 'hierarchy';
-
-/** Years: numbers that name a point in time, so they are never added up or written with a comma. */
-export const isYear = (c: ColumnProfile): boolean =>
-  !!c.numeric && c.numeric.min > -5000 && c.numeric.max >= 1000 && c.numeric.max <= 2200 && /\b(year|yr)\b/i.test(c.name);
-
-const RATE = /\b(rate|ratio|percent|percentage|percentile|share|average|avg|mean|median|score|rating|index|age|expectancy|temperature|temp|length|width|height|depth|weight|mass|speed|wind|density|price|wage|latitude|longitude|lat|lon|lng|per)\b|%/i;
-/** Whether adding up the column's values means something: populations yes, ages and rates no. A guess from the name. */
-export const isSummable = (c: ColumnProfile): boolean => c.type === 'number' && !RATE.test(c.name) && !isYear(c);
+export const isTrend = (spec: ChartSpec): boolean => !!getChartDef(spec.id).trend;
 
 /** The aggregate to start with when a measure is chosen. */
 export function defaultAggregate(spec: ChartSpec, column: ColumnProfile | undefined): Aggregate {
