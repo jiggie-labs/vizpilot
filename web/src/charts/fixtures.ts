@@ -1,4 +1,5 @@
-/** Hand-made views for the chart lab: one per chart type, with no need for vizkit. Figures are rounded or invented. */
+/** Views for the chart lab: one per chart type, hand-made but for LifeFlow's, which vizkit works out. Figures are rounded or invented. */
+import { computeView, profileDataset } from 'vizkit';
 import type { BinsView, BoxesView, ChartView, ColumnProfile, DatasetProfile, HierarchyView, Labels, PointsView, SeriesView, TreeNode, VizState } from 'vizkit';
 
 /** continent > region > [country, population in millions, GDP per person, life expectancy, government] */
@@ -113,6 +114,13 @@ const countBy = (c: string, g: string) => of((r) => r.Continent === c && r.Gover
 const byGdp = [...ROWS].sort((a, b) => b['GDP per person'] - a['GDP per person']);
 const longNames = ['Security & defence', 'Health, wellbeing and social care', 'Primary and secondary education', 'Transport and infrastructure', 'Housing, community and environment', 'Research, development and innovation', 'Culture, media and sport', 'Agriculture, fisheries and rural affairs'];
 
+/** Made-up help desk events, for LifeFlow: every ticket is opened, most are answered and solved. */
+export const EVENT_ROWS = Array.from({ length: 90 }, (_, i) => {
+  const path = [['Opened', 'Replied', 'Solved'], ['Opened', 'Replied', 'Solved'], ['Opened', 'Replied', 'Asked again', 'Replied', 'Solved'], ['Opened', 'Escalated', 'Replied'], ['Opened']][(i * 7) % 5]!;
+  return path.map((Event, n) => ({ 'Ticket ID': `T-${i + 1}`, Event, Time: new Date(Date.UTC(2025, 0, 1 + (i % 28), n * (2 + (i % 3)) + (Event === 'Solved' ? 30 : 0))).toISOString() }));
+}).flat();
+const lifeflowState = state('lifeflow', { case: 'Ticket ID', event: 'Event', time: 'Time' });
+
 /** As many nodes as vizkit ever sends, to check speed. */
 function bigTree(): HierarchyView {
   const node = (name: string, path: string, depth: number, rows: number, children: TreeNode[]): TreeNode =>
@@ -150,6 +158,7 @@ export const FIXTURES: Fixture[] = [
   { id: 'treemap', view: treeView(['Continent', 'Region']), state: state('treemap', { levels: ['Continent', 'Region'] }) },
   { id: 'sunburst', view: treeView(['Continent', 'Region', 'Government']), state: state('sunburst', { levels: ['Continent', 'Region', 'Government'] }) },
   { id: 'radar', view: series({ title: 'Mean score by Skill and Team', subtitle: '', x: 'Skill', y: 'Mean of Score', color: 'Team' }, ['Attack', 'Defence', 'Passing', 'Stamina', 'Set pieces', 'Discipline'], ['Rovers', 'United'], (_x, _g, i, j) => 50 + ((i * 17 + j * 23) % 45)), state: state('radar', { x: 'Skill', y: 'Score', color: 'Team' }) },
+  { id: 'lifeflow', view: computeView(lifeflowState, EVENT_ROWS, profileDataset(EVENT_ROWS)), state: lifeflowState },
   { id: 'treelike-limit', note: 'top 3 per branch, one folded', view: treeView(['Government', 'Continent', 'Country'], ['Republic / Africa'], 3), state: state('treelike', { levels: ['Government', 'Continent', 'Country'] }, { limit: 3, collapsed: ['Republic / Africa'] }) },
   { id: 'treelike-big', note: '2,000 nodes', view: bigTree(), state: state('treelike', { levels: ['Continent', 'Country'] }) },
   { id: 'empty', view: { kind: 'empty', labels: { title: 'Bar chart', subtitle: '' }, message: 'Choose a column for the categories to draw this chart.' }, state: state('bar', {}) },

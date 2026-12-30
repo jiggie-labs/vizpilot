@@ -7,8 +7,8 @@ import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { VizAction } from 'vizkit';
 import { Chart } from './Chart';
-import { applyAction, CHART_SPECS, computeView, defaultState, profileDataset } from 'vizkit';
-import { FIXTURES, PROFILE, ROWS, treeView, type Fixture } from './fixtures';
+import { applyAction, CHART_SPECS, computeView, defaultState, getChartSpec, profileDataset } from 'vizkit';
+import { EVENT_ROWS, FIXTURES, PROFILE, ROWS, treeView, type Fixture } from './fixtures';
 
 const params = new URLSearchParams(location.search);
 const only = params.get('only');
@@ -26,6 +26,9 @@ main { padding: 12px; display: grid; gap: 14px; }
 #log { position: fixed; right: 8px; bottom: 8px; max-width: 340px; font: 11px ui-monospace, monospace; background: var(--viz-raised); border: 1px solid var(--viz-border); border-radius: 8px; padding: 6px 8px; z-index: 50; }
 #log:empty { display: none; }
 `;
+
+/** The fixtures are about countries, but for the event sequences. */
+const profileOf = (kind: string) => (kind === 'sequences' ? events : PROFILE);
 
 function Card({ fixture, log }: { fixture: Fixture; log: (a: VizAction) => void }) {
   const [state, setState] = useState(fixture.state);
@@ -51,14 +54,16 @@ function Card({ fixture, log }: { fixture: Fixture; log: (a: VizAction) => void 
   return (
     <section className={`card${tree ? ' wide' : ''}`} id={fixture.id}>
       <header>{fixture.id}{fixture.note ? ` · ${fixture.note}` : ''}</header>
-      <div style={{ height: height || (tree ? 620 : 380) }}><Chart view={view} state={state} profile={PROFILE} onAction={act} /></div>
+      <div style={{ height: height || (tree ? 620 : 380) }}><Chart view={view} state={state} profile={profileOf(view.kind)} onAction={act} /></div>
     </section>
   );
 }
 
-const profile = profileDataset(ROWS);
+const world = profileDataset(ROWS);
+const events = profileDataset(EVENT_ROWS);
 /** A chart as the app draws it: vizkit's default state, and every click applied by vizkit. */
 function RealCard({ id }: { id: string }) {
+  const [rows, profile] = getChartSpec(id).view === 'sequences' ? [EVENT_ROWS, events] : [ROWS, world];
   const [state, setState] = useState(() => {
     const extra = params.get('actions');
     const start = defaultState(id, profile);
@@ -71,7 +76,7 @@ function RealCard({ id }: { id: string }) {
   return (
     <section className={`card${id === 'treelike' ? ' wide' : ''}`} id={id}>
       <header>{id} · {said || 'click something'}</header>
-      <div style={{ height: height || (id === 'treelike' ? 620 : 380) }}><Chart view={computeView(state, ROWS, profile)} state={state} profile={profile} onAction={act} /></div>
+      <div style={{ height: height || (id === 'treelike' ? 620 : 380) }}><Chart view={computeView(state, rows, profile)} state={state} profile={profile} onAction={act} /></div>
     </section>
   );
 }
@@ -87,7 +92,7 @@ function Lab() {
       <style>{css}</style>
       {!params.has('nothumbs') && (
         <div className="thumbs">
-          {shown.map((f) => <figure key={f.id} className="card"><div><Chart view={f.view} state={f.state} profile={PROFILE} thumbnail /></div><figcaption>{f.id}</figcaption></figure>)}
+          {shown.map((f) => <figure key={f.id} className="card"><div><Chart view={f.view} state={f.state} profile={profileOf(f.view.kind)} thumbnail /></div><figcaption>{f.id}</figcaption></figure>)}
         </div>
       )}
       <div className="two">{shown.map((f) => <Card key={f.id} fixture={f} log={(a) => setActions((l) => [JSON.stringify(a), ...l].slice(0, 4))} />)}</div>
