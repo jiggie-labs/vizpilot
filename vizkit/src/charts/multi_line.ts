@@ -4,6 +4,7 @@ export const multiLine: ChartDef = {
   spec: {
     id: 'multi_line', name: 'Multi-line chart', family: 'trend', view: 'series',
     summary: 'Compares trends between groups, one line each.',
+    origin: { kind: 'standard', text: 'A common chart type: a line chart with a line for each group.' },
     roles: [axis('Time or order'), measure('the height of the lines'), groups('Lines', 'One coloured line for each value.', true)],
     options: [curve, showPoints], supports: { aggregate: true, sort: true, limit: false, groupBy: true },
     guide: {

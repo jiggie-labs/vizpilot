@@ -4,6 +4,7 @@ export const lollipop: ChartDef = {
   spec: {
     id: 'lollipop', name: 'Lollipop chart', family: 'comparison', view: 'series',
     summary: 'A lighter bar chart: a dot on a thin line for each category.',
+    origin: { kind: 'standard', text: 'A common, lighter variation on the bar chart.' },
     roles: [categories('Categories', 'One dot for each value.'), measure('the dot position')],
     options: [orientation, showValues(false)], supports: ALL,
     guide: {

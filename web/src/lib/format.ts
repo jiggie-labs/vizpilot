@@ -1,4 +1,4 @@
-import type { Aggregate, Cell, ColumnProfile, ColumnType, Filter, FilterOp } from 'vizkit';
+import type { Aggregate, Cell, ColumnProfile, ColumnType, Filter, FilterOp, ChartSpec } from 'vizkit';
 
 export const count = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 
@@ -68,5 +68,12 @@ export const FAMILY_LABEL: Record<string, string> = {
   comparison: 'Compare values', trend: 'Show change over time', 'part-to-whole': 'Show parts of a whole',
   distribution: 'Show how values are spread', relationship: 'Show how two things relate', hierarchy: 'Show nested groups',
 };
+
+export const ORIGIN_LABEL: Record<ChartSpec['origin']['kind'], string> = { standard: 'Standard', adapted: 'Adapted', original: 'Original' };
+/** Headings, in the order the gallery shows them. */
+export const ORIGIN_GROUP: Record<ChartSpec['origin']['kind'], string> = { original: 'Original designs', adapted: 'Adapted designs', standard: 'Standard charts' };
+/** An origin in a few words. */
+export const originText = ({ kind, credits }: ChartSpec['origin']): string =>
+  kind === 'standard' || !credits?.length ? ORIGIN_LABEL[kind] : `${ORIGIN_LABEL[kind]}, by ${credits.map((c) => c.name).join(' and ')}`;
 
 export const isCategorical = (c: ColumnProfile) => c.type === 'category' || c.type === 'boolean';

@@ -4,6 +4,7 @@ export const box: ChartDef = {
   spec: {
     id: 'box', name: 'Box plot', family: 'distribution', view: 'boxes',
     summary: 'Compares the spread of a number between groups using quartiles.',
+    origin: { kind: 'standard', text: 'A common chart type, introduced by the statistician John Tukey around 1970.', credits: [{ name: 'John Tukey', url: 'https://en.wikipedia.org/wiki/Box_plot' }] },
     roles: [numberRole('y', 'Values', 'The number whose spread is shown.'), { ...categories('Groups', 'One box for each value. Leave empty for a single box.', GROUPS), required: false }],
     options: [{ key: 'showOutliers', label: 'Show outliers', kind: 'boolean', default: true, description: 'Draws values far from the box as dots.' }],
     supports: { aggregate: false, sort: true, limit: true, groupBy: true },

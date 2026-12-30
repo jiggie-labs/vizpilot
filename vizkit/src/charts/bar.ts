@@ -4,6 +4,7 @@ export const bar: ChartDef = {
   spec: {
     id: 'bar', name: 'Bar chart', family: 'comparison', view: 'series',
     summary: 'Compares one number across categories, one bar each.',
+    origin: { kind: 'standard', text: 'A common chart type, used by William Playfair in 1786.', credits: [{ name: 'William Playfair', url: 'https://en.wikipedia.org/wiki/William_Playfair' }] },
     roles: [categories('Categories', 'One bar for each value.'), measure('the bar length')],
     options: [orientation, showValues(false)], supports: ALL,
     guide: {

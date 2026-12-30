@@ -4,7 +4,17 @@ export const treelike: ChartDef = {
   spec: {
     id: 'treelike', name: 'Treelike', family: 'hierarchy', view: 'hierarchy',
     summary: 'Nests any columns into a left-to-right tree, so you can see how their values combine.',
-    credit: { name: 'Sigfried Gold', url: 'https://sigfried.github.io/blog/treelike/' },
+    origin: {
+      kind: 'original', text: 'Designed by Sigfried Gold as TreeLike in 2013; the code here is a rewrite, with some new features.',
+      credits: [{ name: 'Sigfried Gold', url: 'https://sigfried.github.io/blog/treelike/' }],
+    },
+    adds: [
+      'A header naming each tree column, with its number of distinct values, and a legend.',
+      'Link width and first-level colour, carried down each branch.',
+      'Hovering highlights the path to the root and gives its rows and shares.',
+      '"+N more" nodes instead of a column of hundreds, and zoom and pan.',
+      'Sizes by a number column, such as its sum or mean, not only by rows.',
+    ],
     roles: [levels('Tree levels'), measure('each node’s share')],
     options: [{
       key: 'share_of', label: 'Pie arcs show', kind: 'select', default: 'total',

@@ -133,8 +133,13 @@ export interface ChartSpec {
   family: ChartFamily;
   /** One sentence: what it shows. */
   summary: string;
-  /** Whose design the chart is, and a page about it. Shown under the chart's title. */
-  credit?: { name: string; url: string };
+  /**
+   * Where the design came from. 'standard': a common chart type. 'adapted': someone else's published design, redone here.
+   * 'original': designed by the people behind VizPilot. Credits of the last two show under the chart's title.
+   */
+  origin: { kind: 'standard' | 'adapted' | 'original'; text: string; credits?: { name: string; url: string }[] };
+  /** What this version adds beyond what you'd find anywhere for this chart. */
+  adds?: string[];
   roles: RoleSpec[];
   options: OptionSpec[];
   /** Which generic controls make sense here. */

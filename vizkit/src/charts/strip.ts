@@ -4,6 +4,7 @@ export const strip: ChartDef = {
   spec: {
     id: 'strip', name: 'Strip plot', family: 'distribution', view: 'points',
     summary: 'Draws every row as a dot, lined up by group.',
+    origin: { kind: 'standard', text: 'A common chart type.' },
     roles: [numberRole('y', 'Values', 'The number that sets each dot’s height.'), { ...categories('Groups', 'One column of dots for each value. Leave empty for a single one.', GROUPS), required: false }],
     options: [{ key: 'jitter', label: 'Spread dots sideways', kind: 'boolean', default: true, description: 'Moves dots left and right so they don’t hide each other. The sideways position means nothing.' }],
     supports: { aggregate: false, sort: true, limit: true, groupBy: true },

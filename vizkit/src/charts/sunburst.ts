@@ -4,6 +4,7 @@ export const sunburst: ChartDef = {
   spec: {
     id: 'sunburst', name: 'Sunburst', family: 'hierarchy', view: 'hierarchy',
     summary: 'Rings that split outward, each ring one more column.',
+    origin: { kind: 'standard', text: 'A common chart type, studied at Georgia Tech by John Stasko under the name SunBurst.', credits: [{ name: 'John Stasko', url: 'https://sites.cc.gatech.edu/gvu/ii/sunburst' }] },
     roles: [levels('Rings'), measure('the arc length')],
     options: [], supports: ALL,
     guide: {

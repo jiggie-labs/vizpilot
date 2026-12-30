@@ -4,6 +4,7 @@ export const stackedBar: ChartDef = {
   spec: {
     id: 'stacked_bar', name: 'Stacked bar chart', family: 'part-to-whole', view: 'series',
     summary: 'Shows each category’s total and the groups that make it up.',
+    origin: { kind: 'standard', text: 'A common variation on the bar chart.' },
     roles: [categories('Categories', 'One stack for each value.'), measure('the segment length'), groups('Segments', 'One coloured segment in every stack for each value.', true)],
     options: [orientation, normalize, showValues(false)], supports: ALL,
     guide: {

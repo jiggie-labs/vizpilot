@@ -4,6 +4,7 @@ export const treemap: ChartDef = {
   spec: {
     id: 'treemap', name: 'Treemap', family: 'hierarchy', view: 'hierarchy',
     summary: 'Nested rectangles whose areas show each part of a whole.',
+    origin: { kind: 'standard', text: 'A common chart type, invented by Ben Shneiderman at the University of Maryland in the early 1990s.', credits: [{ name: 'Ben Shneiderman', url: 'https://en.wikipedia.org/wiki/Treemapping' }] },
     roles: [levels('Nesting'), measure('the rectangle area')],
     options: [showValues(true)], supports: ALL,
     guide: {

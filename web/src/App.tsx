@@ -3,17 +3,18 @@ import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigat
 import { useAuth } from './auth';
 import { errorMessage } from './lib/api';
 import { afterMove } from './lib/cache';
-import { useTitle } from './lib/hooks';
 import { ConfirmPage, ForgotPage, LoginPage, ResetPage, SignupPage } from './pages/AuthPages';
 import { Brand, LoadError, Spinner } from './ui/bits';
 import { ConfirmReminder } from './ui/ConfirmEmail';
 import { ErrorBoundary } from './ui/ErrorBoundary';
+import { NotFound } from './ui/NotFound';
 import { useToast } from './ui/Toasts';
 
 // The chart code is big: the sign-in pages load without it.
 const HomePage = lazy(() => import('./pages/HomePage'));
 const DatasetPage = lazy(() => import('./pages/DatasetPage'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
+const ChartTypePage = lazy(() => import('./pages/ChartTypePage'));
 const PublicPage = lazy(() => import('./pages/PublicPage'));
 const AccountPage = lazy(() => import('./pages/AccountPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
@@ -93,11 +94,6 @@ function OldLogin() {
   return <Navigate to={`${failed ? '/signin' : '/signup'}${search}`} replace />;
 }
 
-function NotFound() {
-  useTitle('Page not found');
-  return <div className="page narrow"><h1>Page not found</h1><p>There is nothing at this address.</p><p><Link className="btn" to="/">Go to Home</Link></p></div>;
-}
-
 export function App() {
   return (
     <Routes>
@@ -114,6 +110,7 @@ export function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/datasets/:id" element={<DatasetPage />} />
         <Route path="/charts" element={<GalleryPage />} />
+        <Route path="/charts/:id" element={<ChartTypePage />} />
         <Route path="/v/:id" element={<EditorPage />} />
         <Route path="/account" element={<AccountPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />

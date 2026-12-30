@@ -62,7 +62,7 @@ A change that can't be made throws a `VizError`. Its message names the valid cho
 
 ## Adding a chart type
 
-1. Copy the file in `charts/` of the most similar chart. It exports a `ChartDef`: the `spec` and a `recommend` rule. The spec's `view` is one of the existing kinds: `series`, `points`, `bins`, `boxes` or `hierarchy`. Write the guide with care, because agents answer questions from it.
+1. Copy the file in `charts/` of the most similar chart. It exports a `ChartDef`: the `spec` and a `recommend` rule. The spec's `view` is one of the existing kinds: `series`, `points`, `bins`, `boxes` or `hierarchy`. Write the guide with care, because agents answer questions from it. `origin` says where the design came from (`standard`, `adapted` from someone's published design, or `original` to VizPilot), with history and links only from pages you have read; `adds` lists what this version does beyond the usual, and is left out if there is nothing.
 2. `recommend` returns a score from 0 to 1 and a reason in plain words. Use a rule from `charts/shared.ts` if one fits.
 3. Where it behaves unlike others with its view, set the fields of `ChartDef` (`trend`, `pair`, `slices`, `split` and so on; `charts/shared.ts` says what each does). Shared code never tests a chart's id: for a new exception, add a field.
 4. Add it to `CHART_DEFS` in `charts.ts`.

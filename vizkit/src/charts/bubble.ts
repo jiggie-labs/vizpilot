@@ -4,6 +4,7 @@ export const bubble: ChartDef = {
   spec: {
     id: 'bubble', name: 'Bubble chart', family: 'relationship', view: 'points',
     summary: 'A scatter plot with a third number shown as bubble size.',
+    origin: { kind: 'standard', text: 'A common variation on the scatter plot.' },
     roles: [numberRole('x', 'Horizontal axis', 'The number that might explain the other.'), numberRole('y', 'Vertical axis', 'The number you want to understand.'), { role: 'size', label: 'Bubble size', accepts: NUMBER, required: true, description: 'A number that sets each bubble’s area, such as population.' }, groups('Colour', 'Colours the bubbles.', false)],
     options: [logScale('logX', 'horizontal'), logScale('logY', 'vertical')],
     supports: { aggregate: false, sort: false, limit: false, groupBy: true },
