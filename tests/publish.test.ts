@@ -64,6 +64,16 @@ describe('publishing', () => {
     expect(viz.publication.current).toBe(false);
   });
 
+  it('publishes event sequences with no case ids or rows', async () => {
+    const lines = ['ticket,event,time', 'ZZ-901,Opened,2025-03-01 09:15', 'ZZ-901,Solved,2025-03-02 10:45', 'ZZ-902,Opened,2025-03-03 08:05', 'ZZ-902,Solved,2025-03-03 17:35'];
+    const { dataset } = (await ann.upload('events.csv', lines.join('\n'))).body;
+    let viz = (await ann.post('/api/visualizations', { datasetId: dataset.id, chartType: 'lifeflow' })).body.visualization;
+    viz = await publish(viz);
+    const res = await open(viz.publication.slug);
+    expect(res.body.chart.view).toMatchObject({ kind: 'sequences', events: ['Opened', 'Solved'], root: { cases: 2 } });
+    for (const private_ of ['ZZ-90', '2025-03-01', '09:15', '17:35']) expect(res.text).not.toContain(private_);
+  });
+
   it('sends no chat, history, filtered-out values or unused columns', async () => {
     let viz = await newViz(ann);
     viz = await act(viz, { type: 'set_encoding', role: 'x', column: 'product' }, { type: 'add_filter', filter: { column: 'product', op: 'in', value: ['Apples', 'Pears'] } });
