@@ -30,7 +30,7 @@ export const findRole = (spec: ChartSpec, role: string): RoleSpec | undefined =>
 
 /** Whether the role names groups, so a number column needs few values. */
 function needsFewValues(spec: ChartSpec, role: RoleSpec): boolean {
-  if (role.role === 'color' || role.role === 'levels') return true;
+  if (role.role === 'color' || role.role === 'levels' || role.role === 'event') return true;
   return role.role === 'x' && !role.accepts.includes('date') && spec.view !== 'bins' && !getChartDef(spec.id).pair;
 }
 

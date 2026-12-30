@@ -13,6 +13,7 @@ import { stackedArea } from './charts/stacked_area';
 import { pie } from './charts/pie';
 import { donut } from './charts/donut';
 import { histogram } from './charts/histogram';
+import { lifeflow } from './charts/lifeflow';
 import { box } from './charts/box';
 import { strip } from './charts/strip';
 import { scatter } from './charts/scatter';
@@ -28,7 +29,7 @@ import { VizError, type ChartSpec } from './types';
 /** In gallery order. */
 export const CHART_DEFS: ChartDef[] = [
   bar, groupedBar, stackedBar, lollipop, line, multiLine, area, stackedArea,
-  pie, donut, histogram, box, strip, scatter, bubble, heatmap, treemap, sunburst, radar, treelike,
+  pie, donut, histogram, box, strip, scatter, bubble, heatmap, treemap, sunburst, radar, treelike, lifeflow,
 ];
 export const CHART_SPECS: ChartSpec[] = CHART_DEFS.map((d) => d.spec);
 

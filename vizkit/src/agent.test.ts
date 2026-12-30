@@ -34,9 +34,9 @@ describe('describe', () => {
     expect(text).toContain('Filters: GDP at least 100');
     expect(describeProfile(countries.profile)).toMatch(/10 rows, 7 columns:[\s\S]*- Continent \[category\]: 4 distinct values; values: Europe \(4\)/);
   });
-  it('has a full guide for all 20 types', () => {
-    expect(CHART_SPECS).toHaveLength(20);
-    expect(new Set(CHART_SPECS.map((s) => s.id)).size).toBe(20);
+  it('has a full guide for all 21 types', () => {
+    expect(CHART_SPECS).toHaveLength(21);
+    expect(new Set(CHART_SPECS.map((s) => s.id)).size).toBe(21);
     for (const { id, guide } of CHART_SPECS) {
       expect(guide.recipes.length, id).toBeGreaterThanOrEqual(3);
       for (const part of [guide.howToRead, guide.goodFor, guide.notGoodFor, guide.interactions]) expect(part.length, id).toBeGreaterThan(0);
@@ -51,7 +51,7 @@ describe('recommendCharts', () => {
   const find = (data: typeof countries, id: string) => top(data).find((r) => r.chartType === id)!;
   it('scores every type once, best first', () => {
     const recs = top(countries);
-    expect(recs).toHaveLength(20);
+    expect(recs).toHaveLength(21);
     expect(recs.map((r) => r.score)).toEqual(recs.map((r) => r.score).sort((a, b) => b - a));
     expect(recs.every((r) => r.score >= 0 && r.score <= 1 && r.reason)).toBe(true);
   });

@@ -25,6 +25,7 @@ export function isBlank(state: VizState, view: ChartView): boolean {
     case 'points': return !view.points.some((p) => def.lanes || ((state.options.logX !== true || p.x > 0) && (state.options.logY !== true || p.y > 0)));
     case 'bins': return !view.bins.some((b) => b.count > 0);
     case 'boxes': return !view.boxes.length;
+    case 'sequences': return !view.root.cases;
     case 'hierarchy': return !!def.areas && !anyArea(view.root);
   }
 }
@@ -69,6 +70,7 @@ function needed(state: VizState, { spec, lanes }: ChartDef): { column: string; n
     case 'boxes': return numbers(y);
     case 'points': return numbers(y, lanes ? undefined : x, lanes ? undefined : size);
     case 'hierarchy': return measured;
+    case 'sequences': return [state.encoding.case, state.encoding.event, state.encoding.time].flatMap((column) => (column ? [{ column, number: false }] : []));
     default: return [...(x ? [{ column: x, number: false }] : []), ...measured];
   }
 }
@@ -95,8 +97,8 @@ export function blankReason(state: VizState, view: ChartView, rows: Row[], profi
     return `No rows have a ${what} in ${c.column} among the ${plural(kept.length, 'row')}${filtered}. Remove a filter or pick another column.`;
   }
   const { x, y } = state.encoding;
-  if (spec.view === 'points' && !kept.some((r) => columns.every((c) => has(r, c)))) {
-    return `No rows have ${columns.map((c) => c.column).join(' and ')} filled in together, so there is no point to place. Pick other columns${state.filters.length ? ' or remove a filter' : ''}.`;
+  if ((spec.view === 'points' || spec.view === 'sequences') && !kept.some((r) => columns.every((c) => has(r, c)))) {
+    return `No rows have ${columns.map((c) => c.column).join(' and ')} filled in together, so there is no ${spec.view === 'points' ? 'point' : 'event'} to place. Pick other columns${state.filters.length ? ' or remove a filter' : ''}.`;
   }
 
   const measured = y && state.aggregate !== 'count' && state.aggregate !== 'distinct' ? kept.flatMap((r) => (typeof r[y] === 'number' ? [r[y] as number] : [])) : [];

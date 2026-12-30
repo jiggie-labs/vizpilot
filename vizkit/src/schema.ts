@@ -3,7 +3,7 @@ import { CHART_SPECS, findChartId } from './charts';
 import { FILTER_OPS } from './filters';
 import { VizError, type Aggregate, type Cell, type Filter, type FilterOp, type VizAction } from './types';
 
-const ROLES = ['x', 'y', 'color', 'size'] as const;
+const ROLES = ['x', 'y', 'color', 'size', 'case', 'event', 'time'] as const;
 const MAX_ACTIONS = 25;
 
 /** What each action needs. Shown to the model in the schema and in error messages. */
@@ -38,7 +38,7 @@ export const ACTION_SCHEMA: object = {
       description: 'What to change. group_by ("group by", "split by" or "colour by" a column) adds that column as coloured groups and keeps x and y; on box, strip, pie and donut charts it sets x, and on treelike, treemap and sunburst it adds a last level. set_encoding replaces the column a role has.',
     },
     chartType: { type: 'string', enum: CHART_SPECS.map((s) => s.id), description: 'For set_chart_type.' },
-    role: { type: 'string', enum: [...ROLES], description: 'For set_encoding. x: horizontal axis or categories. y: the measure. color: groups. size: bubble size.' },
+    role: { type: 'string', enum: [...ROLES], description: 'For set_encoding. x: horizontal axis or categories. y: the measure. color: groups. size: bubble size. case, event, time: LifeFlow only, whose sequence a row is part of, what happened and when.' },
     column: { type: ['string', 'null'], description: 'A column name from the dataset. null clears it, in set_encoding and group_by.' },
     aggregate: { type: 'string', enum: AGGREGATES, description: 'For set_aggregate. Needs a measure (y), except count.' },
     by: { type: 'string', enum: [...SORTS], description: 'For set_sort. value: by size. label: alphabetical or by number. none: the order of the data.' },

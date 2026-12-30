@@ -3,6 +3,7 @@ import { getChartDef, getChartSpec } from './charts';
 import { blankReason, isBlank, NO_REASON } from './empty';
 import { filterRows, filterText } from './filters';
 import { findRole, isOrdered, isTrend } from './fit';
+import { sequenceTree } from './sequences';
 import { aggregateRows, cellText, clean, evenSample, hasNaturalOrder, labelComparer, MISSING, niceStep, pearson, plural, quantile, summarize } from './stats';
 import type {
   BinsView, BoxesView, ChartSpec, ChartView, ColumnProfile, DatasetProfile, EmptyView, HierarchyView, Labels, PointsView, Row, SeriesView, TreeNode, VizState,
@@ -47,6 +48,10 @@ function makeLabels(state: VizState, spec: ChartSpec, notes: string[] = []): Lab
     case 'points':
       if (getChartDef(spec.id).lanes) return labels(`${y ?? 'Values'}${by(x)}, one dot per row`, { x, y, color: x });
       return labels(`${y ?? 'One number'} against ${x ?? 'another'}${by(color)}`, { x, y, color, size });
+    case 'sequences': {
+      const { case: id, event } = state.encoding;
+      return labels(`Event sequences${id ? ` by ${id}` : ''}`, { x: 'Time from the first event', y: 'Cases', color: event });
+    }
     case 'hierarchy': return labels(levels?.length ? `${short} by ${levels.join(', then ')}` : short, { y: measure });
     default:
       if (getChartDef(spec.id).slices) return labels(short + by(x), { x, y: measure, color: x });
@@ -369,6 +374,16 @@ function foldSmallest(root: TreeNode, byValue: boolean): number {
   return all.length - left;
 }
 
+function sequencesView(state: VizState, spec: ChartSpec, rows: Row[], profile: DatasetProfile): ChartView {
+  const { root, events, left } = sequenceTree(state, rows);
+  const typical = state.options.gap === 'mean' ? 'mean' : 'median';
+  const notes = [plural(root.cases, 'case'), `distances are ${typical} times`];
+  if (left) notes.push(`${plural(left, 'row')} without a case, event or time left out`);
+  const labels = makeLabels(state, spec, notes);
+  if (!root.cases) return empty(labels, 'No row has a case, an event and a time. Pick other columns or remove a filter.');
+  return { kind: 'sequences', labels, events, root, clock: profile.columns.find((c) => c.name === state.encoding.time)?.type === 'date', typical };
+}
+
 // ---------- The public function ----------
 
 function draw(state: VizState, rows: Row[], profile: DatasetProfile): ChartView {
@@ -389,6 +404,7 @@ function draw(state: VizState, rows: Row[], profile: DatasetProfile): ChartView 
     case 'boxes': return boxesView(state, spec, kept);
     case 'points': return pointsView(state, spec, kept, profile);
     case 'hierarchy': return hierarchyView(state, spec, kept, profile);
+    case 'sequences': return sequencesView(state, spec, kept, profile);
     default: return seriesView(state, spec, kept, profile);
   }
 }

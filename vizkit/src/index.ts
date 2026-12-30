@@ -26,6 +26,8 @@ export { validateState } from './actions';
 
 /** The data the chart draws. Never throws for a valid state: returns an EmptyView that says what is missing. */
 export { computeView } from './view';
+/** A gap between events in words, as in a SequencesView. */
+export { gapText } from './sequences';
 /** What an empty chart says when nothing explains it. */
 export { NO_REASON } from './empty';
 /** The column whose value names each dot of a scatter, bubble or strip chart in its tooltip. */
