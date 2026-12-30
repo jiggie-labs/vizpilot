@@ -111,7 +111,7 @@ describe('the app', () => {
     expect(health.headers['x-powered-by']).toBeUndefined();
     expect(health.headers['content-security-policy']).toContain("img-src 'self' data: blob:");
     expect((await request(t.app).get('/robots.txt')).text).toContain('Disallow: /');
-    expect((await request(t.app).get('/api/charts')).body.charts).toHaveLength(20);
+    expect((await request(t.app).get('/api/charts')).body.charts).toHaveLength(21);
     const missing = await request(t.app).get('/api/nothing');
     expect(missing.body.error.code).toBe('not_found');
     const broken = await request(t.app).post('/api/auth/login').set('X-Requested-With', 'vizpilot').type('json').send('{');

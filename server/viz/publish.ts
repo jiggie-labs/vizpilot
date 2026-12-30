@@ -14,6 +14,7 @@ function shown(view: ChartView): Set<string> {
   if (view.kind === 'series') return new Set([...view.x, ...view.groups]);
   if (view.kind === 'points' || view.kind === 'bins') return new Set(view.groups);
   if (view.kind === 'boxes') return new Set(view.boxes.map((b) => b.group));
+  if (view.kind === 'sequences') return new Set(view.events);
   const names = new Set<string>();
   const walk = (n: TreeNode) => { names.add(n.name); n.children.forEach(walk); };
   if (view.kind === 'hierarchy') view.root.children.forEach(walk);
@@ -37,7 +38,8 @@ export function publicChart(name: string, state: VizState, view: ChartView, prof
       columns: profile.columns.filter((c) => used.has(c.name)).map((c) => ({
         name: c.name, type: c.type, count: 0, missing: 0, distinct: 0, sample: [],
         // A value's colour is its place in this list, so a hidden value keeps its place but not its name.
-        ...(c.top && { top: c.top.map((t) => ({ value: visible.has(t.value) ? t.value : '\uFFFD', count: 0 })) }),
+        // Case ids colour nothing and are never shown, so their list is left out whole.
+        ...(c.top && c.name !== state.encoding.case && { top: c.top.map((t) => ({ value: visible.has(t.value) ? t.value : '\uFFFD', count: 0 })) }),
       })),
     },
     source,

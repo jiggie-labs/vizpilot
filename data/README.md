@@ -15,6 +15,7 @@
 | `gapminder.csv` | 1,704 | 6 | [Gapminder](https://www.gapminder.org) via [jennybc/gapminder](https://github.com/jennybc/gapminder) | CC BY 4.0 | Renamed columns, rounded numbers. |
 | `penguins.csv` | 344 | 8 | [palmerpenguins](https://github.com/allisonhorst/palmerpenguins) | CC0 1.0 | Renamed columns; `NA` left blank. |
 | `seattle-weather.csv` | 1,461 | 8 | NOAA via [vega-datasets](https://github.com/vega/vega-datasets) | Public domain | Added Year and Month. |
+| `support-tickets.csv` | 3,025 | 5 | **Made up** by `scripts/make_support_tickets.py` | CC0 1.0 | Events of 600 invented help desk tickets, from a seeded script, for event sequences. No real people, companies or records. |
 
 Not used: the MySQL `world` sample that the original TreeLike demo draws on (its page only says "Copyright Statistics Finland", with no licence grant we could confirm), and vega-datasets `movies` and `stocks` (no licence stated).
 
@@ -24,6 +25,7 @@ Not used: the MySQL `world` sample that the original TreeLike demo draws on (its
 d=$(mktemp -d)
 sh data/scripts/fetch_sources.sh "$d"
 python3 -I data/scripts/build_datasets.py "$d"
+python3 -I data/scripts/make_support_tickets.py
 python3 -I data/scripts/check_examples.py
 ```
 

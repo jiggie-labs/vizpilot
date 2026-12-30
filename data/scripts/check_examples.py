@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CHARTS = set("bar grouped_bar stacked_bar lollipop line multi_line area stacked_area pie donut histogram box strip "
-             "scatter bubble heatmap treemap sunburst radar treelike".split())
+             "scatter bubble heatmap treemap sunburst radar treelike lifeflow".split())
 errors = []
 
 

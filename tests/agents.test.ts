@@ -57,7 +57,7 @@ describe('the tool pass', () => {
   });
 
   it('runs every read tool, and makes a change once', async () => {
-    expect((await call('chart_guide', {})).body.all_chart_types).toHaveLength(20);
+    expect((await call('chart_guide', {})).body.all_chart_types).toHaveLength(21);
     expect((await call('suggest_charts', {})).body.suggestions.length).toBeGreaterThan(0);
     expect((await call('column_values', { column: 'region' })).body.values).toHaveLength(4);
     expect((await call('column_values', { column: 'nope' })).status).toBe(422);

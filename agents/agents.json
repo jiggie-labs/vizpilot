@@ -133,7 +133,8 @@
                         "treemap",
                         "sunburst",
                         "radar",
-                        "treelike"
+                        "treelike",
+                        "lifeflow"
                       ],
                       "description": "For set_chart_type."
                     },
@@ -143,9 +144,12 @@
                         "x",
                         "y",
                         "color",
-                        "size"
+                        "size",
+                        "case",
+                        "event",
+                        "time"
                       ],
-                      "description": "For set_encoding. x: horizontal axis or categories. y: the measure. color: groups. size: bubble size."
+                      "description": "For set_encoding. x: horizontal axis or categories. y: the measure. color: groups. size: bubble size. case, event, time: LifeFlow only, whose sequence a row is part of, what happened and when."
                     },
                     "column": {
                       "type": [

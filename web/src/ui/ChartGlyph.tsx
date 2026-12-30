@@ -33,6 +33,7 @@ const GLYPHS: Record<string, ReactNode> = {
   treemap: <><rect x="4" y="3" width="20" height="26" rx="1" /><rect x="25" y="3" width="19" height="14" rx="1" opacity=".6" /><rect x="25" y="18" width="10" height="11" rx="1" opacity=".45" /><rect x="36" y="18" width="8" height="11" rx="1" opacity=".3" /></>,
   sunburst: <><circle cx="24" cy="16" r="5" /><circle cx="24" cy="16" r="8.5" fill="none" stroke="currentColor" strokeWidth="4" strokeDasharray="20 1 12 1" opacity=".65" /><circle cx="24" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="3.4" strokeDasharray="12 1 18 1 9 1" opacity=".4" /></>,
   radar: <><path d="M24 2 38 12 33 28H15L10 12Z" fill="none" stroke="currentColor" opacity=".4" /><path d="M24 7 34 13 28 22 17 25 15 13Z" opacity=".6" /></>,
+  lifeflow: <><rect x="4" y="3" width="4" height="26" /><rect x="17" y="3" width="4" height="15" opacity=".7" /><rect x="14" y="19" width="4" height="8" opacity=".45" /><rect x="35" y="3" width="4" height="9" opacity=".55" /><rect x="28" y="13" width="4" height="4" opacity=".35" /><rect x="8" y="3" width="9" height="15" opacity=".12" /><rect x="21" y="3" width="14" height="9" opacity=".12" /></>,
   treelike: <>{line('M8 16C18 16 14 7 24 7M8 16C18 16 14 25 24 25M24 7C33 7 31 4 40 4M24 7C33 7 31 13 40 13M24 25H40', 0.45)}{dots([[8, 16, 4], [24, 7, 3.2], [24, 25, 3.2], [40, 4, 2.4], [40, 13, 2.4], [40, 25, 2.4]])}</>,
 };
 

@@ -47,8 +47,8 @@ function readCases(state: VizState, rows: Row[]): { cases: Step[][]; left: numbe
  */
 export function sequenceTree(state: VizState, rows: Row[]) {
   const { cases, left } = readCases(state, rows);
-  const depth = Number(state.options.events ?? 10);
-  const branches = Number(state.options.branches ?? 6);
+  const depth = Number(state.options.events ?? 8);
+  const branches = Number(state.options.branches ?? 5);
   const mean = state.options.gap === 'mean';
   const typical = (gaps: number[]) => (mean ? gaps.reduce((a, b) => a + b, 0) / gaps.length : quantile(gaps.sort((a, b) => a - b), 0.5));
 
