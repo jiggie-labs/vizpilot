@@ -191,11 +191,12 @@ export const nest = (less: number): Rule => ({ g, g2, names, amount, noGroup, va
 
 /** The two are one chart but for their words, and for the donut scoring a little lower. */
 export const roundChart = (
-  { id, name, summary, whole, aliases }: { id: string; name: string; summary: string; whole: string; aliases?: string[] }, less: number,
+  { id, name, summary, origin, whole, aliases }: { id: string; name: string; summary: string; origin: ChartSpec['origin']; whole: string; aliases?: string[] }, less: number,
 ): ChartDef => ({
   spec: {
     id, name, family: 'part-to-whole', view: 'series',
     summary,
+    origin,
     roles: [categories('Slices', 'One slice for each value. Best with 2 to 6.', GROUPS), measure('the slice size')],
     options: [showValues(true)], supports: { aggregate: true, sort: true, limit: true, groupBy: false },
     guide: {

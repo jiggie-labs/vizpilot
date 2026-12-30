@@ -4,6 +4,7 @@ export const heatmap: ChartDef = {
   spec: {
     id: 'heatmap', name: 'Heatmap', family: 'relationship', view: 'series',
     summary: 'A grid of two columns, with colour strength showing a number.',
+    origin: { kind: 'standard', text: 'A common chart type; Toussaint Loua drew an early one, a shaded table about the districts of Paris, in 1873.', credits: [{ name: 'Toussaint Loua', url: 'https://en.wikipedia.org/wiki/Heat_map' }] },
     roles: [categories('Columns', 'One column of cells for each value.'), measure('the colour strength'), groups('Rows', 'One row of cells for each value.', true)],
     options: [showValues(false)], supports: ALL,
     guide: {

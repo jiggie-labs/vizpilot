@@ -4,6 +4,7 @@ export const line: ChartDef = {
   spec: {
     id: 'line', name: 'Line chart', family: 'trend', view: 'series',
     summary: 'Shows how one number changes along time or another ordered axis.',
+    origin: { kind: 'standard', text: 'A common chart type, used by William Playfair in 1786.', credits: [{ name: 'William Playfair', url: 'https://en.wikipedia.org/wiki/William_Playfair' }] },
     roles: [axis('Time or order'), measure('the height of the line')],
     options: [curve, showPoints], supports: { aggregate: true, sort: true, limit: false, groupBy: true },
     guide: {

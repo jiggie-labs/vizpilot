@@ -4,6 +4,7 @@ export const stackedArea: ChartDef = {
   spec: {
     id: 'stacked_area', name: 'Stacked area chart', family: 'part-to-whole', view: 'series',
     summary: 'Shows a total over time and the groups that make it up.',
+    origin: { kind: 'standard', text: 'A common variation on the area chart.' },
     roles: [axis('Time or order'), measure('the thickness of each band'), groups('Bands', 'One coloured band for each value.', true)],
     options: [curve, normalize], supports: { aggregate: true, sort: true, limit: false, groupBy: true },
     guide: {

@@ -4,6 +4,7 @@ export const radar: ChartDef = {
   spec: {
     id: 'radar', name: 'Radar chart', family: 'comparison', view: 'series',
     summary: 'Values on spokes around a centre, joined into a shape.',
+    origin: { kind: 'standard', text: 'A common chart type; Georg von Mayr used an early form, the star plot, in 1877.', credits: [{ name: 'Georg von Mayr', url: 'https://en.wikipedia.org/wiki/Radar_chart' }] },
     roles: [categories('Spokes', 'One spoke for each value. Best with 3 to 10.', GROUPS), measure('the distance from the centre'), groups('Shapes', 'One coloured outline for each value.', false)],
     options: [{ ...normalize, description: 'Turns each shape’s values into shares of that shape’s total, so groups of different sizes can be compared.' }], supports: ALL,
     guide: {

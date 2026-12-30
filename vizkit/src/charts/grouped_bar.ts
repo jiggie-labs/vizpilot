@@ -4,6 +4,7 @@ export const groupedBar: ChartDef = {
   spec: {
     id: 'grouped_bar', name: 'Grouped bar chart', family: 'comparison', view: 'series',
     summary: 'Compares a number across two category columns, with bars side by side.',
+    origin: { kind: 'standard', text: 'A common variation on the bar chart.' },
     roles: [categories('Categories', 'One cluster of bars for each value.'), measure('the bar length'), groups('Groups', 'One coloured bar in every cluster for each value.', true)],
     options: [orientation, showValues(false)], supports: ALL,
     guide: {

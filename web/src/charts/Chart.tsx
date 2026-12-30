@@ -166,7 +166,8 @@ export function Chart({ view, state, profile, onAction, onUndo, thumbnail = fals
   }
 
   const { labels } = view;
-  const { name, credit } = getChartSpec(state.chartType);
+  const { name, origin } = getChartSpec(state.chartType);
+  const credits = origin.kind === 'standard' ? [] : origin.credits ?? [];
   const isTree = view.kind === 'hierarchy' && state.chartType === 'treelike';
   const sort = interactive && sortable(view, state);
 
@@ -176,7 +177,7 @@ export function Chart({ view, state, profile, onAction, onUndo, thumbnail = fals
         <div className="viz-head-text">
           <h2 className="viz-title">{labels.title}</h2>
           {labels.subtitle && <p className="viz-subtitle">{labels.subtitle}</p>}
-          {credit && <p className="viz-subtitle"><a href={credit.url} target="_blank" rel="noreferrer">{name} by {credit.name}</a></p>}
+          {credits.map((c) => <p key={c.url} className="viz-subtitle"><a href={c.url} target="_blank" rel="noreferrer">{name} by {c.name}</a></p>)}
         </div>
         {view.kind !== 'empty' && (
           <button type="button" className="viz-btn" aria-pressed={table} onClick={() => setTable(!table)}>{table ? 'Chart' : 'Table'}</button>

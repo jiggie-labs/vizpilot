@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Dataset, Row, VizAction } from '../../../shared/api';
 import type { Aggregate, ChartSpec, OptionSpec, RoleSpec, VizState } from 'vizkit';
+import { GuideSections } from '../ui/GuideSections';
 import { AGGREGATE_LABEL, TYPE_LABEL, filterText } from '../lib/format';
 import { CommitInput } from '../ui/bits';
 import { AddFilter } from './AddFilter';
@@ -179,19 +180,10 @@ export function ControlsPanel({ spec, state, dataset, rows, dispatch }: Props) {
   );
 }
 
-const Bullets = ({ title, items }: { title: string; items: string[] }) => items.length ? <><h3>{title}</h3><ul>{items.map((t) => <li key={t}>{t}</li>)}</ul></> : null;
-
-function Guide({ spec }: { spec: ChartSpec }) {
-  const g = spec.guide;
-  return (
-    <details className="guide">
-      <summary>How to read this chart</summary>
-      <p>{spec.summary}</p>
-      <Bullets title="Reading it" items={g.howToRead} />
-      <Bullets title="Good for" items={g.goodFor} />
-      <Bullets title="Not good for" items={g.notGoodFor} />
-      {g.recipes.length > 0 && <><h3>How to</h3><dl>{g.recipes.map((r) => <div key={r.goal}><dt>{r.goal}</dt><dd>{r.how}</dd></div>)}</dl></>}
-      <Bullets title="On the chart" items={g.interactions} />
-    </details>
-  );
-}
+const Guide = ({ spec }: { spec: ChartSpec }) => (
+  <details className="guide">
+    <summary>How to read this chart</summary>
+    <p>{spec.summary}</p>
+    <GuideSections spec={spec} />
+  </details>
+);

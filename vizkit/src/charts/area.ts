@@ -4,6 +4,7 @@ export const area: ChartDef = {
   spec: {
     id: 'area', name: 'Area chart', family: 'trend', view: 'series',
     summary: 'A line chart filled to zero, stressing the amount as well as the change.',
+    origin: { kind: 'standard', text: 'A common chart type, used by William Playfair in 1786.', credits: [{ name: 'William Playfair', url: 'https://en.wikipedia.org/wiki/William_Playfair' }] },
     roles: [axis('Time or order'), measure('the height of the area')],
     options: [curve], supports: { aggregate: true, sort: true, limit: false, groupBy: true },
     guide: {

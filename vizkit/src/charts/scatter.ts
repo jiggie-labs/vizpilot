@@ -4,6 +4,7 @@ export const scatter: ChartDef = {
   spec: {
     id: 'scatter', name: 'Scatter plot', family: 'relationship', view: 'points',
     summary: 'Shows whether two numbers move together, one dot per row.',
+    origin: { kind: 'standard', text: 'A common chart type; the first is often attributed to John Herschel, in 1833.', credits: [{ name: 'John Herschel', url: 'https://en.wikipedia.org/wiki/Scatter_plot' }] },
     roles: [numberRole('x', 'Horizontal axis', 'The number that might explain the other.'), numberRole('y', 'Vertical axis', 'The number you want to understand.'), groups('Colour', 'Colours the dots.', false)],
     options: [{ key: 'trend', label: 'Show trend line', kind: 'boolean', default: false, description: 'Draws the straight line that fits the dots best.' }, logScale('logX', 'horizontal'), logScale('logY', 'vertical')],
     supports: { aggregate: false, sort: false, limit: false, groupBy: true },

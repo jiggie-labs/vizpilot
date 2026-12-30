@@ -4,6 +4,7 @@ export const histogram: ChartDef = {
   spec: {
     id: 'histogram', name: 'Histogram', family: 'distribution', view: 'bins',
     summary: 'Shows how the values of one number column are spread.',
+    origin: { kind: 'standard', text: 'A common chart type, named by the statistician Karl Pearson.', credits: [{ name: 'Karl Pearson', url: 'https://en.wikipedia.org/wiki/Histogram' }] },
     roles: [numberRole('x', 'Values', 'The number to cut into ranges.'), groups('Groups', 'Splits each bar by colour.', false)],
     options: [{ key: 'bins', label: 'Number of bars', kind: 'number', min: 3, max: 100, default: 20, description: 'About how many ranges to cut the values into. Edges are rounded, so the exact number can differ.' }],
     supports: { aggregate: false, sort: false, limit: false, groupBy: true },
