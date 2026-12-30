@@ -1,0 +1,45 @@
+{
+  "id": "ex-support-ticket-paths",
+  "name": "What happens to a support ticket",
+  "description": "Made-up help desk tickets drawn as LifeFlow: which events follow which, for how many tickets, and after how long.",
+  "datasetId": "ds-support-tickets",
+  "chartType": "lifeflow",
+  "steps": [
+    {
+      "by": "agent",
+      "user": "How do I read this?",
+      "assistant": "Each bar is an event, as tall as the number of tickets that had the same events so far. The distance between bars is the median time between the two events. Every ticket here starts as Opened, and the commonest whole path, Opened, Assigned, Agent replied, Solved, covers 287 of the 600 tickets (48%). These tickets are made up.",
+      "actions": []
+    },
+    {
+      "by": "agent",
+      "user": "What is different about high priority tickets?",
+      "assistant": "I've kept only the 120 high priority tickets. More of them are escalated: the path Opened, Assigned, Escalated, Agent replied, Solved covers 21 of them (18%), against 41 of all 600 (7%).",
+      "actions": [
+        {
+          "type": "add_filter",
+          "filter": {
+            "column": "Priority",
+            "op": "in",
+            "value": ["High"]
+          }
+        }
+      ]
+    },
+    {
+      "by": "agent",
+      "user": "Go back to all tickets and leave out the assignment step",
+      "assistant": "Done. With Assigned excluded, the events on either side of it join up, so the distance from Opened now runs to the first reply or escalation.",
+      "actions": [
+        { "type": "remove_filter", "column": "Priority" },
+        { "type": "add_filter", "filter": { "column": "Event", "op": "not_in", "value": ["Assigned"] } }
+      ]
+    },
+    {
+      "by": "user",
+      "actions": [
+        { "type": "set_option", "key": "gap", "value": "mean" }
+      ]
+    }
+  ]
+}

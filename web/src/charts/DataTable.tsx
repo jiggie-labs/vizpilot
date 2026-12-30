@@ -1,5 +1,5 @@
 /** The same numbers as the chart, as a table. Column headers sort like axis titles do. */
-import type { TreeNode } from 'vizkit';
+import { gapText, type SequenceNode, type TreeNode } from 'vizkit';
 import { heatLabels, sortAction, sortMark, type Ctx } from './context';
 import { fmtExact, fmtPercent, xFormatter } from './format';
 
@@ -34,6 +34,20 @@ function tableOf(ctx: Ctx): { cols: Col[]; rows: string[][] } {
         cols: [{ name: 'Label' }, { name: strip ? l.x ?? 'Group' : l.color ?? 'Group' }, ...(strip ? [] : [{ name: l.x ?? 'x', num: true }]), { name: l.y ?? 'y', num: true }, ...(sized ? [{ name: l.size ?? 'Size', num: true }] : [])],
         rows: view.points.map((p) => [p.label, p.group, ...(strip ? [] : [fmtExact(p.x)]), fmtExact(p.y), ...(sized ? [p.size === null ? '' : fmtExact(p.size)] : [])]),
       };
+    }
+    case 'sequences': {
+      const rows: string[][] = [];
+      const walk = (n: SequenceNode, path: string[]) => {
+        for (const c of n.children) {
+          if (rows.length > MAX) return;
+          const here = [...path, c.event];
+          rows.push([here.join(' → '), fmtExact(c.cases), fmtPercent(c.cases / view.root.cases), c.gap === null ? '' : gapText(c.gap, view.clock), fmtExact(c.ends), fmtExact(c.more)]);
+          walk(c, here);
+        }
+      };
+      walk(view.root, []);
+      if (view.root.more) rows.push(['Other first events', fmtExact(view.root.more), fmtPercent(view.root.more / view.root.cases), '', '', fmtExact(view.root.more)]);
+      return { cols: [{ name: 'Path' }, ...['Cases', 'Share of all', `Time since previous (${view.typical})`, 'End here', 'Go on, not drawn'].map((name) => ({ name, num: true }))], rows };
     }
     case 'hierarchy': {
       const rows: string[][] = [];

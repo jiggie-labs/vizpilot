@@ -1,0 +1,3026 @@
+Ticket ID,Event,Time,Priority,Channel
+T-0001,Opened,2025-02-03 21:49,Low,Web form
+T-0001,Assigned,2025-02-04 10:58,Low,Web form
+T-0001,Agent replied,2025-02-04 18:40,Low,Web form
+T-0001,Solved,2025-02-05 06:17,Low,Web form
+T-0002,Opened,2025-02-27 19:37,Normal,Email
+T-0002,Assigned,2025-02-27 21:57,Normal,Email
+T-0002,Agent replied,2025-02-28 04:49,Normal,Email
+T-0002,Customer replied,2025-02-28 15:37,Normal,Email
+T-0002,Agent replied,2025-02-28 20:24,Normal,Email
+T-0002,Customer replied,2025-03-01 13:00,Normal,Email
+T-0002,Escalated,2025-03-01 20:23,Normal,Email
+T-0002,Agent replied,2025-03-02 14:17,Normal,Email
+T-0002,Solved,2025-03-04 14:18,Normal,Email
+T-0003,Opened,2025-04-12 16:48,Low,Chat
+T-0003,Assigned,2025-04-12 17:06,Low,Chat
+T-0003,Agent replied,2025-04-13 08:51,Low,Chat
+T-0003,Solved,2025-04-14 10:04,Low,Chat
+T-0004,Opened,2025-05-17 11:46,Normal,Web form
+T-0004,Assigned,2025-05-17 13:43,Normal,Web form
+T-0004,Agent replied,2025-05-17 23:20,Normal,Web form
+T-0004,Customer replied,2025-05-20 08:13,Normal,Web form
+T-0004,Agent replied,2025-05-20 19:51,Normal,Web form
+T-0004,Customer replied,2025-05-22 10:55,Normal,Web form
+T-0004,Agent replied,2025-05-22 18:06,Normal,Web form
+T-0004,Solved,2025-05-23 20:29,Normal,Web form
+T-0005,Opened,2025-06-29 11:00,Normal,Email
+T-0005,Assigned,2025-06-29 14:18,Normal,Email
+T-0005,Agent replied,2025-06-29 21:47,Normal,Email
+T-0005,Solved,2025-07-02 00:33,Normal,Email
+T-0006,Opened,2025-03-12 00:24,Low,Email
+T-0006,Assigned,2025-03-12 02:15,Low,Email
+T-0006,Agent replied,2025-03-12 16:13,Low,Email
+T-0006,Customer replied,2025-03-13 20:33,Low,Email
+T-0006,Agent replied,2025-03-14 09:21,Low,Email
+T-0006,Solved,2025-03-15 21:31,Low,Email
+T-0007,Opened,2025-01-30 18:25,Normal,Phone
+T-0007,Assigned,2025-01-30 21:23,Normal,Phone
+T-0007,Agent replied,2025-01-31 03:06,Normal,Phone
+T-0007,Solved,2025-02-01 18:39,Normal,Phone
+T-0008,Opened,2025-01-27 06:13,Normal,Email
+T-0008,Closed unanswered,2025-01-31 19:50,Normal,Email
+T-0009,Opened,2025-02-24 23:26,High,Email
+T-0009,Assigned,2025-02-24 23:58,High,Email
+T-0009,Escalated,2025-02-25 00:30,High,Email
+T-0009,Agent replied,2025-02-25 05:06,High,Email
+T-0009,Solved,2025-02-25 14:37,High,Email
+T-0010,Opened,2025-01-26 00:53,Normal,Email
+T-0010,Assigned,2025-01-26 05:27,Normal,Email
+T-0010,Agent replied,2025-01-26 23:05,Normal,Email
+T-0010,Solved,2025-01-28 19:53,Normal,Email
+T-0011,Opened,2025-04-29 19:36,Low,Email
+T-0011,Assigned,2025-04-30 03:34,Low,Email
+T-0011,Agent replied,2025-04-30 17:12,Low,Email
+T-0012,Opened,2025-06-10 14:22,Low,Phone
+T-0012,Assigned,2025-06-11 00:39,Low,Phone
+T-0012,Agent replied,2025-06-11 12:28,Low,Phone
+T-0013,Opened,2025-05-06 06:04,Normal,Email
+T-0013,Assigned,2025-05-06 08:26,Normal,Email
+T-0013,Agent replied,2025-05-06 16:36,Normal,Email
+T-0013,Solved,2025-05-07 11:02,Normal,Email
+T-0014,Opened,2025-01-01 15:01,Normal,Email
+T-0014,Assigned,2025-01-01 17:41,Normal,Email
+T-0014,Escalated,2025-01-01 23:54,Normal,Email
+T-0014,Agent replied,2025-01-02 03:56,Normal,Email
+T-0014,Solved,2025-01-03 16:41,Normal,Email
+T-0015,Opened,2025-03-19 17:14,Normal,Email
+T-0015,Assigned,2025-03-20 04:13,Normal,Email
+T-0015,Agent replied,2025-03-20 07:51,Normal,Email
+T-0015,Solved,2025-03-21 02:32,Normal,Email
+T-0016,Opened,2025-03-03 16:04,Low,Phone
+T-0016,Assigned,2025-03-04 02:38,Low,Phone
+T-0016,Escalated,2025-03-04 04:53,Low,Phone
+T-0016,Agent replied,2025-03-04 23:24,Low,Phone
+T-0016,Solved,2025-03-07 07:50,Low,Phone
+T-0017,Opened,2025-04-17 21:51,High,Email
+T-0017,Assigned,2025-04-17 23:06,High,Email
+T-0017,Escalated,2025-04-17 23:23,High,Email
+T-0017,Agent replied,2025-04-18 00:29,High,Email
+T-0017,Solved,2025-04-18 04:13,High,Email
+T-0017,Reopened,2025-04-20 14:20,High,Email
+T-0017,Agent replied,2025-04-20 19:10,High,Email
+T-0017,Solved,2025-04-21 05:21,High,Email
+T-0018,Opened,2025-05-14 15:38,High,Chat
+T-0018,Assigned,2025-05-14 15:43,High,Chat
+T-0018,Agent replied,2025-05-14 18:48,High,Chat
+T-0018,Customer replied,2025-05-16 01:36,High,Chat
+T-0018,Agent replied,2025-05-16 04:24,High,Chat
+T-0018,Solved,2025-05-16 07:07,High,Chat
+T-0019,Opened,2025-03-17 13:27,High,Web form
+T-0019,Assigned,2025-03-17 15:00,High,Web form
+T-0019,Agent replied,2025-03-17 16:23,High,Web form
+T-0019,Solved,2025-03-18 04:06,High,Web form
+T-0020,Opened,2025-06-08 06:18,Low,Email
+T-0020,Assigned,2025-06-08 08:00,Low,Email
+T-0020,Agent replied,2025-06-08 14:06,Low,Email
+T-0020,Solved,2025-06-11 14:22,Low,Email
+T-0021,Opened,2025-02-04 16:44,Low,Email
+T-0021,Assigned,2025-02-04 21:16,Low,Email
+T-0021,Agent replied,2025-02-05 12:59,Low,Email
+T-0021,Solved,2025-02-06 20:25,Low,Email
+T-0022,Opened,2025-05-03 15:33,Normal,Chat
+T-0022,Assigned,2025-05-03 15:44,Normal,Chat
+T-0022,Agent replied,2025-05-03 19:14,Normal,Chat
+T-0022,Solved,2025-05-06 01:19,Normal,Chat
+T-0023,Opened,2025-04-12 06:30,Normal,Web form
+T-0023,Assigned,2025-04-12 08:34,Normal,Web form
+T-0023,Agent replied,2025-04-12 13:16,Normal,Web form
+T-0024,Opened,2025-02-09 11:48,Normal,Web form
+T-0024,Assigned,2025-02-09 15:01,Normal,Web form
+T-0024,Agent replied,2025-02-09 17:19,Normal,Web form
+T-0024,Solved,2025-02-11 07:00,Normal,Web form
+T-0025,Opened,2025-06-11 17:28,Normal,Web form
+T-0025,Assigned,2025-06-11 19:36,Normal,Web form
+T-0025,Agent replied,2025-06-12 06:16,Normal,Web form
+T-0026,Opened,2025-01-23 06:28,Normal,Email
+T-0026,Assigned,2025-01-23 09:46,Normal,Email
+T-0026,Agent replied,2025-01-23 12:48,Normal,Email
+T-0026,Solved,2025-01-24 01:32,Normal,Email
+T-0027,Opened,2025-05-22 23:31,Low,Chat
+T-0027,Assigned,2025-05-22 23:52,Low,Chat
+T-0027,Agent replied,2025-05-23 16:08,Low,Chat
+T-0027,Solved,2025-05-25 03:13,Low,Chat
+T-0028,Opened,2025-02-18 12:37,Normal,Email
+T-0028,Assigned,2025-02-18 15:35,Normal,Email
+T-0028,Agent replied,2025-02-18 17:21,Normal,Email
+T-0028,Customer replied,2025-02-19 06:51,Normal,Email
+T-0028,Agent replied,2025-02-19 17:19,Normal,Email
+T-0028,Solved,2025-02-21 02:44,Normal,Email
+T-0029,Opened,2025-02-16 21:14,Normal,Email
+T-0029,Assigned,2025-02-16 23:37,Normal,Email
+T-0029,Agent replied,2025-02-17 05:00,Normal,Email
+T-0029,Customer replied,2025-02-21 17:04,Normal,Email
+T-0029,Agent replied,2025-02-22 03:12,Normal,Email
+T-0029,Customer replied,2025-02-22 19:02,Normal,Email
+T-0029,Agent replied,2025-02-23 06:24,Normal,Email
+T-0029,Solved,2025-02-24 08:55,Normal,Email
+T-0030,Opened,2025-03-26 17:44,Normal,Email
+T-0030,Assigned,2025-03-26 20:35,Normal,Email
+T-0030,Agent replied,2025-03-27 01:32,Normal,Email
+T-0030,Solved,2025-03-28 19:36,Normal,Email
+T-0031,Opened,2025-04-01 12:11,Low,Web form
+T-0031,Assigned,2025-04-01 19:24,Low,Web form
+T-0031,Agent replied,2025-04-02 09:04,Low,Web form
+T-0032,Opened,2025-06-25 19:42,Low,Email
+T-0032,Assigned,2025-06-26 15:14,Low,Email
+T-0032,Agent replied,2025-06-27 01:01,Low,Email
+T-0032,Customer replied,2025-06-28 03:21,Low,Email
+T-0032,Agent replied,2025-06-29 13:25,Low,Email
+T-0032,Customer replied,2025-06-30 08:37,Low,Email
+T-0032,Agent replied,2025-07-01 03:43,Low,Email
+T-0032,Customer replied,2025-07-01 21:29,Low,Email
+T-0032,Agent replied,2025-07-02 13:56,Low,Email
+T-0032,Solved,2025-07-04 03:22,Low,Email
+T-0033,Opened,2025-03-21 16:47,Normal,Email
+T-0033,Assigned,2025-03-21 20:03,Normal,Email
+T-0033,Agent replied,2025-03-22 04:34,Normal,Email
+T-0033,Customer replied,2025-03-23 04:05,Normal,Email
+T-0033,Agent replied,2025-03-23 09:04,Normal,Email
+T-0033,Solved,2025-03-24 14:43,Normal,Email
+T-0034,Opened,2025-01-03 16:49,Normal,Email
+T-0034,Assigned,2025-01-03 19:15,Normal,Email
+T-0034,Agent replied,2025-01-03 22:54,Normal,Email
+T-0034,Solved,2025-01-05 00:25,Normal,Email
+T-0035,Opened,2025-05-11 18:26,Normal,Email
+T-0035,Assigned,2025-05-11 20:16,Normal,Email
+T-0035,Agent replied,2025-05-11 23:42,Normal,Email
+T-0035,Solved,2025-05-12 23:08,Normal,Email
+T-0036,Opened,2025-06-29 17:10,Normal,Chat
+T-0036,Assigned,2025-06-29 17:20,Normal,Chat
+T-0036,Agent replied,2025-06-29 21:22,Normal,Chat
+T-0036,Customer replied,2025-07-01 12:53,Normal,Chat
+T-0036,Agent replied,2025-07-01 15:56,Normal,Chat
+T-0037,Opened,2025-06-09 13:57,Normal,Email
+T-0037,Assigned,2025-06-09 15:55,Normal,Email
+T-0037,Agent replied,2025-06-09 20:41,Normal,Email
+T-0037,Solved,2025-06-11 03:08,Normal,Email
+T-0037,Reopened,2025-06-13 01:07,Normal,Email
+T-0037,Agent replied,2025-06-13 06:47,Normal,Email
+T-0037,Solved,2025-06-13 15:40,Normal,Email
+T-0038,Opened,2025-05-04 02:50,High,Email
+T-0038,Assigned,2025-05-04 03:33,High,Email
+T-0038,Escalated,2025-05-04 03:48,High,Email
+T-0038,Agent replied,2025-05-04 07:26,High,Email
+T-0038,Solved,2025-05-05 02:28,High,Email
+T-0038,Reopened,2025-05-06 15:31,High,Email
+T-0038,Agent replied,2025-05-06 17:25,High,Email
+T-0038,Solved,2025-05-07 00:15,High,Email
+T-0039,Opened,2025-02-14 09:30,Normal,Email
+T-0039,Assigned,2025-02-14 18:49,Normal,Email
+T-0039,Agent replied,2025-02-14 23:17,Normal,Email
+T-0039,Solved,2025-02-15 12:06,Normal,Email
+T-0040,Opened,2025-05-23 01:38,Low,Email
+T-0040,Assigned,2025-05-23 03:22,Low,Email
+T-0040,Agent replied,2025-05-23 22:38,Low,Email
+T-0040,Solved,2025-05-27 14:53,Low,Email
+T-0041,Opened,2025-05-27 08:49,Normal,Web form
+T-0041,Assigned,2025-05-27 12:06,Normal,Web form
+T-0041,Agent replied,2025-05-27 15:08,Normal,Web form
+T-0041,Solved,2025-05-28 18:26,Normal,Web form
+T-0042,Opened,2025-03-11 04:28,Low,Web form
+T-0042,Assigned,2025-03-11 10:02,Low,Web form
+T-0042,Agent replied,2025-03-12 14:15,Low,Web form
+T-0042,Solved,2025-03-13 00:37,Low,Web form
+T-0043,Opened,2025-03-24 14:16,Normal,Email
+T-0043,Assigned,2025-03-24 17:25,Normal,Email
+T-0043,Agent replied,2025-03-24 22:41,Normal,Email
+T-0043,Solved,2025-03-25 19:11,Normal,Email
+T-0044,Opened,2025-05-09 06:58,Normal,Chat
+T-0044,Assigned,2025-05-09 07:03,Normal,Chat
+T-0044,Agent replied,2025-05-09 09:59,Normal,Chat
+T-0044,Solved,2025-05-10 06:23,Normal,Chat
+T-0045,Opened,2025-05-08 12:35,High,Email
+T-0045,Assigned,2025-05-08 13:07,High,Email
+T-0045,Agent replied,2025-05-08 15:49,High,Email
+T-0045,Customer replied,2025-05-08 21:21,High,Email
+T-0045,Agent replied,2025-05-09 00:10,High,Email
+T-0045,Solved,2025-05-09 10:54,High,Email
+T-0046,Opened,2025-05-28 20:32,Normal,Web form
+T-0046,Assigned,2025-05-29 00:21,Normal,Web form
+T-0046,Agent replied,2025-05-29 03:15,Normal,Web form
+T-0046,Solved,2025-05-29 23:01,Normal,Web form
+T-0047,Opened,2025-04-18 10:44,Normal,Email
+T-0047,Assigned,2025-04-18 13:23,Normal,Email
+T-0047,Agent replied,2025-04-18 18:04,Normal,Email
+T-0047,Solved,2025-04-19 08:54,Normal,Email
+T-0048,Opened,2025-04-11 18:19,Low,Email
+T-0048,Assigned,2025-04-12 02:10,Low,Email
+T-0048,Agent replied,2025-04-12 23:51,Low,Email
+T-0048,Solved,2025-04-20 09:04,Low,Email
+T-0049,Opened,2025-06-24 04:42,Normal,Email
+T-0049,Assigned,2025-06-24 08:17,Normal,Email
+T-0049,Agent replied,2025-06-24 20:43,Normal,Email
+T-0049,Solved,2025-06-25 12:36,Normal,Email
+T-0050,Opened,2025-01-03 06:03,Normal,Web form
+T-0050,Assigned,2025-01-03 09:58,Normal,Web form
+T-0050,Agent replied,2025-01-03 13:21,Normal,Web form
+T-0050,Customer replied,2025-01-04 08:47,Normal,Web form
+T-0050,Agent replied,2025-01-04 22:26,Normal,Web form
+T-0050,Solved,2025-01-06 08:14,Normal,Web form
+T-0051,Opened,2025-02-20 16:06,Normal,Web form
+T-0051,Assigned,2025-02-20 21:31,Normal,Web form
+T-0051,Agent replied,2025-02-20 23:45,Normal,Web form
+T-0051,Solved,2025-02-22 02:24,Normal,Web form
+T-0052,Opened,2025-04-30 12:22,Normal,Web form
+T-0052,Assigned,2025-04-30 16:41,Normal,Web form
+T-0052,Agent replied,2025-04-30 19:26,Normal,Web form
+T-0052,Solved,2025-05-02 23:50,Normal,Web form
+T-0053,Opened,2025-03-04 01:37,High,Web form
+T-0053,Assigned,2025-03-04 02:54,High,Web form
+T-0053,Escalated,2025-03-04 04:02,High,Web form
+T-0053,Agent replied,2025-03-04 06:17,High,Web form
+T-0054,Opened,2025-04-13 01:29,Normal,Phone
+T-0054,Assigned,2025-04-13 06:30,Normal,Phone
+T-0054,Agent replied,2025-04-13 11:53,Normal,Phone
+T-0054,Customer replied,2025-04-15 02:37,Normal,Phone
+T-0054,Agent replied,2025-04-15 07:29,Normal,Phone
+T-0054,Customer replied,2025-04-16 04:00,Normal,Phone
+T-0054,Agent replied,2025-04-16 13:16,Normal,Phone
+T-0054,Solved,2025-04-17 05:27,Normal,Phone
+T-0055,Opened,2025-06-12 18:00,High,Web form
+T-0055,Assigned,2025-06-12 19:50,High,Web form
+T-0055,Agent replied,2025-06-12 21:45,High,Web form
+T-0055,Solved,2025-06-13 06:29,High,Web form
+T-0056,Opened,2025-05-11 15:28,High,Chat
+T-0056,Assigned,2025-05-11 15:32,High,Chat
+T-0056,Agent replied,2025-05-11 17:40,High,Chat
+T-0056,Solved,2025-05-12 00:55,High,Chat
+T-0057,Opened,2025-03-22 15:14,High,Chat
+T-0057,Assigned,2025-03-22 15:17,High,Chat
+T-0057,Agent replied,2025-03-22 16:47,High,Chat
+T-0057,Customer replied,2025-03-22 20:37,High,Chat
+T-0057,Agent replied,2025-03-23 03:46,High,Chat
+T-0057,Solved,2025-03-23 06:55,High,Chat
+T-0058,Opened,2025-06-13 04:58,High,Email
+T-0058,Assigned,2025-06-13 05:56,High,Email
+T-0058,Escalated,2025-06-13 06:22,High,Email
+T-0058,Agent replied,2025-06-13 08:55,High,Email
+T-0058,Customer replied,2025-06-14 03:48,High,Email
+T-0058,Agent replied,2025-06-14 05:09,High,Email
+T-0058,Solved,2025-06-14 10:38,High,Email
+T-0059,Opened,2025-02-13 18:38,Low,Email
+T-0059,Assigned,2025-02-14 00:21,Low,Email
+T-0059,Agent replied,2025-02-15 00:38,Low,Email
+T-0059,Solved,2025-02-21 06:15,Low,Email
+T-0060,Opened,2025-03-22 18:31,Low,Web form
+T-0060,Assigned,2025-03-22 20:28,Low,Web form
+T-0060,Agent replied,2025-03-23 08:13,Low,Web form
+T-0060,Solved,2025-03-23 20:26,Low,Web form
+T-0061,Opened,2025-05-28 02:21,Low,Email
+T-0061,Assigned,2025-05-28 07:54,Low,Email
+T-0061,Agent replied,2025-05-28 20:37,Low,Email
+T-0061,Customer replied,2025-05-29 14:26,Low,Email
+T-0061,Agent replied,2025-05-30 00:23,Low,Email
+T-0061,Solved,2025-06-02 01:53,Low,Email
+T-0062,Opened,2025-02-22 05:50,Normal,Chat
+T-0062,Assigned,2025-02-22 06:28,Normal,Chat
+T-0062,Agent replied,2025-02-22 13:27,Normal,Chat
+T-0062,Customer replied,2025-02-23 16:42,Normal,Chat
+T-0062,Agent replied,2025-02-23 23:20,Normal,Chat
+T-0062,Customer replied,2025-02-24 18:33,Normal,Chat
+T-0062,Agent replied,2025-02-25 00:37,Normal,Chat
+T-0062,Customer replied,2025-02-25 06:47,Normal,Chat
+T-0062,Agent replied,2025-02-25 12:29,Normal,Chat
+T-0062,Customer replied,2025-02-26 06:01,Normal,Chat
+T-0062,Agent replied,2025-02-26 13:17,Normal,Chat
+T-0062,Solved,2025-02-27 22:55,Normal,Chat
+T-0063,Opened,2025-06-26 21:17,Normal,Email
+T-0063,Assigned,2025-06-27 01:14,Normal,Email
+T-0063,Agent replied,2025-06-27 02:56,Normal,Email
+T-0063,Solved,2025-06-28 13:36,Normal,Email
+T-0064,Opened,2025-04-16 01:01,High,Email
+T-0064,Assigned,2025-04-16 02:34,High,Email
+T-0064,Agent replied,2025-04-16 03:59,High,Email
+T-0064,Solved,2025-04-16 07:43,High,Email
+T-0065,Opened,2025-05-01 14:49,Normal,Email
+T-0065,Assigned,2025-05-01 18:13,Normal,Email
+T-0065,Agent replied,2025-05-02 07:42,Normal,Email
+T-0065,Solved,2025-05-02 23:20,Normal,Email
+T-0066,Opened,2025-05-25 09:51,Normal,Email
+T-0066,Assigned,2025-05-25 15:12,Normal,Email
+T-0066,Agent replied,2025-05-25 17:44,Normal,Email
+T-0066,Customer replied,2025-05-26 20:08,Normal,Email
+T-0066,Agent replied,2025-05-27 04:16,Normal,Email
+T-0066,Customer replied,2025-05-27 16:29,Normal,Email
+T-0066,Escalated,2025-05-27 20:14,Normal,Email
+T-0066,Agent replied,2025-05-28 04:00,Normal,Email
+T-0066,Customer replied,2025-05-30 17:20,Normal,Email
+T-0066,Agent replied,2025-05-31 13:22,Normal,Email
+T-0066,Solved,2025-06-02 04:09,Normal,Email
+T-0067,Opened,2025-05-16 10:58,Normal,Chat
+T-0067,Assigned,2025-05-16 11:12,Normal,Chat
+T-0067,Escalated,2025-05-16 12:31,Normal,Chat
+T-0067,Agent replied,2025-05-16 17:28,Normal,Chat
+T-0067,Customer replied,2025-05-17 12:59,Normal,Chat
+T-0067,Agent replied,2025-05-18 00:55,Normal,Chat
+T-0067,Solved,2025-05-20 06:57,Normal,Chat
+T-0068,Opened,2025-06-19 04:26,Normal,Email
+T-0068,Assigned,2025-06-19 13:52,Normal,Email
+T-0068,Agent replied,2025-06-19 18:30,Normal,Email
+T-0068,Customer replied,2025-06-20 01:54,Normal,Email
+T-0068,Agent replied,2025-06-20 09:51,Normal,Email
+T-0068,Solved,2025-06-21 06:36,Normal,Email
+T-0069,Opened,2025-03-28 09:00,Normal,Web form
+T-0069,Assigned,2025-03-28 11:12,Normal,Web form
+T-0069,Agent replied,2025-03-28 15:36,Normal,Web form
+T-0069,Solved,2025-03-29 05:37,Normal,Web form
+T-0070,Opened,2025-02-17 01:08,High,Phone
+T-0070,Assigned,2025-02-17 02:34,High,Phone
+T-0070,Agent replied,2025-02-17 05:35,High,Phone
+T-0070,Solved,2025-02-17 18:22,High,Phone
+T-0071,Opened,2025-04-13 19:59,Low,Email
+T-0071,Assigned,2025-04-13 23:07,Low,Email
+T-0071,Agent replied,2025-04-15 04:38,Low,Email
+T-0071,Customer replied,2025-04-15 10:19,Low,Email
+T-0071,Agent replied,2025-04-15 15:59,Low,Email
+T-0071,Customer replied,2025-04-15 20:36,Low,Email
+T-0071,Agent replied,2025-04-16 02:45,Low,Email
+T-0071,Solved,2025-04-16 18:10,Low,Email
+T-0072,Opened,2025-03-16 09:57,Low,Email
+T-0072,Assigned,2025-03-16 16:04,Low,Email
+T-0072,Agent replied,2025-03-17 00:16,Low,Email
+T-0072,Customer replied,2025-03-17 19:09,Low,Email
+T-0072,Agent replied,2025-03-17 20:33,Low,Email
+T-0072,Solved,2025-03-20 07:46,Low,Email
+T-0073,Opened,2025-04-12 20:41,Normal,Web form
+T-0073,Assigned,2025-04-12 22:47,Normal,Web form
+T-0073,Agent replied,2025-04-13 07:21,Normal,Web form
+T-0073,Solved,2025-04-13 16:11,Normal,Web form
+T-0074,Opened,2025-06-28 05:02,Normal,Email
+T-0074,Assigned,2025-06-28 15:50,Normal,Email
+T-0074,Agent replied,2025-06-28 17:13,Normal,Email
+T-0074,Solved,2025-06-29 09:26,Normal,Email
+T-0075,Opened,2025-06-11 14:28,Low,Chat
+T-0075,Closed unanswered,2025-06-19 12:24,Low,Chat
+T-0076,Opened,2025-03-11 22:52,High,Web form
+T-0076,Assigned,2025-03-12 00:12,High,Web form
+T-0076,Agent replied,2025-03-12 01:59,High,Web form
+T-0076,Solved,2025-03-12 09:17,High,Web form
+T-0077,Opened,2025-01-14 03:28,High,Email
+T-0077,Assigned,2025-01-14 09:27,High,Email
+T-0077,Agent replied,2025-01-14 11:03,High,Email
+T-0077,Solved,2025-01-14 23:16,High,Email
+T-0078,Opened,2025-02-17 07:02,Low,Email
+T-0078,Assigned,2025-02-17 11:56,Low,Email
+T-0078,Agent replied,2025-02-18 01:42,Low,Email
+T-0078,Solved,2025-02-19 02:45,Low,Email
+T-0079,Opened,2025-05-27 07:00,Normal,Web form
+T-0079,Assigned,2025-05-27 08:33,Normal,Web form
+T-0079,Agent replied,2025-05-27 10:09,Normal,Web form
+T-0079,Customer replied,2025-05-28 02:32,Normal,Web form
+T-0079,Agent replied,2025-05-28 23:56,Normal,Web form
+T-0079,Solved,2025-05-29 08:46,Normal,Web form
+T-0080,Opened,2025-04-18 12:40,Low,Web form
+T-0080,Assigned,2025-04-18 20:56,Low,Web form
+T-0080,Agent replied,2025-04-19 09:24,Low,Web form
+T-0080,Solved,2025-04-21 05:29,Low,Web form
+T-0081,Opened,2025-01-12 05:32,Normal,Chat
+T-0081,Assigned,2025-01-12 05:36,Normal,Chat
+T-0081,Agent replied,2025-01-12 09:28,Normal,Chat
+T-0081,Solved,2025-01-13 23:12,Normal,Chat
+T-0082,Opened,2025-04-13 06:32,Normal,Email
+T-0082,Assigned,2025-04-13 08:25,Normal,Email
+T-0082,Agent replied,2025-04-13 14:41,Normal,Email
+T-0082,Customer replied,2025-04-14 04:33,Normal,Email
+T-0082,Agent replied,2025-04-14 18:40,Normal,Email
+T-0083,Opened,2025-06-09 01:39,Normal,Web form
+T-0083,Assigned,2025-06-09 02:41,Normal,Web form
+T-0083,Agent replied,2025-06-09 06:47,Normal,Web form
+T-0083,Customer replied,2025-06-10 01:09,Normal,Web form
+T-0083,Agent replied,2025-06-10 03:08,Normal,Web form
+T-0083,Customer replied,2025-06-10 22:53,Normal,Web form
+T-0083,Agent replied,2025-06-11 03:28,Normal,Web form
+T-0083,Customer replied,2025-06-12 04:12,Normal,Web form
+T-0083,Agent replied,2025-06-13 17:45,Normal,Web form
+T-0083,Solved,2025-06-15 04:31,Normal,Web form
+T-0084,Opened,2025-05-08 03:13,Normal,Email
+T-0084,Assigned,2025-05-08 06:34,Normal,Email
+T-0084,Agent replied,2025-05-08 22:08,Normal,Email
+T-0084,Solved,2025-05-10 01:43,Normal,Email
+T-0085,Opened,2025-04-15 16:14,Low,Email
+T-0085,Assigned,2025-04-16 03:20,Low,Email
+T-0085,Agent replied,2025-04-16 13:23,Low,Email
+T-0085,Solved,2025-04-18 17:55,Low,Email
+T-0085,Reopened,2025-04-21 03:43,Low,Email
+T-0085,Agent replied,2025-04-21 21:14,Low,Email
+T-0085,Solved,2025-04-23 10:44,Low,Email
+T-0086,Opened,2025-04-03 03:55,Low,Chat
+T-0086,Assigned,2025-04-03 04:19,Low,Chat
+T-0086,Agent replied,2025-04-03 22:09,Low,Chat
+T-0086,Customer replied,2025-04-04 11:38,Low,Chat
+T-0086,Agent replied,2025-04-04 20:23,Low,Chat
+T-0086,Customer replied,2025-04-06 08:05,Low,Chat
+T-0086,Agent replied,2025-04-08 20:42,Low,Chat
+T-0086,Solved,2025-04-13 21:09,Low,Chat
+T-0087,Opened,2025-05-10 22:17,Normal,Chat
+T-0087,Assigned,2025-05-10 22:40,Normal,Chat
+T-0087,Agent replied,2025-05-11 05:41,Normal,Chat
+T-0087,Customer replied,2025-05-12 16:47,Normal,Chat
+T-0087,Agent replied,2025-05-12 20:20,Normal,Chat
+T-0087,Solved,2025-05-16 11:29,Normal,Chat
+T-0087,Reopened,2025-05-17 23:00,Normal,Chat
+T-0087,Agent replied,2025-05-18 00:10,Normal,Chat
+T-0087,Solved,2025-05-19 16:11,Normal,Chat
+T-0088,Opened,2025-05-19 10:05,Normal,Web form
+T-0088,Closed unanswered,2025-05-22 12:54,Normal,Web form
+T-0089,Opened,2025-01-12 06:40,Normal,Web form
+T-0089,Assigned,2025-01-12 10:32,Normal,Web form
+T-0089,Agent replied,2025-01-12 14:43,Normal,Web form
+T-0089,Customer replied,2025-01-14 13:58,Normal,Web form
+T-0089,Agent replied,2025-01-15 00:20,Normal,Web form
+T-0089,Solved,2025-01-15 15:46,Normal,Web form
+T-0089,Reopened,2025-01-18 06:26,Normal,Web form
+T-0089,Agent replied,2025-01-18 14:50,Normal,Web form
+T-0089,Solved,2025-01-20 01:33,Normal,Web form
+T-0090,Opened,2025-06-18 03:42,Normal,Chat
+T-0090,Assigned,2025-06-18 03:52,Normal,Chat
+T-0090,Agent replied,2025-06-18 11:28,Normal,Chat
+T-0090,Solved,2025-06-19 05:31,Normal,Chat
+T-0091,Opened,2025-02-01 02:43,Normal,Email
+T-0091,Assigned,2025-02-01 11:04,Normal,Email
+T-0091,Agent replied,2025-02-01 18:35,Normal,Email
+T-0091,Customer replied,2025-02-02 16:24,Normal,Email
+T-0091,Agent replied,2025-02-03 03:59,Normal,Email
+T-0091,Customer replied,2025-02-03 15:14,Normal,Email
+T-0091,Agent replied,2025-02-03 18:37,Normal,Email
+T-0091,Customer replied,2025-02-04 08:30,Normal,Email
+T-0091,Agent replied,2025-02-04 14:43,Normal,Email
+T-0092,Opened,2025-01-21 15:24,High,Email
+T-0092,Assigned,2025-01-21 16:50,High,Email
+T-0092,Agent replied,2025-01-21 18:46,High,Email
+T-0092,Customer replied,2025-01-22 15:48,High,Email
+T-0092,Agent replied,2025-01-22 18:44,High,Email
+T-0092,Customer replied,2025-01-23 04:10,High,Email
+T-0092,Agent replied,2025-01-23 08:40,High,Email
+T-0092,Solved,2025-01-24 02:14,High,Email
+T-0093,Opened,2025-01-20 08:51,Low,Web form
+T-0093,Assigned,2025-01-20 16:35,Low,Web form
+T-0093,Agent replied,2025-01-20 22:33,Low,Web form
+T-0093,Customer replied,2025-01-21 10:22,Low,Web form
+T-0093,Agent replied,2025-01-21 17:26,Low,Web form
+T-0093,Solved,2025-01-23 16:55,Low,Web form
+T-0094,Opened,2025-01-22 20:05,Normal,Chat
+T-0094,Assigned,2025-01-22 20:10,Normal,Chat
+T-0094,Agent replied,2025-01-23 01:34,Normal,Chat
+T-0094,Customer replied,2025-01-23 23:57,Normal,Chat
+T-0094,Escalated,2025-01-24 03:46,Normal,Chat
+T-0094,Agent replied,2025-01-24 08:11,Normal,Chat
+T-0094,Solved,2025-01-26 16:01,Normal,Chat
+T-0094,Reopened,2025-01-30 10:36,Normal,Chat
+T-0094,Agent replied,2025-01-30 19:09,Normal,Chat
+T-0094,Solved,2025-01-31 07:17,Normal,Chat
+T-0095,Opened,2025-04-23 11:57,High,Email
+T-0095,Assigned,2025-04-23 12:58,High,Email
+T-0095,Agent replied,2025-04-23 14:02,High,Email
+T-0095,Solved,2025-04-24 01:10,High,Email
+T-0096,Opened,2025-02-20 13:06,Normal,Email
+T-0096,Assigned,2025-02-20 15:15,Normal,Email
+T-0096,Agent replied,2025-02-20 22:51,Normal,Email
+T-0096,Solved,2025-02-22 17:47,Normal,Email
+T-0097,Opened,2025-06-29 23:21,High,Email
+T-0097,Assigned,2025-06-30 01:07,High,Email
+T-0097,Agent replied,2025-06-30 03:54,High,Email
+T-0097,Solved,2025-06-30 15:37,High,Email
+T-0098,Opened,2025-04-23 06:39,Normal,Email
+T-0098,Assigned,2025-04-23 08:36,Normal,Email
+T-0098,Agent replied,2025-04-23 19:25,Normal,Email
+T-0099,Opened,2025-06-19 07:37,Normal,Web form
+T-0099,Assigned,2025-06-19 09:14,Normal,Web form
+T-0099,Agent replied,2025-06-19 14:43,Normal,Web form
+T-0100,Opened,2025-05-03 13:22,Normal,Web form
+T-0100,Assigned,2025-05-03 19:31,Normal,Web form
+T-0100,Escalated,2025-05-03 21:36,Normal,Web form
+T-0100,Agent replied,2025-05-04 07:15,Normal,Web form
+T-0100,Customer replied,2025-05-05 09:46,Normal,Web form
+T-0100,Agent replied,2025-05-06 07:28,Normal,Web form
+T-0100,Customer replied,2025-05-06 19:56,Normal,Web form
+T-0100,Agent replied,2025-05-07 05:03,Normal,Web form
+T-0100,Customer replied,2025-05-07 23:11,Normal,Web form
+T-0100,Escalated,2025-05-08 10:05,Normal,Web form
+T-0100,Agent replied,2025-05-08 13:14,Normal,Web form
+T-0100,Solved,2025-05-11 01:57,Normal,Web form
+T-0101,Opened,2025-06-15 09:43,Normal,Chat
+T-0101,Assigned,2025-06-15 10:02,Normal,Chat
+T-0101,Agent replied,2025-06-15 13:53,Normal,Chat
+T-0102,Opened,2025-01-21 08:50,Normal,Chat
+T-0102,Assigned,2025-01-21 08:53,Normal,Chat
+T-0102,Agent replied,2025-01-21 10:31,Normal,Chat
+T-0102,Solved,2025-01-22 02:22,Normal,Chat
+T-0103,Opened,2025-03-13 02:07,High,Email
+T-0103,Assigned,2025-03-13 03:23,High,Email
+T-0103,Agent replied,2025-03-13 05:49,High,Email
+T-0103,Customer replied,2025-03-14 04:53,High,Email
+T-0103,Escalated,2025-03-14 06:06,High,Email
+T-0103,Agent replied,2025-03-14 08:42,High,Email
+T-0103,Customer replied,2025-03-14 22:16,High,Email
+T-0103,Agent replied,2025-03-14 23:49,High,Email
+T-0103,Customer replied,2025-03-15 16:53,High,Email
+T-0103,Agent replied,2025-03-15 19:14,High,Email
+T-0103,Customer replied,2025-03-16 19:29,High,Email
+T-0103,Escalated,2025-03-16 20:26,High,Email
+T-0103,Agent replied,2025-03-16 23:31,High,Email
+T-0103,Solved,2025-03-17 16:00,High,Email
+T-0104,Opened,2025-05-23 09:02,Low,Web form
+T-0104,Assigned,2025-05-23 15:24,Low,Web form
+T-0104,Escalated,2025-05-23 20:10,Low,Web form
+T-0104,Agent replied,2025-05-24 13:31,Low,Web form
+T-0105,Opened,2025-01-03 23:07,Low,Phone
+T-0105,Assigned,2025-01-04 07:53,Low,Phone
+T-0105,Agent replied,2025-01-04 14:59,Low,Phone
+T-0105,Solved,2025-01-07 05:59,Low,Phone
+T-0106,Opened,2025-03-29 03:02,High,Email
+T-0106,Assigned,2025-03-29 03:45,High,Email
+T-0106,Escalated,2025-03-29 04:43,High,Email
+T-0106,Agent replied,2025-03-29 05:52,High,Email
+T-0106,Customer replied,2025-03-29 16:16,High,Email
+T-0106,Agent replied,2025-03-29 17:27,High,Email
+T-0106,Solved,2025-03-30 03:07,High,Email
+T-0107,Opened,2025-06-22 15:21,Normal,Email
+T-0107,Assigned,2025-06-23 01:27,Normal,Email
+T-0107,Agent replied,2025-06-23 04:26,Normal,Email
+T-0107,Customer replied,2025-06-24 11:24,Normal,Email
+T-0107,Agent replied,2025-06-24 17:29,Normal,Email
+T-0107,Customer replied,2025-06-26 13:32,Normal,Email
+T-0107,Agent replied,2025-06-26 21:22,Normal,Email
+T-0107,Solved,2025-06-27 21:50,Normal,Email
+T-0108,Opened,2025-01-30 11:16,Normal,Web form
+T-0108,Assigned,2025-01-30 15:00,Normal,Web form
+T-0108,Agent replied,2025-01-30 22:36,Normal,Web form
+T-0108,Solved,2025-01-31 22:10,Normal,Web form
+T-0109,Opened,2025-06-03 23:02,Normal,Email
+T-0109,Assigned,2025-06-04 02:06,Normal,Email
+T-0109,Agent replied,2025-06-04 10:26,Normal,Email
+T-0109,Solved,2025-06-06 06:09,Normal,Email
+T-0110,Opened,2025-03-16 11:09,High,Email
+T-0110,Closed unanswered,2025-03-22 22:50,High,Email
+T-0111,Opened,2025-05-30 19:16,Low,Email
+T-0111,Assigned,2025-05-30 22:15,Low,Email
+T-0111,Agent replied,2025-05-31 06:35,Low,Email
+T-0111,Solved,2025-06-02 23:14,Low,Email
+T-0112,Opened,2025-06-09 22:16,High,Email
+T-0112,Assigned,2025-06-09 23:51,High,Email
+T-0112,Agent replied,2025-06-10 01:22,High,Email
+T-0112,Solved,2025-06-10 04:38,High,Email
+T-0113,Opened,2025-06-03 06:47,Normal,Email
+T-0113,Assigned,2025-06-03 08:46,Normal,Email
+T-0113,Agent replied,2025-06-03 09:52,Normal,Email
+T-0113,Customer replied,2025-06-04 03:20,Normal,Email
+T-0113,Agent replied,2025-06-04 09:53,Normal,Email
+T-0113,Solved,2025-06-04 22:13,Normal,Email
+T-0114,Opened,2025-03-21 22:41,Normal,Email
+T-0114,Assigned,2025-03-22 02:24,Normal,Email
+T-0114,Agent replied,2025-03-22 06:22,Normal,Email
+T-0114,Customer replied,2025-03-23 13:20,Normal,Email
+T-0114,Agent replied,2025-03-23 19:41,Normal,Email
+T-0114,Customer replied,2025-03-25 01:21,Normal,Email
+T-0114,Escalated,2025-03-25 06:38,Normal,Email
+T-0114,Agent replied,2025-03-25 13:16,Normal,Email
+T-0114,Solved,2025-03-28 04:07,Normal,Email
+T-0115,Opened,2025-04-21 05:18,Normal,Web form
+T-0115,Assigned,2025-04-21 08:26,Normal,Web form
+T-0115,Agent replied,2025-04-21 17:37,Normal,Web form
+T-0115,Solved,2025-04-23 06:31,Normal,Web form
+T-0116,Opened,2025-02-13 15:51,Normal,Phone
+T-0116,Assigned,2025-02-13 19:04,Normal,Phone
+T-0116,Agent replied,2025-02-13 20:47,Normal,Phone
+T-0116,Customer replied,2025-02-14 23:18,Normal,Phone
+T-0116,Agent replied,2025-02-15 05:50,Normal,Phone
+T-0116,Solved,2025-02-15 13:06,Normal,Phone
+T-0117,Opened,2025-04-25 17:17,Normal,Web form
+T-0117,Assigned,2025-04-25 19:50,Normal,Web form
+T-0117,Agent replied,2025-04-26 04:49,Normal,Web form
+T-0117,Solved,2025-04-27 13:41,Normal,Web form
+T-0118,Opened,2025-03-23 22:58,High,Chat
+T-0118,Assigned,2025-03-23 23:00,High,Chat
+T-0118,Agent replied,2025-03-24 01:15,High,Chat
+T-0118,Customer replied,2025-03-25 02:32,High,Chat
+T-0118,Agent replied,2025-03-25 08:36,High,Chat
+T-0119,Opened,2025-02-11 07:32,Normal,Email
+T-0119,Assigned,2025-02-11 10:18,Normal,Email
+T-0119,Agent replied,2025-02-11 14:32,Normal,Email
+T-0119,Solved,2025-02-13 08:02,Normal,Email
+T-0120,Opened,2025-02-27 09:03,Normal,Email
+T-0120,Assigned,2025-02-27 10:53,Normal,Email
+T-0120,Agent replied,2025-02-27 18:43,Normal,Email
+T-0120,Solved,2025-02-28 20:46,Normal,Email
+T-0121,Opened,2025-06-11 13:29,Low,Email
+T-0121,Assigned,2025-06-11 18:15,Low,Email
+T-0121,Agent replied,2025-06-12 00:40,Low,Email
+T-0121,Solved,2025-06-14 08:36,Low,Email
+T-0122,Opened,2025-05-07 13:13,Normal,Email
+T-0122,Assigned,2025-05-08 01:24,Normal,Email
+T-0122,Agent replied,2025-05-08 11:55,Normal,Email
+T-0122,Solved,2025-05-10 03:16,Normal,Email
+T-0123,Opened,2025-03-21 20:30,Normal,Web form
+T-0123,Assigned,2025-03-22 00:47,Normal,Web form
+T-0123,Agent replied,2025-03-22 05:49,Normal,Web form
+T-0123,Solved,2025-03-23 12:12,Normal,Web form
+T-0124,Opened,2025-03-13 03:41,Low,Email
+T-0124,Assigned,2025-03-13 06:17,Low,Email
+T-0124,Agent replied,2025-03-13 12:04,Low,Email
+T-0124,Customer replied,2025-03-14 11:55,Low,Email
+T-0124,Agent replied,2025-03-15 03:07,Low,Email
+T-0124,Solved,2025-03-17 10:54,Low,Email
+T-0125,Opened,2025-05-25 06:14,Normal,Web form
+T-0125,Assigned,2025-05-25 11:55,Normal,Web form
+T-0125,Agent replied,2025-05-25 17:58,Normal,Web form
+T-0125,Solved,2025-05-26 04:21,Normal,Web form
+T-0126,Opened,2025-03-29 20:47,Normal,Email
+T-0126,Assigned,2025-03-29 22:25,Normal,Email
+T-0126,Agent replied,2025-03-30 00:24,Normal,Email
+T-0127,Opened,2025-03-05 01:49,Low,Email
+T-0127,Assigned,2025-03-05 07:05,Low,Email
+T-0127,Agent replied,2025-03-06 20:24,Low,Email
+T-0127,Customer replied,2025-03-08 11:45,Low,Email
+T-0127,Escalated,2025-03-08 15:25,Low,Email
+T-0127,Agent replied,2025-03-09 20:54,Low,Email
+T-0127,Solved,2025-03-11 02:01,Low,Email
+T-0128,Opened,2025-03-18 15:28,High,Web form
+T-0128,Assigned,2025-03-18 16:36,High,Web form
+T-0128,Agent replied,2025-03-18 18:03,High,Web form
+T-0128,Solved,2025-03-19 07:09,High,Web form
+T-0129,Opened,2025-01-14 21:35,Normal,Email
+T-0129,Assigned,2025-01-15 00:25,Normal,Email
+T-0129,Agent replied,2025-01-15 05:17,Normal,Email
+T-0129,Solved,2025-01-15 22:51,Normal,Email
+T-0130,Opened,2025-04-06 11:31,High,Web form
+T-0130,Assigned,2025-04-06 12:30,High,Web form
+T-0130,Agent replied,2025-04-06 14:07,High,Web form
+T-0130,Solved,2025-04-06 23:25,High,Web form
+T-0131,Opened,2025-06-04 17:39,Normal,Phone
+T-0131,Assigned,2025-06-04 20:14,Normal,Phone
+T-0131,Agent replied,2025-06-04 21:31,Normal,Phone
+T-0131,Customer replied,2025-06-06 22:00,Normal,Phone
+T-0131,Agent replied,2025-06-07 00:31,Normal,Phone
+T-0131,Solved,2025-06-07 13:02,Normal,Phone
+T-0132,Opened,2025-04-05 11:48,Low,Chat
+T-0132,Assigned,2025-04-05 12:14,Low,Chat
+T-0132,Agent replied,2025-04-05 21:37,Low,Chat
+T-0132,Solved,2025-04-10 00:32,Low,Chat
+T-0133,Opened,2025-04-04 03:23,High,Web form
+T-0133,Assigned,2025-04-04 03:41,High,Web form
+T-0133,Agent replied,2025-04-04 05:56,High,Web form
+T-0134,Opened,2025-05-23 07:34,High,Web form
+T-0134,Assigned,2025-05-23 09:48,High,Web form
+T-0134,Agent replied,2025-05-23 10:24,High,Web form
+T-0134,Customer replied,2025-05-23 14:33,High,Web form
+T-0134,Agent replied,2025-05-23 15:52,High,Web form
+T-0134,Solved,2025-05-23 23:40,High,Web form
+T-0135,Opened,2025-01-10 19:27,Normal,Email
+T-0135,Assigned,2025-01-10 22:49,Normal,Email
+T-0135,Escalated,2025-01-11 00:45,Normal,Email
+T-0135,Agent replied,2025-01-11 02:27,Normal,Email
+T-0135,Customer replied,2025-01-11 12:35,Normal,Email
+T-0135,Agent replied,2025-01-11 15:56,Normal,Email
+T-0135,Solved,2025-01-14 04:16,Normal,Email
+T-0136,Opened,2025-05-29 20:35,Normal,Email
+T-0136,Assigned,2025-05-29 22:40,Normal,Email
+T-0136,Agent replied,2025-05-30 06:32,Normal,Email
+T-0136,Customer replied,2025-06-01 01:54,Normal,Email
+T-0136,Agent replied,2025-06-01 21:19,Normal,Email
+T-0136,Customer replied,2025-06-02 17:57,Normal,Email
+T-0136,Agent replied,2025-06-03 08:46,Normal,Email
+T-0136,Customer replied,2025-06-04 08:13,Normal,Email
+T-0136,Agent replied,2025-06-04 17:57,Normal,Email
+T-0136,Solved,2025-06-05 14:48,Normal,Email
+T-0137,Opened,2025-04-18 12:32,Normal,Web form
+T-0137,Assigned,2025-04-18 15:15,Normal,Web form
+T-0137,Agent replied,2025-04-18 19:56,Normal,Web form
+T-0137,Solved,2025-04-19 09:36,Normal,Web form
+T-0138,Opened,2025-05-13 10:36,Low,Phone
+T-0138,Closed unanswered,2025-05-23 12:11,Low,Phone
+T-0139,Opened,2025-05-21 03:48,Low,Web form
+T-0139,Assigned,2025-05-21 07:19,Low,Web form
+T-0139,Agent replied,2025-05-21 15:17,Low,Web form
+T-0139,Solved,2025-05-28 14:44,Low,Web form
+T-0140,Opened,2025-04-15 13:24,Normal,Chat
+T-0140,Assigned,2025-04-15 13:31,Normal,Chat
+T-0140,Escalated,2025-04-15 15:55,Normal,Chat
+T-0140,Agent replied,2025-04-15 19:47,Normal,Chat
+T-0140,Solved,2025-04-17 16:38,Normal,Chat
+T-0141,Opened,2025-01-24 15:01,Low,Chat
+T-0141,Assigned,2025-01-24 15:28,Low,Chat
+T-0141,Agent replied,2025-01-25 01:17,Low,Chat
+T-0142,Opened,2025-06-10 02:17,Low,Phone
+T-0142,Assigned,2025-06-10 05:23,Low,Phone
+T-0142,Agent replied,2025-06-10 10:39,Low,Phone
+T-0142,Customer replied,2025-06-10 20:50,Low,Phone
+T-0142,Escalated,2025-06-11 03:53,Low,Phone
+T-0142,Agent replied,2025-06-11 21:03,Low,Phone
+T-0142,Solved,2025-06-14 07:17,Low,Phone
+T-0143,Opened,2025-06-04 07:24,Normal,Email
+T-0143,Assigned,2025-06-04 09:07,Normal,Email
+T-0143,Agent replied,2025-06-04 12:34,Normal,Email
+T-0143,Customer replied,2025-06-05 14:47,Normal,Email
+T-0143,Agent replied,2025-06-06 06:46,Normal,Email
+T-0143,Solved,2025-06-06 15:45,Normal,Email
+T-0144,Opened,2025-06-01 10:02,Low,Phone
+T-0144,Assigned,2025-06-01 13:11,Low,Phone
+T-0144,Escalated,2025-06-01 20:35,Low,Phone
+T-0144,Agent replied,2025-06-02 05:55,Low,Phone
+T-0144,Solved,2025-06-06 15:59,Low,Phone
+T-0145,Opened,2025-01-14 10:16,Normal,Web form
+T-0145,Assigned,2025-01-14 13:36,Normal,Web form
+T-0145,Agent replied,2025-01-15 00:11,Normal,Web form
+T-0145,Customer replied,2025-01-15 12:07,Normal,Web form
+T-0145,Agent replied,2025-01-15 17:03,Normal,Web form
+T-0146,Opened,2025-05-27 23:07,Normal,Chat
+T-0146,Assigned,2025-05-27 23:10,Normal,Chat
+T-0146,Agent replied,2025-05-28 07:59,Normal,Chat
+T-0146,Solved,2025-05-31 07:21,Normal,Chat
+T-0147,Opened,2025-05-23 09:36,High,Email
+T-0147,Assigned,2025-05-23 12:13,High,Email
+T-0147,Agent replied,2025-05-23 13:39,High,Email
+T-0147,Solved,2025-05-23 19:02,High,Email
+T-0148,Opened,2025-06-03 08:28,High,Chat
+T-0148,Assigned,2025-06-03 08:30,High,Chat
+T-0148,Agent replied,2025-06-03 10:53,High,Chat
+T-0148,Customer replied,2025-06-04 19:14,High,Chat
+T-0148,Agent replied,2025-06-04 20:30,High,Chat
+T-0148,Customer replied,2025-06-06 01:51,High,Chat
+T-0148,Agent replied,2025-06-06 04:20,High,Chat
+T-0148,Solved,2025-06-06 08:42,High,Chat
+T-0149,Opened,2025-01-21 05:14,Normal,Chat
+T-0149,Assigned,2025-01-21 05:34,Normal,Chat
+T-0149,Escalated,2025-01-21 07:24,Normal,Chat
+T-0149,Agent replied,2025-01-21 12:24,Normal,Chat
+T-0149,Solved,2025-01-22 08:54,Normal,Chat
+T-0150,Opened,2025-06-13 12:28,Low,Web form
+T-0150,Assigned,2025-06-13 18:59,Low,Web form
+T-0150,Agent replied,2025-06-14 04:27,Low,Web form
+T-0150,Solved,2025-06-18 08:07,Low,Web form
+T-0151,Opened,2025-06-10 00:27,High,Email
+T-0151,Assigned,2025-06-10 00:49,High,Email
+T-0151,Agent replied,2025-06-10 05:06,High,Email
+T-0152,Opened,2025-02-17 22:58,Normal,Web form
+T-0152,Assigned,2025-02-18 01:22,Normal,Web form
+T-0152,Agent replied,2025-02-18 15:53,Normal,Web form
+T-0152,Solved,2025-02-20 05:51,Normal,Web form
+T-0153,Opened,2025-06-04 16:19,Normal,Email
+T-0153,Assigned,2025-06-04 18:27,Normal,Email
+T-0153,Agent replied,2025-06-05 02:05,Normal,Email
+T-0153,Customer replied,2025-06-05 09:24,Normal,Email
+T-0153,Agent replied,2025-06-05 14:43,Normal,Email
+T-0153,Solved,2025-06-07 06:13,Normal,Email
+T-0154,Opened,2025-02-11 02:23,Normal,Chat
+T-0154,Assigned,2025-02-11 02:51,Normal,Chat
+T-0154,Agent replied,2025-02-11 07:33,Normal,Chat
+T-0154,Solved,2025-02-13 21:33,Normal,Chat
+T-0155,Opened,2025-02-20 22:42,Normal,Email
+T-0155,Assigned,2025-02-21 10:31,Normal,Email
+T-0155,Agent replied,2025-02-21 22:39,Normal,Email
+T-0155,Customer replied,2025-02-23 04:30,Normal,Email
+T-0155,Agent replied,2025-02-23 11:25,Normal,Email
+T-0155,Solved,2025-02-26 14:15,Normal,Email
+T-0156,Opened,2025-02-01 14:02,Low,Web form
+T-0156,Assigned,2025-02-01 21:08,Low,Web form
+T-0156,Agent replied,2025-02-02 12:57,Low,Web form
+T-0156,Customer replied,2025-02-04 18:53,Low,Web form
+T-0156,Agent replied,2025-02-05 13:38,Low,Web form
+T-0156,Solved,2025-02-07 12:54,Low,Web form
+T-0156,Reopened,2025-02-10 08:07,Low,Web form
+T-0156,Agent replied,2025-02-10 13:53,Low,Web form
+T-0156,Solved,2025-02-16 00:37,Low,Web form
+T-0157,Opened,2025-05-03 07:08,High,Email
+T-0157,Assigned,2025-05-03 07:56,High,Email
+T-0157,Agent replied,2025-05-03 09:07,High,Email
+T-0157,Solved,2025-05-03 13:19,High,Email
+T-0158,Opened,2025-03-29 11:38,Normal,Phone
+T-0158,Assigned,2025-03-29 14:18,Normal,Phone
+T-0158,Agent replied,2025-03-30 19:47,Normal,Phone
+T-0159,Opened,2025-03-16 06:42,High,Chat
+T-0159,Assigned,2025-03-16 06:46,High,Chat
+T-0159,Agent replied,2025-03-16 08:32,High,Chat
+T-0159,Solved,2025-03-16 12:11,High,Chat
+T-0160,Opened,2025-06-04 20:46,High,Web form
+T-0160,Assigned,2025-06-04 21:40,High,Web form
+T-0160,Agent replied,2025-06-05 04:08,High,Web form
+T-0160,Solved,2025-06-05 14:54,High,Web form
+T-0161,Opened,2025-01-21 19:11,Normal,Web form
+T-0161,Assigned,2025-01-22 01:23,Normal,Web form
+T-0161,Escalated,2025-01-22 02:02,Normal,Web form
+T-0161,Agent replied,2025-01-22 09:04,Normal,Web form
+T-0161,Solved,2025-01-26 00:25,Normal,Web form
+T-0162,Opened,2025-01-29 10:41,Low,Email
+T-0162,Assigned,2025-01-29 15:49,Low,Email
+T-0162,Agent replied,2025-01-29 22:07,Low,Email
+T-0163,Opened,2025-06-02 09:31,High,Chat
+T-0163,Assigned,2025-06-02 09:36,High,Chat
+T-0163,Agent replied,2025-06-02 10:36,High,Chat
+T-0163,Solved,2025-06-02 20:09,High,Chat
+T-0163,Reopened,2025-06-07 05:43,High,Chat
+T-0163,Agent replied,2025-06-07 06:43,High,Chat
+T-0163,Solved,2025-06-07 13:16,High,Chat
+T-0164,Opened,2025-05-17 19:36,High,Email
+T-0164,Assigned,2025-05-17 22:55,High,Email
+T-0164,Agent replied,2025-05-18 01:20,High,Email
+T-0164,Solved,2025-05-18 19:50,High,Email
+T-0165,Opened,2025-04-30 11:54,Normal,Email
+T-0165,Assigned,2025-04-30 13:44,Normal,Email
+T-0165,Agent replied,2025-04-30 21:42,Normal,Email
+T-0165,Solved,2025-05-01 10:26,Normal,Email
+T-0166,Opened,2025-04-25 22:25,High,Chat
+T-0166,Assigned,2025-04-25 22:38,High,Chat
+T-0166,Escalated,2025-04-25 22:48,High,Chat
+T-0166,Agent replied,2025-04-25 23:52,High,Chat
+T-0166,Solved,2025-04-26 02:37,High,Chat
+T-0167,Opened,2025-01-23 03:14,Low,Web form
+T-0167,Assigned,2025-01-23 06:50,Low,Web form
+T-0167,Agent replied,2025-01-23 15:39,Low,Web form
+T-0167,Customer replied,2025-01-24 03:34,Low,Web form
+T-0167,Agent replied,2025-01-24 21:30,Low,Web form
+T-0167,Solved,2025-01-27 19:54,Low,Web form
+T-0168,Opened,2025-06-17 13:55,High,Web form
+T-0168,Assigned,2025-06-17 14:44,High,Web form
+T-0168,Agent replied,2025-06-17 16:56,High,Web form
+T-0169,Opened,2025-01-25 13:38,Normal,Email
+T-0169,Assigned,2025-01-25 16:46,Normal,Email
+T-0169,Agent replied,2025-01-25 19:18,Normal,Email
+T-0169,Customer replied,2025-01-28 21:21,Normal,Email
+T-0169,Escalated,2025-01-29 03:09,Normal,Email
+T-0169,Agent replied,2025-01-29 18:35,Normal,Email
+T-0169,Solved,2025-02-01 03:07,Normal,Email
+T-0169,Reopened,2025-02-03 12:35,Normal,Email
+T-0169,Agent replied,2025-02-03 18:45,Normal,Email
+T-0169,Solved,2025-02-04 11:10,Normal,Email
+T-0170,Opened,2025-01-17 04:21,Low,Web form
+T-0170,Assigned,2025-01-17 06:16,Low,Web form
+T-0170,Agent replied,2025-01-17 18:36,Low,Web form
+T-0171,Opened,2025-02-10 20:21,High,Chat
+T-0171,Assigned,2025-02-10 20:23,High,Chat
+T-0171,Agent replied,2025-02-10 22:26,High,Chat
+T-0171,Solved,2025-02-11 03:53,High,Chat
+T-0172,Opened,2025-05-12 09:59,Normal,Chat
+T-0172,Assigned,2025-05-12 10:14,Normal,Chat
+T-0172,Agent replied,2025-05-12 20:53,Normal,Chat
+T-0172,Solved,2025-05-13 02:59,Normal,Chat
+T-0172,Reopened,2025-05-18 13:18,Normal,Chat
+T-0172,Agent replied,2025-05-18 19:06,Normal,Chat
+T-0172,Solved,2025-05-19 04:13,Normal,Chat
+T-0173,Opened,2025-03-20 15:45,Normal,Chat
+T-0173,Assigned,2025-03-20 15:53,Normal,Chat
+T-0173,Agent replied,2025-03-20 20:26,Normal,Chat
+T-0173,Solved,2025-03-22 20:18,Normal,Chat
+T-0174,Opened,2025-02-08 20:40,Low,Email
+T-0174,Assigned,2025-02-09 01:36,Low,Email
+T-0174,Agent replied,2025-02-09 13:20,Low,Email
+T-0175,Opened,2025-02-13 18:07,High,Web form
+T-0175,Closed unanswered,2025-02-18 05:07,High,Web form
+T-0176,Opened,2025-05-22 22:10,Normal,Web form
+T-0176,Assigned,2025-05-23 01:20,Normal,Web form
+T-0176,Agent replied,2025-05-23 10:24,Normal,Web form
+T-0176,Solved,2025-05-23 21:49,Normal,Web form
+T-0177,Opened,2025-04-06 19:11,High,Web form
+T-0177,Assigned,2025-04-06 22:52,High,Web form
+T-0177,Escalated,2025-04-06 23:36,High,Web form
+T-0177,Agent replied,2025-04-07 04:46,High,Web form
+T-0177,Solved,2025-04-07 07:50,High,Web form
+T-0178,Opened,2025-05-21 23:22,Normal,Web form
+T-0178,Assigned,2025-05-22 02:06,Normal,Web form
+T-0178,Agent replied,2025-05-22 12:51,Normal,Web form
+T-0178,Solved,2025-05-23 01:58,Normal,Web form
+T-0179,Opened,2025-03-02 14:16,Normal,Email
+T-0179,Assigned,2025-03-02 16:22,Normal,Email
+T-0179,Agent replied,2025-03-02 19:32,Normal,Email
+T-0180,Opened,2025-02-28 01:12,Low,Chat
+T-0180,Assigned,2025-02-28 01:18,Low,Chat
+T-0180,Agent replied,2025-02-28 08:08,Low,Chat
+T-0180,Solved,2025-03-03 08:44,Low,Chat
+T-0181,Opened,2025-02-02 01:26,High,Email
+T-0181,Assigned,2025-02-02 01:56,High,Email
+T-0181,Escalated,2025-02-02 03:14,High,Email
+T-0181,Agent replied,2025-02-02 06:28,High,Email
+T-0181,Solved,2025-02-02 11:40,High,Email
+T-0182,Opened,2025-02-19 18:59,Normal,Email
+T-0182,Assigned,2025-02-19 23:41,Normal,Email
+T-0182,Agent replied,2025-02-20 02:03,Normal,Email
+T-0182,Solved,2025-02-21 03:23,Normal,Email
+T-0183,Opened,2025-06-11 11:38,Low,Chat
+T-0183,Assigned,2025-06-11 11:57,Low,Chat
+T-0183,Agent replied,2025-06-11 17:51,Low,Chat
+T-0183,Solved,2025-06-12 06:03,Low,Chat
+T-0184,Opened,2025-05-04 13:10,High,Web form
+T-0184,Assigned,2025-05-04 13:40,High,Web form
+T-0184,Agent replied,2025-05-04 15:23,High,Web form
+T-0184,Solved,2025-05-04 21:01,High,Web form
+T-0184,Reopened,2025-05-07 21:12,High,Web form
+T-0184,Agent replied,2025-05-07 23:12,High,Web form
+T-0184,Solved,2025-05-08 11:40,High,Web form
+T-0185,Opened,2025-01-15 15:59,Normal,Web form
+T-0185,Assigned,2025-01-15 17:55,Normal,Web form
+T-0185,Escalated,2025-01-15 18:36,Normal,Web form
+T-0185,Agent replied,2025-01-15 23:13,Normal,Web form
+T-0185,Solved,2025-01-17 11:09,Normal,Web form
+T-0186,Opened,2025-06-26 23:09,High,Email
+T-0186,Assigned,2025-06-27 00:16,High,Email
+T-0186,Agent replied,2025-06-27 02:09,High,Email
+T-0186,Customer replied,2025-06-28 06:11,High,Email
+T-0186,Agent replied,2025-06-28 08:41,High,Email
+T-0186,Solved,2025-06-28 18:42,High,Email
+T-0186,Reopened,2025-06-30 03:17,High,Email
+T-0186,Agent replied,2025-06-30 05:25,High,Email
+T-0186,Solved,2025-06-30 10:44,High,Email
+T-0187,Opened,2025-01-22 23:06,High,Web form
+T-0187,Assigned,2025-01-22 23:54,High,Web form
+T-0187,Agent replied,2025-01-23 02:02,High,Web form
+T-0187,Customer replied,2025-01-24 14:47,High,Web form
+T-0187,Agent replied,2025-01-24 16:17,High,Web form
+T-0187,Customer replied,2025-01-25 23:08,High,Web form
+T-0187,Agent replied,2025-01-26 00:20,High,Web form
+T-0187,Solved,2025-01-26 05:31,High,Web form
+T-0188,Opened,2025-05-08 06:35,Normal,Email
+T-0188,Assigned,2025-05-08 08:33,Normal,Email
+T-0188,Agent replied,2025-05-08 15:23,Normal,Email
+T-0188,Customer replied,2025-05-10 08:35,Normal,Email
+T-0188,Agent replied,2025-05-10 20:19,Normal,Email
+T-0188,Solved,2025-05-11 10:13,Normal,Email
+T-0189,Opened,2025-03-11 00:36,High,Chat
+T-0189,Assigned,2025-03-11 00:44,High,Chat
+T-0189,Escalated,2025-03-11 01:18,High,Chat
+T-0189,Agent replied,2025-03-11 02:44,High,Chat
+T-0189,Customer replied,2025-03-12 16:38,High,Chat
+T-0189,Agent replied,2025-03-12 18:03,High,Chat
+T-0189,Customer replied,2025-03-13 16:48,High,Chat
+T-0189,Agent replied,2025-03-13 20:04,High,Chat
+T-0189,Customer replied,2025-03-14 00:09,High,Chat
+T-0189,Agent replied,2025-03-14 00:57,High,Chat
+T-0189,Solved,2025-03-14 07:52,High,Chat
+T-0190,Opened,2025-05-30 16:14,Normal,Phone
+T-0190,Assigned,2025-05-30 17:50,Normal,Phone
+T-0190,Agent replied,2025-05-30 23:02,Normal,Phone
+T-0190,Solved,2025-05-31 11:07,Normal,Phone
+T-0191,Opened,2025-02-27 15:58,Normal,Web form
+T-0191,Assigned,2025-02-27 19:42,Normal,Web form
+T-0191,Agent replied,2025-02-27 22:01,Normal,Web form
+T-0191,Customer replied,2025-02-28 20:07,Normal,Web form
+T-0191,Agent replied,2025-03-01 00:17,Normal,Web form
+T-0191,Customer replied,2025-03-01 16:46,Normal,Web form
+T-0191,Agent replied,2025-03-02 01:02,Normal,Web form
+T-0191,Solved,2025-03-02 12:58,Normal,Web form
+T-0192,Opened,2025-05-07 09:13,High,Web form
+T-0192,Assigned,2025-05-07 10:22,High,Web form
+T-0192,Escalated,2025-05-07 12:58,High,Web form
+T-0192,Agent replied,2025-05-07 14:06,High,Web form
+T-0192,Solved,2025-05-08 04:22,High,Web form
+T-0193,Opened,2025-06-13 03:44,Normal,Email
+T-0193,Assigned,2025-06-13 05:16,Normal,Email
+T-0193,Agent replied,2025-06-13 06:57,Normal,Email
+T-0193,Solved,2025-06-13 23:56,Normal,Email
+T-0194,Opened,2025-01-02 18:36,Normal,Email
+T-0194,Assigned,2025-01-03 00:04,Normal,Email
+T-0194,Escalated,2025-01-03 01:46,Normal,Email
+T-0194,Agent replied,2025-01-03 07:28,Normal,Email
+T-0194,Solved,2025-01-04 06:03,Normal,Email
+T-0195,Opened,2025-03-07 01:30,Normal,Email
+T-0195,Assigned,2025-03-07 04:38,Normal,Email
+T-0195,Agent replied,2025-03-07 06:29,Normal,Email
+T-0195,Solved,2025-03-08 09:33,Normal,Email
+T-0196,Opened,2025-01-23 01:52,Normal,Email
+T-0196,Assigned,2025-01-23 03:28,Normal,Email
+T-0196,Agent replied,2025-01-23 17:10,Normal,Email
+T-0196,Customer replied,2025-01-24 12:37,Normal,Email
+T-0196,Agent replied,2025-01-24 19:22,Normal,Email
+T-0196,Solved,2025-01-26 09:53,Normal,Email
+T-0197,Opened,2025-03-29 18:40,High,Email
+T-0197,Assigned,2025-03-29 20:33,High,Email
+T-0197,Agent replied,2025-03-30 00:24,High,Email
+T-0197,Solved,2025-03-30 02:19,High,Email
+T-0198,Opened,2025-01-19 03:06,Low,Email
+T-0198,Assigned,2025-01-19 10:24,Low,Email
+T-0198,Agent replied,2025-01-19 19:16,Low,Email
+T-0198,Customer replied,2025-01-21 00:26,Low,Email
+T-0198,Escalated,2025-01-21 10:49,Low,Email
+T-0198,Agent replied,2025-01-22 12:31,Low,Email
+T-0198,Solved,2025-01-25 20:39,Low,Email
+T-0198,Reopened,2025-01-27 08:46,Low,Email
+T-0198,Agent replied,2025-01-28 06:45,Low,Email
+T-0198,Solved,2025-02-01 21:47,Low,Email
+T-0199,Opened,2025-04-14 11:00,Normal,Phone
+T-0199,Assigned,2025-04-14 12:56,Normal,Phone
+T-0199,Agent replied,2025-04-14 17:27,Normal,Phone
+T-0200,Opened,2025-05-14 20:17,Low,Email
+T-0200,Assigned,2025-05-15 17:01,Low,Email
+T-0200,Agent replied,2025-05-16 02:20,Low,Email
+T-0200,Solved,2025-05-16 20:14,Low,Email
+T-0201,Opened,2025-04-17 15:06,Low,Email
+T-0201,Assigned,2025-04-17 21:29,Low,Email
+T-0201,Agent replied,2025-04-18 09:41,Low,Email
+T-0201,Solved,2025-04-22 02:37,Low,Email
+T-0202,Opened,2025-01-25 16:51,Low,Email
+T-0202,Assigned,2025-01-25 21:23,Low,Email
+T-0202,Agent replied,2025-01-26 14:34,Low,Email
+T-0202,Solved,2025-01-29 08:23,Low,Email
+T-0203,Opened,2025-05-25 05:30,Normal,Email
+T-0203,Assigned,2025-05-25 08:46,Normal,Email
+T-0203,Agent replied,2025-05-25 11:05,Normal,Email
+T-0203,Solved,2025-05-26 19:59,Normal,Email
+T-0204,Opened,2025-05-21 18:39,High,Chat
+T-0204,Assigned,2025-05-21 18:47,High,Chat
+T-0204,Escalated,2025-05-21 20:57,High,Chat
+T-0204,Agent replied,2025-05-21 21:38,High,Chat
+T-0204,Customer replied,2025-05-22 09:57,High,Chat
+T-0204,Agent replied,2025-05-22 12:21,High,Chat
+T-0204,Customer replied,2025-05-23 03:26,High,Chat
+T-0204,Agent replied,2025-05-23 05:16,High,Chat
+T-0204,Solved,2025-05-23 18:19,High,Chat
+T-0205,Opened,2025-03-20 23:50,High,Email
+T-0205,Assigned,2025-03-21 00:35,High,Email
+T-0205,Escalated,2025-03-21 01:41,High,Email
+T-0205,Agent replied,2025-03-21 02:34,High,Email
+T-0205,Solved,2025-03-21 17:01,High,Email
+T-0206,Opened,2025-02-06 03:56,Normal,Email
+T-0206,Assigned,2025-02-06 08:55,Normal,Email
+T-0206,Agent replied,2025-02-06 12:24,Normal,Email
+T-0206,Customer replied,2025-02-07 08:08,Normal,Email
+T-0206,Agent replied,2025-02-07 14:36,Normal,Email
+T-0206,Solved,2025-02-08 21:09,Normal,Email
+T-0207,Opened,2025-05-20 10:41,Low,Email
+T-0207,Assigned,2025-05-20 22:56,Low,Email
+T-0207,Agent replied,2025-05-21 08:17,Low,Email
+T-0207,Solved,2025-05-22 22:32,Low,Email
+T-0208,Opened,2025-01-22 03:33,Low,Email
+T-0208,Assigned,2025-01-22 06:38,Low,Email
+T-0208,Agent replied,2025-01-22 14:41,Low,Email
+T-0208,Solved,2025-01-23 23:45,Low,Email
+T-0209,Opened,2025-03-04 02:46,Low,Phone
+T-0209,Assigned,2025-03-04 06:02,Low,Phone
+T-0209,Agent replied,2025-03-04 11:47,Low,Phone
+T-0209,Customer replied,2025-03-04 21:45,Low,Phone
+T-0209,Agent replied,2025-03-05 07:25,Low,Phone
+T-0209,Customer replied,2025-03-06 11:13,Low,Phone
+T-0209,Escalated,2025-03-06 13:27,Low,Phone
+T-0209,Agent replied,2025-03-06 22:21,Low,Phone
+T-0209,Solved,2025-03-08 19:18,Low,Phone
+T-0210,Opened,2025-02-03 03:25,Low,Chat
+T-0210,Assigned,2025-02-03 03:47,Low,Chat
+T-0210,Escalated,2025-02-03 12:41,Low,Chat
+T-0210,Agent replied,2025-02-03 16:35,Low,Chat
+T-0210,Customer replied,2025-02-04 07:02,Low,Chat
+T-0210,Escalated,2025-02-05 11:12,Low,Chat
+T-0210,Agent replied,2025-02-07 02:05,Low,Chat
+T-0210,Customer replied,2025-02-07 16:23,Low,Chat
+T-0210,Escalated,2025-02-08 14:26,Low,Chat
+T-0210,Agent replied,2025-02-09 01:02,Low,Chat
+T-0210,Solved,2025-02-11 13:42,Low,Chat
+T-0211,Opened,2025-05-13 14:22,Low,Chat
+T-0211,Assigned,2025-05-13 15:01,Low,Chat
+T-0211,Agent replied,2025-05-13 19:07,Low,Chat
+T-0211,Customer replied,2025-05-15 17:10,Low,Chat
+T-0211,Agent replied,2025-05-16 04:56,Low,Chat
+T-0211,Solved,2025-05-17 08:46,Low,Chat
+T-0212,Opened,2025-02-02 12:34,Low,Email
+T-0212,Assigned,2025-02-02 22:24,Low,Email
+T-0212,Escalated,2025-02-02 23:53,Low,Email
+T-0212,Agent replied,2025-02-03 07:39,Low,Email
+T-0212,Customer replied,2025-02-03 22:23,Low,Email
+T-0212,Agent replied,2025-02-04 12:15,Low,Email
+T-0212,Customer replied,2025-02-04 18:20,Low,Email
+T-0212,Agent replied,2025-02-05 02:32,Low,Email
+T-0212,Solved,2025-02-08 12:28,Low,Email
+T-0213,Opened,2025-02-16 07:29,Low,Email
+T-0213,Closed unanswered,2025-02-23 04:50,Low,Email
+T-0214,Opened,2025-06-19 12:57,Normal,Web form
+T-0214,Assigned,2025-06-19 14:05,Normal,Web form
+T-0214,Agent replied,2025-06-19 17:28,Normal,Web form
+T-0214,Solved,2025-06-20 05:42,Normal,Web form
+T-0215,Opened,2025-04-07 19:29,Normal,Web form
+T-0215,Assigned,2025-04-07 22:07,Normal,Web form
+T-0215,Agent replied,2025-04-08 06:18,Normal,Web form
+T-0215,Solved,2025-04-09 06:31,Normal,Web form
+T-0216,Opened,2025-05-08 06:39,High,Phone
+T-0216,Assigned,2025-05-08 07:04,High,Phone
+T-0216,Escalated,2025-05-08 08:06,High,Phone
+T-0216,Agent replied,2025-05-08 10:08,High,Phone
+T-0216,Customer replied,2025-05-08 17:45,High,Phone
+T-0216,Agent replied,2025-05-08 19:11,High,Phone
+T-0216,Solved,2025-05-09 02:10,High,Phone
+T-0217,Opened,2025-02-04 21:04,High,Chat
+T-0217,Assigned,2025-02-04 21:06,High,Chat
+T-0217,Agent replied,2025-02-04 22:09,High,Chat
+T-0217,Solved,2025-02-05 02:22,High,Chat
+T-0218,Opened,2025-05-05 10:43,Normal,Email
+T-0218,Assigned,2025-05-05 12:04,Normal,Email
+T-0218,Agent replied,2025-05-05 17:33,Normal,Email
+T-0218,Solved,2025-05-07 16:14,Normal,Email
+T-0219,Opened,2025-02-17 09:00,Normal,Web form
+T-0219,Closed unanswered,2025-02-21 00:54,Normal,Web form
+T-0220,Opened,2025-03-29 21:54,High,Web form
+T-0220,Assigned,2025-03-29 23:42,High,Web form
+T-0220,Escalated,2025-03-30 00:34,High,Web form
+T-0220,Agent replied,2025-03-30 01:00,High,Web form
+T-0220,Solved,2025-03-30 07:09,High,Web form
+T-0220,Reopened,2025-04-01 21:56,High,Web form
+T-0220,Agent replied,2025-04-02 01:06,High,Web form
+T-0220,Solved,2025-04-02 11:24,High,Web form
+T-0221,Opened,2025-03-24 11:41,Low,Web form
+T-0221,Assigned,2025-03-24 19:40,Low,Web form
+T-0221,Agent replied,2025-03-25 10:02,Low,Web form
+T-0221,Customer replied,2025-03-26 04:05,Low,Web form
+T-0221,Escalated,2025-03-26 08:50,Low,Web form
+T-0221,Agent replied,2025-03-26 23:04,Low,Web form
+T-0221,Solved,2025-03-29 05:17,Low,Web form
+T-0222,Opened,2025-06-04 07:24,High,Email
+T-0222,Assigned,2025-06-04 08:18,High,Email
+T-0222,Agent replied,2025-06-04 10:36,High,Email
+T-0222,Customer replied,2025-06-05 14:03,High,Email
+T-0222,Agent replied,2025-06-05 16:02,High,Email
+T-0222,Solved,2025-06-05 22:21,High,Email
+T-0223,Opened,2025-05-02 02:32,Low,Web form
+T-0223,Assigned,2025-05-02 13:20,Low,Web form
+T-0223,Agent replied,2025-05-03 01:11,Low,Web form
+T-0223,Solved,2025-05-05 04:49,Low,Web form
+T-0224,Opened,2025-01-05 11:33,Low,Email
+T-0224,Assigned,2025-01-05 18:27,Low,Email
+T-0224,Agent replied,2025-01-06 22:19,Low,Email
+T-0224,Customer replied,2025-01-07 18:59,Low,Email
+T-0224,Agent replied,2025-01-08 07:54,Low,Email
+T-0224,Solved,2025-01-11 05:46,Low,Email
+T-0225,Opened,2025-04-06 12:56,Normal,Phone
+T-0225,Assigned,2025-04-06 21:48,Normal,Phone
+T-0225,Agent replied,2025-04-07 00:31,Normal,Phone
+T-0225,Customer replied,2025-04-08 14:59,Normal,Phone
+T-0225,Escalated,2025-04-08 18:56,Normal,Phone
+T-0225,Agent replied,2025-04-08 21:11,Normal,Phone
+T-0225,Solved,2025-04-09 11:53,Normal,Phone
+T-0226,Opened,2025-04-11 02:45,Normal,Email
+T-0226,Assigned,2025-04-11 06:59,Normal,Email
+T-0226,Agent replied,2025-04-11 11:46,Normal,Email
+T-0226,Customer replied,2025-04-12 07:07,Normal,Email
+T-0226,Agent replied,2025-04-12 16:27,Normal,Email
+T-0226,Solved,2025-04-15 19:49,Normal,Email
+T-0227,Opened,2025-02-21 17:14,Normal,Email
+T-0227,Assigned,2025-02-21 20:28,Normal,Email
+T-0227,Escalated,2025-02-21 22:25,Normal,Email
+T-0227,Agent replied,2025-02-22 04:17,Normal,Email
+T-0227,Solved,2025-02-23 06:24,Normal,Email
+T-0227,Reopened,2025-02-24 17:55,Normal,Email
+T-0227,Agent replied,2025-02-25 04:39,Normal,Email
+T-0227,Solved,2025-02-26 08:47,Normal,Email
+T-0228,Opened,2025-02-13 06:21,Normal,Phone
+T-0228,Assigned,2025-02-13 17:36,Normal,Phone
+T-0228,Agent replied,2025-02-13 19:54,Normal,Phone
+T-0228,Solved,2025-02-14 02:47,Normal,Phone
+T-0228,Reopened,2025-02-15 13:57,Normal,Phone
+T-0228,Agent replied,2025-02-16 01:07,Normal,Phone
+T-0228,Solved,2025-02-17 00:40,Normal,Phone
+T-0229,Opened,2025-04-16 09:50,Normal,Email
+T-0229,Assigned,2025-04-16 14:09,Normal,Email
+T-0229,Agent replied,2025-04-16 19:25,Normal,Email
+T-0229,Solved,2025-04-18 02:37,Normal,Email
+T-0230,Opened,2025-04-20 21:14,Normal,Chat
+T-0230,Assigned,2025-04-20 21:23,Normal,Chat
+T-0230,Agent replied,2025-04-21 01:07,Normal,Chat
+T-0231,Opened,2025-02-16 05:40,High,Chat
+T-0231,Assigned,2025-02-16 05:41,High,Chat
+T-0231,Escalated,2025-02-16 06:00,High,Chat
+T-0231,Agent replied,2025-02-16 07:53,High,Chat
+T-0231,Solved,2025-02-16 20:02,High,Chat
+T-0232,Opened,2025-03-09 04:59,Normal,Email
+T-0232,Assigned,2025-03-09 14:41,Normal,Email
+T-0232,Agent replied,2025-03-09 19:35,Normal,Email
+T-0232,Solved,2025-03-11 19:34,Normal,Email
+T-0233,Opened,2025-06-09 11:19,Low,Email
+T-0233,Assigned,2025-06-09 13:29,Low,Email
+T-0233,Agent replied,2025-06-10 02:34,Low,Email
+T-0233,Solved,2025-06-13 12:08,Low,Email
+T-0234,Opened,2025-06-25 18:13,Low,Web form
+T-0234,Assigned,2025-06-25 20:32,Low,Web form
+T-0234,Agent replied,2025-06-26 00:50,Low,Web form
+T-0234,Customer replied,2025-06-26 16:31,Low,Web form
+T-0234,Escalated,2025-06-26 22:56,Low,Web form
+T-0234,Agent replied,2025-06-27 04:26,Low,Web form
+T-0235,Opened,2025-02-15 14:50,Normal,Web form
+T-0235,Assigned,2025-02-15 18:34,Normal,Web form
+T-0235,Escalated,2025-02-15 20:15,Normal,Web form
+T-0235,Agent replied,2025-02-15 22:26,Normal,Web form
+T-0235,Solved,2025-02-18 00:02,Normal,Web form
+T-0236,Opened,2025-05-19 04:55,Normal,Web form
+T-0236,Assigned,2025-05-19 05:36,Normal,Web form
+T-0236,Agent replied,2025-05-19 09:24,Normal,Web form
+T-0236,Solved,2025-05-21 04:00,Normal,Web form
+T-0237,Opened,2025-03-16 13:10,Normal,Phone
+T-0237,Closed unanswered,2025-03-22 09:43,Normal,Phone
+T-0238,Opened,2025-01-17 20:33,Normal,Email
+T-0238,Assigned,2025-01-17 23:31,Normal,Email
+T-0238,Escalated,2025-01-18 00:38,Normal,Email
+T-0238,Agent replied,2025-01-18 07:02,Normal,Email
+T-0238,Customer replied,2025-01-19 15:11,Normal,Email
+T-0238,Agent replied,2025-01-19 21:36,Normal,Email
+T-0238,Customer replied,2025-01-20 15:01,Normal,Email
+T-0238,Agent replied,2025-01-20 18:35,Normal,Email
+T-0238,Solved,2025-01-22 20:13,Normal,Email
+T-0239,Opened,2025-02-09 21:11,Normal,Web form
+T-0239,Assigned,2025-02-09 22:31,Normal,Web form
+T-0239,Agent replied,2025-02-10 06:28,Normal,Web form
+T-0240,Opened,2025-01-18 17:53,High,Email
+T-0240,Closed unanswered,2025-01-20 15:15,High,Email
+T-0241,Opened,2025-06-07 23:46,Normal,Chat
+T-0241,Assigned,2025-06-07 23:53,Normal,Chat
+T-0241,Agent replied,2025-06-08 09:25,Normal,Chat
+T-0241,Customer replied,2025-06-08 15:25,Normal,Chat
+T-0241,Agent replied,2025-06-09 00:27,Normal,Chat
+T-0241,Customer replied,2025-06-09 13:57,Normal,Chat
+T-0241,Agent replied,2025-06-09 19:46,Normal,Chat
+T-0241,Solved,2025-06-11 22:43,Normal,Chat
+T-0242,Opened,2025-01-28 14:16,Normal,Chat
+T-0242,Assigned,2025-01-28 14:33,Normal,Chat
+T-0242,Agent replied,2025-01-28 18:47,Normal,Chat
+T-0242,Solved,2025-01-31 20:06,Normal,Chat
+T-0243,Opened,2025-01-15 01:11,Normal,Email
+T-0243,Assigned,2025-01-15 03:17,Normal,Email
+T-0243,Agent replied,2025-01-15 12:39,Normal,Email
+T-0243,Customer replied,2025-01-16 16:23,Normal,Email
+T-0243,Agent replied,2025-01-16 20:01,Normal,Email
+T-0243,Solved,2025-01-17 08:36,Normal,Email
+T-0244,Opened,2025-01-27 01:07,Normal,Chat
+T-0244,Assigned,2025-01-27 01:20,Normal,Chat
+T-0244,Agent replied,2025-01-27 06:51,Normal,Chat
+T-0244,Solved,2025-01-29 15:35,Normal,Chat
+T-0245,Opened,2025-02-18 04:54,Normal,Email
+T-0245,Assigned,2025-02-18 07:52,Normal,Email
+T-0245,Agent replied,2025-02-18 10:18,Normal,Email
+T-0245,Customer replied,2025-02-18 18:47,Normal,Email
+T-0245,Agent replied,2025-02-19 00:40,Normal,Email
+T-0245,Customer replied,2025-02-20 15:43,Normal,Email
+T-0245,Agent replied,2025-02-20 22:00,Normal,Email
+T-0245,Customer replied,2025-02-22 01:56,Normal,Email
+T-0245,Agent replied,2025-02-22 23:45,Normal,Email
+T-0245,Customer replied,2025-02-23 11:39,Normal,Email
+T-0245,Agent replied,2025-02-23 23:11,Normal,Email
+T-0245,Solved,2025-02-24 06:12,Normal,Email
+T-0246,Opened,2025-05-31 06:26,Normal,Web form
+T-0246,Assigned,2025-05-31 09:25,Normal,Web form
+T-0246,Agent replied,2025-05-31 15:26,Normal,Web form
+T-0246,Solved,2025-06-02 06:39,Normal,Web form
+T-0247,Opened,2025-02-16 16:39,Low,Phone
+T-0247,Assigned,2025-02-16 22:13,Low,Phone
+T-0247,Agent replied,2025-02-17 04:28,Low,Phone
+T-0247,Solved,2025-02-19 17:36,Low,Phone
+T-0248,Opened,2025-03-06 20:12,Normal,Web form
+T-0248,Assigned,2025-03-06 20:49,Normal,Web form
+T-0248,Agent replied,2025-03-07 07:13,Normal,Web form
+T-0248,Solved,2025-03-10 05:58,Normal,Web form
+T-0249,Opened,2025-04-04 10:19,Low,Web form
+T-0249,Assigned,2025-04-05 05:36,Low,Web form
+T-0249,Agent replied,2025-04-05 16:41,Low,Web form
+T-0249,Solved,2025-04-07 01:03,Low,Web form
+T-0250,Opened,2025-02-26 20:03,Normal,Email
+T-0250,Assigned,2025-02-26 22:34,Normal,Email
+T-0250,Agent replied,2025-02-27 02:01,Normal,Email
+T-0250,Customer replied,2025-02-27 21:09,Normal,Email
+T-0250,Agent replied,2025-02-28 04:14,Normal,Email
+T-0250,Solved,2025-02-28 17:44,Normal,Email
+T-0251,Opened,2025-02-05 15:34,Normal,Email
+T-0251,Assigned,2025-02-05 18:02,Normal,Email
+T-0251,Agent replied,2025-02-05 19:56,Normal,Email
+T-0251,Solved,2025-02-06 17:38,Normal,Email
+T-0252,Opened,2025-06-21 20:28,High,Web form
+T-0252,Assigned,2025-06-21 20:54,High,Web form
+T-0252,Agent replied,2025-06-21 23:49,High,Web form
+T-0252,Solved,2025-06-22 05:23,High,Web form
+T-0253,Opened,2025-06-19 20:22,Low,Email
+T-0253,Assigned,2025-06-20 00:10,Low,Email
+T-0253,Agent replied,2025-06-20 07:55,Low,Email
+T-0253,Solved,2025-06-21 03:55,Low,Email
+T-0254,Opened,2025-03-16 16:08,Low,Email
+T-0254,Assigned,2025-03-17 07:05,Low,Email
+T-0254,Agent replied,2025-03-17 13:00,Low,Email
+T-0254,Customer replied,2025-03-18 06:25,Low,Email
+T-0254,Escalated,2025-03-18 10:48,Low,Email
+T-0254,Agent replied,2025-03-18 19:27,Low,Email
+T-0254,Customer replied,2025-03-20 00:13,Low,Email
+T-0254,Agent replied,2025-03-20 12:10,Low,Email
+T-0254,Customer replied,2025-03-22 18:42,Low,Email
+T-0254,Agent replied,2025-03-23 05:36,Low,Email
+T-0254,Solved,2025-03-25 05:09,Low,Email
+T-0255,Opened,2025-05-01 00:11,High,Web form
+T-0255,Assigned,2025-05-01 03:54,High,Web form
+T-0255,Agent replied,2025-05-01 05:13,High,Web form
+T-0255,Solved,2025-05-01 08:39,High,Web form
+T-0256,Opened,2025-03-11 09:19,Low,Email
+T-0256,Assigned,2025-03-11 13:56,Low,Email
+T-0256,Agent replied,2025-03-11 17:47,Low,Email
+T-0256,Customer replied,2025-03-14 06:20,Low,Email
+T-0256,Agent replied,2025-03-14 17:01,Low,Email
+T-0257,Opened,2025-03-19 17:33,Normal,Chat
+T-0257,Assigned,2025-03-19 17:49,Normal,Chat
+T-0257,Agent replied,2025-03-20 06:05,Normal,Chat
+T-0257,Customer replied,2025-03-21 00:39,Normal,Chat
+T-0257,Escalated,2025-03-21 08:38,Normal,Chat
+T-0257,Agent replied,2025-03-21 16:12,Normal,Chat
+T-0257,Customer replied,2025-03-22 06:08,Normal,Chat
+T-0257,Agent replied,2025-03-22 14:59,Normal,Chat
+T-0257,Customer replied,2025-03-23 23:31,Normal,Chat
+T-0257,Agent replied,2025-03-24 07:38,Normal,Chat
+T-0257,Solved,2025-03-24 19:28,Normal,Chat
+T-0258,Opened,2025-06-10 00:58,Normal,Web form
+T-0258,Assigned,2025-06-10 04:40,Normal,Web form
+T-0258,Agent replied,2025-06-10 13:00,Normal,Web form
+T-0258,Customer replied,2025-06-11 05:47,Normal,Web form
+T-0258,Agent replied,2025-06-11 11:06,Normal,Web form
+T-0258,Customer replied,2025-06-11 20:57,Normal,Web form
+T-0258,Agent replied,2025-06-12 02:32,Normal,Web form
+T-0258,Customer replied,2025-06-13 20:36,Normal,Web form
+T-0258,Agent replied,2025-06-14 05:27,Normal,Web form
+T-0258,Solved,2025-06-15 02:13,Normal,Web form
+T-0258,Reopened,2025-06-17 20:44,Normal,Web form
+T-0258,Agent replied,2025-06-18 00:59,Normal,Web form
+T-0258,Solved,2025-06-19 06:28,Normal,Web form
+T-0259,Opened,2025-02-01 05:46,Low,Web form
+T-0259,Assigned,2025-02-01 10:08,Low,Web form
+T-0259,Agent replied,2025-02-01 15:14,Low,Web form
+T-0260,Opened,2025-02-28 13:57,Normal,Phone
+T-0260,Assigned,2025-02-28 17:07,Normal,Phone
+T-0260,Agent replied,2025-02-28 18:52,Normal,Phone
+T-0260,Customer replied,2025-03-01 20:13,Normal,Phone
+T-0260,Agent replied,2025-03-02 06:06,Normal,Phone
+T-0260,Customer replied,2025-03-02 17:48,Normal,Phone
+T-0260,Escalated,2025-03-02 21:45,Normal,Phone
+T-0260,Agent replied,2025-03-03 04:06,Normal,Phone
+T-0260,Solved,2025-03-04 00:20,Normal,Phone
+T-0261,Opened,2025-04-17 22:14,Normal,Web form
+T-0261,Assigned,2025-04-18 02:29,Normal,Web form
+T-0261,Agent replied,2025-04-18 05:18,Normal,Web form
+T-0261,Solved,2025-04-19 01:38,Normal,Web form
+T-0262,Opened,2025-06-16 04:51,Low,Email
+T-0262,Assigned,2025-06-16 16:11,Low,Email
+T-0262,Escalated,2025-06-16 23:53,Low,Email
+T-0262,Agent replied,2025-06-17 06:28,Low,Email
+T-0262,Customer replied,2025-06-17 20:17,Low,Email
+T-0262,Escalated,2025-06-18 03:22,Low,Email
+T-0262,Agent replied,2025-06-18 17:11,Low,Email
+T-0262,Solved,2025-06-22 05:25,Low,Email
+T-0263,Opened,2025-02-05 12:47,Normal,Email
+T-0263,Assigned,2025-02-05 16:44,Normal,Email
+T-0263,Escalated,2025-02-05 18:21,Normal,Email
+T-0263,Agent replied,2025-02-06 04:17,Normal,Email
+T-0263,Solved,2025-02-06 13:16,Normal,Email
+T-0264,Opened,2025-03-31 15:24,High,Email
+T-0264,Assigned,2025-03-31 15:50,High,Email
+T-0264,Escalated,2025-03-31 16:51,High,Email
+T-0264,Agent replied,2025-03-31 21:24,High,Email
+T-0264,Solved,2025-04-01 04:27,High,Email
+T-0265,Opened,2025-05-21 15:16,Low,Web form
+T-0265,Assigned,2025-05-22 14:14,Low,Web form
+T-0265,Agent replied,2025-05-23 06:39,Low,Web form
+T-0266,Opened,2025-06-19 00:38,Normal,Web form
+T-0266,Assigned,2025-06-19 04:15,Normal,Web form
+T-0266,Escalated,2025-06-19 07:06,Normal,Web form
+T-0266,Agent replied,2025-06-19 09:17,Normal,Web form
+T-0266,Customer replied,2025-06-21 14:18,Normal,Web form
+T-0266,Agent replied,2025-06-21 17:42,Normal,Web form
+T-0266,Solved,2025-06-23 07:38,Normal,Web form
+T-0267,Opened,2025-04-20 17:47,High,Email
+T-0267,Assigned,2025-04-20 21:26,High,Email
+T-0267,Escalated,2025-04-20 21:57,High,Email
+T-0267,Agent replied,2025-04-20 23:35,High,Email
+T-0267,Solved,2025-04-21 05:45,High,Email
+T-0267,Reopened,2025-04-23 14:44,High,Email
+T-0267,Agent replied,2025-04-23 16:17,High,Email
+T-0267,Solved,2025-04-24 02:01,High,Email
+T-0268,Opened,2025-03-01 06:47,Normal,Email
+T-0268,Closed unanswered,2025-03-02 19:54,Normal,Email
+T-0269,Opened,2025-01-26 03:09,Normal,Email
+T-0269,Assigned,2025-01-26 05:40,Normal,Email
+T-0269,Agent replied,2025-01-26 09:00,Normal,Email
+T-0269,Solved,2025-01-27 19:54,Normal,Email
+T-0270,Opened,2025-01-15 22:35,Normal,Email
+T-0270,Assigned,2025-01-16 01:18,Normal,Email
+T-0270,Agent replied,2025-01-17 05:29,Normal,Email
+T-0270,Solved,2025-01-17 17:52,Normal,Email
+T-0271,Opened,2025-04-20 18:13,High,Phone
+T-0271,Assigned,2025-04-20 21:10,High,Phone
+T-0271,Escalated,2025-04-20 22:29,High,Phone
+T-0271,Agent replied,2025-04-21 01:09,High,Phone
+T-0271,Solved,2025-04-21 06:42,High,Phone
+T-0272,Opened,2025-05-08 04:58,Low,Chat
+T-0272,Assigned,2025-05-08 05:27,Low,Chat
+T-0272,Agent replied,2025-05-08 09:05,Low,Chat
+T-0272,Customer replied,2025-05-08 17:57,Low,Chat
+T-0272,Agent replied,2025-05-08 23:51,Low,Chat
+T-0272,Solved,2025-05-09 21:57,Low,Chat
+T-0273,Opened,2025-05-07 22:03,High,Chat
+T-0273,Assigned,2025-05-07 22:07,High,Chat
+T-0273,Agent replied,2025-05-07 23:08,High,Chat
+T-0273,Solved,2025-05-08 09:24,High,Chat
+T-0274,Opened,2025-01-21 13:02,High,Chat
+T-0274,Assigned,2025-01-21 13:15,High,Chat
+T-0274,Agent replied,2025-01-21 14:00,High,Chat
+T-0275,Opened,2025-04-07 16:22,High,Web form
+T-0275,Assigned,2025-04-07 16:49,High,Web form
+T-0275,Agent replied,2025-04-07 19:06,High,Web form
+T-0275,Solved,2025-04-08 13:28,High,Web form
+T-0276,Opened,2025-04-06 01:53,Low,Web form
+T-0276,Assigned,2025-04-06 08:14,Low,Web form
+T-0276,Agent replied,2025-04-06 16:21,Low,Web form
+T-0276,Customer replied,2025-04-07 23:25,Low,Web form
+T-0276,Agent replied,2025-04-08 09:03,Low,Web form
+T-0276,Customer replied,2025-04-08 19:58,Low,Web form
+T-0276,Agent replied,2025-04-09 11:44,Low,Web form
+T-0276,Solved,2025-04-11 03:44,Low,Web form
+T-0277,Opened,2025-02-12 21:47,High,Web form
+T-0277,Assigned,2025-02-12 22:31,High,Web form
+T-0277,Agent replied,2025-02-12 23:33,High,Web form
+T-0277,Solved,2025-02-13 09:48,High,Web form
+T-0278,Opened,2025-06-15 08:55,Normal,Chat
+T-0278,Assigned,2025-06-15 09:10,Normal,Chat
+T-0278,Agent replied,2025-06-15 19:19,Normal,Chat
+T-0278,Solved,2025-06-16 06:04,Normal,Chat
+T-0279,Opened,2025-04-01 01:44,Normal,Email
+T-0279,Assigned,2025-04-01 08:06,Normal,Email
+T-0279,Agent replied,2025-04-01 23:19,Normal,Email
+T-0279,Solved,2025-04-06 10:51,Normal,Email
+T-0280,Opened,2025-02-14 21:33,Normal,Web form
+T-0280,Assigned,2025-02-15 00:02,Normal,Web form
+T-0280,Agent replied,2025-02-15 05:43,Normal,Web form
+T-0280,Customer replied,2025-02-15 16:06,Normal,Web form
+T-0280,Agent replied,2025-02-16 02:31,Normal,Web form
+T-0280,Solved,2025-02-20 18:25,Normal,Web form
+T-0281,Opened,2025-06-18 18:28,Low,Email
+T-0281,Assigned,2025-06-19 18:19,Low,Email
+T-0281,Agent replied,2025-06-20 08:35,Low,Email
+T-0281,Solved,2025-06-21 13:52,Low,Email
+T-0282,Opened,2025-05-07 20:58,High,Email
+T-0282,Assigned,2025-05-07 23:38,High,Email
+T-0282,Agent replied,2025-05-08 01:16,High,Email
+T-0282,Customer replied,2025-05-08 15:26,High,Email
+T-0282,Agent replied,2025-05-08 16:42,High,Email
+T-0282,Solved,2025-05-09 02:20,High,Email
+T-0283,Opened,2025-05-03 00:47,Normal,Email
+T-0283,Assigned,2025-05-03 03:03,Normal,Email
+T-0283,Agent replied,2025-05-03 08:03,Normal,Email
+T-0283,Solved,2025-05-04 23:54,Normal,Email
+T-0284,Opened,2025-01-14 07:27,Normal,Web form
+T-0284,Assigned,2025-01-14 10:06,Normal,Web form
+T-0284,Agent replied,2025-01-14 16:30,Normal,Web form
+T-0284,Solved,2025-01-16 01:50,Normal,Web form
+T-0285,Opened,2025-01-18 18:21,High,Web form
+T-0285,Assigned,2025-01-18 19:08,High,Web form
+T-0285,Escalated,2025-01-18 19:44,High,Web form
+T-0285,Agent replied,2025-01-19 04:34,High,Web form
+T-0285,Customer replied,2025-01-19 17:53,High,Web form
+T-0285,Agent replied,2025-01-20 00:02,High,Web form
+T-0286,Opened,2025-05-03 12:56,Low,Email
+T-0286,Assigned,2025-05-03 23:07,Low,Email
+T-0286,Agent replied,2025-05-04 17:30,Low,Email
+T-0286,Customer replied,2025-05-06 19:47,Low,Email
+T-0286,Agent replied,2025-05-07 23:56,Low,Email
+T-0286,Solved,2025-05-09 09:07,Low,Email
+T-0287,Opened,2025-01-07 21:40,Low,Web form
+T-0287,Assigned,2025-01-08 03:09,Low,Web form
+T-0287,Agent replied,2025-01-08 11:38,Low,Web form
+T-0287,Solved,2025-01-11 06:58,Low,Web form
+T-0288,Opened,2025-01-22 02:48,Low,Chat
+T-0288,Assigned,2025-01-22 03:16,Low,Chat
+T-0288,Agent replied,2025-01-22 11:58,Low,Chat
+T-0288,Customer replied,2025-01-24 02:34,Low,Chat
+T-0288,Agent replied,2025-01-25 01:11,Low,Chat
+T-0288,Solved,2025-01-28 09:23,Low,Chat
+T-0289,Opened,2025-04-11 22:27,Normal,Email
+T-0289,Assigned,2025-04-11 23:50,Normal,Email
+T-0289,Agent replied,2025-04-12 03:21,Normal,Email
+T-0289,Customer replied,2025-04-12 18:18,Normal,Email
+T-0289,Agent replied,2025-04-13 00:12,Normal,Email
+T-0290,Opened,2025-01-04 15:01,Normal,Email
+T-0290,Assigned,2025-01-04 16:29,Normal,Email
+T-0290,Agent replied,2025-01-04 21:01,Normal,Email
+T-0290,Customer replied,2025-01-05 17:44,Normal,Email
+T-0290,Agent replied,2025-01-06 06:58,Normal,Email
+T-0290,Customer replied,2025-01-06 21:28,Normal,Email
+T-0290,Escalated,2025-01-07 03:46,Normal,Email
+T-0290,Agent replied,2025-01-07 06:29,Normal,Email
+T-0290,Customer replied,2025-01-08 17:59,Normal,Email
+T-0290,Agent replied,2025-01-08 20:54,Normal,Email
+T-0290,Solved,2025-01-10 01:55,Normal,Email
+T-0291,Opened,2025-03-22 09:10,Normal,Web form
+T-0291,Assigned,2025-03-22 10:29,Normal,Web form
+T-0291,Agent replied,2025-03-22 11:47,Normal,Web form
+T-0291,Solved,2025-03-22 23:51,Normal,Web form
+T-0292,Opened,2025-05-08 23:26,Normal,Web form
+T-0292,Assigned,2025-05-09 03:10,Normal,Web form
+T-0292,Agent replied,2025-05-09 10:44,Normal,Web form
+T-0292,Solved,2025-05-11 05:44,Normal,Web form
+T-0293,Opened,2025-05-15 08:42,High,Email
+T-0293,Assigned,2025-05-15 10:23,High,Email
+T-0293,Agent replied,2025-05-15 11:22,High,Email
+T-0293,Solved,2025-05-15 15:05,High,Email
+T-0294,Opened,2025-06-27 03:55,Low,Phone
+T-0294,Assigned,2025-06-27 08:02,Low,Phone
+T-0294,Agent replied,2025-06-27 21:51,Low,Phone
+T-0294,Solved,2025-06-29 12:32,Low,Phone
+T-0295,Opened,2025-06-24 08:46,Low,Chat
+T-0295,Assigned,2025-06-24 09:06,Low,Chat
+T-0295,Agent replied,2025-06-24 18:02,Low,Chat
+T-0295,Customer replied,2025-06-24 23:44,Low,Chat
+T-0295,Agent replied,2025-06-25 03:48,Low,Chat
+T-0295,Solved,2025-07-01 17:11,Low,Chat
+T-0296,Opened,2025-03-24 00:58,Normal,Chat
+T-0296,Assigned,2025-03-24 01:18,Normal,Chat
+T-0296,Escalated,2025-03-24 03:03,Normal,Chat
+T-0296,Agent replied,2025-03-24 05:45,Normal,Chat
+T-0296,Solved,2025-03-26 09:32,Normal,Chat
+T-0297,Opened,2025-03-18 02:12,Normal,Web form
+T-0297,Assigned,2025-03-18 03:42,Normal,Web form
+T-0297,Agent replied,2025-03-18 07:23,Normal,Web form
+T-0297,Solved,2025-03-19 01:22,Normal,Web form
+T-0298,Opened,2025-04-13 20:12,Normal,Email
+T-0298,Assigned,2025-04-13 22:35,Normal,Email
+T-0298,Agent replied,2025-04-14 01:23,Normal,Email
+T-0299,Opened,2025-04-18 13:01,Low,Email
+T-0299,Assigned,2025-04-18 20:33,Low,Email
+T-0299,Agent replied,2025-04-19 12:26,Low,Email
+T-0299,Solved,2025-04-21 06:40,Low,Email
+T-0300,Opened,2025-03-14 20:11,Normal,Email
+T-0300,Assigned,2025-03-15 01:39,Normal,Email
+T-0300,Agent replied,2025-03-15 10:28,Normal,Email
+T-0300,Solved,2025-03-16 17:46,Normal,Email
+T-0301,Opened,2025-05-27 19:22,High,Web form
+T-0301,Assigned,2025-05-27 22:36,High,Web form
+T-0301,Escalated,2025-05-27 22:54,High,Web form
+T-0301,Agent replied,2025-05-28 01:38,High,Web form
+T-0301,Customer replied,2025-05-28 11:58,High,Web form
+T-0301,Agent replied,2025-05-28 12:36,High,Web form
+T-0301,Solved,2025-05-29 03:21,High,Web form
+T-0302,Opened,2025-03-26 07:47,Normal,Phone
+T-0302,Assigned,2025-03-26 16:51,Normal,Phone
+T-0302,Agent replied,2025-03-26 19:41,Normal,Phone
+T-0303,Opened,2025-04-21 19:58,Low,Web form
+T-0303,Assigned,2025-04-22 09:09,Low,Web form
+T-0303,Agent replied,2025-04-22 21:06,Low,Web form
+T-0303,Customer replied,2025-04-23 02:25,Low,Web form
+T-0303,Agent replied,2025-04-24 04:44,Low,Web form
+T-0303,Solved,2025-04-25 01:36,Low,Web form
+T-0304,Opened,2025-02-19 03:46,Low,Email
+T-0304,Assigned,2025-02-19 08:18,Low,Email
+T-0304,Agent replied,2025-02-20 22:03,Low,Email
+T-0305,Opened,2025-01-24 07:43,Normal,Email
+T-0305,Assigned,2025-01-24 15:29,Normal,Email
+T-0305,Agent replied,2025-01-24 22:23,Normal,Email
+T-0305,Customer replied,2025-01-25 14:08,Normal,Email
+T-0305,Agent replied,2025-01-25 19:33,Normal,Email
+T-0305,Solved,2025-01-26 13:43,Normal,Email
+T-0306,Opened,2025-06-02 14:32,High,Email
+T-0306,Assigned,2025-06-02 15:38,High,Email
+T-0306,Agent replied,2025-06-02 17:55,High,Email
+T-0306,Solved,2025-06-02 23:03,High,Email
+T-0307,Opened,2025-03-19 13:04,High,Chat
+T-0307,Assigned,2025-03-19 13:08,High,Chat
+T-0307,Escalated,2025-03-19 13:42,High,Chat
+T-0307,Agent replied,2025-03-19 17:56,High,Chat
+T-0307,Solved,2025-03-20 01:17,High,Chat
+T-0308,Opened,2025-02-06 06:50,Low,Email
+T-0308,Assigned,2025-02-06 16:41,Low,Email
+T-0308,Agent replied,2025-02-06 19:59,Low,Email
+T-0308,Solved,2025-02-07 15:40,Low,Email
+T-0309,Opened,2025-01-01 11:57,Normal,Web form
+T-0309,Assigned,2025-01-01 13:42,Normal,Web form
+T-0309,Agent replied,2025-01-01 16:14,Normal,Web form
+T-0309,Solved,2025-01-02 18:58,Normal,Web form
+T-0310,Opened,2025-04-21 19:36,Normal,Email
+T-0310,Assigned,2025-04-21 21:13,Normal,Email
+T-0310,Agent replied,2025-04-22 07:17,Normal,Email
+T-0310,Customer replied,2025-04-22 18:57,Normal,Email
+T-0310,Agent replied,2025-04-23 00:24,Normal,Email
+T-0310,Customer replied,2025-04-24 00:39,Normal,Email
+T-0310,Agent replied,2025-04-24 15:13,Normal,Email
+T-0310,Customer replied,2025-04-25 11:46,Normal,Email
+T-0310,Agent replied,2025-04-25 18:23,Normal,Email
+T-0310,Solved,2025-04-27 20:15,Normal,Email
+T-0311,Opened,2025-03-25 15:16,Normal,Phone
+T-0311,Assigned,2025-03-25 17:31,Normal,Phone
+T-0311,Agent replied,2025-03-25 22:57,Normal,Phone
+T-0311,Solved,2025-03-28 13:51,Normal,Phone
+T-0311,Reopened,2025-03-30 18:02,Normal,Phone
+T-0311,Agent replied,2025-03-30 20:53,Normal,Phone
+T-0311,Solved,2025-03-31 15:39,Normal,Phone
+T-0312,Opened,2025-02-28 05:37,High,Chat
+T-0312,Assigned,2025-02-28 05:42,High,Chat
+T-0312,Escalated,2025-02-28 06:41,High,Chat
+T-0312,Agent replied,2025-02-28 08:01,High,Chat
+T-0312,Customer replied,2025-03-01 22:32,High,Chat
+T-0312,Agent replied,2025-03-02 03:28,High,Chat
+T-0312,Solved,2025-03-02 15:18,High,Chat
+T-0313,Opened,2025-06-16 23:43,Normal,Phone
+T-0313,Assigned,2025-06-17 06:04,Normal,Phone
+T-0313,Agent replied,2025-06-17 12:13,Normal,Phone
+T-0313,Solved,2025-06-17 22:42,Normal,Phone
+T-0314,Opened,2025-04-06 00:24,High,Email
+T-0314,Assigned,2025-04-06 01:17,High,Email
+T-0314,Agent replied,2025-04-06 02:01,High,Email
+T-0314,Solved,2025-04-06 06:40,High,Email
+T-0315,Opened,2025-06-03 14:02,Normal,Chat
+T-0315,Assigned,2025-06-03 14:15,Normal,Chat
+T-0315,Escalated,2025-06-03 15:29,Normal,Chat
+T-0315,Agent replied,2025-06-04 01:37,Normal,Chat
+T-0315,Customer replied,2025-06-04 14:30,Normal,Chat
+T-0315,Agent replied,2025-06-04 20:09,Normal,Chat
+T-0315,Solved,2025-06-07 00:41,Normal,Chat
+T-0316,Opened,2025-04-27 13:08,Normal,Web form
+T-0316,Closed unanswered,2025-05-03 05:21,Normal,Web form
+T-0317,Opened,2025-04-18 14:20,Low,Chat
+T-0317,Assigned,2025-04-18 14:35,Low,Chat
+T-0317,Escalated,2025-04-18 16:18,Low,Chat
+T-0317,Agent replied,2025-04-19 06:12,Low,Chat
+T-0317,Customer replied,2025-04-20 20:48,Low,Chat
+T-0317,Agent replied,2025-04-21 07:42,Low,Chat
+T-0317,Customer replied,2025-04-21 15:58,Low,Chat
+T-0317,Agent replied,2025-04-22 04:40,Low,Chat
+T-0317,Customer replied,2025-04-24 15:45,Low,Chat
+T-0317,Agent replied,2025-04-25 14:18,Low,Chat
+T-0317,Solved,2025-04-30 05:08,Low,Chat
+T-0318,Opened,2025-02-23 02:42,Normal,Email
+T-0318,Assigned,2025-02-23 12:07,Normal,Email
+T-0318,Agent replied,2025-02-23 17:33,Normal,Email
+T-0318,Solved,2025-02-25 05:28,Normal,Email
+T-0319,Opened,2025-02-21 21:04,High,Web form
+T-0319,Assigned,2025-02-21 22:22,High,Web form
+T-0319,Agent replied,2025-02-21 23:03,High,Web form
+T-0319,Solved,2025-02-22 04:10,High,Web form
+T-0320,Opened,2025-04-22 19:24,Normal,Email
+T-0320,Assigned,2025-04-22 22:55,Normal,Email
+T-0320,Agent replied,2025-04-23 05:58,Normal,Email
+T-0320,Solved,2025-04-23 22:18,Normal,Email
+T-0321,Opened,2025-06-04 15:59,Low,Chat
+T-0321,Assigned,2025-06-04 18:03,Low,Chat
+T-0321,Agent replied,2025-06-05 00:10,Low,Chat
+T-0321,Solved,2025-06-06 09:56,Low,Chat
+T-0322,Opened,2025-05-16 14:53,Low,Phone
+T-0322,Assigned,2025-05-16 18:30,Low,Phone
+T-0322,Agent replied,2025-05-17 23:25,Low,Phone
+T-0322,Solved,2025-05-19 12:25,Low,Phone
+T-0323,Opened,2025-01-20 17:47,Normal,Email
+T-0323,Assigned,2025-01-20 20:36,Normal,Email
+T-0323,Agent replied,2025-01-21 13:22,Normal,Email
+T-0323,Solved,2025-01-22 12:49,Normal,Email
+T-0324,Opened,2025-04-29 01:14,Normal,Chat
+T-0324,Assigned,2025-04-29 01:41,Normal,Chat
+T-0324,Agent replied,2025-04-29 13:27,Normal,Chat
+T-0324,Solved,2025-04-30 20:56,Normal,Chat
+T-0325,Opened,2025-01-25 06:01,High,Chat
+T-0325,Assigned,2025-01-25 06:15,High,Chat
+T-0325,Escalated,2025-01-25 07:20,High,Chat
+T-0325,Agent replied,2025-01-25 10:59,High,Chat
+T-0325,Solved,2025-01-25 18:51,High,Chat
+T-0326,Opened,2025-01-30 16:33,Normal,Chat
+T-0326,Assigned,2025-01-30 16:48,Normal,Chat
+T-0326,Agent replied,2025-01-30 23:27,Normal,Chat
+T-0326,Solved,2025-02-01 05:53,Normal,Chat
+T-0327,Opened,2025-05-02 05:52,High,Email
+T-0327,Assigned,2025-05-02 07:24,High,Email
+T-0327,Agent replied,2025-05-02 10:12,High,Email
+T-0328,Opened,2025-04-30 19:35,Normal,Email
+T-0328,Assigned,2025-04-30 21:16,Normal,Email
+T-0328,Agent replied,2025-05-01 00:12,Normal,Email
+T-0328,Solved,2025-05-01 22:47,Normal,Email
+T-0328,Reopened,2025-05-03 14:20,Normal,Email
+T-0328,Agent replied,2025-05-03 20:14,Normal,Email
+T-0328,Solved,2025-05-04 15:32,Normal,Email
+T-0329,Opened,2025-03-08 16:29,Normal,Email
+T-0329,Assigned,2025-03-08 18:51,Normal,Email
+T-0329,Agent replied,2025-03-08 23:11,Normal,Email
+T-0329,Customer replied,2025-03-09 20:26,Normal,Email
+T-0329,Agent replied,2025-03-10 07:52,Normal,Email
+T-0329,Customer replied,2025-03-11 21:30,Normal,Email
+T-0329,Agent replied,2025-03-11 23:40,Normal,Email
+T-0329,Solved,2025-03-12 18:19,Normal,Email
+T-0330,Opened,2025-01-23 09:23,Normal,Web form
+T-0330,Assigned,2025-01-23 12:44,Normal,Web form
+T-0330,Agent replied,2025-01-23 16:25,Normal,Web form
+T-0331,Opened,2025-05-03 05:28,Normal,Email
+T-0331,Assigned,2025-05-03 12:57,Normal,Email
+T-0331,Agent replied,2025-05-03 18:35,Normal,Email
+T-0331,Solved,2025-05-04 16:50,Normal,Email
+T-0332,Opened,2025-02-03 14:15,Low,Web form
+T-0332,Closed unanswered,2025-02-07 11:35,Low,Web form
+T-0333,Opened,2025-04-27 20:21,Normal,Web form
+T-0333,Assigned,2025-04-28 01:32,Normal,Web form
+T-0333,Agent replied,2025-04-28 04:10,Normal,Web form
+T-0333,Solved,2025-04-29 12:34,Normal,Web form
+T-0334,Opened,2025-04-18 23:23,Normal,Chat
+T-0334,Assigned,2025-04-18 23:35,Normal,Chat
+T-0334,Escalated,2025-04-19 01:07,Normal,Chat
+T-0334,Agent replied,2025-04-19 05:21,Normal,Chat
+T-0334,Solved,2025-04-21 21:08,Normal,Chat
+T-0335,Opened,2025-02-21 02:13,High,Email
+T-0335,Assigned,2025-02-21 03:13,High,Email
+T-0335,Agent replied,2025-02-21 06:04,High,Email
+T-0335,Solved,2025-02-21 17:52,High,Email
+T-0336,Opened,2025-06-05 04:53,Normal,Email
+T-0336,Assigned,2025-06-05 07:02,Normal,Email
+T-0336,Agent replied,2025-06-05 16:19,Normal,Email
+T-0336,Solved,2025-06-06 08:58,Normal,Email
+T-0337,Opened,2025-05-27 19:54,Low,Email
+T-0337,Assigned,2025-05-28 00:30,Low,Email
+T-0337,Agent replied,2025-05-28 14:09,Low,Email
+T-0337,Solved,2025-06-02 20:57,Low,Email
+T-0338,Opened,2025-02-12 21:19,Low,Web form
+T-0338,Assigned,2025-02-13 01:03,Low,Web form
+T-0338,Escalated,2025-02-13 07:14,Low,Web form
+T-0338,Agent replied,2025-02-13 21:24,Low,Web form
+T-0338,Solved,2025-02-17 09:36,Low,Web form
+T-0339,Opened,2025-03-31 04:46,Normal,Chat
+T-0339,Assigned,2025-03-31 05:01,Normal,Chat
+T-0339,Agent replied,2025-03-31 08:09,Normal,Chat
+T-0339,Customer replied,2025-04-01 07:40,Normal,Chat
+T-0339,Agent replied,2025-04-01 12:54,Normal,Chat
+T-0339,Customer replied,2025-04-02 07:33,Normal,Chat
+T-0339,Agent replied,2025-04-02 12:45,Normal,Chat
+T-0339,Solved,2025-04-03 13:06,Normal,Chat
+T-0340,Opened,2025-05-20 13:46,Normal,Email
+T-0340,Assigned,2025-05-20 16:59,Normal,Email
+T-0340,Agent replied,2025-05-20 22:00,Normal,Email
+T-0340,Solved,2025-05-23 10:29,Normal,Email
+T-0341,Opened,2025-02-20 16:32,Low,Email
+T-0341,Assigned,2025-02-20 18:09,Low,Email
+T-0341,Agent replied,2025-02-21 23:54,Low,Email
+T-0341,Solved,2025-03-05 14:02,Low,Email
+T-0342,Opened,2025-05-22 21:54,Normal,Phone
+T-0342,Closed unanswered,2025-05-26 23:28,Normal,Phone
+T-0343,Opened,2025-05-01 23:26,High,Web form
+T-0343,Assigned,2025-05-01 23:55,High,Web form
+T-0343,Escalated,2025-05-02 00:43,High,Web form
+T-0343,Agent replied,2025-05-02 01:36,High,Web form
+T-0343,Customer replied,2025-05-02 09:12,High,Web form
+T-0343,Agent replied,2025-05-02 13:51,High,Web form
+T-0343,Solved,2025-05-02 18:24,High,Web form
+T-0344,Opened,2025-06-27 23:30,Normal,Email
+T-0344,Assigned,2025-06-28 04:22,Normal,Email
+T-0344,Agent replied,2025-06-28 07:07,Normal,Email
+T-0344,Solved,2025-06-28 22:24,Normal,Email
+T-0345,Opened,2025-03-30 11:50,Low,Email
+T-0345,Assigned,2025-03-30 19:38,Low,Email
+T-0345,Agent replied,2025-03-31 15:09,Low,Email
+T-0345,Solved,2025-04-02 00:35,Low,Email
+T-0346,Opened,2025-01-08 15:44,High,Web form
+T-0346,Assigned,2025-01-08 17:56,High,Web form
+T-0346,Agent replied,2025-01-08 18:52,High,Web form
+T-0346,Solved,2025-01-08 23:24,High,Web form
+T-0347,Opened,2025-02-08 12:58,High,Chat
+T-0347,Assigned,2025-02-08 13:03,High,Chat
+T-0347,Agent replied,2025-02-08 16:39,High,Chat
+T-0347,Solved,2025-02-09 00:25,High,Chat
+T-0348,Opened,2025-02-25 03:33,Normal,Web form
+T-0348,Assigned,2025-02-25 07:00,Normal,Web form
+T-0348,Agent replied,2025-02-25 09:12,Normal,Web form
+T-0348,Solved,2025-02-26 23:18,Normal,Web form
+T-0349,Opened,2025-05-25 18:14,Normal,Chat
+T-0349,Closed unanswered,2025-05-29 06:38,Normal,Chat
+T-0350,Opened,2025-06-07 19:30,Normal,Phone
+T-0350,Assigned,2025-06-07 21:20,Normal,Phone
+T-0350,Agent replied,2025-06-08 00:14,Normal,Phone
+T-0350,Solved,2025-06-10 22:40,Normal,Phone
+T-0351,Opened,2025-06-21 15:02,High,Web form
+T-0351,Assigned,2025-06-21 17:02,High,Web form
+T-0351,Agent replied,2025-06-21 18:48,High,Web form
+T-0351,Customer replied,2025-06-22 09:56,High,Web form
+T-0351,Agent replied,2025-06-22 14:12,High,Web form
+T-0351,Solved,2025-06-23 11:18,High,Web form
+T-0352,Opened,2025-03-17 03:20,Normal,Email
+T-0352,Assigned,2025-03-17 05:12,Normal,Email
+T-0352,Escalated,2025-03-17 06:57,Normal,Email
+T-0352,Agent replied,2025-03-17 10:16,Normal,Email
+T-0352,Solved,2025-03-19 01:00,Normal,Email
+T-0353,Opened,2025-01-08 20:12,Normal,Chat
+T-0353,Assigned,2025-01-08 20:31,Normal,Chat
+T-0353,Agent replied,2025-01-09 00:58,Normal,Chat
+T-0353,Customer replied,2025-01-11 11:25,Normal,Chat
+T-0353,Escalated,2025-01-11 14:03,Normal,Chat
+T-0353,Agent replied,2025-01-12 00:24,Normal,Chat
+T-0353,Solved,2025-01-14 09:31,Normal,Chat
+T-0354,Opened,2025-02-27 14:31,Normal,Chat
+T-0354,Assigned,2025-02-27 14:41,Normal,Chat
+T-0354,Agent replied,2025-02-27 17:49,Normal,Chat
+T-0354,Solved,2025-02-28 17:12,Normal,Chat
+T-0355,Opened,2025-06-06 12:21,Normal,Web form
+T-0355,Assigned,2025-06-06 17:57,Normal,Web form
+T-0355,Agent replied,2025-06-06 22:18,Normal,Web form
+T-0355,Solved,2025-06-08 02:27,Normal,Web form
+T-0356,Opened,2025-02-19 05:50,Low,Email
+T-0356,Assigned,2025-02-19 11:26,Low,Email
+T-0356,Agent replied,2025-02-20 02:53,Low,Email
+T-0356,Customer replied,2025-02-21 11:14,Low,Email
+T-0356,Agent replied,2025-02-23 00:06,Low,Email
+T-0356,Customer replied,2025-02-24 19:14,Low,Email
+T-0356,Escalated,2025-02-25 02:50,Low,Email
+T-0356,Agent replied,2025-02-27 07:18,Low,Email
+T-0356,Solved,2025-03-01 17:13,Low,Email
+T-0357,Opened,2025-03-19 09:53,Low,Email
+T-0357,Assigned,2025-03-19 14:34,Low,Email
+T-0357,Agent replied,2025-03-20 03:55,Low,Email
+T-0357,Solved,2025-03-21 08:04,Low,Email
+T-0358,Opened,2025-06-02 07:03,Low,Web form
+T-0358,Assigned,2025-06-02 09:44,Low,Web form
+T-0358,Agent replied,2025-06-03 00:57,Low,Web form
+T-0358,Solved,2025-06-04 16:43,Low,Web form
+T-0359,Opened,2025-01-11 19:28,Normal,Email
+T-0359,Assigned,2025-01-11 22:13,Normal,Email
+T-0359,Agent replied,2025-01-12 06:32,Normal,Email
+T-0360,Opened,2025-01-08 02:07,Normal,Web form
+T-0360,Assigned,2025-01-08 04:21,Normal,Web form
+T-0360,Agent replied,2025-01-08 15:33,Normal,Web form
+T-0360,Customer replied,2025-01-09 01:54,Normal,Web form
+T-0360,Agent replied,2025-01-09 04:32,Normal,Web form
+T-0360,Solved,2025-01-13 01:24,Normal,Web form
+T-0361,Opened,2025-03-21 06:46,Normal,Chat
+T-0361,Assigned,2025-03-21 07:10,Normal,Chat
+T-0361,Agent replied,2025-03-21 20:15,Normal,Chat
+T-0361,Solved,2025-03-23 19:07,Normal,Chat
+T-0362,Opened,2025-03-30 14:19,Normal,Email
+T-0362,Assigned,2025-03-30 16:40,Normal,Email
+T-0362,Agent replied,2025-03-30 19:05,Normal,Email
+T-0362,Customer replied,2025-03-30 23:45,Normal,Email
+T-0362,Agent replied,2025-03-31 02:51,Normal,Email
+T-0362,Solved,2025-04-01 09:15,Normal,Email
+T-0363,Opened,2025-05-09 22:45,Normal,Chat
+T-0363,Assigned,2025-05-09 22:54,Normal,Chat
+T-0363,Agent replied,2025-05-10 04:22,Normal,Chat
+T-0363,Solved,2025-05-11 23:27,Normal,Chat
+T-0364,Opened,2025-02-21 16:46,Normal,Email
+T-0364,Assigned,2025-02-21 19:48,Normal,Email
+T-0364,Agent replied,2025-02-21 23:56,Normal,Email
+T-0364,Solved,2025-02-22 15:11,Normal,Email
+T-0365,Opened,2025-06-17 06:09,Low,Email
+T-0365,Assigned,2025-06-17 12:07,Low,Email
+T-0365,Agent replied,2025-06-17 21:39,Low,Email
+T-0365,Solved,2025-06-23 04:21,Low,Email
+T-0366,Opened,2025-04-14 05:59,Normal,Chat
+T-0366,Assigned,2025-04-14 06:01,Normal,Chat
+T-0366,Agent replied,2025-04-14 11:17,Normal,Chat
+T-0366,Solved,2025-04-15 06:03,Normal,Chat
+T-0367,Opened,2025-05-09 04:27,Low,Email
+T-0367,Assigned,2025-05-09 08:08,Low,Email
+T-0367,Agent replied,2025-05-09 16:49,Low,Email
+T-0367,Customer replied,2025-05-10 13:38,Low,Email
+T-0367,Agent replied,2025-05-11 02:27,Low,Email
+T-0367,Solved,2025-05-13 01:51,Low,Email
+T-0368,Opened,2025-04-11 04:26,High,Web form
+T-0368,Assigned,2025-04-11 05:10,High,Web form
+T-0368,Agent replied,2025-04-11 09:29,High,Web form
+T-0368,Solved,2025-04-11 13:37,High,Web form
+T-0369,Opened,2025-03-28 10:20,Normal,Email
+T-0369,Assigned,2025-03-28 13:00,Normal,Email
+T-0369,Agent replied,2025-03-28 18:53,Normal,Email
+T-0369,Customer replied,2025-03-29 03:55,Normal,Email
+T-0369,Agent replied,2025-03-29 13:30,Normal,Email
+T-0369,Customer replied,2025-03-30 14:07,Normal,Email
+T-0369,Agent replied,2025-03-31 08:52,Normal,Email
+T-0369,Solved,2025-04-01 07:09,Normal,Email
+T-0370,Opened,2025-02-26 23:28,Normal,Chat
+T-0370,Assigned,2025-02-26 23:39,Normal,Chat
+T-0370,Agent replied,2025-02-27 11:50,Normal,Chat
+T-0370,Solved,2025-02-28 05:16,Normal,Chat
+T-0371,Opened,2025-05-29 19:49,Low,Web form
+T-0371,Assigned,2025-05-29 21:50,Low,Web form
+T-0371,Agent replied,2025-05-30 01:37,Low,Web form
+T-0372,Opened,2025-01-04 20:49,Low,Email
+T-0372,Assigned,2025-01-04 23:25,Low,Email
+T-0372,Agent replied,2025-01-05 07:28,Low,Email
+T-0372,Customer replied,2025-01-07 20:27,Low,Email
+T-0372,Agent replied,2025-01-08 01:33,Low,Email
+T-0372,Solved,2025-01-10 16:36,Low,Email
+T-0372,Reopened,2025-01-13 08:41,Low,Email
+T-0372,Agent replied,2025-01-13 21:56,Low,Email
+T-0372,Solved,2025-01-15 09:11,Low,Email
+T-0373,Opened,2025-05-16 13:47,Normal,Web form
+T-0373,Assigned,2025-05-16 14:51,Normal,Web form
+T-0373,Agent replied,2025-05-16 20:15,Normal,Web form
+T-0373,Solved,2025-05-17 22:29,Normal,Web form
+T-0374,Opened,2025-04-13 04:49,Low,Web form
+T-0374,Assigned,2025-04-13 12:26,Low,Web form
+T-0374,Agent replied,2025-04-14 06:23,Low,Web form
+T-0374,Solved,2025-04-18 09:37,Low,Web form
+T-0375,Opened,2025-02-16 12:39,High,Email
+T-0375,Assigned,2025-02-16 13:14,High,Email
+T-0375,Escalated,2025-02-16 14:32,High,Email
+T-0375,Agent replied,2025-02-16 15:28,High,Email
+T-0375,Solved,2025-02-16 23:52,High,Email
+T-0376,Opened,2025-06-18 21:41,Normal,Web form
+T-0376,Closed unanswered,2025-06-24 20:10,Normal,Web form
+T-0377,Opened,2025-03-11 15:35,Low,Phone
+T-0377,Assigned,2025-03-11 23:50,Low,Phone
+T-0377,Agent replied,2025-03-12 21:01,Low,Phone
+T-0377,Solved,2025-03-16 08:44,Low,Phone
+T-0378,Opened,2025-01-01 04:50,Normal,Web form
+T-0378,Closed unanswered,2025-01-05 08:14,Normal,Web form
+T-0379,Opened,2025-02-23 08:30,Low,Web form
+T-0379,Assigned,2025-02-23 21:57,Low,Web form
+T-0379,Agent replied,2025-02-24 08:15,Low,Web form
+T-0379,Customer replied,2025-02-25 04:53,Low,Web form
+T-0379,Agent replied,2025-02-26 02:24,Low,Web form
+T-0379,Customer replied,2025-02-26 17:08,Low,Web form
+T-0379,Escalated,2025-02-27 00:16,Low,Web form
+T-0379,Agent replied,2025-02-27 05:08,Low,Web form
+T-0379,Solved,2025-03-01 15:25,Low,Web form
+T-0380,Opened,2025-04-18 13:40,High,Web form
+T-0380,Assigned,2025-04-18 15:48,High,Web form
+T-0380,Agent replied,2025-04-18 17:16,High,Web form
+T-0380,Solved,2025-04-19 12:47,High,Web form
+T-0381,Opened,2025-03-02 09:33,Normal,Web form
+T-0381,Assigned,2025-03-02 11:16,Normal,Web form
+T-0381,Agent replied,2025-03-02 15:59,Normal,Web form
+T-0381,Solved,2025-03-04 01:26,Normal,Web form
+T-0382,Opened,2025-06-03 09:32,Low,Email
+T-0382,Assigned,2025-06-03 17:24,Low,Email
+T-0382,Agent replied,2025-06-04 07:45,Low,Email
+T-0382,Solved,2025-06-08 16:31,Low,Email
+T-0383,Opened,2025-02-13 16:58,Normal,Web form
+T-0383,Assigned,2025-02-13 20:16,Normal,Web form
+T-0383,Agent replied,2025-02-14 04:08,Normal,Web form
+T-0383,Solved,2025-02-15 01:52,Normal,Web form
+T-0384,Opened,2025-05-30 19:15,Normal,Email
+T-0384,Assigned,2025-05-30 23:11,Normal,Email
+T-0384,Agent replied,2025-05-31 01:53,Normal,Email
+T-0384,Customer replied,2025-05-31 13:24,Normal,Email
+T-0384,Agent replied,2025-06-01 01:09,Normal,Email
+T-0384,Solved,2025-06-04 12:42,Normal,Email
+T-0385,Opened,2025-06-19 07:33,Normal,Email
+T-0385,Assigned,2025-06-19 10:05,Normal,Email
+T-0385,Agent replied,2025-06-19 16:42,Normal,Email
+T-0385,Solved,2025-06-20 03:09,Normal,Email
+T-0386,Opened,2025-02-28 13:23,Normal,Email
+T-0386,Assigned,2025-02-28 14:47,Normal,Email
+T-0386,Agent replied,2025-02-28 18:00,Normal,Email
+T-0386,Solved,2025-03-01 04:44,Normal,Email
+T-0386,Reopened,2025-03-03 01:56,Normal,Email
+T-0386,Agent replied,2025-03-03 09:42,Normal,Email
+T-0386,Solved,2025-03-04 21:02,Normal,Email
+T-0387,Opened,2025-01-24 15:15,Normal,Email
+T-0387,Assigned,2025-01-24 18:03,Normal,Email
+T-0387,Agent replied,2025-01-24 20:13,Normal,Email
+T-0387,Customer replied,2025-01-26 16:26,Normal,Email
+T-0387,Agent replied,2025-01-27 08:16,Normal,Email
+T-0387,Customer replied,2025-01-28 10:40,Normal,Email
+T-0387,Agent replied,2025-01-28 13:18,Normal,Email
+T-0387,Solved,2025-01-29 00:31,Normal,Email
+T-0388,Opened,2025-04-08 00:38,High,Email
+T-0388,Assigned,2025-04-08 01:28,High,Email
+T-0388,Escalated,2025-04-08 02:00,High,Email
+T-0388,Agent replied,2025-04-08 02:57,High,Email
+T-0389,Opened,2025-03-12 22:22,Normal,Phone
+T-0389,Assigned,2025-03-13 02:12,Normal,Phone
+T-0389,Agent replied,2025-03-13 10:05,Normal,Phone
+T-0389,Solved,2025-03-14 10:26,Normal,Phone
+T-0390,Opened,2025-03-20 11:28,Normal,Chat
+T-0390,Assigned,2025-03-20 12:12,Normal,Chat
+T-0390,Agent replied,2025-03-20 15:58,Normal,Chat
+T-0390,Solved,2025-03-21 22:01,Normal,Chat
+T-0391,Opened,2025-02-06 19:37,Normal,Web form
+T-0391,Assigned,2025-02-07 00:19,Normal,Web form
+T-0391,Agent replied,2025-02-07 02:45,Normal,Web form
+T-0391,Solved,2025-02-08 08:39,Normal,Web form
+T-0392,Opened,2025-06-02 12:07,High,Web form
+T-0392,Assigned,2025-06-02 13:43,High,Web form
+T-0392,Escalated,2025-06-02 14:28,High,Web form
+T-0392,Agent replied,2025-06-02 16:25,High,Web form
+T-0392,Solved,2025-06-02 19:56,High,Web form
+T-0393,Opened,2025-05-20 09:07,Low,Web form
+T-0393,Closed unanswered,2025-05-28 13:28,Low,Web form
+T-0394,Opened,2025-05-23 18:32,Low,Email
+T-0394,Assigned,2025-05-23 22:12,Low,Email
+T-0394,Agent replied,2025-05-24 01:42,Low,Email
+T-0394,Solved,2025-05-27 22:25,Low,Email
+T-0395,Opened,2025-03-27 12:56,Low,Web form
+T-0395,Assigned,2025-03-28 03:05,Low,Web form
+T-0395,Agent replied,2025-03-28 14:24,Low,Web form
+T-0396,Opened,2025-03-03 02:43,Normal,Email
+T-0396,Assigned,2025-03-03 04:26,Normal,Email
+T-0396,Agent replied,2025-03-03 11:48,Normal,Email
+T-0396,Customer replied,2025-03-04 04:10,Normal,Email
+T-0396,Agent replied,2025-03-04 11:52,Normal,Email
+T-0396,Customer replied,2025-03-05 00:26,Normal,Email
+T-0396,Agent replied,2025-03-05 12:45,Normal,Email
+T-0397,Opened,2025-02-19 19:12,High,Web form
+T-0397,Assigned,2025-02-19 20:22,High,Web form
+T-0397,Escalated,2025-02-19 20:48,High,Web form
+T-0397,Agent replied,2025-02-20 00:24,High,Web form
+T-0397,Solved,2025-02-20 10:07,High,Web form
+T-0398,Opened,2025-04-29 05:31,Normal,Chat
+T-0398,Assigned,2025-04-29 05:36,Normal,Chat
+T-0398,Agent replied,2025-04-29 09:55,Normal,Chat
+T-0398,Customer replied,2025-04-30 17:59,Normal,Chat
+T-0398,Escalated,2025-04-30 21:25,Normal,Chat
+T-0398,Agent replied,2025-05-01 01:43,Normal,Chat
+T-0398,Customer replied,2025-05-01 12:48,Normal,Chat
+T-0398,Escalated,2025-05-01 15:00,Normal,Chat
+T-0398,Agent replied,2025-05-02 02:13,Normal,Chat
+T-0398,Customer replied,2025-05-02 20:38,Normal,Chat
+T-0398,Agent replied,2025-05-03 09:17,Normal,Chat
+T-0398,Customer replied,2025-05-04 08:01,Normal,Chat
+T-0398,Agent replied,2025-05-04 15:30,Normal,Chat
+T-0398,Customer replied,2025-05-05 09:35,Normal,Chat
+T-0398,Agent replied,2025-05-05 20:31,Normal,Chat
+T-0398,Solved,2025-05-07 05:10,Normal,Chat
+T-0399,Opened,2025-04-28 21:38,Normal,Web form
+T-0399,Assigned,2025-04-28 23:56,Normal,Web form
+T-0399,Agent replied,2025-04-29 01:59,Normal,Web form
+T-0399,Solved,2025-04-30 05:11,Normal,Web form
+T-0400,Opened,2025-04-29 09:01,Low,Chat
+T-0400,Assigned,2025-04-29 09:41,Low,Chat
+T-0400,Agent replied,2025-04-29 19:46,Low,Chat
+T-0400,Solved,2025-05-02 23:14,Low,Chat
+T-0401,Opened,2025-06-29 07:27,Low,Chat
+T-0401,Assigned,2025-06-29 07:55,Low,Chat
+T-0401,Agent replied,2025-06-29 19:13,Low,Chat
+T-0401,Solved,2025-07-01 05:01,Low,Chat
+T-0401,Reopened,2025-07-03 01:45,Low,Chat
+T-0401,Agent replied,2025-07-03 10:12,Low,Chat
+T-0401,Solved,2025-07-04 07:38,Low,Chat
+T-0402,Opened,2025-05-17 16:40,Normal,Chat
+T-0402,Assigned,2025-05-17 16:51,Normal,Chat
+T-0402,Agent replied,2025-05-17 18:23,Normal,Chat
+T-0402,Solved,2025-05-18 15:16,Normal,Chat
+T-0403,Opened,2025-01-24 10:46,Low,Chat
+T-0403,Assigned,2025-01-24 11:05,Low,Chat
+T-0403,Agent replied,2025-01-24 15:45,Low,Chat
+T-0403,Customer replied,2025-01-26 01:38,Low,Chat
+T-0403,Escalated,2025-01-26 07:58,Low,Chat
+T-0403,Agent replied,2025-01-26 16:27,Low,Chat
+T-0403,Solved,2025-01-29 14:21,Low,Chat
+T-0404,Opened,2025-06-29 22:32,Normal,Chat
+T-0404,Closed unanswered,2025-07-05 17:56,Normal,Chat
+T-0405,Opened,2025-01-15 16:19,Low,Email
+T-0405,Assigned,2025-01-15 17:45,Low,Email
+T-0405,Agent replied,2025-01-16 05:11,Low,Email
+T-0405,Customer replied,2025-01-18 05:08,Low,Email
+T-0405,Agent replied,2025-01-18 12:35,Low,Email
+T-0405,Solved,2025-01-24 15:53,Low,Email
+T-0406,Opened,2025-02-17 16:19,Low,Email
+T-0406,Closed unanswered,2025-02-19 05:16,Low,Email
+T-0407,Opened,2025-03-24 06:02,Normal,Email
+T-0407,Assigned,2025-03-24 08:26,Normal,Email
+T-0407,Agent replied,2025-03-24 13:12,Normal,Email
+T-0407,Solved,2025-03-26 03:51,Normal,Email
+T-0408,Opened,2025-02-16 11:38,High,Email
+T-0408,Assigned,2025-02-16 15:17,High,Email
+T-0408,Escalated,2025-02-16 16:00,High,Email
+T-0408,Agent replied,2025-02-16 16:48,High,Email
+T-0408,Solved,2025-02-17 23:53,High,Email
+T-0409,Opened,2025-04-11 21:32,Normal,Chat
+T-0409,Assigned,2025-04-11 22:21,Normal,Chat
+T-0409,Agent replied,2025-04-12 00:40,Normal,Chat
+T-0409,Solved,2025-04-13 06:17,Normal,Chat
+T-0410,Opened,2025-06-13 09:55,Low,Phone
+T-0410,Assigned,2025-06-13 14:56,Low,Phone
+T-0410,Agent replied,2025-06-13 20:52,Low,Phone
+T-0410,Customer replied,2025-06-14 11:49,Low,Phone
+T-0410,Escalated,2025-06-14 18:55,Low,Phone
+T-0410,Agent replied,2025-06-17 13:34,Low,Phone
+T-0410,Customer replied,2025-06-18 18:46,Low,Phone
+T-0410,Agent replied,2025-06-19 02:58,Low,Phone
+T-0410,Solved,2025-06-22 17:19,Low,Phone
+T-0411,Opened,2025-01-18 13:35,Normal,Email
+T-0411,Assigned,2025-01-18 16:05,Normal,Email
+T-0411,Agent replied,2025-01-18 18:14,Normal,Email
+T-0411,Solved,2025-01-19 17:45,Normal,Email
+T-0412,Opened,2025-01-22 23:11,Normal,Email
+T-0412,Assigned,2025-01-23 03:45,Normal,Email
+T-0412,Agent replied,2025-01-23 08:41,Normal,Email
+T-0412,Customer replied,2025-01-24 09:32,Normal,Email
+T-0412,Agent replied,2025-01-24 16:06,Normal,Email
+T-0412,Solved,2025-01-25 10:25,Normal,Email
+T-0413,Opened,2025-03-17 17:59,Low,Email
+T-0413,Assigned,2025-03-17 20:16,Low,Email
+T-0413,Agent replied,2025-03-18 01:46,Low,Email
+T-0413,Customer replied,2025-03-18 09:57,Low,Email
+T-0413,Agent replied,2025-03-18 14:54,Low,Email
+T-0413,Customer replied,2025-03-19 00:40,Low,Email
+T-0413,Agent replied,2025-03-19 19:45,Low,Email
+T-0413,Customer replied,2025-03-20 16:32,Low,Email
+T-0413,Agent replied,2025-03-22 08:25,Low,Email
+T-0413,Customer replied,2025-03-22 16:33,Low,Email
+T-0413,Agent replied,2025-03-23 16:01,Low,Email
+T-0413,Solved,2025-03-25 04:28,Low,Email
+T-0414,Opened,2025-05-17 01:17,Low,Email
+T-0414,Assigned,2025-05-17 07:59,Low,Email
+T-0414,Escalated,2025-05-17 19:46,Low,Email
+T-0414,Agent replied,2025-05-18 13:48,Low,Email
+T-0414,Solved,2025-05-20 12:22,Low,Email
+T-0415,Opened,2025-03-05 07:32,High,Chat
+T-0415,Assigned,2025-03-05 07:34,High,Chat
+T-0415,Agent replied,2025-03-05 08:48,High,Chat
+T-0415,Solved,2025-03-05 15:48,High,Chat
+T-0416,Opened,2025-04-24 06:40,Normal,Chat
+T-0416,Assigned,2025-04-24 06:45,Normal,Chat
+T-0416,Agent replied,2025-04-24 10:53,Normal,Chat
+T-0416,Solved,2025-04-27 04:02,Normal,Chat
+T-0417,Opened,2025-02-01 13:03,High,Email
+T-0417,Assigned,2025-02-01 13:50,High,Email
+T-0417,Agent replied,2025-02-01 15:15,High,Email
+T-0417,Customer replied,2025-02-02 05:51,High,Email
+T-0417,Agent replied,2025-02-02 07:30,High,Email
+T-0417,Solved,2025-02-02 17:15,High,Email
+T-0418,Opened,2025-06-12 13:47,Normal,Email
+T-0418,Assigned,2025-06-12 16:12,Normal,Email
+T-0418,Agent replied,2025-06-13 01:13,Normal,Email
+T-0418,Solved,2025-06-13 09:30,Normal,Email
+T-0419,Opened,2025-03-22 22:51,High,Web form
+T-0419,Assigned,2025-03-23 00:14,High,Web form
+T-0419,Agent replied,2025-03-23 02:53,High,Web form
+T-0420,Opened,2025-03-08 10:14,Low,Email
+T-0420,Assigned,2025-03-08 15:31,Low,Email
+T-0420,Agent replied,2025-03-09 00:28,Low,Email
+T-0420,Customer replied,2025-03-09 11:22,Low,Email
+T-0420,Escalated,2025-03-10 04:33,Low,Email
+T-0420,Agent replied,2025-03-10 10:16,Low,Email
+T-0420,Solved,2025-03-11 15:12,Low,Email
+T-0421,Opened,2025-04-22 18:08,High,Chat
+T-0421,Assigned,2025-04-22 18:09,High,Chat
+T-0421,Agent replied,2025-04-22 19:04,High,Chat
+T-0421,Solved,2025-04-22 23:39,High,Chat
+T-0422,Opened,2025-01-22 01:43,Normal,Web form
+T-0422,Assigned,2025-01-22 05:59,Normal,Web form
+T-0422,Agent replied,2025-01-22 11:05,Normal,Web form
+T-0422,Solved,2025-01-23 13:50,Normal,Web form
+T-0423,Opened,2025-01-04 00:12,Normal,Email
+T-0423,Assigned,2025-01-04 02:06,Normal,Email
+T-0423,Agent replied,2025-01-04 07:33,Normal,Email
+T-0423,Solved,2025-01-04 23:18,Normal,Email
+T-0424,Opened,2025-05-14 11:59,Normal,Web form
+T-0424,Assigned,2025-05-14 23:41,Normal,Web form
+T-0424,Escalated,2025-05-15 00:28,Normal,Web form
+T-0424,Agent replied,2025-05-15 02:40,Normal,Web form
+T-0424,Solved,2025-05-15 20:26,Normal,Web form
+T-0425,Opened,2025-04-28 20:15,Normal,Chat
+T-0425,Assigned,2025-04-28 20:21,Normal,Chat
+T-0425,Agent replied,2025-04-29 13:49,Normal,Chat
+T-0426,Opened,2025-06-24 23:56,Low,Web form
+T-0426,Assigned,2025-06-25 06:35,Low,Web form
+T-0426,Agent replied,2025-06-25 11:08,Low,Web form
+T-0426,Customer replied,2025-06-25 22:42,Low,Web form
+T-0426,Agent replied,2025-06-26 10:10,Low,Web form
+T-0426,Customer replied,2025-06-27 02:18,Low,Web form
+T-0426,Agent replied,2025-06-28 02:23,Low,Web form
+T-0426,Solved,2025-06-29 10:41,Low,Web form
+T-0427,Opened,2025-04-29 11:26,Low,Email
+T-0427,Assigned,2025-04-29 19:09,Low,Email
+T-0427,Agent replied,2025-04-30 11:19,Low,Email
+T-0427,Solved,2025-05-03 16:18,Low,Email
+T-0428,Opened,2025-05-19 04:09,Low,Web form
+T-0428,Assigned,2025-05-19 09:08,Low,Web form
+T-0428,Escalated,2025-05-19 14:31,Low,Web form
+T-0428,Agent replied,2025-05-20 03:21,Low,Web form
+T-0429,Opened,2025-06-18 18:52,Normal,Web form
+T-0429,Assigned,2025-06-19 01:25,Normal,Web form
+T-0429,Agent replied,2025-06-19 15:02,Normal,Web form
+T-0429,Customer replied,2025-06-20 11:28,Normal,Web form
+T-0429,Agent replied,2025-06-20 16:13,Normal,Web form
+T-0429,Solved,2025-06-21 16:24,Normal,Web form
+T-0430,Opened,2025-02-18 01:04,High,Phone
+T-0430,Assigned,2025-02-18 02:23,High,Phone
+T-0430,Agent replied,2025-02-18 03:49,High,Phone
+T-0430,Solved,2025-02-18 11:26,High,Phone
+T-0431,Opened,2025-06-15 17:30,Low,Email
+T-0431,Assigned,2025-06-15 23:40,Low,Email
+T-0431,Agent replied,2025-06-16 09:14,Low,Email
+T-0431,Solved,2025-06-18 00:53,Low,Email
+T-0432,Opened,2025-06-12 13:36,Normal,Web form
+T-0432,Assigned,2025-06-12 15:55,Normal,Web form
+T-0432,Agent replied,2025-06-13 07:57,Normal,Web form
+T-0432,Solved,2025-06-13 16:40,Normal,Web form
+T-0433,Opened,2025-03-07 09:31,Normal,Web form
+T-0433,Assigned,2025-03-07 12:09,Normal,Web form
+T-0433,Agent replied,2025-03-07 17:58,Normal,Web form
+T-0433,Solved,2025-03-08 21:47,Normal,Web form
+T-0434,Opened,2025-04-26 01:12,Low,Email
+T-0434,Assigned,2025-04-26 03:53,Low,Email
+T-0434,Escalated,2025-04-26 06:24,Low,Email
+T-0434,Agent replied,2025-04-26 13:39,Low,Email
+T-0435,Opened,2025-03-03 17:26,Normal,Email
+T-0435,Assigned,2025-03-03 20:29,Normal,Email
+T-0435,Agent replied,2025-03-04 09:47,Normal,Email
+T-0435,Solved,2025-03-07 17:19,Normal,Email
+T-0436,Opened,2025-05-31 05:18,Normal,Email
+T-0436,Assigned,2025-05-31 07:27,Normal,Email
+T-0436,Agent replied,2025-05-31 11:13,Normal,Email
+T-0436,Solved,2025-06-01 14:24,Normal,Email
+T-0437,Opened,2025-02-14 05:56,Normal,Chat
+T-0437,Assigned,2025-02-14 06:07,Normal,Chat
+T-0437,Agent replied,2025-02-14 15:07,Normal,Chat
+T-0438,Opened,2025-05-27 09:16,Normal,Web form
+T-0438,Assigned,2025-05-27 11:11,Normal,Web form
+T-0438,Agent replied,2025-05-27 13:09,Normal,Web form
+T-0438,Solved,2025-05-30 08:50,Normal,Web form
+T-0438,Reopened,2025-05-30 16:53,Normal,Web form
+T-0438,Agent replied,2025-05-30 21:10,Normal,Web form
+T-0438,Solved,2025-06-03 05:23,Normal,Web form
+T-0439,Opened,2025-06-18 17:20,Low,Email
+T-0439,Assigned,2025-06-18 21:20,Low,Email
+T-0439,Agent replied,2025-06-19 00:22,Low,Email
+T-0439,Solved,2025-06-20 01:54,Low,Email
+T-0440,Opened,2025-01-05 20:30,Low,Email
+T-0440,Closed unanswered,2025-01-08 17:42,Low,Email
+T-0441,Opened,2025-01-14 03:21,Low,Email
+T-0441,Assigned,2025-01-14 13:45,Low,Email
+T-0441,Agent replied,2025-01-15 04:41,Low,Email
+T-0441,Customer replied,2025-01-15 21:56,Low,Email
+T-0441,Agent replied,2025-01-16 03:06,Low,Email
+T-0441,Solved,2025-01-17 04:07,Low,Email
+T-0442,Opened,2025-05-09 10:39,High,Phone
+T-0442,Assigned,2025-05-09 11:39,High,Phone
+T-0442,Agent replied,2025-05-09 14:43,High,Phone
+T-0442,Customer replied,2025-05-11 08:34,High,Phone
+T-0442,Agent replied,2025-05-11 10:56,High,Phone
+T-0442,Solved,2025-05-11 21:55,High,Phone
+T-0443,Opened,2025-04-11 02:23,High,Email
+T-0443,Assigned,2025-04-11 04:03,High,Email
+T-0443,Agent replied,2025-04-11 04:53,High,Email
+T-0443,Solved,2025-04-11 11:45,High,Email
+T-0444,Opened,2025-01-12 22:08,Normal,Email
+T-0444,Assigned,2025-01-13 03:06,Normal,Email
+T-0444,Agent replied,2025-01-13 06:04,Normal,Email
+T-0444,Solved,2025-01-14 00:07,Normal,Email
+T-0445,Opened,2025-04-25 01:38,Low,Email
+T-0445,Assigned,2025-04-25 05:15,Low,Email
+T-0445,Agent replied,2025-04-25 15:35,Low,Email
+T-0445,Solved,2025-04-28 07:42,Low,Email
+T-0446,Opened,2025-03-11 23:19,Normal,Chat
+T-0446,Assigned,2025-03-11 23:26,Normal,Chat
+T-0446,Agent replied,2025-03-12 04:58,Normal,Chat
+T-0446,Solved,2025-03-13 23:47,Normal,Chat
+T-0447,Opened,2025-03-25 03:19,High,Email
+T-0447,Assigned,2025-03-25 04:11,High,Email
+T-0447,Escalated,2025-03-25 05:00,High,Email
+T-0447,Agent replied,2025-03-25 05:45,High,Email
+T-0447,Customer replied,2025-03-25 14:40,High,Email
+T-0447,Escalated,2025-03-25 15:28,High,Email
+T-0447,Agent replied,2025-03-25 19:29,High,Email
+T-0447,Solved,2025-03-26 02:34,High,Email
+T-0448,Opened,2025-06-16 07:48,Normal,Email
+T-0448,Assigned,2025-06-16 09:52,Normal,Email
+T-0448,Agent replied,2025-06-16 12:16,Normal,Email
+T-0448,Solved,2025-06-17 15:28,Normal,Email
+T-0449,Opened,2025-04-19 00:29,Normal,Email
+T-0449,Assigned,2025-04-19 02:52,Normal,Email
+T-0449,Agent replied,2025-04-19 04:54,Normal,Email
+T-0449,Solved,2025-04-20 02:19,Normal,Email
+T-0450,Opened,2025-03-13 04:23,Normal,Email
+T-0450,Assigned,2025-03-13 05:45,Normal,Email
+T-0450,Agent replied,2025-03-13 07:04,Normal,Email
+T-0450,Solved,2025-03-14 17:06,Normal,Email
+T-0451,Opened,2025-03-16 16:58,Normal,Phone
+T-0451,Assigned,2025-03-16 18:18,Normal,Phone
+T-0451,Agent replied,2025-03-16 22:25,Normal,Phone
+T-0451,Solved,2025-03-17 15:55,Normal,Phone
+T-0452,Opened,2025-02-22 15:26,Low,Web form
+T-0452,Assigned,2025-02-22 20:18,Low,Web form
+T-0452,Agent replied,2025-02-22 23:02,Low,Web form
+T-0452,Customer replied,2025-02-23 18:40,Low,Web form
+T-0452,Escalated,2025-02-24 00:48,Low,Web form
+T-0452,Agent replied,2025-02-25 03:07,Low,Web form
+T-0453,Opened,2025-03-09 23:52,Low,Web form
+T-0453,Assigned,2025-03-10 05:45,Low,Web form
+T-0453,Agent replied,2025-03-10 17:38,Low,Web form
+T-0453,Solved,2025-03-14 02:44,Low,Web form
+T-0454,Opened,2025-01-24 06:18,Low,Email
+T-0454,Assigned,2025-01-24 15:31,Low,Email
+T-0454,Escalated,2025-01-24 18:05,Low,Email
+T-0454,Agent replied,2025-01-24 22:19,Low,Email
+T-0454,Solved,2025-01-29 01:20,Low,Email
+T-0455,Opened,2025-04-06 17:52,Normal,Chat
+T-0455,Assigned,2025-04-06 18:21,Normal,Chat
+T-0455,Agent replied,2025-04-07 00:33,Normal,Chat
+T-0456,Opened,2025-05-13 13:58,Normal,Web form
+T-0456,Assigned,2025-05-13 15:59,Normal,Web form
+T-0456,Agent replied,2025-05-13 17:43,Normal,Web form
+T-0456,Customer replied,2025-05-16 07:20,Normal,Web form
+T-0456,Agent replied,2025-05-16 17:13,Normal,Web form
+T-0456,Solved,2025-05-18 22:57,Normal,Web form
+T-0457,Opened,2025-04-30 21:02,Normal,Email
+T-0457,Assigned,2025-04-30 22:57,Normal,Email
+T-0457,Agent replied,2025-05-01 01:19,Normal,Email
+T-0457,Solved,2025-05-01 13:12,Normal,Email
+T-0458,Opened,2025-05-24 04:30,Normal,Chat
+T-0458,Assigned,2025-05-24 05:20,Normal,Chat
+T-0458,Agent replied,2025-05-24 15:57,Normal,Chat
+T-0458,Customer replied,2025-05-26 01:41,Normal,Chat
+T-0458,Agent replied,2025-05-26 17:32,Normal,Chat
+T-0458,Solved,2025-05-29 07:07,Normal,Chat
+T-0459,Opened,2025-05-23 15:08,Normal,Web form
+T-0459,Assigned,2025-05-23 17:38,Normal,Web form
+T-0459,Agent replied,2025-05-24 02:51,Normal,Web form
+T-0459,Customer replied,2025-05-25 20:24,Normal,Web form
+T-0459,Agent replied,2025-05-25 23:40,Normal,Web form
+T-0459,Customer replied,2025-05-26 08:14,Normal,Web form
+T-0459,Agent replied,2025-05-26 17:12,Normal,Web form
+T-0459,Solved,2025-05-30 00:31,Normal,Web form
+T-0460,Opened,2025-05-20 20:29,Normal,Email
+T-0460,Assigned,2025-05-21 00:08,Normal,Email
+T-0460,Agent replied,2025-05-21 09:58,Normal,Email
+T-0460,Solved,2025-05-24 03:30,Normal,Email
+T-0461,Opened,2025-05-13 10:42,Low,Email
+T-0461,Assigned,2025-05-13 18:13,Low,Email
+T-0461,Escalated,2025-05-13 20:44,Low,Email
+T-0461,Agent replied,2025-05-14 09:41,Low,Email
+T-0461,Solved,2025-05-15 10:40,Low,Email
+T-0462,Opened,2025-02-03 10:48,Low,Email
+T-0462,Assigned,2025-02-03 18:25,Low,Email
+T-0462,Agent replied,2025-02-04 01:13,Low,Email
+T-0462,Solved,2025-02-08 07:31,Low,Email
+T-0463,Opened,2025-03-28 07:03,Normal,Web form
+T-0463,Assigned,2025-03-28 10:33,Normal,Web form
+T-0463,Agent replied,2025-03-28 17:39,Normal,Web form
+T-0463,Solved,2025-03-29 14:23,Normal,Web form
+T-0464,Opened,2025-05-03 06:17,High,Web form
+T-0464,Assigned,2025-05-03 08:45,High,Web form
+T-0464,Escalated,2025-05-03 10:04,High,Web form
+T-0464,Agent replied,2025-05-03 10:47,High,Web form
+T-0465,Opened,2025-05-18 07:14,Normal,Web form
+T-0465,Assigned,2025-05-18 15:15,Normal,Web form
+T-0465,Agent replied,2025-05-18 16:24,Normal,Web form
+T-0465,Solved,2025-05-20 10:13,Normal,Web form
+T-0466,Opened,2025-03-19 22:00,Normal,Web form
+T-0466,Assigned,2025-03-20 02:41,Normal,Web form
+T-0466,Agent replied,2025-03-20 06:34,Normal,Web form
+T-0466,Solved,2025-03-21 16:22,Normal,Web form
+T-0467,Opened,2025-05-03 09:48,Low,Email
+T-0467,Assigned,2025-05-03 14:24,Low,Email
+T-0467,Agent replied,2025-05-04 12:20,Low,Email
+T-0468,Opened,2025-05-14 22:32,Normal,Phone
+T-0468,Assigned,2025-05-15 01:20,Normal,Phone
+T-0468,Agent replied,2025-05-15 12:15,Normal,Phone
+T-0468,Customer replied,2025-05-16 08:52,Normal,Phone
+T-0468,Agent replied,2025-05-16 12:32,Normal,Phone
+T-0468,Customer replied,2025-05-17 15:59,Normal,Phone
+T-0468,Agent replied,2025-05-18 08:43,Normal,Phone
+T-0468,Customer replied,2025-05-18 20:45,Normal,Phone
+T-0468,Escalated,2025-05-18 23:19,Normal,Phone
+T-0468,Agent replied,2025-05-19 04:02,Normal,Phone
+T-0468,Solved,2025-05-20 02:53,Normal,Phone
+T-0469,Opened,2025-03-07 06:26,Normal,Email
+T-0469,Assigned,2025-03-07 10:45,Normal,Email
+T-0469,Escalated,2025-03-07 11:50,Normal,Email
+T-0469,Agent replied,2025-03-07 23:21,Normal,Email
+T-0470,Opened,2025-04-01 01:15,Normal,Phone
+T-0470,Assigned,2025-04-01 05:22,Normal,Phone
+T-0470,Agent replied,2025-04-01 09:32,Normal,Phone
+T-0470,Customer replied,2025-04-01 23:23,Normal,Phone
+T-0470,Agent replied,2025-04-02 05:18,Normal,Phone
+T-0470,Solved,2025-04-02 20:26,Normal,Phone
+T-0471,Opened,2025-01-24 04:03,High,Phone
+T-0471,Assigned,2025-01-24 05:05,High,Phone
+T-0471,Agent replied,2025-01-24 07:54,High,Phone
+T-0471,Solved,2025-01-24 20:10,High,Phone
+T-0472,Opened,2025-05-29 17:49,Normal,Web form
+T-0472,Assigned,2025-05-29 19:58,Normal,Web form
+T-0472,Agent replied,2025-05-29 21:27,Normal,Web form
+T-0472,Customer replied,2025-05-31 14:01,Normal,Web form
+T-0472,Agent replied,2025-06-01 04:52,Normal,Web form
+T-0472,Customer replied,2025-06-02 04:31,Normal,Web form
+T-0472,Agent replied,2025-06-02 11:39,Normal,Web form
+T-0472,Solved,2025-06-04 03:57,Normal,Web form
+T-0473,Opened,2025-01-03 16:28,Normal,Chat
+T-0473,Assigned,2025-01-03 16:49,Normal,Chat
+T-0473,Agent replied,2025-01-03 20:39,Normal,Chat
+T-0473,Customer replied,2025-01-05 00:14,Normal,Chat
+T-0473,Agent replied,2025-01-05 10:32,Normal,Chat
+T-0474,Opened,2025-05-16 22:39,Normal,Email
+T-0474,Assigned,2025-05-17 02:19,Normal,Email
+T-0474,Agent replied,2025-05-17 05:46,Normal,Email
+T-0474,Solved,2025-05-19 13:35,Normal,Email
+T-0475,Opened,2025-02-16 04:30,Normal,Chat
+T-0475,Assigned,2025-02-16 04:52,Normal,Chat
+T-0475,Agent replied,2025-02-16 14:10,Normal,Chat
+T-0475,Solved,2025-02-17 05:33,Normal,Chat
+T-0476,Opened,2025-01-15 20:08,Low,Email
+T-0476,Assigned,2025-01-16 04:25,Low,Email
+T-0476,Agent replied,2025-01-16 15:36,Low,Email
+T-0476,Solved,2025-01-18 17:43,Low,Email
+T-0477,Opened,2025-02-25 19:09,Normal,Web form
+T-0477,Assigned,2025-02-25 23:12,Normal,Web form
+T-0477,Agent replied,2025-02-26 01:19,Normal,Web form
+T-0477,Customer replied,2025-02-26 12:07,Normal,Web form
+T-0477,Agent replied,2025-02-26 20:59,Normal,Web form
+T-0477,Customer replied,2025-02-27 23:47,Normal,Web form
+T-0477,Agent replied,2025-02-28 05:26,Normal,Web form
+T-0477,Solved,2025-03-01 17:12,Normal,Web form
+T-0478,Opened,2025-06-13 06:23,Normal,Chat
+T-0478,Assigned,2025-06-13 06:37,Normal,Chat
+T-0478,Agent replied,2025-06-13 11:50,Normal,Chat
+T-0478,Solved,2025-06-15 08:11,Normal,Chat
+T-0479,Opened,2025-05-24 23:20,Low,Web form
+T-0479,Assigned,2025-05-25 11:55,Low,Web form
+T-0479,Agent replied,2025-05-26 01:17,Low,Web form
+T-0479,Customer replied,2025-05-29 19:22,Low,Web form
+T-0479,Agent replied,2025-05-30 05:40,Low,Web form
+T-0479,Customer replied,2025-05-30 21:36,Low,Web form
+T-0479,Agent replied,2025-05-31 05:25,Low,Web form
+T-0479,Solved,2025-06-03 18:27,Low,Web form
+T-0479,Reopened,2025-06-05 21:47,Low,Web form
+T-0479,Agent replied,2025-06-06 10:48,Low,Web form
+T-0479,Solved,2025-06-07 03:29,Low,Web form
+T-0480,Opened,2025-01-05 08:42,Low,Email
+T-0480,Assigned,2025-01-05 16:14,Low,Email
+T-0480,Agent replied,2025-01-06 15:07,Low,Email
+T-0480,Solved,2025-01-08 02:55,Low,Email
+T-0481,Opened,2025-05-28 12:15,Normal,Web form
+T-0481,Assigned,2025-05-28 14:55,Normal,Web form
+T-0481,Agent replied,2025-05-28 19:06,Normal,Web form
+T-0481,Solved,2025-05-29 14:56,Normal,Web form
+T-0482,Opened,2025-06-18 14:57,Normal,Chat
+T-0482,Assigned,2025-06-18 15:13,Normal,Chat
+T-0482,Agent replied,2025-06-18 20:12,Normal,Chat
+T-0482,Solved,2025-06-19 19:28,Normal,Chat
+T-0482,Reopened,2025-06-23 12:08,Normal,Chat
+T-0482,Agent replied,2025-06-23 20:58,Normal,Chat
+T-0482,Solved,2025-06-24 09:53,Normal,Chat
+T-0483,Opened,2025-05-30 04:25,Low,Web form
+T-0483,Assigned,2025-05-30 07:28,Low,Web form
+T-0483,Agent replied,2025-05-30 12:13,Low,Web form
+T-0483,Solved,2025-06-01 22:06,Low,Web form
+T-0484,Opened,2025-06-28 00:16,Normal,Email
+T-0484,Assigned,2025-06-28 02:36,Normal,Email
+T-0484,Agent replied,2025-06-28 16:31,Normal,Email
+T-0484,Customer replied,2025-06-29 07:09,Normal,Email
+T-0484,Agent replied,2025-06-30 09:07,Normal,Email
+T-0484,Customer replied,2025-07-02 00:18,Normal,Email
+T-0484,Agent replied,2025-07-02 04:43,Normal,Email
+T-0484,Solved,2025-07-07 04:54,Normal,Email
+T-0485,Opened,2025-05-22 14:56,Normal,Chat
+T-0485,Closed unanswered,2025-05-25 06:16,Normal,Chat
+T-0486,Opened,2025-04-30 05:56,Normal,Web form
+T-0486,Assigned,2025-04-30 06:59,Normal,Web form
+T-0486,Agent replied,2025-04-30 15:06,Normal,Web form
+T-0487,Opened,2025-05-27 09:44,Normal,Web form
+T-0487,Assigned,2025-05-27 14:41,Normal,Web form
+T-0487,Agent replied,2025-05-27 16:49,Normal,Web form
+T-0487,Customer replied,2025-06-01 07:36,Normal,Web form
+T-0487,Agent replied,2025-06-01 12:06,Normal,Web form
+T-0487,Customer replied,2025-06-02 10:39,Normal,Web form
+T-0487,Agent replied,2025-06-02 14:40,Normal,Web form
+T-0487,Solved,2025-06-02 19:02,Normal,Web form
+T-0488,Opened,2025-01-01 19:38,Low,Web form
+T-0488,Assigned,2025-01-02 00:00,Low,Web form
+T-0488,Agent replied,2025-01-02 03:55,Low,Web form
+T-0489,Opened,2025-01-16 03:32,Low,Email
+T-0489,Assigned,2025-01-16 06:03,Low,Email
+T-0489,Agent replied,2025-01-17 09:09,Low,Email
+T-0489,Customer replied,2025-01-18 22:34,Low,Email
+T-0489,Escalated,2025-01-19 04:40,Low,Email
+T-0489,Agent replied,2025-01-19 10:18,Low,Email
+T-0489,Solved,2025-01-22 20:24,Low,Email
+T-0490,Opened,2025-03-02 02:23,Normal,Chat
+T-0490,Assigned,2025-03-02 02:56,Normal,Chat
+T-0490,Agent replied,2025-03-02 10:46,Normal,Chat
+T-0490,Solved,2025-03-04 14:48,Normal,Chat
+T-0491,Opened,2025-06-02 15:43,Normal,Email
+T-0491,Assigned,2025-06-02 18:59,Normal,Email
+T-0491,Agent replied,2025-06-03 02:44,Normal,Email
+T-0491,Solved,2025-06-06 19:32,Normal,Email
+T-0492,Opened,2025-02-11 21:05,Low,Chat
+T-0492,Assigned,2025-02-11 21:09,Low,Chat
+T-0492,Agent replied,2025-02-13 12:37,Low,Chat
+T-0492,Customer replied,2025-02-13 22:07,Low,Chat
+T-0492,Agent replied,2025-02-14 08:41,Low,Chat
+T-0492,Solved,2025-02-16 01:34,Low,Chat
+T-0493,Opened,2025-01-31 07:47,Normal,Email
+T-0493,Assigned,2025-01-31 09:00,Normal,Email
+T-0493,Agent replied,2025-01-31 14:41,Normal,Email
+T-0493,Solved,2025-02-01 23:52,Normal,Email
+T-0494,Opened,2025-06-06 05:18,High,Email
+T-0494,Assigned,2025-06-06 06:53,High,Email
+T-0494,Agent replied,2025-06-06 08:25,High,Email
+T-0494,Solved,2025-06-06 15:22,High,Email
+T-0495,Opened,2025-06-03 15:14,Low,Web form
+T-0495,Assigned,2025-06-04 11:16,Low,Web form
+T-0495,Agent replied,2025-06-05 08:09,Low,Web form
+T-0495,Solved,2025-06-07 15:34,Low,Web form
+T-0496,Opened,2025-02-05 23:19,Normal,Phone
+T-0496,Assigned,2025-02-06 04:47,Normal,Phone
+T-0496,Agent replied,2025-02-06 06:29,Normal,Phone
+T-0496,Solved,2025-02-06 18:07,Normal,Phone
+T-0497,Opened,2025-06-20 02:19,Low,Email
+T-0497,Assigned,2025-06-20 04:46,Low,Email
+T-0497,Agent replied,2025-06-20 22:16,Low,Email
+T-0497,Solved,2025-06-23 13:31,Low,Email
+T-0498,Opened,2025-01-11 15:27,Normal,Phone
+T-0498,Assigned,2025-01-11 17:14,Normal,Phone
+T-0498,Agent replied,2025-01-11 20:12,Normal,Phone
+T-0498,Customer replied,2025-01-13 08:10,Normal,Phone
+T-0498,Escalated,2025-01-13 09:30,Normal,Phone
+T-0498,Agent replied,2025-01-13 14:19,Normal,Phone
+T-0499,Opened,2025-03-07 15:58,High,Chat
+T-0499,Assigned,2025-03-07 16:16,High,Chat
+T-0499,Escalated,2025-03-07 16:59,High,Chat
+T-0499,Agent replied,2025-03-07 19:16,High,Chat
+T-0499,Solved,2025-03-08 16:50,High,Chat
+T-0500,Opened,2025-01-17 02:38,Normal,Email
+T-0500,Assigned,2025-01-17 04:01,Normal,Email
+T-0500,Agent replied,2025-01-17 08:05,Normal,Email
+T-0500,Solved,2025-01-19 03:13,Normal,Email
+T-0501,Opened,2025-04-13 01:47,Low,Chat
+T-0501,Closed unanswered,2025-04-16 08:49,Low,Chat
+T-0502,Opened,2025-03-08 16:55,Low,Web form
+T-0502,Assigned,2025-03-08 20:50,Low,Web form
+T-0502,Agent replied,2025-03-09 15:21,Low,Web form
+T-0502,Customer replied,2025-03-10 06:12,Low,Web form
+T-0502,Agent replied,2025-03-10 12:48,Low,Web form
+T-0502,Customer replied,2025-03-11 11:54,Low,Web form
+T-0502,Agent replied,2025-03-12 08:34,Low,Web form
+T-0502,Customer replied,2025-03-14 00:54,Low,Web form
+T-0502,Agent replied,2025-03-14 17:12,Low,Web form
+T-0502,Solved,2025-03-18 15:32,Low,Web form
+T-0503,Opened,2025-03-17 16:49,Low,Email
+T-0503,Assigned,2025-03-17 22:38,Low,Email
+T-0503,Agent replied,2025-03-18 02:34,Low,Email
+T-0503,Solved,2025-03-19 23:23,Low,Email
+T-0504,Opened,2025-04-04 01:16,Low,Web form
+T-0504,Assigned,2025-04-04 10:26,Low,Web form
+T-0504,Agent replied,2025-04-04 20:01,Low,Web form
+T-0504,Solved,2025-04-06 09:48,Low,Web form
+T-0505,Opened,2025-03-19 14:11,Low,Web form
+T-0505,Assigned,2025-03-19 22:18,Low,Web form
+T-0505,Agent replied,2025-03-21 06:18,Low,Web form
+T-0505,Customer replied,2025-03-21 17:36,Low,Web form
+T-0505,Agent replied,2025-03-22 10:44,Low,Web form
+T-0505,Customer replied,2025-03-23 03:30,Low,Web form
+T-0505,Agent replied,2025-03-24 06:48,Low,Web form
+T-0505,Customer replied,2025-03-25 05:03,Low,Web form
+T-0505,Escalated,2025-03-25 08:26,Low,Web form
+T-0505,Agent replied,2025-03-26 21:11,Low,Web form
+T-0505,Solved,2025-03-30 02:33,Low,Web form
+T-0505,Reopened,2025-04-02 17:20,Low,Web form
+T-0505,Agent replied,2025-04-03 03:54,Low,Web form
+T-0505,Solved,2025-04-03 21:14,Low,Web form
+T-0506,Opened,2025-01-19 01:46,High,Web form
+T-0506,Assigned,2025-01-19 04:32,High,Web form
+T-0506,Escalated,2025-01-19 05:06,High,Web form
+T-0506,Agent replied,2025-01-19 05:55,High,Web form
+T-0506,Solved,2025-01-20 06:13,High,Web form
+T-0507,Opened,2025-04-24 06:36,High,Chat
+T-0507,Assigned,2025-04-24 06:43,High,Chat
+T-0507,Escalated,2025-04-24 07:27,High,Chat
+T-0507,Agent replied,2025-04-24 08:48,High,Chat
+T-0507,Solved,2025-04-24 18:26,High,Chat
+T-0508,Opened,2025-05-27 15:26,Low,Web form
+T-0508,Assigned,2025-05-27 18:50,Low,Web form
+T-0508,Agent replied,2025-05-27 23:24,Low,Web form
+T-0508,Customer replied,2025-05-29 11:07,Low,Web form
+T-0508,Escalated,2025-05-29 14:59,Low,Web form
+T-0508,Agent replied,2025-05-30 01:19,Low,Web form
+T-0508,Solved,2025-06-01 00:19,Low,Web form
+T-0509,Opened,2025-05-25 21:23,Normal,Web form
+T-0509,Assigned,2025-05-26 00:58,Normal,Web form
+T-0509,Agent replied,2025-05-26 10:02,Normal,Web form
+T-0509,Solved,2025-05-29 02:44,Normal,Web form
+T-0510,Opened,2025-04-03 23:24,Normal,Email
+T-0510,Assigned,2025-04-04 01:32,Normal,Email
+T-0510,Agent replied,2025-04-04 19:50,Normal,Email
+T-0510,Solved,2025-04-05 09:47,Normal,Email
+T-0511,Opened,2025-04-02 13:52,Normal,Web form
+T-0511,Assigned,2025-04-02 16:48,Normal,Web form
+T-0511,Agent replied,2025-04-02 19:29,Normal,Web form
+T-0511,Customer replied,2025-04-04 04:54,Normal,Web form
+T-0511,Agent replied,2025-04-04 11:15,Normal,Web form
+T-0511,Customer replied,2025-04-05 07:40,Normal,Web form
+T-0511,Agent replied,2025-04-06 02:36,Normal,Web form
+T-0511,Customer replied,2025-04-07 02:35,Normal,Web form
+T-0511,Agent replied,2025-04-07 07:55,Normal,Web form
+T-0511,Solved,2025-04-08 16:12,Normal,Web form
+T-0512,Opened,2025-02-07 01:51,Normal,Email
+T-0512,Assigned,2025-02-07 05:19,Normal,Email
+T-0512,Agent replied,2025-02-07 08:57,Normal,Email
+T-0512,Solved,2025-02-07 21:55,Normal,Email
+T-0513,Opened,2025-06-29 23:39,Low,Web form
+T-0513,Assigned,2025-06-30 07:17,Low,Web form
+T-0513,Agent replied,2025-06-30 12:37,Low,Web form
+T-0513,Customer replied,2025-07-02 14:58,Low,Web form
+T-0513,Agent replied,2025-07-02 22:44,Low,Web form
+T-0513,Solved,2025-07-07 07:37,Low,Web form
+T-0514,Opened,2025-03-05 14:15,High,Email
+T-0514,Assigned,2025-03-05 16:29,High,Email
+T-0514,Agent replied,2025-03-05 18:42,High,Email
+T-0514,Solved,2025-03-06 08:00,High,Email
+T-0514,Reopened,2025-03-08 10:47,High,Email
+T-0514,Agent replied,2025-03-08 12:52,High,Email
+T-0514,Solved,2025-03-08 14:58,High,Email
+T-0515,Opened,2025-02-27 00:33,Normal,Web form
+T-0515,Assigned,2025-02-27 03:38,Normal,Web form
+T-0515,Agent replied,2025-02-27 06:16,Normal,Web form
+T-0515,Solved,2025-03-02 03:55,Normal,Web form
+T-0516,Opened,2025-02-19 06:51,High,Chat
+T-0516,Assigned,2025-02-19 06:55,High,Chat
+T-0516,Agent replied,2025-02-19 08:55,High,Chat
+T-0516,Customer replied,2025-02-21 05:42,High,Chat
+T-0516,Agent replied,2025-02-21 07:33,High,Chat
+T-0516,Customer replied,2025-02-22 06:40,High,Chat
+T-0516,Agent replied,2025-02-22 10:19,High,Chat
+T-0517,Opened,2025-03-07 00:13,Normal,Chat
+T-0517,Assigned,2025-03-07 00:22,Normal,Chat
+T-0517,Agent replied,2025-03-07 08:23,Normal,Chat
+T-0517,Solved,2025-03-07 23:42,Normal,Chat
+T-0518,Opened,2025-01-31 11:50,Normal,Email
+T-0518,Closed unanswered,2025-02-05 05:13,Normal,Email
+T-0519,Opened,2025-04-30 06:13,Low,Web form
+T-0519,Assigned,2025-04-30 14:23,Low,Web form
+T-0519,Agent replied,2025-04-30 21:20,Low,Web form
+T-0519,Solved,2025-05-05 21:40,Low,Web form
+T-0520,Opened,2025-04-01 17:21,Low,Web form
+T-0520,Assigned,2025-04-01 21:43,Low,Web form
+T-0520,Escalated,2025-04-01 23:47,Low,Web form
+T-0520,Agent replied,2025-04-02 06:09,Low,Web form
+T-0520,Solved,2025-04-04 05:55,Low,Web form
+T-0521,Opened,2025-06-21 14:32,Low,Web form
+T-0521,Assigned,2025-06-21 19:56,Low,Web form
+T-0521,Agent replied,2025-06-21 23:06,Low,Web form
+T-0521,Solved,2025-06-24 07:41,Low,Web form
+T-0522,Opened,2025-06-23 03:57,Low,Web form
+T-0522,Assigned,2025-06-23 10:17,Low,Web form
+T-0522,Agent replied,2025-06-24 14:58,Low,Web form
+T-0522,Customer replied,2025-06-25 13:35,Low,Web form
+T-0522,Agent replied,2025-06-26 15:53,Low,Web form
+T-0522,Solved,2025-06-28 14:05,Low,Web form
+T-0523,Opened,2025-02-23 18:58,High,Email
+T-0523,Assigned,2025-02-23 19:24,High,Email
+T-0523,Agent replied,2025-02-23 20:48,High,Email
+T-0523,Solved,2025-02-24 06:22,High,Email
+T-0524,Opened,2025-04-05 00:29,Low,Email
+T-0524,Assigned,2025-04-05 16:20,Low,Email
+T-0524,Escalated,2025-04-05 17:55,Low,Email
+T-0524,Agent replied,2025-04-06 18:43,Low,Email
+T-0524,Customer replied,2025-04-08 11:22,Low,Email
+T-0524,Agent replied,2025-04-09 03:29,Low,Email
+T-0524,Solved,2025-04-11 19:47,Low,Email
+T-0525,Opened,2025-03-28 04:13,Normal,Web form
+T-0525,Assigned,2025-03-28 10:04,Normal,Web form
+T-0525,Agent replied,2025-03-28 17:47,Normal,Web form
+T-0525,Solved,2025-03-31 01:08,Normal,Web form
+T-0526,Opened,2025-02-28 02:30,Low,Email
+T-0526,Closed unanswered,2025-03-01 10:26,Low,Email
+T-0527,Opened,2025-03-25 08:14,Normal,Phone
+T-0527,Assigned,2025-03-25 10:49,Normal,Phone
+T-0527,Agent replied,2025-03-25 23:48,Normal,Phone
+T-0527,Customer replied,2025-03-27 02:45,Normal,Phone
+T-0527,Agent replied,2025-03-27 08:01,Normal,Phone
+T-0527,Solved,2025-03-28 06:59,Normal,Phone
+T-0528,Opened,2025-02-20 22:36,High,Email
+T-0528,Assigned,2025-02-21 01:32,High,Email
+T-0528,Escalated,2025-02-21 01:47,High,Email
+T-0528,Agent replied,2025-02-21 03:02,High,Email
+T-0528,Solved,2025-02-21 08:48,High,Email
+T-0529,Opened,2025-02-08 02:34,High,Email
+T-0529,Assigned,2025-02-08 03:08,High,Email
+T-0529,Agent replied,2025-02-08 04:46,High,Email
+T-0529,Solved,2025-02-08 20:45,High,Email
+T-0530,Opened,2025-01-13 18:13,High,Chat
+T-0530,Assigned,2025-01-13 18:15,High,Chat
+T-0530,Agent replied,2025-01-13 20:30,High,Chat
+T-0530,Solved,2025-01-14 08:22,High,Chat
+T-0531,Opened,2025-03-20 03:09,Low,Web form
+T-0531,Assigned,2025-03-20 11:56,Low,Web form
+T-0531,Agent replied,2025-03-20 17:03,Low,Web form
+T-0531,Solved,2025-03-21 19:11,Low,Web form
+T-0532,Opened,2025-06-01 22:31,Low,Email
+T-0532,Assigned,2025-06-02 02:48,Low,Email
+T-0532,Agent replied,2025-06-02 18:52,Low,Email
+T-0532,Solved,2025-06-05 13:45,Low,Email
+T-0533,Opened,2025-03-11 21:08,Normal,Chat
+T-0533,Assigned,2025-03-11 21:20,Normal,Chat
+T-0533,Agent replied,2025-03-12 03:14,Normal,Chat
+T-0533,Solved,2025-03-12 21:52,Normal,Chat
+T-0534,Opened,2025-04-11 12:03,Normal,Web form
+T-0534,Assigned,2025-04-11 15:10,Normal,Web form
+T-0534,Agent replied,2025-04-11 20:34,Normal,Web form
+T-0534,Customer replied,2025-04-12 05:07,Normal,Web form
+T-0534,Escalated,2025-04-12 08:21,Normal,Web form
+T-0534,Agent replied,2025-04-12 16:55,Normal,Web form
+T-0534,Solved,2025-04-14 11:51,Normal,Web form
+T-0535,Opened,2025-04-10 22:12,Normal,Email
+T-0535,Assigned,2025-04-11 03:35,Normal,Email
+T-0535,Agent replied,2025-04-11 08:52,Normal,Email
+T-0535,Solved,2025-04-13 09:05,Normal,Email
+T-0536,Opened,2025-03-15 02:58,Normal,Email
+T-0536,Assigned,2025-03-15 03:54,Normal,Email
+T-0536,Agent replied,2025-03-15 06:38,Normal,Email
+T-0536,Solved,2025-03-15 16:35,Normal,Email
+T-0537,Opened,2025-02-08 05:17,Normal,Email
+T-0537,Assigned,2025-02-08 11:07,Normal,Email
+T-0537,Agent replied,2025-02-08 11:41,Normal,Email
+T-0537,Solved,2025-02-09 08:06,Normal,Email
+T-0538,Opened,2025-02-28 16:45,Low,Chat
+T-0538,Assigned,2025-02-28 17:38,Low,Chat
+T-0538,Agent replied,2025-03-01 02:11,Low,Chat
+T-0538,Solved,2025-03-03 13:16,Low,Chat
+T-0539,Opened,2025-01-24 08:48,Normal,Web form
+T-0539,Assigned,2025-01-24 11:13,Normal,Web form
+T-0539,Agent replied,2025-01-24 15:43,Normal,Web form
+T-0539,Customer replied,2025-01-25 12:32,Normal,Web form
+T-0539,Agent replied,2025-01-25 23:58,Normal,Web form
+T-0539,Solved,2025-01-27 12:38,Normal,Web form
+T-0540,Opened,2025-04-22 17:39,Normal,Phone
+T-0540,Assigned,2025-04-22 19:44,Normal,Phone
+T-0540,Agent replied,2025-04-22 21:55,Normal,Phone
+T-0540,Solved,2025-04-24 18:47,Normal,Phone
+T-0541,Opened,2025-01-27 18:36,Normal,Chat
+T-0541,Assigned,2025-01-27 18:51,Normal,Chat
+T-0541,Agent replied,2025-01-27 23:14,Normal,Chat
+T-0541,Customer replied,2025-01-29 01:11,Normal,Chat
+T-0541,Agent replied,2025-01-29 11:47,Normal,Chat
+T-0541,Customer replied,2025-01-30 07:23,Normal,Chat
+T-0541,Agent replied,2025-01-30 11:17,Normal,Chat
+T-0541,Customer replied,2025-02-01 19:22,Normal,Chat
+T-0541,Agent replied,2025-02-01 22:14,Normal,Chat
+T-0541,Solved,2025-02-02 10:40,Normal,Chat
+T-0542,Opened,2025-02-17 05:39,High,Email
+T-0542,Assigned,2025-02-17 06:34,High,Email
+T-0542,Agent replied,2025-02-17 07:37,High,Email
+T-0542,Customer replied,2025-02-17 23:26,High,Email
+T-0542,Agent replied,2025-02-18 00:29,High,Email
+T-0542,Customer replied,2025-02-18 16:31,High,Email
+T-0542,Agent replied,2025-02-18 18:37,High,Email
+T-0542,Solved,2025-02-19 10:08,High,Email
+T-0543,Opened,2025-01-07 01:28,Low,Email
+T-0543,Assigned,2025-01-07 15:14,Low,Email
+T-0543,Escalated,2025-01-07 18:23,Low,Email
+T-0543,Agent replied,2025-01-08 02:44,Low,Email
+T-0543,Customer replied,2025-01-08 17:50,Low,Email
+T-0543,Agent replied,2025-01-09 21:35,Low,Email
+T-0543,Customer replied,2025-01-10 07:27,Low,Email
+T-0543,Agent replied,2025-01-10 16:54,Low,Email
+T-0543,Solved,2025-01-12 03:07,Low,Email
+T-0544,Opened,2025-02-16 07:06,Low,Email
+T-0544,Assigned,2025-02-16 10:01,Low,Email
+T-0544,Agent replied,2025-02-16 21:28,Low,Email
+T-0544,Customer replied,2025-02-18 06:21,Low,Email
+T-0544,Agent replied,2025-02-18 13:19,Low,Email
+T-0544,Customer replied,2025-02-19 09:57,Low,Email
+T-0544,Agent replied,2025-02-20 00:58,Low,Email
+T-0545,Opened,2025-03-02 23:48,High,Email
+T-0545,Assigned,2025-03-03 01:19,High,Email
+T-0545,Agent replied,2025-03-03 04:01,High,Email
+T-0545,Solved,2025-03-04 23:25,High,Email
+T-0546,Opened,2025-02-08 00:44,Low,Chat
+T-0546,Assigned,2025-02-08 01:26,Low,Chat
+T-0546,Agent replied,2025-02-08 08:50,Low,Chat
+T-0546,Solved,2025-02-09 06:41,Low,Chat
+T-0547,Opened,2025-04-18 20:28,Low,Email
+T-0547,Assigned,2025-04-18 23:30,Low,Email
+T-0547,Agent replied,2025-04-19 10:29,Low,Email
+T-0548,Opened,2025-04-26 02:25,Normal,Email
+T-0548,Assigned,2025-04-26 04:44,Normal,Email
+T-0548,Agent replied,2025-04-26 16:21,Normal,Email
+T-0548,Solved,2025-04-27 05:18,Normal,Email
+T-0549,Opened,2025-04-17 02:31,Low,Email
+T-0549,Assigned,2025-04-17 15:40,Low,Email
+T-0549,Agent replied,2025-04-18 04:59,Low,Email
+T-0549,Solved,2025-04-21 02:15,Low,Email
+T-0550,Opened,2025-03-17 22:07,Normal,Chat
+T-0550,Assigned,2025-03-17 22:42,Normal,Chat
+T-0550,Agent replied,2025-03-18 06:17,Normal,Chat
+T-0550,Solved,2025-03-19 05:55,Normal,Chat
+T-0551,Opened,2025-03-07 10:59,Normal,Email
+T-0551,Assigned,2025-03-07 12:39,Normal,Email
+T-0551,Agent replied,2025-03-07 17:04,Normal,Email
+T-0551,Solved,2025-03-08 20:54,Normal,Email
+T-0552,Opened,2025-03-23 16:59,Normal,Email
+T-0552,Assigned,2025-03-23 18:39,Normal,Email
+T-0552,Agent replied,2025-03-23 20:49,Normal,Email
+T-0552,Solved,2025-03-24 20:14,Normal,Email
+T-0553,Opened,2025-05-16 07:53,Low,Email
+T-0553,Assigned,2025-05-16 11:35,Low,Email
+T-0553,Agent replied,2025-05-17 16:36,Low,Email
+T-0553,Solved,2025-05-21 02:14,Low,Email
+T-0553,Reopened,2025-05-23 01:13,Low,Email
+T-0553,Agent replied,2025-05-23 10:19,Low,Email
+T-0553,Solved,2025-05-25 08:44,Low,Email
+T-0554,Opened,2025-04-17 03:42,High,Email
+T-0554,Assigned,2025-04-17 05:00,High,Email
+T-0554,Agent replied,2025-04-17 06:36,High,Email
+T-0555,Opened,2025-05-12 08:19,Normal,Web form
+T-0555,Assigned,2025-05-12 14:10,Normal,Web form
+T-0555,Agent replied,2025-05-12 20:44,Normal,Web form
+T-0555,Solved,2025-05-13 14:27,Normal,Web form
+T-0556,Opened,2025-04-03 07:49,Normal,Chat
+T-0556,Assigned,2025-04-03 07:58,Normal,Chat
+T-0556,Agent replied,2025-04-03 13:12,Normal,Chat
+T-0556,Solved,2025-04-04 01:22,Normal,Chat
+T-0556,Reopened,2025-04-05 06:23,Normal,Chat
+T-0556,Agent replied,2025-04-05 14:10,Normal,Chat
+T-0556,Solved,2025-04-06 06:13,Normal,Chat
+T-0557,Opened,2025-02-23 23:22,Low,Email
+T-0557,Assigned,2025-02-24 03:39,Low,Email
+T-0557,Agent replied,2025-02-24 13:34,Low,Email
+T-0557,Customer replied,2025-02-24 23:09,Low,Email
+T-0557,Agent replied,2025-02-26 08:08,Low,Email
+T-0557,Solved,2025-03-01 00:58,Low,Email
+T-0558,Opened,2025-05-14 14:35,Low,Phone
+T-0558,Assigned,2025-05-14 23:37,Low,Phone
+T-0558,Agent replied,2025-05-15 23:13,Low,Phone
+T-0558,Customer replied,2025-05-17 05:49,Low,Phone
+T-0558,Agent replied,2025-05-18 01:06,Low,Phone
+T-0558,Customer replied,2025-05-18 09:07,Low,Phone
+T-0558,Agent replied,2025-05-18 13:39,Low,Phone
+T-0558,Customer replied,2025-05-19 19:29,Low,Phone
+T-0558,Agent replied,2025-05-20 06:47,Low,Phone
+T-0558,Customer replied,2025-05-20 21:37,Low,Phone
+T-0558,Agent replied,2025-05-21 03:29,Low,Phone
+T-0558,Customer replied,2025-05-23 04:49,Low,Phone
+T-0558,Agent replied,2025-05-23 15:11,Low,Phone
+T-0558,Solved,2025-05-25 07:45,Low,Phone
+T-0559,Opened,2025-03-23 21:31,Low,Web form
+T-0559,Assigned,2025-03-24 08:06,Low,Web form
+T-0559,Escalated,2025-03-24 14:24,Low,Web form
+T-0559,Agent replied,2025-03-24 23:51,Low,Web form
+T-0559,Solved,2025-03-28 04:42,Low,Web form
+T-0560,Opened,2025-04-14 23:04,Normal,Email
+T-0560,Assigned,2025-04-15 02:11,Normal,Email
+T-0560,Agent replied,2025-04-15 04:24,Normal,Email
+T-0560,Solved,2025-04-16 15:08,Normal,Email
+T-0561,Opened,2025-02-16 09:53,Normal,Web form
+T-0561,Closed unanswered,2025-02-19 11:20,Normal,Web form
+T-0562,Opened,2025-01-10 16:05,High,Web form
+T-0562,Assigned,2025-01-10 16:31,High,Web form
+T-0562,Escalated,2025-01-10 17:48,High,Web form
+T-0562,Agent replied,2025-01-10 20:38,High,Web form
+T-0562,Solved,2025-01-11 07:44,High,Web form
+T-0563,Opened,2025-02-03 09:58,High,Phone
+T-0563,Assigned,2025-02-03 10:43,High,Phone
+T-0563,Agent replied,2025-02-03 12:35,High,Phone
+T-0563,Solved,2025-02-03 17:30,High,Phone
+T-0564,Opened,2025-04-06 03:16,Normal,Email
+T-0564,Assigned,2025-04-06 06:04,Normal,Email
+T-0564,Agent replied,2025-04-06 08:50,Normal,Email
+T-0564,Customer replied,2025-04-08 03:26,Normal,Email
+T-0564,Agent replied,2025-04-08 09:09,Normal,Email
+T-0565,Opened,2025-05-14 16:38,Low,Phone
+T-0565,Assigned,2025-05-14 18:25,Low,Phone
+T-0565,Agent replied,2025-05-14 21:06,Low,Phone
+T-0565,Solved,2025-05-16 08:20,Low,Phone
+T-0566,Opened,2025-04-23 22:31,Normal,Web form
+T-0566,Assigned,2025-04-23 23:24,Normal,Web form
+T-0566,Agent replied,2025-04-24 03:55,Normal,Web form
+T-0566,Solved,2025-04-27 17:40,Normal,Web form
+T-0567,Opened,2025-06-27 04:31,High,Email
+T-0567,Assigned,2025-06-27 06:31,High,Email
+T-0567,Agent replied,2025-06-27 08:08,High,Email
+T-0567,Solved,2025-06-28 06:45,High,Email
+T-0568,Opened,2025-02-14 09:13,Low,Email
+T-0568,Assigned,2025-02-14 13:40,Low,Email
+T-0568,Agent replied,2025-02-14 20:37,Low,Email
+T-0568,Solved,2025-02-15 22:03,Low,Email
+T-0569,Opened,2025-06-25 16:09,Low,Chat
+T-0569,Assigned,2025-06-25 16:24,Low,Chat
+T-0569,Agent replied,2025-06-26 00:52,Low,Chat
+T-0569,Customer replied,2025-06-26 15:48,Low,Chat
+T-0569,Agent replied,2025-06-27 20:01,Low,Chat
+T-0569,Solved,2025-06-29 14:23,Low,Chat
+T-0570,Opened,2025-06-03 18:18,High,Email
+T-0570,Assigned,2025-06-03 20:14,High,Email
+T-0570,Agent replied,2025-06-03 21:18,High,Email
+T-0570,Solved,2025-06-03 23:30,High,Email
+T-0571,Opened,2025-04-25 08:39,High,Web form
+T-0571,Assigned,2025-04-25 09:45,High,Web form
+T-0571,Agent replied,2025-04-25 11:58,High,Web form
+T-0571,Customer replied,2025-04-26 20:46,High,Web form
+T-0571,Agent replied,2025-04-26 22:02,High,Web form
+T-0571,Solved,2025-04-27 04:30,High,Web form
+T-0572,Opened,2025-04-13 05:45,Normal,Web form
+T-0572,Assigned,2025-04-13 11:54,Normal,Web form
+T-0572,Agent replied,2025-04-13 17:57,Normal,Web form
+T-0572,Solved,2025-04-14 02:16,Normal,Web form
+T-0573,Opened,2025-04-02 02:27,Normal,Web form
+T-0573,Closed unanswered,2025-04-20 14:54,Normal,Web form
+T-0574,Opened,2025-03-12 17:49,High,Chat
+T-0574,Assigned,2025-03-12 17:59,High,Chat
+T-0574,Agent replied,2025-03-12 18:38,High,Chat
+T-0574,Customer replied,2025-03-14 00:25,High,Chat
+T-0574,Agent replied,2025-03-14 02:54,High,Chat
+T-0574,Solved,2025-03-14 05:36,High,Chat
+T-0575,Opened,2025-06-03 21:07,Normal,Email
+T-0575,Assigned,2025-06-03 22:55,Normal,Email
+T-0575,Agent replied,2025-06-04 01:57,Normal,Email
+T-0575,Solved,2025-06-04 17:55,Normal,Email
+T-0576,Opened,2025-03-30 19:33,Low,Chat
+T-0576,Assigned,2025-03-30 20:00,Low,Chat
+T-0576,Agent replied,2025-03-31 07:00,Low,Chat
+T-0576,Solved,2025-04-03 02:59,Low,Chat
+T-0577,Opened,2025-01-06 15:07,Normal,Email
+T-0577,Assigned,2025-01-06 17:25,Normal,Email
+T-0577,Agent replied,2025-01-06 19:26,Normal,Email
+T-0577,Solved,2025-01-08 07:39,Normal,Email
+T-0578,Opened,2025-05-24 15:08,Low,Email
+T-0578,Assigned,2025-05-24 22:33,Low,Email
+T-0578,Agent replied,2025-05-25 11:17,Low,Email
+T-0578,Customer replied,2025-05-26 09:55,Low,Email
+T-0578,Agent replied,2025-05-26 16:23,Low,Email
+T-0578,Solved,2025-05-28 16:35,Low,Email
+T-0579,Opened,2025-02-04 03:03,Low,Chat
+T-0579,Assigned,2025-02-04 04:16,Low,Chat
+T-0579,Agent replied,2025-02-04 10:40,Low,Chat
+T-0579,Solved,2025-02-10 21:04,Low,Chat
+T-0580,Opened,2025-02-09 18:08,High,Web form
+T-0580,Assigned,2025-02-09 19:23,High,Web form
+T-0580,Agent replied,2025-02-09 22:13,High,Web form
+T-0580,Customer replied,2025-02-10 19:51,High,Web form
+T-0580,Agent replied,2025-02-10 21:32,High,Web form
+T-0581,Opened,2025-01-20 15:52,Low,Email
+T-0581,Assigned,2025-01-20 19:06,Low,Email
+T-0581,Agent replied,2025-01-21 17:22,Low,Email
+T-0582,Opened,2025-05-22 20:21,Normal,Email
+T-0582,Assigned,2025-05-22 21:22,Normal,Email
+T-0582,Agent replied,2025-05-23 01:27,Normal,Email
+T-0582,Solved,2025-05-25 16:31,Normal,Email
+T-0583,Opened,2025-03-08 05:12,Normal,Web form
+T-0583,Assigned,2025-03-08 09:19,Normal,Web form
+T-0583,Agent replied,2025-03-08 16:47,Normal,Web form
+T-0583,Solved,2025-03-10 22:20,Normal,Web form
+T-0584,Opened,2025-01-09 19:21,High,Phone
+T-0584,Assigned,2025-01-09 20:17,High,Phone
+T-0584,Escalated,2025-01-09 21:10,High,Phone
+T-0584,Agent replied,2025-01-09 22:28,High,Phone
+T-0584,Customer replied,2025-01-10 03:04,High,Phone
+T-0584,Agent replied,2025-01-10 05:15,High,Phone
+T-0584,Solved,2025-01-11 06:58,High,Phone
+T-0585,Opened,2025-04-27 14:56,Normal,Chat
+T-0585,Assigned,2025-04-27 15:14,Normal,Chat
+T-0585,Agent replied,2025-04-27 21:58,Normal,Chat
+T-0585,Solved,2025-04-28 23:26,Normal,Chat
+T-0586,Opened,2025-01-01 16:14,Normal,Chat
+T-0586,Assigned,2025-01-01 16:23,Normal,Chat
+T-0586,Agent replied,2025-01-02 01:22,Normal,Chat
+T-0586,Solved,2025-01-02 21:48,Normal,Chat
+T-0587,Opened,2025-01-22 21:21,Normal,Phone
+T-0587,Assigned,2025-01-23 00:16,Normal,Phone
+T-0587,Agent replied,2025-01-23 09:30,Normal,Phone
+T-0587,Solved,2025-01-24 10:14,Normal,Phone
+T-0588,Opened,2025-02-19 01:23,Normal,Email
+T-0588,Assigned,2025-02-19 05:46,Normal,Email
+T-0588,Agent replied,2025-02-19 11:20,Normal,Email
+T-0588,Solved,2025-02-21 04:15,Normal,Email
+T-0589,Opened,2025-02-12 09:21,Normal,Email
+T-0589,Closed unanswered,2025-02-24 20:42,Normal,Email
+T-0590,Opened,2025-06-22 05:57,Normal,Web form
+T-0590,Assigned,2025-06-23 01:55,Normal,Web form
+T-0590,Agent replied,2025-06-23 18:30,Normal,Web form
+T-0590,Customer replied,2025-06-24 11:31,Normal,Web form
+T-0590,Agent replied,2025-06-24 15:42,Normal,Web form
+T-0590,Solved,2025-06-26 12:40,Normal,Web form
+T-0591,Opened,2025-06-05 09:40,Normal,Email
+T-0591,Assigned,2025-06-05 11:04,Normal,Email
+T-0591,Agent replied,2025-06-06 06:35,Normal,Email
+T-0591,Solved,2025-06-07 13:49,Normal,Email
+T-0592,Opened,2025-02-24 15:09,Normal,Chat
+T-0592,Assigned,2025-02-24 15:14,Normal,Chat
+T-0592,Agent replied,2025-02-24 20:33,Normal,Chat
+T-0592,Customer replied,2025-02-25 08:48,Normal,Chat
+T-0592,Agent replied,2025-02-25 15:00,Normal,Chat
+T-0592,Solved,2025-02-26 05:01,Normal,Chat
+T-0593,Opened,2025-04-26 16:01,Normal,Chat
+T-0593,Assigned,2025-04-26 16:30,Normal,Chat
+T-0593,Agent replied,2025-04-26 20:54,Normal,Chat
+T-0593,Customer replied,2025-04-27 19:14,Normal,Chat
+T-0593,Agent replied,2025-04-28 02:34,Normal,Chat
+T-0593,Customer replied,2025-04-28 16:20,Normal,Chat
+T-0593,Agent replied,2025-04-29 01:19,Normal,Chat
+T-0593,Customer replied,2025-04-30 04:08,Normal,Chat
+T-0593,Agent replied,2025-04-30 12:09,Normal,Chat
+T-0593,Solved,2025-05-03 04:03,Normal,Chat
+T-0594,Opened,2025-02-01 12:40,Normal,Chat
+T-0594,Assigned,2025-02-01 12:46,Normal,Chat
+T-0594,Agent replied,2025-02-01 15:04,Normal,Chat
+T-0594,Solved,2025-02-02 23:35,Normal,Chat
+T-0595,Opened,2025-04-12 08:14,Normal,Email
+T-0595,Assigned,2025-04-12 14:31,Normal,Email
+T-0595,Agent replied,2025-04-12 19:19,Normal,Email
+T-0595,Customer replied,2025-04-13 11:02,Normal,Email
+T-0595,Agent replied,2025-04-14 13:03,Normal,Email
+T-0595,Solved,2025-04-15 20:54,Normal,Email
+T-0596,Opened,2025-06-01 12:43,Low,Chat
+T-0596,Assigned,2025-06-01 13:04,Low,Chat
+T-0596,Agent replied,2025-06-01 22:40,Low,Chat
+T-0596,Solved,2025-06-06 03:52,Low,Chat
+T-0597,Opened,2025-02-08 16:52,High,Email
+T-0597,Assigned,2025-02-08 17:39,High,Email
+T-0597,Escalated,2025-02-08 18:55,High,Email
+T-0597,Agent replied,2025-02-08 20:18,High,Email
+T-0597,Solved,2025-02-09 03:12,High,Email
+T-0598,Opened,2025-05-29 04:13,Normal,Email
+T-0598,Assigned,2025-05-29 07:12,Normal,Email
+T-0598,Agent replied,2025-05-29 08:32,Normal,Email
+T-0598,Solved,2025-05-31 14:17,Normal,Email
+T-0599,Opened,2025-05-22 23:41,High,Email
+T-0599,Closed unanswered,2025-05-25 04:12,High,Email
+T-0600,Opened,2025-03-13 00:20,Low,Email
+T-0600,Assigned,2025-03-13 02:52,Low,Email
+T-0600,Agent replied,2025-03-14 06:22,Low,Email
+T-0600,Solved,2025-03-16 06:41,Low,Email

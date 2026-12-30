@@ -14,6 +14,7 @@ interface Props { publication: Publication | null; view: ChartView | null; profi
 /** What goes public beyond totals and averages. Dots show single rows, named by a column the owner may not have picked. */
 function RowNote({ view, profile }: Pick<Props, 'view' | 'profile'>) {
   if (view?.kind === 'boxes') return <p><strong>Check first:</strong> the outlier dots show values of single rows.</p>;
+  if (view?.kind === 'sequences') return <p><strong>Check first:</strong> a path that only one or two cases follow shows what happened to them, and how long it took.</p>;
   if (view?.kind !== 'points') return null;
   const name = nameColumn(profile);
   return <p><strong>Check first:</strong> each dot is one row of your data{name ? <>, and visitors can see its <strong>{name}</strong></> : ''}.</p>;

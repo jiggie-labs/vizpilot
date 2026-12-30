@@ -8,6 +8,7 @@ import { makePalette } from './color';
 import { Legend, RampLegend, SizeNote } from './Legend';
 import { Overlay } from './Overlay';
 import { Pie, Radar } from './polar';
+import { Sequences } from './sequences';
 import { DataTable } from './DataTable';
 import { countMarks } from './drawn';
 import { colorDepth, colorNodes, Sunburst, Treemap } from './hierarchy';
@@ -64,6 +65,7 @@ const Draw = memo(function Draw({ ctx, width, height }: { ctx: Ctx } & Sized) {
     }
     case 'bins': return <Histogram ctx={{ ...ctx, view }} {...p} />;
     case 'boxes': return <Boxes ctx={{ ...ctx, view }} {...p} />;
+    case 'sequences': return <Sequences ctx={{ ...ctx, view }} {...p} />;
     case 'points': return <Points ctx={{ ...ctx, view }} {...p} />;
     case 'hierarchy': {
       const c = { ...ctx, view };
@@ -89,6 +91,7 @@ function colorGroups(view: ChartView, state: VizState): { names: string[]; colum
       if (state.chartType === 'strip') return { names: [''] };
       return { names: view.groups, column: e.color, title: view.labels.color };
     case 'bins': return { names: view.groups, column: e.color, title: view.labels.color };
+    case 'sequences': return { names: view.events, column: e.event, title: view.labels.color };
     case 'hierarchy': {
       // Treelike always colours by its first level.
       const split = state.chartType !== 'treelike';
