@@ -59,3 +59,7 @@ More: [design](docs/design.md), [testing](docs/testing.md), [deploying](docs/dep
 ## Licence
 
 [GPL-3.0](LICENSE). The sample datasets have [their own licences](data/README.md).
+
+## Issues
+
+[Issues](https://github.com/jiggie-labs/vizpilot/issues). For Joe: the [board](https://jf4.dev/vizpilot-board), and the [private board](https://jf4.dev/vizpilot-private-board) with its [private repo](https://github.com/jiggie-labs/vizpilot-private) for security, accounts and hosting.
